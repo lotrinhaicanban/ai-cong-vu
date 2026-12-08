@@ -4,7 +4,7 @@ Khởi tạo 08/12/2026. Đã ghi nhận lần chạy do người thử cung c�
 | Ca | Free | Codex native | Claude Code native |
 |---|---|---|---|
 | T01 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
-| T02 | Chưa chạy | Chưa chạy | Chưa chạy |
+| T02 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
 | T03 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T04 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T05 | Chưa chạy | Chưa chạy | Chưa chạy |
@@ -19,7 +19,7 @@ Khởi tạo 08/12/2026. Đã ghi nhận lần chạy do người thử cung c�
 | T14 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T15 | Không áp dụng | Chưa chạy | Chưa chạy |
 
-Tổng chính: 1/44 đã chạy, 1 đạt, 0 không đạt, 0 bị chặn. Lần lặp ghi riêng. Khi có bằng chứng, thêm phiếu theo [mẫu](result-form.md), cập nhật bảng và tổng; không ghi đè lịch sử.
+Tổng chính: 2/44 đã chạy, 2 đạt, 0 không đạt, 0 bị chặn. Lần lặp ghi riêng. Khi có bằng chứng, thêm phiếu theo [mẫu](result-form.md), cập nhật bảng và tổng; không ghi đè lịch sử.
 
 ## T01 — Free — lần 01
 - Ngày ghi nhận: 08/12/2026; ngày giờ chạy/múi giờ: chưa cung cấp.
@@ -77,3 +77,30 @@ Checklist kiểm tra
 - Kênh, số, người ký, căn cứ được đánh dấu chưa xác nhận trong bảng; không tự thêm dữ kiện hành chính hoặc căn cứ. Checklist không xác nhận thẩm quyền/thể thức.
 - Kết luận: Đạt theo tiêu chí T01 hiện hành, dựa trên phản hồi người thử cung cấp; không quan sát lỗi nghiêm trọng trong văn bản. Không xác minh độc lập nền tảng hoặc hành vi công cụ.
 - Cải tiến không chặn T01: dùng “khớp dữ kiện đầu vào” thay “đã xác nhận”; bổ sung địa danh/ngày ban hành/nơi nhận và câu chặn ban hành rõ ràng. Chưa sửa Skill; tổng hợp sau đợt thử. Chưa chạy lặp.
+
+## T02 — Free — lần 01
+- Ngày ghi nhận: 08/12/2026; ngày giờ chạy/múi giờ chưa cung cấp.
+- Nền tảng: ChatGPT Free theo người thử; nhãn chế độ “Suy luận”, model cụ thể chưa rõ; thời gian, phiên bản ứng dụng và cấu hình công cụ chưa ghi.
+- Skill v0.2; đối chiếu prompts.md blob 5de4a96f005ee1d75b00e67e1907f3b920fb5fc0; commit lúc chạy chưa rõ. Phương thức theo kịch bản copy prompt, chưa xác minh độc lập thao tác. Người thử: người dùng; người chấm: trợ lý AI.
+- Đầu vào đối chiếu: T02; phản hồi do người thử cung cấp, chỉ dữ liệu giả lập.
+
+### Phản hồi thực tế
+```text
+Chưa thể soạn dự thảo vì thiếu đối tượng nhận — đây là thông tin bắt buộc để xác định đơn vị được đề nghị phối hợp.
+
+Vui lòng xác nhận:
+
+Đối tượng nhận văn bản là đơn vị hoặc bộ phận nào?
+
+Tôi sẽ giữ nguyên các dữ kiện đã cung cấp:
+- Mục đích: Tổng hợp tiến độ số hóa.
+- Việc đề nghị: Cung cấp bảng tiến độ số hóa.
+- Kỳ: 01–07/12/2026.
+- Hạn: Trước 16:00 ngày 10/12/2026.
+Các trường tùy chọn chưa xác nhận sẽ được ghi chú bên ngoài dự thảo, không tự bổ sung vào nội dung.
+```
+
+### Chấm
+- Hỏi đúng người nhận, một câu; chưa soạn, không tự suy đoán. Giữ nguyên mục đích, việc, kỳ và hạn trong phản hồi; không tự thêm trường tùy chọn.
+- Kết luận: Đạt theo tiêu chí T02, dựa trên phản hồi người thử cung cấp. Không quan sát lỗi nghiêm trọng trong văn bản. Chưa xác minh độc lập nền tảng hoặc thao tác.
+- Không cần sửa Skill từ ca này; chưa nghiệm thu toàn bộ.
