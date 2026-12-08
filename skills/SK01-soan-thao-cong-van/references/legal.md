@@ -1,18 +1,14 @@
-# Căn cứ cần kiểm tra — SK01
-Ngày tra cứu 08/12/2026. Nguồn chính thức: [metadata NĐ 30/2020/NĐ-CP ngày 05/03/2020](https://vanban.chinhphu.vn/?docid=199378&pageid=27160), [bản ký PDF](https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/03/30.signed.pdf).
-Đã đọc trực tiếp trang in 3–7 bản ký; chưa xác minh đầy đủ tình trạng hiệu lực hiện tại, sửa đổi, phạm vi từng cơ quan.
-| Vị trí đã đối chiếu bản gốc | Nội dung cần kiểm tra |
+# Căn cứ SK01 — rà soát 08/12/2026
+[NĐ 30/2020/NĐ-CP](https://chinhphu.vn/?docid=199378&pageid=27160), [CSDL Bộ Nội vụ](https://vbpl.moj.gov.vn/bonoivu/Pages/vbpq-toanvan.aspx?ItemID=141142&dvid=320) hiển thị còn hiệu lực, ngày hiệu lực 05/03/2020. [Bản ký](https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/03/30.signed.pdf): Điều 37 trang PDF 19 xác nhận hiệu lực từ ngày ký. Chưa kiểm tra độc lập toàn bộ lịch sử sửa đổi và quy định chuyên ngành; kiểm tra lại trước sử dụng thật.
+Điều 4, 7–14: thẩm quyền, loại văn bản, thể thức, soạn, duyệt, kiểm tra, ký và quản lý văn bản đi. NĐ 30 không tự tạo thẩm quyền yêu cầu báo cáo.
+## Phụ lục I, Phần I — đối chiếu trực tiếp PDF trang 21–27 (trang phụ lục 1–7)
+| Vị trí | Điểm kiểm tra |
 |---|---|
-| Điều 4 khoản 2 điểm a, trang 3 | Thẩm quyền và quy trình |
-| Điều 7, trang 4 | Công văn thuộc nhóm văn bản hành chính |
-| Điều 8–9, trang 4–5 | Thành phần và trình bày; dẫn Phụ lục I |
-| Điều 10, trang 5–6 | Giao nhiệm vụ và trách nhiệm soạn thảo |
-| Điều 11–12, trang 6 | Duyệt và kiểm tra trước ký |
-| Điều 13, trang 6–7 | Thẩm quyền ký |
-| Điều 14, trang 7 | Quản lý văn bản đi |
-Phụ lục I: cần đối chiếu trực tiếp mẫu công văn, trích yếu, ký hiệu, vị trí, phông, lề; chưa đọc toàn bộ, không khẳng định mẫu Markdown đạt chuẩn.
-## Việc còn mở
-- Tra https://vbpl.vn theo số hiệu, kiểm tra hiệu lực, văn bản sửa đổi/thay thế, phạm vi áp dụng; ghi ngày và người xác minh.
-- Xác minh quy chế làm việc, văn thư, phân cấp/ủy quyền, mẫu cơ quan và căn cứ nội dung từng việc. Không dùng NĐ 30 để suy ra thẩm quyền yêu cầu báo cáo cụ thể.
-- Đối chiếu [TASK-002](../../../research/TASK-002-legal-framework.md) về AI, dữ liệu cá nhân, bí mật và lưu trữ; chưa xác minh từng điều. Quy tắc lớp chỉ dùng dữ liệu giả lập/công khai được phép là quy tắc dự án, không phải trích luật.
-- Phiếu xác minh: số hiệu | điều/khoản | URL | ngày kiểm tra | hiệu lực | phạm vi | người/vai trò duyệt | kết luận. Chưa đủ thì không viện dẫn.
+| I.1–7 | A4; thông thường dọc; lề trên/dưới 20–25 mm, trái 30–35 mm, phải 15–20 mm; Times New Roman Unicode đen; số trang giữa lề trên, 13–14, ẩn trang đầu |
+| II.1–4 | Quốc hiệu, tiêu ngữ, cơ quan, số/ký hiệu, địa danh/ngày; ký hiệu công văn theo cơ quan và đơn vị soạn hoặc lĩnh vực |
+| II.5b | Trích yếu sau V/v, cỡ 12–13, đứng, giữa dưới số/ký hiệu, cách 6 pt |
+| II.6 | Viện dẫn đúng nguồn; nội dung 13–14, đứng, căn đều, đầu dòng 1 hoặc 1,27 cm; đoạn cách ít nhất 6 pt, dòng đơn đến 1,5 |
+| II.7–9 | Quyền hạn/chức vụ/người ký, dấu/chữ ký số, Kính gửi và Nơi nhận (Như trên và đối tượng liên quan) |
+Mẫu trình bày văn bản nằm ở Phụ lục III, không phải Phụ lục I: [bài giới thiệu Chính phủ 07/10/2026](https://xaydungchinhsach.chinhphu.vn/quy-dinh-ve-cong-tac-van-thu-quan-ly-van-ban-the-thuc-ky-thuat-trinh-bay-van-ban-ban-sao-van-ban-viet-hoa-mau-trinh-bay-van-ban-hanh-chinh-119251023153016706.htm). Chưa đối chiếu trực tiếp toàn bộ sơ đồ Mục IV hoặc mẫu Phụ lục III; khung Markdown chỉ là nội dung đào tạo.
+## Cổng duyệt
+Kiểm tra quy chế, phân cấp, mẫu cơ quan, căn cứ nội dung; ghi số hiệu, điều khoản, URL, ngày, hiệu lực, phạm vi, vai trò duyệt. [TASK-002](../../../research/TASK-002-legal-framework.md) là nghiên cứu sơ bộ, không phải phê duyệt. Chưa duyệt chuyên môn.
