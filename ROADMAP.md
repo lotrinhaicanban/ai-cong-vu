@@ -24,4 +24,6 @@
 - [ ] TASK-006: kiểm thử nội bộ
 - [ ] TASK-007: lớp thử nghiệm và đánh giá
 
-Website hoãn đến sau thử nghiệm. Mốc 6 tháng chốt sau phản hồi.
+- [x] TASK-WEB-001: xây dựng sớm MVP website đào tạo, thư viện AI Skills và phòng thực hành SK01. Có hướng dẫn cấu hình Vercel.
+
+MVP website được triển khai sớm theo yêu cầu mới. Các bước kiểm thử giáo trình và AI Skills, duyệt chuyên môn và lớp thử nghiệm vẫn mở. Mốc 6 tháng chốt sau phản hồi.

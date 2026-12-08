@@ -1,5 +1,11 @@
 # Changelog
 
+## Website 1.0.0 — 2026-12-08
+
+- TASK-WEB-001: thêm website MVP gồm 8 bài học, thư viện SK01–SK05, phòng thực hành SK01, tài nguyên và hướng dẫn an toàn.
+- Thêm snapshot nội dung học viên, kiểm tra danh sách nguồn công khai và hướng dẫn build độc lập trên Vercel.
+- Phòng thực hành tạo Prompt trên trình duyệt từ quickstart SK01 v0.2. Trạng thái dạy thử, kiểm thử hành vi AI Skills và duyệt chuyên môn vẫn theo ROADMAP.
+
 ## 0.6-draft — 2026-12-08
 - TASK-005C: SK03 v0.1, 10 tệp, quy tắc nguồn, mẫu, ví dụ, quickstart và 15 ca thiết kế. Đối chiếu vị trí, thiếu trang, mâu thuẫn, phân biệt đơn vị thực hiện/chủ trì, suy luận và đính chính. Kiểm tra tĩnh tài liệu; chưa chạy AI, chưa xác minh pháp lý riêng hoặc duyệt chuyên môn. Giữ kết quả SK01 và tạm hoãn kiểm thử; không thay đổi website, SK04–SK05.
 
