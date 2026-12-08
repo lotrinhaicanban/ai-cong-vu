@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1-draft — 2026-12-08
+- TASK-005A-REVIEW: SK01 v0.2; đồng bộ hướng dẫn Free, đầu vào, an toàn, mẫu, ví dụ; thêm 5 ca (15 tổng) và tài liệu đóng gói.
+- CSDL Bộ Nội vụ hiển thị NĐ 30 còn hiệu lực; đối chiếu Phụ lục I trang 1–7. Chưa đối chiếu toàn bộ sơ đồ/mẫu Phụ lục III, lịch sử sửa đổi và quy chế cơ quan.
+- Kiểm tra lại 9 tệp, liên kết nội bộ và đoạn hướng dẫn chung; chưa chạy Free/Codex/Claude, chưa duyệt chuyên môn. Giữ tên thư mục nguồn, đổi sang chữ thường khi đóng gói. Không triển khai SK02–SK05 hoặc website.
+
 ## 0.4-draft — 2026-12-08
 - TASK-005A: SK01 v0.1, tám tệp hướng dẫn, căn cứ, mẫu nhập/đầu ra, checklist, ví dụ, quickstart và 10 ca kiểm thử.
 - Đối chiếu bản ký NĐ 30 trang 3–7; chưa xác minh đầy đủ hiệu lực, Phụ lục I, quy chế cơ quan; chưa chạy Free/Codex/Claude, chưa duyệt chuyên môn. SK02–SK05 và website chưa triển khai.
