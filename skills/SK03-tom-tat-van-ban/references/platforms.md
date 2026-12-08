@@ -1,0 +1,3 @@
+# Đóng gói native SK03
+Kế thừa SK01/SK02, chưa kiểm tra lại tài liệu nền tảng: https://agentskills.io/specification ; https://learn.chatgpt.com/docs/build-skills ; https://code.claude.com/docs/en/skills .
+Kho nguồn SK03-tom-tat-van-ban; khi đóng gói sao chép sang sk03-tom-tat-van-ban khớp YAML name. Codex: .agents/skills/sk03-tom-tat-van-ban/; Claude Code: .claude/skills/sk03-tom-tat-van-ban/. Kiểm tra phiên bản tài liệu trước cài; chỉ cài khi được phép, workspace riêng, giới hạn quyền mạng/ghi/lệnh/gửi. Không script, MCP, API hoặc dependency. TASK-002 ngoài gói là nguồn bổ sung; thiếu thì báo thiếu. Kiểm tra YAML, tên, link, kích hoạt đúng phạm vi; chưa cài, chưa chạy validator/runtime. Prompt không cưỡng chế quyền.
