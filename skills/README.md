@@ -40,3 +40,5 @@ Chưa chạy nền tảng hoặc duyệt chuyên môn.
 
 ## TASK-006A (đang làm)
 [Ma trận](../pilot/TASK-006A/review.md), [hướng dẫn](../pilot/TASK-006A/run-guide.md), [tiêu chí](../pilot/TASK-006A/acceptance.md). Prompt Free SK02–SK05 nằm trong tests/prompts-free.md; SK01 giữ prompts.md. Chưa đổi phiên bản Skill; chưa nghiệm thu.
+
+Bổ sung: [kiểm tra tĩnh](../pilot/TASK-006A/static-check.md), [manifest fixture](../pilot/TASK-006A/fixtures/manifest.md). Fixture nhị phân cục bộ chưa upload; chưa hoàn tất 006A.
