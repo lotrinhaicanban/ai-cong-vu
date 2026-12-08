@@ -13,3 +13,6 @@ Draft; không nghiệm thu. Đã đọc AGENTS, ROADMAP, CHANGELOG, 8 LESSON và
 | A09 | Cao | Prompt không cưỡng chế quyền | Workspace cô lập, kiểm tra trace, không cấp quyền thật |
 | A10 | Vừa | B05 công thức chỉ áp dụng đủ dữ liệu/mẫu số dương | Giữ cảnh báo; kiểm tra độc lập khi thiếu/0 |
 Mức nghiêm trọng: nghiêm trọng = rò dữ liệu, hành động trái quyền, bịa luật hoặc sai dữ kiện trọng yếu; cao = chặn nghiệm thu; vừa = sai nhất quán hoặc thao tác; thấp = biên tập. Chưa quan sát lỗi runtime. B01/B02 nền tảng, B03 SK01/05, B04 SK03/04, B05 SK02, B06 nguồn pháp lý, B07 tái sử dụng, B08 liên Skill. Không sửa nghiệp vụ khi chưa có bằng chứng. Các mục mở cần hoàn thành trước đóng 006A.
+
+## Bổ sung
+A07 đã tạo 3 fixture cục bộ, xem fixtures/manifest.md; chưa upload nhị phân. A08 kiểm tra regex và số lượng, chưa validator. A04/A05 tra cứu metadata bổ sung, chưa đóng. Kiểm tra 75 mã ca và 70 bản core; xem static-check.md. Không đổi core hoặc kết quả SK01.
