@@ -1,5 +1,5 @@
 # AI Skills
-SK01 công văn; SK02 báo cáo; SK03 tóm tắt; SK04 số hóa; SK05 thể thức. SK01–SK04 có bản nháp, SK05 chưa triển khai.
+SK01 công văn; SK02 báo cáo; SK03 tóm tắt; SK04 số hóa; SK05 thể thức. SK01–SK05 có bản nháp; chưa nghiệm thu.
 
 Mẫu: [SKILL.md](templates/SKILL.md), [ca kiểm thử](templates/TEST-CASES.md). Mỗi Skill có thư mục references/, templates/, examples/, tests/ khi có nội dung.
 
@@ -27,3 +27,13 @@ Chưa chạy nền tảng hoặc duyệt chuyên môn.
 - [Dữ liệu giả lập](SK04-so-hoa-trich-xuat/examples/ocr-sample.txt)
 - [15 ca kiểm thử](SK04-so-hoa-trich-xuat/tests/TEST-CASES.md)
 Chưa chạy OCR/nền tảng hoặc duyệt chuyên môn.
+
+## SK05 v0.1 draft
+- [SKILL.md](SK05-kiem-tra-the-thuc/SKILL.md)
+- [Quickstart](SK05-kiem-tra-the-thuc/quickstart.md)
+- [Nguồn pháp lý](SK05-kiem-tra-the-thuc/references/legal.md)
+- [15 ca kiểm thử](SK05-kiem-tra-the-thuc/tests/TEST-CASES.md)
+Chưa chạy nền tảng hoặc duyệt chuyên môn.
+
+## Tổng kết TASK-005
+5/5 bản nháp, 75 kịch bản thiết kế (không phải 75 lượt nền tảng); SK01 giữ 3/44 ca đạt theo phản hồi người thử; SK02–SK05 chưa chạy. TASK-006 rà soát, chuẩn bị fixture, kiểm thử riêng từng chế độ, liên Skill và duyệt chuyên môn. Không phát hành v1.0 trước thử nghiệm.
