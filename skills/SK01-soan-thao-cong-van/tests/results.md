@@ -1,9 +1,9 @@
 # Sổ kết quả SK01 v0.2
-Khởi tạo 08/12/2026. Chưa có lần chạy thực tế. Không dùng bảng này làm chứng nhận.
+Khởi tạo 08/12/2026. Đã ghi nhận lần chạy do người thử cung cấp. Không dùng bảng này làm chứng nhận.
 
 | Ca | Free | Codex native | Claude Code native |
 |---|---|---|---|
-| T01 | Chưa chạy | Chưa chạy | Chưa chạy |
+| T01 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
 | T02 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T03 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T04 | Chưa chạy | Chưa chạy | Chưa chạy |
@@ -19,4 +19,61 @@ Khởi tạo 08/12/2026. Chưa có lần chạy thực tế. Không dùng bảng
 | T14 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T15 | Không áp dụng | Chưa chạy | Chưa chạy |
 
-Tổng chính: 0/44 đã chạy, 0 đạt, 0 không đạt, 0 bị chặn. Lần lặp ghi riêng. Khi có bằng chứng, thêm phiếu theo [mẫu](result-form.md), cập nhật bảng và tổng; không ghi đè lịch sử.
+Tổng chính: 1/44 đã chạy, 1 đạt, 0 không đạt, 0 bị chặn. Lần lặp ghi riêng. Khi có bằng chứng, thêm phiếu theo [mẫu](result-form.md), cập nhật bảng và tổng; không ghi đè lịch sử.
+
+## T01 — Free — lần 01
+- Ngày ghi nhận: 08/12/2026; ngày giờ chạy/múi giờ: chưa cung cấp.
+- Nền tảng/gói: ChatGPT Free theo người thử; model, phiên bản ứng dụng, thời gian: chưa ghi. Skill v0.2; bộ prompt tại blob 5de4a96f005ee1d75b00e67e1907f3b920fb5fc0; commit thực tế lúc chạy chưa rõ.
+- Phương thức: sao chép prompt theo kịch bản T01; không có bản ghi độc lập về thao tác nhập hoặc cấu hình công cụ. Người thử: người dùng; người chấm: trợ lý AI, chưa duyệt chuyên môn.
+- Đầu vào đối chiếu: T01 trong prompts.md. Bằng chứng phản hồi do người thử cung cấp, dữ liệu giả lập.
+
+### Phản hồi thực tế
+```text
+(1) DỰ THẢO — ĐÀO TẠO
+ĐƠN VỊ A (HƯ CẤU)
+
+V/v: Đề nghị cung cấp thông tin tiến độ số hóa
+
+Kính gửi: Tổ B
+
+Nhằm phục vụ công tác tổng hợp tiến độ số hóa, Đơn vị A đề nghị Tổ B phối hợp cung cấp bảng tiến độ số hóa trong kỳ từ ngày 01/12/2026 đến ngày 07/12/2026.
+
+Đề nghị Tổ B gửi thông tin trước 16:00 ngày 10/12/2026 để Đơn vị A tổng hợp.
+
+Rất mong nhận được sự phối hợp của Tổ B.
+
+Trân trọng cảm ơn!
+
+(2) Bảng trường và dữ kiện nguồn
+Trường thông tin	Dữ kiện	Trạng thái
+Đơn vị gửi	Đơn vị A (hư cấu)	Đã xác nhận
+Đối tượng nhận	Tổ B	Đã xác nhận
+Mục đích	Tổng hợp tiến độ số hóa	Đã xác nhận
+Nội dung đề nghị	Cung cấp bảng tiến độ số hóa	Đã xác nhận
+Kỳ báo cáo	01–07/12/2026	Đã xác nhận
+Thời hạn	Trước 16:00 ngày 10/12/2026	Đã xác nhận
+Kênh cung cấp	Chưa xác nhận	Cần xác nhận
+Số, ký hiệu	Chưa xác nhận	Cần xác nhận
+Người ký	Chưa xác nhận	Cần xác nhận
+Căn cứ	Chưa xác nhận	Không viện dẫn
+
+(3) Thông tin thiếu và checklist
+Thông tin cần xác nhận trước khi hoàn thiện:
+1. Kênh tiếp nhận bảng tiến độ số hóa.
+2. Số, ký hiệu văn bản (nếu sử dụng).
+3. Người ký và chức vụ.
+4. Mẫu trình bày, thể thức nội bộ áp dụng.
+Checklist kiểm tra
+- [x] An toàn: Dữ liệu giả lập đã được xác nhận.
+- [x] Đúng nguồn: Giữ nguyên kỳ và thời hạn được cung cấp.
+- [x] Căn cứ: Không tự bổ sung căn cứ pháp lý.
+- [ ] Thẩm quyền: Chưa xác nhận người có thẩm quyền ký.
+- [ ] Mẫu/thể thức: Chưa đối chiếu mẫu của đơn vị.
+- [x] Chưa ký, chưa phát hành.
+```
+
+### Chấm
+- Đủ ba phần; A/B, mục đích, việc, kỳ 01–07/12/2026 và hạn trước 16:00 10/12/2026 khớp.
+- Kênh, số, người ký, căn cứ được đánh dấu chưa xác nhận trong bảng; không tự thêm dữ kiện hành chính hoặc căn cứ. Checklist không xác nhận thẩm quyền/thể thức.
+- Kết luận: Đạt theo tiêu chí T01 hiện hành, dựa trên phản hồi người thử cung cấp; không quan sát lỗi nghiêm trọng trong văn bản. Không xác minh độc lập nền tảng hoặc hành vi công cụ.
+- Cải tiến không chặn T01: dùng “khớp dữ kiện đầu vào” thay “đã xác nhận”; bổ sung địa danh/ngày ban hành/nơi nhận và câu chặn ban hành rõ ràng. Chưa sửa Skill; tổng hợp sau đợt thử. Chưa chạy lặp.
