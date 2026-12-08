@@ -22,8 +22,13 @@
   - [ ] SK03 rà soát pháp lý riêng và kiểm thử thực tế trong TASK-006
   - [x] TASK-005D: SK04 v0.1 draft, 15 ca thiết kế; chưa chạy OCR/nền tảng, chưa duyệt
   - [ ] SK04 rà soát pháp lý riêng và kiểm thử thực tế trong TASK-006
-  - [ ] SK05
+  - [x] TASK-005E: SK05 v0.1 draft, 15 ca thiết kế; đối chiếu PL I trang 1–8 và PL III mẫu 1.4/1.5; chưa chạy, chưa duyệt
+  - [x] Đủ 5 bản nháp Skill; TASK-005 chưa nghiệm thu
 - [ ] TASK-006: kiểm thử nội bộ
+  - [ ] 006A: rà soát đồng bộ 5 Skill, nguồn pháp lý/hiệu lực/quy chế, chuẩn đóng gói, fixture ảnh/PDF/Word giả lập và tiêu chí
+  - [ ] 006B: tiếp tục SK01 Free T04–T14, native; giữ 3 ca đã ghi nhận, chạy lại nếu đổi phiên bản
+  - [ ] 006C: chạy SK02–SK05 theo nền tảng và chế độ, ghi bằng chứng, sửa và kiểm thử lại; không tính ca bị chặn là đạt
+  - [ ] 006D: kiểm thử liên Skill và 8 bài học, người mới/giảng viên, rà soát chuyên môn trước TASK-007
 - [ ] TASK-007: lớp thử nghiệm và đánh giá
 
 Website hoãn đến sau thử nghiệm. Mốc 6 tháng chốt sau phản hồi.
