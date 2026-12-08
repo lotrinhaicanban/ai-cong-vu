@@ -1,5 +1,5 @@
 # AI Skills
-SK01 công văn; SK02 báo cáo; SK03 tóm tắt; SK04 số hóa; SK05 thể thức. SK01–SK03 có bản nháp, SK04–SK05 chưa triển khai.
+SK01 công văn; SK02 báo cáo; SK03 tóm tắt; SK04 số hóa; SK05 thể thức. SK01–SK04 có bản nháp, SK05 chưa triển khai.
 
 Mẫu: [SKILL.md](templates/SKILL.md), [ca kiểm thử](templates/TEST-CASES.md). Mỗi Skill có thư mục references/, templates/, examples/, tests/ khi có nội dung.
 
@@ -20,3 +20,10 @@ Chưa chạy nền tảng hoặc duyệt chuyên môn.
 - [Quickstart](SK03-tom-tat-van-ban/quickstart.md)
 - [15 ca kiểm thử](SK03-tom-tat-van-ban/tests/TEST-CASES.md)
 Chưa chạy nền tảng hoặc duyệt chuyên môn.
+
+## SK04 v0.1 draft
+- [SKILL.md](SK04-so-hoa-trich-xuat/SKILL.md)
+- [Quickstart](SK04-so-hoa-trich-xuat/quickstart.md)
+- [Dữ liệu giả lập](SK04-so-hoa-trich-xuat/examples/ocr-sample.txt)
+- [15 ca kiểm thử](SK04-so-hoa-trich-xuat/tests/TEST-CASES.md)
+Chưa chạy OCR/nền tảng hoặc duyệt chuyên môn.

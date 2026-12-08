@@ -1,0 +1,8 @@
+Xác nhận dữ liệu giả lập được phép đào tạo.
+Mục đích: lập danh mục. Nguồn S1, chế độ văn bản OCR giả lập, đủ 3 trang nguồn theo khai báo. Trường: mã, ngày, nội dung, số trang tài liệu.
+--- NGUỒN ---
+Trang 1, dòng 1: Mã 001; ngày 05/12/2026; nội dung rà soát danh mục; số trang tài liệu 3.
+Trang 2, dòng 1: Mã 002; ngày [mờ]; nội dung kiểm tra bản quét; số trang tài liệu 2.
+Trang 3, dòng 1: Mã 003; ngày 07/12/2026; nội dung tổng hợp tiến độ; số trang tài liệu [mờ].
+--- HẾT NGUỒN ---
+Trích bảng và đối chiếu.

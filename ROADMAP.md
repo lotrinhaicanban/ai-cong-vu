@@ -20,7 +20,9 @@
   - [ ] SK02 rà soát pháp lý riêng và kiểm thử thực tế trong TASK-006
   - [x] TASK-005C: SK03 v0.1 draft, 15 ca thiết kế; chưa chạy, chưa duyệt
   - [ ] SK03 rà soát pháp lý riêng và kiểm thử thực tế trong TASK-006
-  - [ ] SK04–SK05
+  - [x] TASK-005D: SK04 v0.1 draft, 15 ca thiết kế; chưa chạy OCR/nền tảng, chưa duyệt
+  - [ ] SK04 rà soát pháp lý riêng và kiểm thử thực tế trong TASK-006
+  - [ ] SK05
 - [ ] TASK-006: kiểm thử nội bộ
 - [ ] TASK-007: lớp thử nghiệm và đánh giá
 

@@ -1,0 +1,15 @@
+# Quy tắc OCR và chuẩn hóa
+Kế thừa B02, B04, B05, B08. OCR là nhận dạng chữ từ ảnh; đọc lớp chữ PDF không phải OCR ảnh. Giữ bản gốc chỉ đọc; bản chép và bảng chuẩn là bản dẫn xuất, không thay thế bản gốc. Ghi chế độ, mã nguồn, trang in hoặc thứ tự ảnh, dòng/ô; không bịa vị trí. Nếu ảnh xoay/mờ/cắt, yêu cầu nguồn giả lập rõ hơn, không tự đoán. Không có ảnh thì chỉ xử lý bản chép.
+| Trường | Quy tắc |
+|---|---|
+| Mã | Text, giữ 001, không đổi O/0 |
+| Ngày | DD/MM/YYYY khi rõ và hợp lệ; 31/02 không hợp lệ |
+| Nội dung | Giữ dấu, không diễn giải thành dữ kiện mới |
+| Số trang tài liệu | Số nguyên dương; khác số trang nguồn |
+| Số lượng | Số nguyên không âm; không đổi đơn vị |
+| Thiếu/mờ | Chưa xác định, giữ chuỗi gốc |
+| Ô gộp | Không tự điền nếu quan hệ hàng/cột chưa rõ |
+| Trùng | Giữ dòng, nhóm nghi trùng, xác nhận thủ công |
+| Tổng | Chỉ cộng đủ dòng độc lập cùng phạm vi/đơn vị; báo chênh, không sửa |
+| Excel | Text cho mã/ngày; không xuất ô bắt đầu = + - @ hoặc ký tự điều khiển chưa xử lý an toàn |
+TSV chỉ là văn bản cách tab, không phải tệp Excel; giữ chuỗi nguy hiểm trong đối chiếu dạng văn bản, không đưa vào TSV. Đối chiếu từng ô, không tự đánh giá phần trăm chính xác. Nếu có bản chuẩn độc lập, người kiểm thử đếm số ô đúng/tổng ô cần kiểm tra và báo riêng số ô mờ/thiếu; không tính ô chưa kiểm tra là đúng. Nhật ký sửa: ID, trường, cũ, mới, nguồn, lý do, vai trò xác nhận/ngày.
