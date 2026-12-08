@@ -37,3 +37,6 @@ Chưa chạy nền tảng hoặc duyệt chuyên môn.
 
 ## Tổng kết TASK-005
 5/5 bản nháp, 75 kịch bản thiết kế (không phải 75 lượt nền tảng); SK01 giữ 3/44 ca đạt theo phản hồi người thử; SK02–SK05 chưa chạy. TASK-006 rà soát, chuẩn bị fixture, kiểm thử riêng từng chế độ, liên Skill và duyệt chuyên môn. Không phát hành v1.0 trước thử nghiệm.
+
+## TASK-006A (đang làm)
+[Ma trận](../pilot/TASK-006A/review.md), [hướng dẫn](../pilot/TASK-006A/run-guide.md), [tiêu chí](../pilot/TASK-006A/acceptance.md). Prompt Free SK02–SK05 nằm trong tests/prompts-free.md; SK01 giữ prompts.md. Chưa đổi phiên bản Skill; chưa nghiệm thu.
