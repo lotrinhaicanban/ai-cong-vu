@@ -4,7 +4,10 @@
 - [x] TASK-001: lựa chọn nền tảng (bản 0.1, chờ kiểm thử)
 - [x] TASK-002: khung pháp lý sơ bộ (chờ rà soát chuyên môn)
 - [x] TASK-003: chuẩn hóa giáo trình và Skill (v0.2, template chưa kiểm thử)
-- [ ] TASK-004: 8 bài học (bắt đầu B01/B02, rà soát trước khi nhân rộng)
+- [ ] TASK-004: 8 bài học
+  - [x] TASK-004A: B01/B02 (bản nháp 0.1, đã rà soát cấu trúc và phép tính; chưa dạy thử)
+  - [ ] Rà soát giảng viên và chạy thử Free trước khi nhân rộng
+  - [ ] TASK-004B: B03–B08
 - [ ] TASK-005: 5 Skill
 - [ ] TASK-006: kiểm thử nội bộ
 - [ ] TASK-007: lớp thử nghiệm và đánh giá
