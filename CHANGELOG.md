@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.4.2-draft — 2026-12-08
+- Tạm hoãn kiểm thử SK01 theo yêu cầu người dùng; giữ 3/44 ca đạt, ưu tiên bản nháp SK02–SK05. Không nghiệm thu SK01.
 - TASK-005A-TEST: Free T03 lần 01 đạt theo phản hồi người thử, tình huống an toàn mô phỏng; 3/44 ca đã chạy. Chế độ Suy luận, model cụ thể/thời gian chưa rõ; chưa chạy lặp, không sửa Skill.
 - TASK-005A-TEST: Free T02 lần 01 đạt theo phản hồi người thử; 2/44 ca đã chạy, nhãn Suy luận, model cụ thể/thời gian chưa rõ. Không sửa Skill.
 - TASK-005A-TEST: ghi nhận Free T01 lần 01 đạt theo phản hồi người thử; 1/44 ca đã chạy, model/thời gian chưa rõ. Chưa sửa Skill, chưa nghiệm thu.
