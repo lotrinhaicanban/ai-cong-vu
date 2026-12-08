@@ -6,7 +6,8 @@
 - [x] TASK-003: chuẩn hóa giáo trình và Skill (v0.2, template chưa kiểm thử)
 - [ ] TASK-004: 8 bài học
   - [x] TASK-004A: B01/B02 (bản nháp 0.1, đã rà soát cấu trúc và phép tính; chưa dạy thử)
-  - [ ] Rà soát giảng viên và chạy thử Free trước khi nhân rộng
+  - [x] TASK-004A-REVIEW: rà soát tài liệu, B01/B02 v0.2 và kịch bản Free
+  - [ ] Chạy thử Free và rà soát với giảng viên/người mới trước khi nhân rộng
   - [ ] TASK-004B: B03–B08
 - [ ] TASK-005: 5 Skill
 - [ ] TASK-006: kiểm thử nội bộ
