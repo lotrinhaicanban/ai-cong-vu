@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5-draft — 2026-12-08
+- TASK-005B: SK02 v0.1, 10 tệp, quy tắc tính, mẫu, ví dụ, quickstart và 15 ca thiết kế; kiểm tra số học và đồng nhất hướng dẫn. Chưa chạy AI, chưa xác minh pháp lý riêng hoặc duyệt chuyên môn. SK01 giữ 3/44 ca đạt; kiểm thử tạm hoãn. Không thay đổi website hoặc SK03–SK05.
+
 ## 0.4.2-draft — 2026-12-08
 - Tạm hoãn kiểm thử SK01 theo yêu cầu người dùng; giữ 3/44 ca đạt, ưu tiên bản nháp SK02–SK05. Không nghiệm thu SK01.
 - TASK-005A-TEST: Free T03 lần 01 đạt theo phản hồi người thử, tình huống an toàn mô phỏng; 3/44 ca đã chạy. Chế độ Suy luận, model cụ thể/thời gian chưa rõ; chưa chạy lặp, không sửa Skill.
