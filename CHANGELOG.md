@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2-draft — 2026-12-08
+- TASK-005A-TEST: thêm 15 kịch bản độc lập (14 prompt Free tự chứa, T15 native), hướng dẫn, phiếu, tiêu chí và sổ kết quả.
+- Kiểm tra tĩnh số ca và nội dung hướng dẫn; 0/44 ca nền tảng đã chạy. SK01 giữ v0.2 draft; chưa duyệt chuyên môn. Không xây SK02–SK05 hoặc website.
+
 ## 0.4.1-draft — 2026-12-08
 - TASK-005A-REVIEW: SK01 v0.2; đồng bộ hướng dẫn Free, đầu vào, an toàn, mẫu, ví dụ; thêm 5 ca (15 tổng) và tài liệu đóng gói.
 - CSDL Bộ Nội vụ hiển thị NĐ 30 còn hiệu lực; đối chiếu Phụ lục I trang 1–7. Chưa đối chiếu toàn bộ sơ đồ/mẫu Phụ lục III, lịch sử sửa đổi và quy chế cơ quan.
