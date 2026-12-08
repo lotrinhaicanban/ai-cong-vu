@@ -32,3 +32,4 @@
 - [ ] TASK-007: lớp thử nghiệm và đánh giá
 
 Website hoãn đến sau thử nghiệm. Mốc 6 tháng chốt sau phản hồi.
+TASK-006A bổ sung: 3 fixture nhị phân đã tạo cục bộ, chưa upload; kiểm tra 75 mã ca/70 core, metadata pháp lý bổ sung. Chưa đóng 006A.
