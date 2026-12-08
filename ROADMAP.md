@@ -8,7 +8,8 @@
   - [x] TASK-004A: B01/B02 (bản nháp 0.1, đã rà soát cấu trúc và phép tính; chưa dạy thử)
   - [x] TASK-004A-REVIEW: rà soát tài liệu, B01/B02 v0.2 và kịch bản Free
   - [ ] Chạy thử Free và rà soát với giảng viên/người mới trước khi nhân rộng
-  - [ ] TASK-004B: B03–B08
+  - [x] TASK-004B: B03–B08 (draft 0.1; chưa chạy thử)
+  - [ ] Kiểm thử và rà soát B03–B08; TASK-004 chưa đóng
 - [ ] TASK-005: 5 Skill
 - [ ] TASK-006: kiểm thử nội bộ
 - [ ] TASK-007: lớp thử nghiệm và đánh giá
