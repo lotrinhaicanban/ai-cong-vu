@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8-draft — 2026-12-08
+- TASK-005E: SK05 v0.1, 11 tệp, 10 nhóm quy tắc, mẫu, ví dụ và 15 ca thiết kế. Tra cứu CSDL Bộ Nội vụ qua chỉ mục (còn hiệu lực), đối chiếu bản ký PL I trang in 1–8 và PL III bảng/mẫu 1.4, 1.5 cùng một số mẫu khác; chưa rà toàn bộ phụ lục/lịch sử/quy chế. Kiểm tra tĩnh; chưa chạy AI, chưa có fixture Word/PDF, chưa duyệt. Đủ 5 bản nháp, 75 kịch bản; giữ SK01 3/44 ca đạt theo phản hồi, tạm hoãn kiểm thử. Chuẩn bị phạm vi TASK-006; không sửa website hoặc SK01–SK04.
+
 ## 0.7-draft — 2026-12-08
 - TASK-005D: SK04 v0.1, 11 tệp, quy tắc OCR/chuẩn hóa, mẫu, bản chép giả lập, ví dụ, quickstart và 15 ca thiết kế. Kiểm tra tĩnh hướng dẫn, liên kết, số liệu mẫu; chưa chạy OCR/AI, chưa có fixture ảnh, chưa xác minh pháp lý riêng hoặc duyệt chuyên môn. Giữ kết quả SK01, tạm hoãn kiểm thử; không thay đổi website hoặc SK05.
 
