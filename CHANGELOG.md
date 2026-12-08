@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6-draft — 2026-12-08
+- TASK-005C: SK03 v0.1, 10 tệp, quy tắc nguồn, mẫu, ví dụ, quickstart và 15 ca thiết kế. Đối chiếu vị trí, thiếu trang, mâu thuẫn, phân biệt đơn vị thực hiện/chủ trì, suy luận và đính chính. Kiểm tra tĩnh tài liệu; chưa chạy AI, chưa xác minh pháp lý riêng hoặc duyệt chuyên môn. Giữ kết quả SK01 và tạm hoãn kiểm thử; không thay đổi website, SK04–SK05.
+
 ## 0.5-draft — 2026-12-08
 - TASK-005B: SK02 v0.1, 10 tệp, quy tắc tính, mẫu, ví dụ, quickstart và 15 ca thiết kế; kiểm tra số học và đồng nhất hướng dẫn. Chưa chạy AI, chưa xác minh pháp lý riêng hoặc duyệt chuyên môn. SK01 giữ 3/44 ca đạt; kiểm thử tạm hoãn. Không thay đổi website hoặc SK03–SK05.
 
