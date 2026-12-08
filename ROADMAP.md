@@ -11,6 +11,9 @@
   - [x] TASK-004B: B03–B08 (draft 0.1; chưa chạy thử)
   - [ ] Kiểm thử và rà soát B03–B08; TASK-004 chưa đóng
 - [ ] TASK-005: 5 Skill
+  - [x] TASK-005A: SK01 bản nháp 0.1, nguồn NĐ 30 đối chiếu trang 3–7
+  - [ ] SK01 kiểm thử nền tảng, xác minh hiệu lực/phụ lục và duyệt chuyên môn
+  - [ ] SK02–SK05
 - [ ] TASK-006: kiểm thử nội bộ
 - [ ] TASK-007: lớp thử nghiệm và đánh giá
 
