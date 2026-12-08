@@ -1,0 +1,12 @@
+# Roadmap V1
+
+- [x] INIT: kết nối GitHub
+- [x] TASK-001: lựa chọn nền tảng (bản 0.1, chờ kiểm thử)
+- [x] TASK-002: khung pháp lý sơ bộ (chờ rà soát chuyên môn)
+- [ ] TASK-003: chuẩn hóa giáo trình và Skill
+- [ ] TASK-004: 8 bài học
+- [ ] TASK-005: 5 Skill
+- [ ] TASK-006: kiểm thử nội bộ
+- [ ] TASK-007: lớp thử nghiệm và đánh giá
+
+Website hoãn đến sau thử nghiệm. Mốc 6 tháng chốt sau phản hồi.
