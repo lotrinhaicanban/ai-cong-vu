@@ -1,17 +1,17 @@
-# Ví dụ giả lập — kế thừa B03
-Nguồn: Đơn vị A hư cấu đề nghị tổ B gửi bảng tiến độ số hóa kỳ 01–07/12/2026 trước 16:00 ngày 10/12/2026. Kênh nhận, người ký, số văn bản và căn cứ chưa có.
-## Đầu ra minh họa do người soạn viết
-DỰ THẢO — ĐÀO TẠO
+# Ví dụ giả lập v0.2 — B03
+Xác nhận: toàn bộ giả lập. Đơn vị A hư cấu; nhận Tổ B; mục đích tổng hợp tiến độ; đề nghị gửi bảng tiến độ số hóa kỳ 01–07/12/2026 trước 16:00 ngày 10/12/2026. Kênh, số, người ký, căn cứ chưa có.
+## 1. DỰ THẢO — ĐÀO TẠO
 Đơn vị dự kiến gửi: Đơn vị A (hư cấu)
 V/v cung cấp bảng tiến độ số hóa
 Kính gửi: Tổ B
-Đề nghị Tổ B cung cấp bảng tiến độ số hóa kỳ 01–07/12/2026 trước 16:00 ngày 10/12/2026.
-## Đối chiếu
+Để tổng hợp tiến độ, đề nghị Tổ B cung cấp bảng tiến độ số hóa kỳ 01–07/12/2026 trước 16:00 ngày 10/12/2026.
+## 2. Đối chiếu
 | Trường | Nguồn | Trạng thái |
 |---|---|---|
 | Gửi/nhận | A/B | Khớp |
-| Việc | Bảng tiến độ số hóa | Khớp |
+| Mục đích/việc | Tổng hợp/cung cấp bảng | Khớp |
 | Kỳ | 01–07/12/2026 | Khớp |
-| Hạn | Trước 16:00 10/12/2026 | Khớp |
+| Hạn | 16:00 10/12/2026 | Khớp |
 | Kênh, số, người ký, căn cứ | Chưa có | Cần xác nhận |
-Địa danh/ngày ban hành, nơi nhận và chức vụ cũng cần xác nhận. Chưa kiểm tra thẩm quyền, mẫu, thể thức; chưa ký/phát hành. Không phải đầu ra chạy AI.
+## 3. Thiếu và checklist
+Địa danh/ngày ban hành, nơi nhận, chức vụ, kênh, số, người ký, căn cứ nếu cần: chưa xác nhận. An toàn: giả lập; nguồn: khớp theo rà soát thủ công; căn cứ, thẩm quyền, mẫu/thể thức: chưa xác minh; chưa ký/phát hành. Không chuyển ban hành. Minh họa do người soạn viết, không phải kết quả chạy AI.
