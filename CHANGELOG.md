@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3-draft — 2026-12-08
+- TASK-004A: thêm B01/B02, mỗi bài có giáo trình và bài tập; hai tệp dữ liệu giả lập.
+- Rà soát cấu trúc, liên kết nội bộ và phép tính mẫu; chưa chạy AI Free, chưa dạy thử hoặc duyệt chuyên môn. B03–B08 và website chưa triển khai.
+
 ## 0.2 — 2026-12-08
 - TASK-003: thêm template bài học, bài tập, Skill, ca kiểm thử, đánh giá, AGENTS.md và quy ước phiên bản.
 - Chưa kiểm thử nền tảng hoặc thẩm định pháp lý; chưa phát triển website.
