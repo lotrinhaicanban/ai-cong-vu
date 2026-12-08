@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2-draft — 2026-12-08
+- TASK-004B: thêm sáu bài B03–B08, bài tập, đáp án và dữ liệu giả lập.
+- B01/B02 chưa chạy Free; tiếp tục soạn bản nháp theo yêu cầu, không đóng cổng kiểm thử. B04 mô phỏng OCR; B06 nguồn mô phỏng; B07 chưa cài Skill. Chưa dạy thử, chưa duyệt chuyên môn.
+
 ## 0.3.1-draft — 2026-12-08
 - TASK-004A-REVIEW: B01/B02 v0.2, hướng dẫn thao tác, tách đáp án, làm rõ chấm điểm và ngoại lệ số liệu.
 - Thêm kịch bản 9 ca Free; mới rà soát tài liệu, chưa chạy thực tế hoặc duyệt chuyên môn.
