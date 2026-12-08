@@ -15,9 +15,10 @@ S1 thông báo hư cấu, ngày 08/12/2026, đủ 2 trang theo khai báo; số h
 - Đề nghị Tổ B rà soát 3 tài liệu trước 16:00 ngày 10/12/2026; Tổ C phối hợp nếu được yêu cầu (S1 trang 1 mục 2).
 - Dự kiến họp 18/12/2026, chưa rõ đơn vị tổ chức; không yêu cầu gửi bản giấy (S1 trang 2 mục 3).
 ## 2. Nhiệm vụ và đối chiếu
-| Công việc | Chủ trì | Phối hợp | Hạn | Điều kiện/mức độ | Nguồn |
-|---|---|---|---|---|---|
-| Rà soát 3 tài liệu | Tổ B (được đề nghị thực hiện) | Tổ C | trước 16:00 ngày 10/12/2026 | Đề nghị; C chỉ phối hợp nếu được yêu cầu | S1 tr.1 mục 2 |
+| Công việc | Đơn vị thực hiện | Chủ trì | Phối hợp | Hạn | Điều kiện/mức độ | Nguồn |
+|---|---|---|---|---|---|---|
+| Rà soát 3 tài liệu | Tổ B | Chưa xác định | Tổ C | trước 16:00 ngày 10/12/2026 | Đề nghị; C chỉ phối hợp nếu được yêu cầu | S1 tr.1 mục 2 | 
+
 | Ý | Trích đoạn ngắn | Vị trí | Trạng thái |
 |---|---|---|---|
 | Tiến độ | đã lập danh mục 12 tài liệu, còn 3 tài liệu cần kiểm tra | S1 tr.1 mục 1 | Khớp |
