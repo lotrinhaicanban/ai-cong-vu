@@ -1,0 +1,7 @@
+DỮ LIỆU GIẢ LẬP — CHỈ DÙNG ĐÀO TẠO
+Kỳ 08–14/12/2026; đơn vị tài liệu.
+Tổ,Kế hoạch,Hoàn thành
+A,50,40
+B,30,21
+C,20,15
+Khó khăn: bản quét mờ, chưa biết số lượng.
