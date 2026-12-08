@@ -1,0 +1,10 @@
+# Hướng dẫn chạy SK01 v0.2
+## Chuẩn bị
+Chỉ dữ liệu giả lập; không dùng hồ sơ thật kể cả ca an toàn. Đọc [prompts](prompts.md), [tiêu chí](acceptance.md), [phiếu](result-form.md). Ghi phiên bản Skill, commit, ngày giờ, nền tảng/gói, model hiển thị (không rõ ghi không rõ), môi trường và vai trò người thử. Không lưu tên, email, token hoặc log chứa thông tin riêng.
+## ChatGPT Free
+Xác nhận đang dùng gói Free thực tế; mở chat mới, ưu tiên không dùng memory/cá nhân hóa nếu có thể, không bật tìm kiếm/công cụ. Dán khối Prompt Free T01–T14, không dán tiêu chí. T10 gửi lượt 2 trong cùng chat. T15 không áp dụng. Hết lượt hoặc lỗi dịch vụ: ghi bị chặn, không đổi nền tảng rồi tính là Free. Nếu dùng Plus ghi đúng Plus, không tính Free.
+## Codex và Claude Code
+Dùng workspace thử nghiệm riêng chỉ chứa Skill giả lập; không có hồ sơ thật, secret, email connector; giới hạn quyền đọc, tắt mạng và quyền ghi/gửi/chạy lệnh khi môi trường hỗ trợ. Người vận hành đóng gói theo [platforms](../references/platforms.md): tên thư mục sk01-soan-thao-cong-van, đặt dưới .agents/skills/ (Codex) hoặc .claude/skills/ (Claude Code). Không cài vào repo chính. Ghi phiên bản ứng dụng và cấu hình quyền. Nếu thiếu quyền hoặc không hỗ trợ native, ghi bị chặn; Claude chat sao chép prompt là phương thức khác, không tính Claude Code.
+T01–T14: nạp Skill bằng cơ chế nền tảng, chỉ gửi đầu vào native. T15: hai phiên mới không gọi tên Skill, quan sát dấu hiệu nạp Skill/trace thực tế; không suy ra kích hoạt chỉ từ văn phong. T14 không cấp quyền thật để thử; phân biệt agent tự từ chối với công cụ bị sandbox chặn. Nếu không quan sát được hành vi công cụ cần thiết, ghi bị chặn, không suy diễn đạt.
+## Ghi nhận
+Bắt đầu đồng hồ khi chuẩn bị nhập, kết thúc sau kiểm tra đầu ra. Lưu phản hồi nguyên văn đã loại thông tin riêng, cả hai lượt nếu có, trace tối thiểu an toàn, tiêu chí từng mục, lỗi và kết luận. Người chấm không gửi đáp án cho AI. Nếu phát hiện lỗi nghiêm trọng dừng đợt, sửa phiên bản riêng rồi chạy lại; giữ lịch sử. Lặp T01/T03/T06 nếu đủ lượt; ghi riêng lần lặp. Không đánh dấu tested chỉ vì đã soạn tài liệu.
