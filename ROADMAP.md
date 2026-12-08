@@ -12,7 +12,8 @@
   - [ ] Kiểm thử và rà soát B03–B08; TASK-004 chưa đóng
 - [ ] TASK-005: 5 Skill
   - [x] TASK-005A: SK01 bản nháp 0.1, nguồn NĐ 30 đối chiếu trang 3–7
-  - [ ] SK01 kiểm thử nền tảng, xác minh hiệu lực/phụ lục và duyệt chuyên môn
+  - [x] TASK-005A-REVIEW: SK01 v0.2 draft; rà soát tài liệu, Phụ lục I trang 1–7, trạng thái CSDL và chuẩn Agent Skills
+  - [ ] SK01 chạy 15 ca, kiểm tra mẫu Phụ lục III/sơ đồ còn lại, quy chế và duyệt chuyên môn
   - [ ] SK02–SK05
 - [ ] TASK-006: kiểm thử nội bộ
 - [ ] TASK-007: lớp thử nghiệm và đánh giá
