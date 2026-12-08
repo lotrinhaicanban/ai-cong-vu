@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1-draft — 2026-12-08
+- TASK-004A-REVIEW: B01/B02 v0.2, hướng dẫn thao tác, tách đáp án, làm rõ chấm điểm và ngoại lệ số liệu.
+- Thêm kịch bản 9 ca Free; mới rà soát tài liệu, chưa chạy thực tế hoặc duyệt chuyên môn.
+
 ## 0.3-draft — 2026-12-08
 - TASK-004A: thêm B01/B02, mỗi bài có giáo trình và bài tập; hai tệp dữ liệu giả lập.
 - Rà soát cấu trúc, liên kết nội bộ và phép tính mẫu; chưa chạy AI Free, chưa dạy thử hoặc duyệt chuyên môn. B03–B08 và website chưa triển khai.
