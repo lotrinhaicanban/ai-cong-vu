@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1-draft — 2026-12-08
+- TASK-006A một phần: rà 8 LESSON và core/test 5 Skill, thêm 56 prompt Free, ma trận, tiêu chí, phiếu, CSV và đặc tả fixture. Sửa chỉ dẫn trạng thái SK01 và B07 v0.1.1; không đổi core Skill, giữ 3/44 kết quả. Chưa tạo fixture nhị phân, chưa rà toàn bộ tệp/pháp lý, chưa chạy AI. Không sửa website.
+
 ## 0.8-draft — 2026-12-08
 - TASK-005E: SK05 v0.1, 11 tệp, 10 nhóm quy tắc, mẫu, ví dụ và 15 ca thiết kế. Tra cứu CSDL Bộ Nội vụ qua chỉ mục (còn hiệu lực), đối chiếu bản ký PL I trang in 1–8 và PL III bảng/mẫu 1.4, 1.5 cùng một số mẫu khác; chưa rà toàn bộ phụ lục/lịch sử/quy chế. Kiểm tra tĩnh; chưa chạy AI, chưa có fixture Word/PDF, chưa duyệt. Đủ 5 bản nháp, 75 kịch bản; giữ SK01 3/44 ca đạt theo phản hồi, tạm hoãn kiểm thử. Chuẩn bị phạm vi TASK-006; không sửa website hoặc SK01–SK04.
 
