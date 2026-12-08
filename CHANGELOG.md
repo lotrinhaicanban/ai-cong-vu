@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7-draft — 2026-12-08
+- TASK-005D: SK04 v0.1, 11 tệp, quy tắc OCR/chuẩn hóa, mẫu, bản chép giả lập, ví dụ, quickstart và 15 ca thiết kế. Kiểm tra tĩnh hướng dẫn, liên kết, số liệu mẫu; chưa chạy OCR/AI, chưa có fixture ảnh, chưa xác minh pháp lý riêng hoặc duyệt chuyên môn. Giữ kết quả SK01, tạm hoãn kiểm thử; không thay đổi website hoặc SK05.
+
 ## 0.6-draft — 2026-12-08
 - TASK-005C: SK03 v0.1, 10 tệp, quy tắc nguồn, mẫu, ví dụ, quickstart và 15 ca thiết kế. Đối chiếu vị trí, thiếu trang, mâu thuẫn, phân biệt đơn vị thực hiện/chủ trì, suy luận và đính chính. Kiểm tra tĩnh tài liệu; chưa chạy AI, chưa xác minh pháp lý riêng hoặc duyệt chuyên môn. Giữ kết quả SK01 và tạm hoãn kiểm thử; không thay đổi website, SK04–SK05.
 
