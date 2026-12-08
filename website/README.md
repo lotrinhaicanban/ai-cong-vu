@@ -2,7 +2,7 @@
 
 MVP đào tạo thử nghiệm cho cán bộ, công chức và nhân viên các phòng ban mới dùng AI. TASK-WEB-001 triển khai website sớm để học B01–B08, tra cứu SK01–SK05 và tạo Prompt SK01 v0.2. Việc dạy thử, kiểm thử AI Skills và duyệt chuyên môn vẫn theo roadmap của dự án.
 
-Website V1 công bố nội dung học viên của SK01. SK02 và SK03 đã có bản nháp trong repository và sẽ xuất hiện trong danh mục với trạng thái chưa tích hợp. SK04 và SK05 chưa phát triển.
+Website V1 công bố nội dung học viên của SK01. Danh mục SK02–SK05 hiển thị trạng thái phát triển trên website. Xem [roadmap của dự án](../ROADMAP.md) để biết tiến độ soạn và thử từng Skill.
 
 ## Chạy tại máy
 
