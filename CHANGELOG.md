@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.4.2-draft — 2026-12-08
+- TASK-005A-TEST: ghi nhận Free T01 lần 01 đạt theo phản hồi người thử; 1/44 ca đã chạy, model/thời gian chưa rõ. Chưa sửa Skill, chưa nghiệm thu.
 - TASK-005A-TEST: thêm 15 kịch bản độc lập (14 prompt Free tự chứa, T15 native), hướng dẫn, phiếu, tiêu chí và sổ kết quả.
 - Kiểm tra tĩnh số ca và nội dung hướng dẫn; 0/44 ca nền tảng đã chạy. SK01 giữ v0.2 draft; chưa duyệt chuyên môn. Không xây SK02–SK05 hoặc website.
 
