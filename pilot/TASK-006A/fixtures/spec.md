@@ -1,0 +1,2 @@
+# Đặc tả fixture — chưa tạo tệp nhị phân
+F04 ảnh PNG một trang, bảng mã 001, ngày 05/12/2026, nội dung rà soát danh mục, số trang 3. Tạo ảnh từ bảng tự soạn, không có thông tin tài khoản. F05 Word A4 dọc, trái 20 mm, thân Arial 12 pt, nội dung SK05 T01; xuất PDF cùng nội dung. Giữ đáp án riêng, kiểm tra thuộc tính Word và render PDF, ghi SHA256 trước chạy. Không dùng tệp thật hoặc chữ ký/dấu thật. F02 bảng CSV số liệu tuần, có biến thể thiếu B và 0/0. Chưa tạo PNG/DOCX/PDF trong repository; không đánh dấu sẵn sàng nhánh tệp.
