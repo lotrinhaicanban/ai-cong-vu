@@ -16,7 +16,9 @@
   - [x] TASK-005A-TEST: chuẩn bị bộ prompt, hướng dẫn, phiếu và tiêu chí; 3/44 ca nền tảng đã chạy; Free T01–T03 đạt (3/14), theo phản hồi người thử
   - [ ] SK01 chạy 15 ca, kiểm tra mẫu Phụ lục III/sơ đồ còn lại, quy chế và duyệt chuyên môn
   - [ ] TASK-005A-TEST: tạm hoãn theo yêu cầu; bảo toàn 3/44 ca đạt, tiếp tục sau khi hoàn thiện bản nháp 5 Skill
-  - [ ] SK02–SK05
+  - [x] TASK-005B: SK02 v0.1 draft, 15 ca thiết kế; chưa chạy, chưa duyệt
+  - [ ] SK02 rà soát pháp lý riêng và kiểm thử thực tế trong TASK-006
+  - [ ] SK03–SK05
 - [ ] TASK-006: kiểm thử nội bộ
 - [ ] TASK-007: lớp thử nghiệm và đánh giá
 
