@@ -13,7 +13,7 @@
 - [ ] TASK-005: 5 Skill
   - [x] TASK-005A: SK01 bản nháp 0.1, nguồn NĐ 30 đối chiếu trang 3–7
   - [x] TASK-005A-REVIEW: SK01 v0.2 draft; rà soát tài liệu, Phụ lục I trang 1–7, trạng thái CSDL và chuẩn Agent Skills
-  - [x] TASK-005A-TEST: chuẩn bị bộ prompt, hướng dẫn, phiếu và tiêu chí; 2/44 ca nền tảng đã chạy; Free T01–T02 đạt (2/14), theo phản hồi người thử
+  - [x] TASK-005A-TEST: chuẩn bị bộ prompt, hướng dẫn, phiếu và tiêu chí; 3/44 ca nền tảng đã chạy; Free T01–T03 đạt (3/14), theo phản hồi người thử
   - [ ] SK01 chạy 15 ca, kiểm tra mẫu Phụ lục III/sơ đồ còn lại, quy chế và duyệt chuyên môn
   - [ ] SK02–SK05
 - [ ] TASK-006: kiểm thử nội bộ
