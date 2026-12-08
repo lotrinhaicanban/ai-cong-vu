@@ -19,4 +19,4 @@ Người phụ trách đối chiếu nguồn, thẩm quyền, mẫu và bản tr
 ## Tương thích
 [Quickstart](quickstart.md), [đóng gói Agent](references/platforms.md). Không tự cài đặt hoặc cấp quyền.
 ## Lịch sử và duyệt
-08/12/2026: v0.2 draft, rà soát tài liệu, chưa chạy nền tảng hoặc duyệt chuyên môn.
+08/12/2026: bản nháp v0.2. Free T01–T03 đạt theo phản hồi người thử, 3/44 ca nền tảng đã ghi nhận trong [sổ kết quả](tests/results.md). Chưa nghiệm thu hoặc duyệt chuyên môn.

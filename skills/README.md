@@ -38,7 +38,8 @@ Chưa chạy nền tảng hoặc duyệt chuyên môn.
 ## Tổng kết TASK-005
 5/5 bản nháp, 75 kịch bản thiết kế (không phải 75 lượt nền tảng); SK01 giữ 3/44 ca đạt theo phản hồi người thử; SK02–SK05 chưa chạy. TASK-006 rà soát, chuẩn bị fixture, kiểm thử riêng từng chế độ, liên Skill và duyệt chuyên môn. Không phát hành v1.0 trước thử nghiệm.
 
-## TASK-006A (đang làm)
-[Ma trận](../pilot/TASK-006A/review.md), [hướng dẫn](../pilot/TASK-006A/run-guide.md), [tiêu chí](../pilot/TASK-006A/acceptance.md). Prompt Free SK02–SK05 nằm trong tests/prompts-free.md; SK01 giữ prompts.md. Chưa đổi phiên bản Skill; chưa nghiệm thu.
+## TASK-006A — rà soát tĩnh
 
-Bổ sung: [kiểm tra tĩnh](../pilot/TASK-006A/static-check.md), [manifest fixture](../pilot/TASK-006A/fixtures/manifest.md). Fixture nhị phân cục bộ chưa upload; chưa hoàn tất 006A.
+Đã đối chiếu 75 kịch bản và 70 prompt Free, kiểm tra 5 gói lowercase bằng skills-ref và đưa 3 tệp nhị phân vào kho. [Ma trận](../pilot/TASK-006A/review.md), [kiểm tra tĩnh](../pilot/TASK-006A/static-check.md), [manifest](../pilot/TASK-006A/fixtures/manifest.md) và [hướng dẫn thử](../pilot/TASK-006A/run-guide.md).
+
+[Đáp án riêng](../pilot/TASK-006A/answer-key.md) chỉ dành cho người chấm. Core và phiên bản Skill giữ nguyên. SK01 bảo toàn 3/44 ca đã ghi nhận. [Hồ sơ pháp lý](../pilot/TASK-006A/legal-review.md) liệt kê các mục cần xác minh tiếp trước khi đóng TASK-006A.

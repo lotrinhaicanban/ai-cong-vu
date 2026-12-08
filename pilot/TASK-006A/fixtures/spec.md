@@ -1,2 +1,7 @@
-# Đặc tả fixture — chưa tạo tệp nhị phân
-F04 ảnh PNG một trang, bảng mã 001, ngày 05/12/2026, nội dung rà soát danh mục, số trang 3. Tạo ảnh từ bảng tự soạn, không có thông tin tài khoản. F05 Word A4 dọc, trái 20 mm, thân Arial 12 pt, nội dung SK05 T01; xuất PDF cùng nội dung. Giữ đáp án riêng, kiểm tra thuộc tính Word và render PDF, ghi SHA256 trước chạy. Không dùng tệp thật hoặc chữ ký/dấu thật. F02 bảng CSV số liệu tuần, có biến thể thiếu B và 0/0. Chưa tạo PNG/DOCX/PDF trong repository; không đánh dấu sẵn sàng nhánh tệp.
+# Đặc tả fixture TASK-006A
+
+- F02 gồm [đủ dữ liệu](progress.csv), [thiếu B](progress-missing.csv) và [B có kế hoạch và hoàn thành bằng 0](progress-zero.csv). Ô trống và giá trị 0 có nghĩa khác nhau.
+- F04 dùng [ảnh PNG](f04.png) cho SK04 T15 nhánh ảnh trực tiếp. Nhánh bản chép mô phỏng có bằng chứng riêng.
+- F05 dùng [Word](f05.docx) và [PDF](f05.pdf) cho SK05 T15. Hai tệp dùng cùng nội dung giả lập, mỗi định dạng có phiếu và bằng chứng đọc/đo riêng.
+
+Kiểm tra [manifest](manifest.md) trước khi dùng. Chỉ cung cấp fixture và đầu vào của ca. Giữ đáp án và thông số chuẩn trong hồ sơ người chấm.

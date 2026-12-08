@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2-draft — 2026-12-08
+- TASK-006A: thêm F04 PNG và F05 DOCX/PDF khớp SHA-256, đáp án độc lập 75 ca, đối chiếu 70 prompt Free và kiểm tra năm gói lowercase bằng skills-ref chính thức.
+- Đồng bộ hướng dẫn fixture và trạng thái SK01, giữ v0.2 và 3/44 kết quả lịch sử. Core và tiêu chí giữ nguyên. Hồ sơ nguồn pháp lý ghi phần đã đọc và các mục chưa xác minh. TASK-006A còn mở.
+
 ## 0.8.1-draft — 2026-12-08
 - TASK-006A một phần: rà 8 LESSON và core/test 5 Skill, thêm 56 prompt Free, ma trận, tiêu chí, phiếu, CSV và đặc tả fixture. Sửa chỉ dẫn trạng thái SK01 và B07 v0.1.1; không đổi core Skill, giữ 3/44 kết quả. Chưa tạo fixture nhị phân, chưa rà toàn bộ tệp/pháp lý, chưa chạy AI. Không sửa website.
 
