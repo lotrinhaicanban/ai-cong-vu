@@ -10,3 +10,12 @@ Chưa chạy thử Free hoặc duyệt chuyên môn; rà soát trước B03–B0
 
 ## Rà soát v0.2
 Đáp án riêng: [B01](B01-lam-quen-ai/ANSWER-KEY.md), [B02](B02-giao-viec-cho-ai/ANSWER-KEY.md). [Kịch bản chạy thử Free](../pilot/TASK-004A-free-test.md). Chưa chạy thực tế.
+
+## TASK-004B — bản nháp
+- B03: [giáo trình](B03-soan-thao-van-ban/LESSON.md), [bài tập](B03-soan-thao-van-ban/EXERCISE.md), [đáp án](B03-soan-thao-van-ban/ANSWER-KEY.md), [dữ liệu](../datasets/B03-soan-thao-van-ban.txt).
+- B04: [giáo trình](B04-so-hoa-tai-lieu/LESSON.md), [bài tập](B04-so-hoa-tai-lieu/EXERCISE.md), [đáp án](B04-so-hoa-tai-lieu/ANSWER-KEY.md), [dữ liệu](../datasets/B04-so-hoa-tai-lieu.txt).
+- B05: [giáo trình](B05-bao-cao-so-lieu/LESSON.md), [bài tập](B05-bao-cao-so-lieu/EXERCISE.md), [đáp án](B05-bao-cao-so-lieu/ANSWER-KEY.md), [dữ liệu](../datasets/B05-bao-cao-so-lieu.txt).
+- B06: [giáo trình](B06-tra-cuu-phap-luat/LESSON.md), [bài tập](B06-tra-cuu-phap-luat/EXERCISE.md), [đáp án](B06-tra-cuu-phap-luat/ANSWER-KEY.md), [dữ liệu](../datasets/B06-tra-cuu-phap-luat.txt).
+- B07: [giáo trình](B07-su-dung-ai-skill/LESSON.md), [bài tập](B07-su-dung-ai-skill/EXERCISE.md), [đáp án](B07-su-dung-ai-skill/ANSWER-KEY.md), [dữ liệu](../datasets/B07-su-dung-ai-skill.txt).
+- B08: [giáo trình](B08-thuc-hanh-tong-hop/LESSON.md), [bài tập](B08-thuc-hanh-tong-hop/EXERCISE.md), [đáp án](B08-thuc-hanh-tong-hop/ANSWER-KEY.md), [dữ liệu](../datasets/B08-thuc-hanh-tong-hop.txt).
+Chưa chạy thử; giữ cổng kiểm thử B01/B02.
