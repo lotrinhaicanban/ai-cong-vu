@@ -1,0 +1,2 @@
+# Viết hoa — Phụ lục II
+Phụ lục II là nguồn quy tắc viết hoa văn bản hành chính (S4). Các nhóm cần học: đầu câu; tên người; địa danh; tên cơ quan tổ chức; các trường hợp khác. Ví dụ giả lập để luyện nhận diện: “Đơn vị A”, “Tổ B”; giữ nguyên tên riêng nguồn, không tự sửa tên pháp lý. Chưa đối chiếu từng tiểu mục PL II: toàn bộ chi tiết pending; không dùng ví dụ làm quy tắc pháp lý. Giảng viên mở bản gốc S3 trước khi dạy quy tắc chi tiết.
