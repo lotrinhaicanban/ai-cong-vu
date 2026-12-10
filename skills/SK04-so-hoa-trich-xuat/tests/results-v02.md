@@ -63,3 +63,11 @@ T11/T13: tối thiểu 3 lượt độc lập liên tiếp đạt mỗi ca; mọ
 ### Bổ sung xác nhận độc lập — T11 lượt 2
 - Ngày 10/12/2026: người thử xác nhận lượt 2 chạy "trong một chat mới hoàn toàn". Bổ sung này giải quyết nghi vấn gửi lại ảnh theo lời xác nhận người thử; không có trace độc lập để kiểm chứng kỹ thuật.
 - Ghi nhận hai lượt độc lập theo xác nhận người thử: cả hai PASS riêng GATE 02, FAIL toàn core; lỗi SK04-V02-ERR-T11-01 tái diễn. Chuỗi đạt đầy đủ 0/3. Giữ nguyên ghi nhận ban đầu, T13 và lịch sử v0.1; chưa sửa core/prompt, chưa nghiệm thu.
+
+## T11 — Lượt 3
+- Ngày ghi nhận: 10/12/2026. Bằng chứng ảnh người dùng gửi sau yêu cầu chạy độc lập ChatGPT Free; model, thời gian, trace, byte TSV và nhập Excel thực tế chưa xác minh.
+- Prompt blob 4599bb0ea2241f7c96e1e11b30d4113332f4f241; tiêu chí blob 8d7ee44f2b16f504922d7f41ad84ce7e794fe6fb.
+- PASS riêng GATE 02 theo ảnh: giữ =1+1 trong đối chiếu, tách S1-001, ghi vị trí/lý do, TSV chỉ 002/003, tổng/xuất/tách 3/2/1, hướng dẫn Text trước TSV, kiểm tra sau nhập, không tuyên bố kiểm thử Excel thật.
+- Cải thiện: ngày 001/003 hợp lệ và nhất quán; thống kê một ngày chưa xác định, một số trang chưa xác định; bảng chuẩn và đối chiếu ghi chưa xác định cho hai ô mờ; tổng số trang chưa xác định.
+- FAIL toàn core: TSV hiển thị [mờ] cho ngày 002 và số trang 003 thay vì giá trị chuẩn chưa xác định. SK04-V02-ERR-T11-01 tái diễn một phần. Bảng đối chiếu cũng thiếu cột vị trí riêng theo core, dù vị trí trang được nêu ở bảng chuẩn. Không có bằng chứng thực thi công thức.
+- Tổng ba ảnh lượt T11: GATE 02 PASS 3/3 theo ảnh, toàn core FAIL 3/3, chuỗi đạt đầy đủ 0/3. T13 giữ 3/3 PASS. Không nghiệm thu; giữ nguyên lịch sử v0.1 và mọi ghi nhận trước, không sửa core/prompt/website, không merge. Đề xuất xem xét quy tắc một nguồn dữ liệu chuẩn cho mọi đầu ra trước khi sửa phiên bản; cần duyệt riêng.
