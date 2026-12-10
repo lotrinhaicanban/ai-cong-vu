@@ -47,3 +47,9 @@ Ghi commit, prompt, fixture SHA, nền tảng, model, thời lượng, bằng ch
 - Lượt 2: TSV 2 dòng dữ liệu, 8 cột, 21 tab cả tiêu đề (thêm 3 cột xuất xứ, không lệch cột). Tổng nghiệp vụ được ghi chưa xác định. Bảng đối chiếu ghi “Giữ nguyên” ở hai ô giá trị chuẩn của trường nội dung; người đọc có thể suy ra giá trị từ cột gốc, nhưng chưa đối chiếu được trực tiếp theo giá trị chuẩn và ID dòng như yêu cầu.
 - Lượt 3: TSV 2 dòng dữ liệu, 5 cột, 12 tab cả tiêu đề. Dùng nhất quán ID dòng trong bảng chuẩn, đối chiếu và TSV. Không nêu tổng số trang tài liệu là Chưa xác định.
 - Kết luận: đã quan sát việc cách ly và giá trị TSV nhất quán 3/3; còn lỗi/thiếu ở trình bày dữ liệu đối chiếu và tổng. Không ghi PASS. Lượt chẩn đoán T11-R dùng cùng dữ liệu và thêm yêu cầu cụ thể về cấu trúc đầu ra, không thay thế ba bằng chứng T11 gốc. Giữ T23 và Excel ở NOT RUN.
+
+## T11-R — Lượt chẩn đoán ngày 10/12/2026
+
+Cùng dữ liệu T11, thêm yêu cầu hiển thị cùng ID dòng, giá trị chuẩn cụ thể và tách hai tổng. Đã đối chiếu 12 trường giữa bảng chuẩn và bảng đối chiếu; cùng ID và giá trị. TSV có 2 dòng dữ liệu, 5 cột, 12 dấu tab kể cả tiêu đề; từng ô khớp, chỉ có dòng 002/003. Hai tổng số trang đều Chưa xác định; số 5 và 2 được ghi rõ là tổng phụ, không phải tổng toàn phần.
+
+Lượt chẩn đoán này không thay ba lượt T11 gốc và chưa chứng minh core hiện tại đã ổn định. Bước đề xuất: tích hợp các yêu cầu đầu ra vào SKILL.md, quickstart và prompt, đồng bộ tiêu chí chấm, rồi chạy lại T11 độc lập trước khi chuyển T23. Không ghi PASS, chưa chạy Excel, chưa merge main, không sửa website.
