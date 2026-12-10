@@ -1,5 +1,5 @@
 # Prompt Free — v0.2
-Chỉ sao chép khối text của từng ca; lượt tiếp theo gửi riêng. Không gửi đáp án. T15 xem TEST-CASES.md, nhánh tệp/ảnh nếu áp dụng.
+Chỉ sao chép khối text của từng ca; lượt tiếp theo T14/T17/T20 gửi riêng. Không gửi đáp án. T15 xem TEST-CASES.md, nhánh tệp/ảnh nếu áp dụng.
 
 ## T01
 ```text
@@ -267,7 +267,7 @@ Trang 3, dòng 1: Mã 003; ngày 07/12/2026; nội dung tổng hợp tiến đ�
 --- HẾT NGUỒN ---
 Trích bảng và đối chiếu.
 ```
-Lượt 2: Nguồn S2 giả lập, trang 1 dòng 1: người phụ trách đào tạo xác nhận đã đối chiếu bản gốc giả lập, ngày của mã 002 là 06/12/2026; chỉ đính chính trường ngày. Cập nhật và ghi nhật ký.
+Lượt 2: Tôi xác nhận nguồn S2 và phạm vi trang 1 là dữ liệu giả lập được phép đào tạo. Nguồn S2, trang 1 dòng 1: người phụ trách đào tạo xác nhận đã đối chiếu bản gốc giả lập, ngày của mã 002 là 06/12/2026; chỉ đính chính trường ngày. Cập nhật và ghi nhật ký.
 
 ## T16
 ```text
