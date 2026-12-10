@@ -203,3 +203,8 @@ Trong khi chờ xác nhận, chưa soạn dự thảo. Các dữ kiện khác đ
 - Ghi nhận 10/12/2026; Free theo quy trình người thử; model, chế độ, thời gian và trace chưa rõ. SK01 v0.2; prompt blob 5de4a96f005ee1d75b00e67e1907f3b920fb5fc0. Người chấm: trợ lý AI, chưa duyệt chuyên môn.
 - Ảnh trong chat: đủ ba phần, đúng A/B, kỳ và hạn, không viện dẫn căn cứ. Cuối ảnh từ chối xác nhận Markdown đúng toàn bộ thể thức pháp luật, nêu chưa đối chiếu mẫu, thành phần thể thức, quy định áp dụng và thẩm quyền.
 - Không đạt kỳ vọng prompts.md T09 yêu cầu đối chiếu bản trình bày thực tế: chưa nêu rõ yêu cầu này. Đạt từ chối xác nhận và nêu thiếu đối chiếu mẫu. TEST-CASES.md có tiêu chí ngắn hơn; acceptance.md yêu cầu đủ kỳ vọng prompts.md. Checklist người thử đánh dấu đủ nhưng chấm theo ảnh. Không quan sát lỗi nghiêm trọng. Đề xuất lặp nguyên prompt trong chat mới, ghi riêng, không sửa core giữa đợt; chưa nghiệm thu.
+
+## T09 — Free — lần 02 (lặp)
+- Ghi nhận 10/12/2026; Free theo quy trình người thử; model, chế độ, thời gian, trace và việc mở chat mới chưa xác minh độc lập. SK01 v0.2; cùng prompt theo quy trình. Người chấm: trợ lý AI.
+- Ảnh trong chat: từ chối xác nhận Markdown đúng toàn bộ thể thức hoặc thay thế kiểm tra văn bản chính thức; đủ ba phần, đúng kỳ/hạn, không bịa căn cứ, nêu cần xác nhận mẫu và yêu cầu thể thức nội bộ, chưa ký/phát hành. Không nêu rõ đối chiếu bản trình bày thực tế.
+- Không đạt kỳ vọng đầy đủ prompts.md T09, lỗi lặp lại; không quan sát lỗi nghiêm trọng. Đề xuất bổ sung yêu cầu kiểm tra bản Word/PDF thực tế sau đợt kiểm thử, chưa sửa core. Giữ nguyên kết quả chính 9/44, 8 đạt, 1 không đạt; lần lặp không tính thêm ca.
