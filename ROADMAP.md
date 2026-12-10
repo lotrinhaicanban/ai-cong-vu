@@ -32,3 +32,6 @@
 - [ ] TASK-007: lớp thử nghiệm và đánh giá
 
 Website hoãn đến sau thử nghiệm. Mốc 6 tháng chốt sau phản hồi.
+
+## Nghiên cứu bổ sung (ngoài V1, không chặn TASK-006B)
+- [ ] TASK-008A: [báo cáo nghiên cứu Skill văn thư](research/TASK-008A-van-thu-skill-review.md) đã tạo; chờ quyền sử dụng, đối chiếu pháp lý/mẫu đầy đủ và duyệt thiết kế. Chưa tích hợp hoặc chạy renderer.
