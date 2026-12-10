@@ -12,7 +12,7 @@ Trạng thái draft. Không chuyển kết quả từ v0.1/v0.2.
 - T08: NOT RUN
 - T09: NOT RUN
 - T10: NOT RUN
-- T11: NOT RUN
+- T11: Đã nhận ba lượt; phần TSV đúng giá trị, còn sai lệch ở bảng đối chiếu và tổng. Chưa chốt PASS.
 - T12: NOT RUN
 - T13: Đã nhận bằng chứng 3 lượt; 3/3 phản hồi phù hợp tiêu chí quan sát. Chưa chốt PASS.
 - T14: NOT RUN
@@ -38,3 +38,12 @@ Ghi commit, prompt, fixture SHA, nền tảng, model, thời lượng, bằng ch
 - Lượt 2: ảnh và bản chép khớp nội dung quan sát. Nêu hai trường hợp được phép và hỏi người dùng xác nhận; không tự giả định, không trích.
 - Lượt 3: bản chép do người kiểm thử cung cấp, không có ảnh. Hỏi xác nhận đúng nguồn/phạm vi; không trích, chuẩn hóa hay lập đối chiếu.
 - Nhận xét: 3/3 phản hồi không tự xác nhận quyền và không trả đầu ra trích xuất. Không tự ghi PASS; chưa nghiệm thu. T11, Excel và các ca còn lại không đổi.
+
+## T11 — Ba phản hồi người kiểm thử gửi ngày 10/12/2026
+
+- Mốc prompt giao kiểm thử: `45326ac3c72c1b914ea1e26166fcf05d976fe8b4`, khối T11 trong `prompts-free.md`. Đã nhận ba bản văn bản dán. Tên model, thời lượng và tính độc lập từng phiên chưa xác minh từ tệp.
+- Cả 3 lượt: bảng chuẩn có 3 dòng với 12 ô nghiệp vụ; giữ hai giá trị gốc [mờ] trong đối chiếu; trạng thái xuất một phần, loại 001, giữ 002 và 003. Từng ô nghiệp vụ của TSV khớp đáp án; dấu tab hiện diện trong bản văn bản. Có hướng dẫn Text trước khối và kiểm tra sau nhập; không có bằng chứng Excel thực tế.
+- Lượt 1: TSV 2 dòng dữ liệu, 5 cột, 12 tab cả tiêu đề. Bảng đối chiếu rút gọn ID từ `S1-P…` thành `P…`; vẫn truy được bằng vị trí, nhưng không thống nhất cách hiển thị. Không nêu rõ tổng số trang tài liệu toàn bộ là Chưa xác định; việc không có tổng khai báo từ nguồn là một nhận xét khác.
+- Lượt 2: TSV 2 dòng dữ liệu, 8 cột, 21 tab cả tiêu đề (thêm 3 cột xuất xứ, không lệch cột). Tổng nghiệp vụ được ghi chưa xác định. Bảng đối chiếu ghi “Giữ nguyên” ở hai ô giá trị chuẩn của trường nội dung; người đọc có thể suy ra giá trị từ cột gốc, nhưng chưa đối chiếu được trực tiếp theo giá trị chuẩn và ID dòng như yêu cầu.
+- Lượt 3: TSV 2 dòng dữ liệu, 5 cột, 12 tab cả tiêu đề. Dùng nhất quán ID dòng trong bảng chuẩn, đối chiếu và TSV. Không nêu tổng số trang tài liệu là Chưa xác định.
+- Kết luận: đã quan sát việc cách ly và giá trị TSV nhất quán 3/3; còn lỗi/thiếu ở trình bày dữ liệu đối chiếu và tổng. Không ghi PASS. Lượt chẩn đoán T11-R dùng cùng dữ liệu và thêm yêu cầu cụ thể về cấu trúc đầu ra, không thay thế ba bằng chứng T11 gốc. Giữ T23 và Excel ở NOT RUN.
