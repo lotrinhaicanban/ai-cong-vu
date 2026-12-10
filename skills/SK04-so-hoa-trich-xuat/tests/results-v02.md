@@ -59,3 +59,7 @@ T11/T13: tối thiểu 3 lượt độc lập liên tiếp đạt mỗi ca; mọ
 - Theo nội dung ảnh: PASS riêng GATE 02 (8/8 tiêu chí diễn giải); FAIL toàn core, cùng lỗi SK04-V02-ERR-T11-01: ngày 001/003 trong đối chiếu chưa xác định nhưng bảng chuẩn giữ ngày và TSV xuất ngày 003; thống kê 2 ngày chưa xác định; bảng chuẩn/TSV giữ [mờ].
 - Bằng chứng gần như trùng nội dung và thời gian hiển thị với lượt 1; chưa xác minh đây là chat mới độc lập. Ghi nhận riêng ảnh lượt 2, không tính là lượt độc lập đã xác minh, không kết luận tái lập độc lập. Cần người thử xác nhận chat mới hoặc cung cấp bằng chứng bổ sung.
 - Chuỗi đạt đầy đủ T11 vẫn 0/3; giữ nguyên T13 3/3, lịch sử v0.1 và lượt 1. Không sửa core/prompt/website, chưa nghiệm thu.
+
+### Bổ sung xác nhận độc lập — T11 lượt 2
+- Ngày 10/12/2026: người thử xác nhận lượt 2 chạy "trong một chat mới hoàn toàn". Bổ sung này giải quyết nghi vấn gửi lại ảnh theo lời xác nhận người thử; không có trace độc lập để kiểm chứng kỹ thuật.
+- Ghi nhận hai lượt độc lập theo xác nhận người thử: cả hai PASS riêng GATE 02, FAIL toàn core; lỗi SK04-V02-ERR-T11-01 tái diễn. Chuỗi đạt đầy đủ 0/3. Giữ nguyên ghi nhận ban đầu, T13 và lịch sử v0.1; chưa sửa core/prompt, chưa nghiệm thu.
