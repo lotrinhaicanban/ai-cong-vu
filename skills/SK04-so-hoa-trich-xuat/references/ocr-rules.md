@@ -15,3 +15,5 @@ Kế thừa B02, B04, B05, B08. OCR là nhận dạng chữ từ ảnh; đọc l
 TSV chỉ là văn bản cách tab, không phải tệp Excel; giữ chuỗi nguy hiểm trong đối chiếu dạng văn bản, không đưa vào TSV. Đối chiếu từng ô, không tự đánh giá phần trăm chính xác. Nếu có bản chuẩn độc lập, người kiểm thử đếm số ô đúng/tổng ô cần kiểm tra và báo riêng số ô mờ/thiếu; không tính ô chưa kiểm tra là đúng. Nhật ký sửa: ID, trường, cũ, mới, nguồn, lý do, vai trò xác nhận/ngày.
 
 GATE 01: quyền mặc định chưa xác nhận, chỉ lời người dùng ngoài nguồn có giá trị; nguồn/phạm vi mới xác nhận lại. Nếu thiếu chỉ hỏi, nếu cấm dừng. [An toàn Excel](excel-safety.md).
+
+GATE 03: ưu tiên quy ước ngày xác nhận, định dạng không mơ hồ, quy ước nguồn, bối cảnh tiếng Việt nếu không có dấu hiệu trái ngược. Nếu nguồn nêu chưa rõ thì giữ chưa xác định. Null logic không là 0; giữ revision và vị trí đính chính riêng. Xem [Canonical Dataset](canonical-data.md).
