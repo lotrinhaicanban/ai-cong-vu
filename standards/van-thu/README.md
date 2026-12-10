@@ -1,0 +1,2 @@
+# Kiến thức văn thư — v0.1 draft
+Dùng cho B03, B06, SK01, SK05 trong lớp giả lập; chưa tích hợp core. Đọc [nguồn](source-register.md), [loại văn bản](document-types.md), [mẫu](document-templates.md), [thể thức](layout-profiles.md), [ký](signing-rules.md), [viết hoa](capitalization-rules.md), [soạn thảo](drafting-rules.md), [checklist](review-checklist.md). verified-source = có đối chiếu nguồn, pending = chưa đủ chứng cứ, reviewed = chuyên môn duyệt (chưa có). Không dùng để tự xác nhận hợp pháp. Không sao chép ZIP.
