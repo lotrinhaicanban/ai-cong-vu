@@ -1,0 +1,1 @@
+import Markdown from 'react-markdown';import gfm from 'remark-gfm';export default function Content({value}:{value:string}){return <Markdown remarkPlugins={[gfm]} skipHtml components={{a:({href,children})=>href?.startsWith('https://')?<a href={href}>{children}</a>:<span>{children}</span>}}>{value}</Markdown>}
