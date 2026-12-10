@@ -35,3 +35,6 @@ Website hoãn đến sau thử nghiệm. Mốc 6 tháng chốt sau phản hồi.
 
 ## Nghiên cứu bổ sung (ngoài V1, không chặn TASK-006B)
 - [ ] TASK-008A: [báo cáo nghiên cứu Skill văn thư](research/TASK-008A-van-thu-skill-review.md) đã tạo; chờ quyền sử dụng, đối chiếu pháp lý/mẫu đầy đủ và duyệt thiết kế. Chưa tích hợp hoặc chạy renderer.
+
+- [x] TASK-008B: tạo 9 tài liệu [văn thư](standards/van-thu/README.md) draft; còn cổng đối chiếu PL II, từng mẫu PL III, lịch sử và duyệt chuyên môn.
+- [ ] [Kế hoạch lớp thử nghiệm rút gọn](pilot/teaching-launch-plan.md): Free trọng điểm, rà giáo trình, website Vercel preview, lớp thử; chưa chạy. Giữ 7/44 SK01. Website chỉ xây ở nhiệm vụ riêng, thay đề xuất hoãn cũ nếu được duyệt.
