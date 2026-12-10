@@ -41,4 +41,4 @@ Website preview phục vụ lớp thử, production chờ duyệt. Mốc 6 thán
 
 - [x] Rà soát [8 LESSON](curriculum/teaching-review.md) và [đặc tả nội dung website](research/TASK-WEB-001-content-plan.md); chưa dạy thử, chưa xây/deploy.
 
-- [ ] TASK-WEB-001: mã nguồn website draft trên feat/web-001-teaching; 8 bài, 5 Skill, lab, nguồn văn thư, an toàn. Chờ lockfile, build, kiểm trình duyệt, duyệt snapshot và preview.
+- [ ] TASK-WEB-001: build tĩnh, kiểm thử trình duyệt và đối chiếu snapshot học viên đã hoàn tất trên `feat/web-001-teaching`. Chờ duyệt nội dung và xác nhận Vercel Preview có kiểm soát truy cập.

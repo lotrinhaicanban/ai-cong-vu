@@ -1,6 +1,7 @@
 # Changelog
 
 ## TASK-WEB-001 — 2026-12-10
+- Hoàn thiện bản dạy thử: thêm lockfile, bài tập học viên B01–B08, copy prompt mẫu, snapshot từ 29 nguồn có Git blob và kiểm tra xuất tĩnh. Node 22 chạy npm ci, lint, typecheck, build và Chromium. Vercel Preview chờ duyệt nội dung và xác nhận kiểm soát truy cập. Giữ lịch sử 7/44 SK01.
 - Tạo website Next.js static draft, 8 LESSON và 5 quickstart, lab copy, nguồn văn thư, an toàn. Chưa lockfile/build/lint/typecheck/browser hoặc deploy; giữ core và 7/44. Không merge main.
 
 ## TASK-006B — 2026-12-10 (chuẩn bị lớp)
