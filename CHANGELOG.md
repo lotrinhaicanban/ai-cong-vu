@@ -1,5 +1,11 @@
 # Changelog
 
+## TASK-WEB-005 — 2026-12-10
+
+- Thêm tổng quan tại /learn với ba trạng thái bắt đầu, tiếp tục và ôn lại; tiến độ dùng mã bài hoàn thành, có thông báo khi trình duyệt chặn lưu trữ.
+- Áp dụng khung microlearning riêng cho B01. Giữ ví dụ, prompt, dữ liệu và bài tập theo snapshot; trình bày quy tắc an toàn trước thao tác gửi. Chương trình giữ 8 buổi × 90 phút, 30% lý thuyết và 70% thực hành.
+- [QA và kịch bản học thử B01](research/TASK-WEB-005-qa.md). Chờ đánh giá trước khi áp dụng cho B02–B08. TASK-006 và trạng thái Skill bảo lưu.
+
 ## TASK-WEB-004-REVIEW — 2026-12-10
 
 - Ổn định điều hướng bàn phím trên mobile và đưa focus vào nội dung chính khi dùng liên kết bỏ qua. Kế thừa giao diện Beta và static export.
