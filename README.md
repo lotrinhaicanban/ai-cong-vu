@@ -20,4 +20,4 @@
 ## An toàn
 Chỉ lưu tài liệu công khai được phép sử dụng và dữ liệu giả lập. Không lưu hồ sơ thật, bí mật nhà nước, dữ liệu cá nhân, mật khẩu hoặc API key. AI hỗ trợ dự thảo; con người kiểm duyệt.
 
-Website và tự động hóa hoãn đến sau thử nghiệm V1.
+Website học tập preview phục vụ lớp thử theo [đặc tả](research/TASK-WEB-001-content-plan.md); chưa xây/deploy. Tự động hóa hoãn. [Kế hoạch kiểm thử trọng điểm](pilot/teaching-priority-tests.md).
