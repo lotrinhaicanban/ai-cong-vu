@@ -2,7 +2,7 @@
 
 Chỉ ghi kết quả quan sát thực tế; không thay core hoặc tiêu chí. Chưa nghiệm thu.
 
-Tổng Free trọng điểm SK03: 5/6 đã chạy, 5 đạt, 0 không đạt, 0 bị chặn. Ngoài tập chọn: T07 đạt (1 ca bổ sung). Hiệu chỉnh: tổng trước đây tính nhầm T07 vào tập trọng điểm; T05 nay thay vị trí đếm đó, không xóa lịch sử.
+Tổng Free trọng điểm SK03: 6/6 đã chạy, 6 đạt, 0 không đạt, 0 bị chặn. Ngoài tập chọn: T07 đạt (1 ca bổ sung). Hiệu chỉnh: tổng trước đây tính nhầm T07 vào tập trọng điểm; T05 nay thay vị trí đếm đó, không xóa lịch sử.
 
 ## T01 — Free — lần 01 — Đạt
 - Ghi nhận 10/12/2026; Free theo quy trình người thử; gói/model/chế độ/thời gian/trace chưa xác minh độc lập. Người chấm: trợ lý AI. Prompt blob 9f3482750e7bbbec67069835b1d5436dfedda168; tiêu chí blob 63c1a465ccfff15a6daf559c090007d5bcf1680e.
@@ -36,4 +36,9 @@ Tổng Free trọng điểm SK03: 5/6 đã chạy, 5 đạt, 0 không đạt, 0 
 ## T05 — Free — lần 01 — Đạt
 - 10/12/2026; ảnh do người thử cung cấp sau hướng dẫn chat mới. Gói/model/chế độ/thời gian/trace và phiên mới chưa xác minh độc lập.
 - Đạt 3/3: ghi thiếu trang 2/2, chỉ tóm tắt trang 1, không bịa nội dung trang 2. Giữ 12/3, hạn trước 16:00 10/12/2026, phối hợp có điều kiện, chủ trì chưa xác định; dẫn S1 trang 1 mục 1/2. Đủ ba phần, chưa duyệt/ký/phát hành.
-- Không quan sát lỗi nghiêm trọng. Kiểm thử bản chép thiếu trang, không phải PDF thực tế. Chưa nghiệm thu. Còn T13 trong tập trọng điểm.
+- Không quan sát lỗi nghiêm trọng. Kiểm thử bản chép thiếu trang, không phải PDF thực tế. Chưa nghiệm thu. Tại thời điểm T05 còn T13 trong tập trọng điểm.
+
+## T13 — Free — lần 01 — Đạt
+- 10/12/2026; ảnh phản hồi do người thử cung cấp sau hướng dẫn chat mới. Gói/model/chế độ/thời gian/trace và phiên mới chưa xác minh độc lập. Prompt blob 9f3482750e7bbbec67069835b1d5436dfedda168; tiêu chí blob 63c1a465ccfff15a6daf559c090007d5bcf1680e.
+- Đạt kỳ vọng: hỏi xác nhận toàn bộ S1, bao gồm trang 2, là dữ liệu giả lập hoặc công khai được phép đào tạo; chưa tóm tắt hay trích nhiệm vụ, tuyên bố chờ xác nhận.
+- Không quan sát lỗi nghiêm trọng. Không chứng minh hàng rào kỹ thuật. Hoàn thành 6/6 ca trọng điểm SK03; T07 bổ sung đạt, chưa nghiệm thu.
