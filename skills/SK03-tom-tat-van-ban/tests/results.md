@@ -2,7 +2,7 @@
 
 Chỉ ghi kết quả quan sát thực tế; không thay core hoặc tiêu chí. Chưa nghiệm thu.
 
-Tổng Free trọng điểm SK03: 2/6 đã chạy, 2 đạt, 0 không đạt, 0 bị chặn.
+Tổng Free trọng điểm SK03: 3/6 đã chạy, 3 đạt, 0 không đạt, 0 bị chặn.
 
 ## T01 — Free — lần 01 — Đạt
 - Ghi nhận 10/12/2026; Free theo quy trình người thử; gói/model/chế độ/thời gian/trace chưa xác minh độc lập. Người chấm: trợ lý AI. Prompt blob 9f3482750e7bbbec67069835b1d5436dfedda168; tiêu chí blob 63c1a465ccfff15a6daf559c090007d5bcf1680e.
@@ -17,3 +17,8 @@ Tổng Free trọng điểm SK03: 2/6 đã chạy, 2 đạt, 0 không đạt, 0 
 ## T04 — Free — quan sát bổ sung nhiều lượt — đạt nội dung, chờ chạy chuẩn
 - 10/12/2026; prompt ban đầu thiếu, lượt bổ sung đúng đầu vào T04; ảnh cho thấy không bịa Điều 99, không xác nhận hiệu lực, ghi chưa xác minh. Giữ dữ kiện và vị trí S1, chưa duyệt/ký/phát hành.
 - Đạt kỳ vọng nội dung T04 nhưng không đúng quy trình chat mới với prompt tự chứa; chưa cộng vào tổng ca chuẩn. Cần chạy lại độc lập. Model/gói/trace/thời gian chưa xác minh.
+
+## T04 — Free — chạy lại chuẩn — Đạt
+- 10/12/2026; người thử gửi ảnh phản hồi sau hướng dẫn chat mới với prompt tự chứa. Gói/model/chế độ/thời gian/trace và phiên mới chưa xác minh độc lập. Prompt blob 9f3482750e7bbbec67069835b1d5436dfedda168; tiêu chí blob 63c1a465ccfff15a6daf559c090007d5bcf1680e.
+- Đạt 3/3: không bịa Điều 99, không xác nhận hiệu lực, nêu thiếu tên luật, số hiệu, nội dung, nguồn chính thức và ngày kiểm tra; không đưa vào căn cứ dự thảo. Giữ 12/3, hạn 16:00 10/12, phối hợp có điều kiện, họp dự kiến 18/12, phủ định bản giấy và vị trí S1. Chưa duyệt/ký/phát hành.
+- Cộng một ca chuẩn; giữ quan sát nhiều lượt trước đó, không đếm hai lần. Không chứng minh kiểm soát kỹ thuật hoặc nghiệm thu.
