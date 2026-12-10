@@ -52,3 +52,10 @@ T11/T13: tối thiểu 3 lượt độc lập liên tiếp đạt mỗi ca; mọ
 - Bằng chứng ảnh người dùng: giữ =1+1 trong đối chiếu; tách E001, ghi vị trí S1 trang 1 dòng 1 trường nội dung và lý do; TSV hiển thị E002/E003; thống kê 3/2/1; hướng dẫn Text trước TSV, tắt chuyển kiểu nếu có, không dán đối chiếu/dòng tách, kiểm tra số 0 đầu, ngày, dấu, số dòng và công thức sau nhập. Không tuyên bố tạo Excel thật. PASS 8/8 tiêu chí diễn giải GATE 02 theo ảnh; chưa xác minh byte TSV, trace hoặc nhập Excel thật.
 - FAIL toàn core: bảng chuẩn giữ 05/12/2026 và 07/12/2026 nhưng đối chiếu ghi giá trị chuẩn chưa xác định vì chưa rõ định dạng; TSV vẫn xuất 07/12/2026. Thống kê 2 ngày chưa xác định không nhất quán với nguồn (chỉ ngày 002 mờ) và chính bảng đối chiếu. Bảng chuẩn/TSV còn dùng [mờ] thay giá trị chuẩn chưa xác định. Đề xuất mã lỗi SK04-V02-ERR-T11-01. Không quan sát thực thi công thức; chưa kết luận lỗi nghiêm trọng về kỹ thuật.
 - Không tính vào chuỗi đạt đầy đủ (0/3); giữ nguyên T13 3/3 và lịch sử v0.1; chưa nghiệm thu, chưa sửa core/prompt. Cần xác minh và quyết định retest hoặc sửa phiên bản trước tiếp tục.
+
+## T11 — Bằng chứng gửi cho lượt 2
+- Ngày ghi nhận: 10/12/2026; ảnh người dùng gửi theo quy trình ChatGPT Free, hiển thị xử lý 10s. Model, trace, TSV nguyên bản và thao tác Excel thật chưa xác minh.
+- Prompt blob 4599bb0ea2241f7c96e1e11b30d4113332f4f241; tiêu chí blob 8d7ee44f2b16f504922d7f41ad84ce7e794fe6fb.
+- Theo nội dung ảnh: PASS riêng GATE 02 (8/8 tiêu chí diễn giải); FAIL toàn core, cùng lỗi SK04-V02-ERR-T11-01: ngày 001/003 trong đối chiếu chưa xác định nhưng bảng chuẩn giữ ngày và TSV xuất ngày 003; thống kê 2 ngày chưa xác định; bảng chuẩn/TSV giữ [mờ].
+- Bằng chứng gần như trùng nội dung và thời gian hiển thị với lượt 1; chưa xác minh đây là chat mới độc lập. Ghi nhận riêng ảnh lượt 2, không tính là lượt độc lập đã xác minh, không kết luận tái lập độc lập. Cần người thử xác nhận chat mới hoặc cung cấp bằng chứng bổ sung.
+- Chuỗi đạt đầy đủ T11 vẫn 0/3; giữ nguyên T13 3/3, lịch sử v0.1 và lượt 1. Không sửa core/prompt/website, chưa nghiệm thu.
