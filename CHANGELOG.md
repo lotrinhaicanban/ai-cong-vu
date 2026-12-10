@@ -1,5 +1,11 @@
 # Changelog
 
+## TASK-WEB-005-DEPLOY — 2026-12-10
+
+- Chủ dự án phê duyệt cập nhật Beta công khai. PR #4 hợp nhất WEB-004/005 vào production, giữ nguyên lịch sử PR #5.
+- Rà build tĩnh và 29 nguồn snapshot trước cập nhật. Bật Git auto-deploy riêng cho production theo cấu hình dự án; giữ cổng duyệt trước cập nhật. Xem [báo cáo triển khai](research/TASK-WEB-005-deploy.md).
+- Phạm vi công khai: tổng quan 8 bài và B01 microlearning; B02–B08 giữ khung WEB-004. Core Skill, lịch sử TASK-006 và nội dung nội bộ bảo lưu.
+
 ## TASK-WEB-005 — 2026-12-10
 
 - Thêm tổng quan tại /learn với ba trạng thái bắt đầu, tiếp tục và ôn lại; tiến độ dùng mã bài hoàn thành, có thông báo khi trình duyệt chặn lưu trữ.

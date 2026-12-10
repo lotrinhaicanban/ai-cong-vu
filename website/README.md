@@ -43,7 +43,7 @@ npm run content:verify-sources
 - Đặt Root Directory `website`, Node.js 22.x và kiểm tra cấu hình trong `vercel.json`. Preset Next.js, Install Command `npm ci`, Build Command `npm run build`, giữ Output Directory mặc định của Next.js. Không yêu cầu biến môi trường của ứng dụng.
 - Trong dự án, bật **Vercel Authentication** với phạm vi bao phủ Preview, chẳng hạn **Standard Protection**. Kiểm tra Preview domain không nằm trong danh sách ngoại lệ. Sau đó triển khai thủ công dưới môi trường Preview từ commit đã kiểm thử của nhánh `feat/web-001-teaching`.
 - Mở URL Preview trong phiên ẩn danh để xác nhận người lạ bị yêu cầu xác thực. Dùng tài khoản có quyền để thử B01, SK01, lab và 404 trước khi chia sẻ URL cho nhóm.
-- `vercel.json` tắt Git auto-deploy cho nhánh dạy thử, production, nhánh rà soát UI và nhánh WEB-005 để việc đẩy commit chờ xác nhận bảo vệ Preview. Giữ dự án và nhánh production hiện tại. Hướng dẫn chính thức [Deployment Protection](https://vercel.com/docs/deployment-protection) và [Git Configuration](https://vercel.com/docs/project-configuration/git-configuration).
+- `vercel.json` bật Git auto-deploy cho nhánh production sau phê duyệt Beta và tắt cho nhánh dạy thử, nhánh rà soát UI và nhánh WEB-005. Mọi cập nhật production tiếp theo cần QA và phê duyệt phạm vi trước khi đẩy commit. Giữ dự án và nhánh production hiện tại. Hướng dẫn chính thức [Deployment Protection](https://vercel.com/docs/deployment-protection) và [Git Configuration](https://vercel.com/docs/project-configuration/git-configuration).
 
 Chưa xác nhận được dự án Vercel đã liên kết, quyền deploy, thiết lập bảo vệ Preview hoặc duyệt nội dung. Chưa có URL Preview.
 
