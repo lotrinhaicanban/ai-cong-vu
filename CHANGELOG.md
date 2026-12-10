@@ -1,5 +1,8 @@
 # Changelog
 
+## TASK-WEB-001 — 2026-12-10
+- Tạo website Next.js static draft, 8 LESSON và 5 quickstart, lab copy, nguồn văn thư, an toàn. Chưa lockfile/build/lint/typecheck/browser hoặc deploy; giữ core và 7/44. Không merge main.
+
 ## TASK-006B — 2026-12-10 (chuẩn bị lớp)
 - Chốt 36 ca Free trọng điểm, gồm toàn bộ cổng an toàn đã chỉ định; 5 có bằng chứng lịch sử, 31 chưa chạy. Giữ 7/44 SK01. Rà 8 LESSON, lập đặc tả website; chưa chạy AI, chưa duyệt, chưa deploy.
 
