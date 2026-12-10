@@ -68,3 +68,7 @@
 - Khởi tạo cấu trúc V1; lưu nghiên cứu nền tảng và khung pháp lý sơ bộ.
 
 - Bổ sung TASK-006A (08/12/2026): tạo và render 3 fixture cục bộ, ghi hash/thuộc tính; chưa upload nhị phân. Kiểm tra 75 mã ca/70 core, tra cứu metadata pháp lý; chưa validator/đáp án đầy đủ. Không đổi core, không chạy AI.
+
+
+## SK04 v0.3 — 10/12/2026
+Nhánh task/sk04-v03: draft, ba GATE, Canonical Dataset, T01–T25 và T23-B; chưa kiểm thử AI/Excel, chưa nghiệm thu hoặc merge. Kế hoạch cơ sở 36 lượt cộng biến thể; T11/T13/T23 mỗi ca 3 lần độc lập. Không chuyển PASS lịch sử.
