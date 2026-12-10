@@ -7,6 +7,8 @@ Thực hành: chọn cột văn bản, Ctrl+1 → Text trước khi dán TSV đ�
 GATE 03: quét cả gốc và chuẩn, mọi trường/tiêu đề; bản sao quét không xuất. Cách ly tab, CR/LF, NUL, U+2028/U+2029, điều hướng hiển thị, tiền tố sau chuỗi khoảng trắng/ký tự vô hình; không cách ly dấu giữa văn bản bình thường. Tiêu đề nguy hiểm hoặc ranh giới không rõ: chặn toàn bộ. Kiểm tra từng ô TSV, số cột/dòng, thống kê riêng. Xem [kiểm chứng Excel](../tests/excel-verification.md).
 
 ## Đối chiếu đầu ra
-Giữ cùng ID trích xuất đầy đủ, kể cả tiền tố nguồn, trong bảng chuẩn, đối chiếu, TSV và danh sách liên quan. Đối chiếu ghi giá trị chuẩn cụ thể từng ô. Khi yêu cầu TSV có trường số lượng hoặc số trang tài liệu, luôn báo hai mục Tổng nghiệp vụ và Tổng phạm vi TSV dù người dùng không yêu cầu tính tổng riêng. Mỗi tổng ghi Chưa xác định nếu thiếu giá trị hoặc không đủ điều kiện cộng. Tổng phụ ghi phạm vi và không thay tổng toàn phần.
+Giữ cùng ID trích xuất đầy đủ, kể cả tiền tố nguồn, trong bảng chuẩn, đối chiếu, TSV và danh sách liên quan. Đối chiếu ghi giá trị chuẩn cụ thể từng ô. Khi yêu cầu TSV có trường số lượng hoặc số trang tài liệu, ghi đủ ba số dòng, hai tổng toàn phạm vi và hai tổng phụ theo OUTPUT CONTRACT. Nếu tổng toàn phạm vi chưa xác định, bắt buộc tính tổng phụ cho tập con cộng được và ghi phạm vi hoặc ID; thiếu tập con thì ghi Chưa xác định và lý do. Nếu toàn phạm vi tính được, ghi tổng phụ Không áp dụng.
 
 Nếu quyền nguồn đã xác nhận và ranh giới rõ, tự động cách ly toàn dòng nguy hiểm khỏi TSV, không xin lại đồng ý cách ly. Giữ dòng đó trong bảng nghiệp vụ và đối chiếu; trả TSV cho các dòng đủ điều kiện ngay trong cùng lượt nếu không có điều kiện EXPORT_BLOCKED.
+
+Schema mặc định giữ đúng ID, Mã, Ngày, Nội dung, Số trang tài liệu theo thứ tự, phân cách bằng TAB. Schema tùy chỉnh dùng chính xác các trường đã xác định sau kiểm an toàn. Không tự đổi tiêu đề nguy hiểm hoặc thêm cột vị trí hay trạng thái.

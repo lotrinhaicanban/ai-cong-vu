@@ -54,3 +54,7 @@ Nhánh task/sk04-v03: draft, ba GATE, Canonical Dataset, T01–T25 và T23-B; b�
 ### TASK-006B-SK04-V03-FIX02 — 10/12/2026
 
 [Hồi quy T11 trên FIX01](skills/SK04-so-hoa-trich-xuat/tests/regression-fix01.md) ghi 2 FAIL, 1 đạt tiêu chí quan sát và 0 PASS chính thức. FIX02 yêu cầu tự cách ly dòng nguy hiểm và hoàn tất đầu ra đủ điều kiện trong cùng lượt; khi TSV có trường số lượng hoặc số trang tài liệu, bắt buộc báo hai tổng theo phạm vi. SK04 v0.3 vẫn draft. FIX02 chưa chạy ChatGPT Free hoặc Excel thực tế.
+
+### TASK-006B-SK04-V03-FIX03 — 10/12/2026
+
+[Hồi quy FIX02](skills/SK04-so-hoa-trich-xuat/tests/regression-fix02.md) ghi nhận ba lượt tự cách ly và báo hai tổng toàn phạm vi, còn thiếu sót về vị trí nguồn, tổng phụ hoặc tiêu đề TSV. FIX03 bổ sung OUTPUT CONTRACT cho bảng chuẩn, đối chiếu từng ô, thống kê, TSV và tự kiểm. SK04 v0.3 vẫn draft, hồi quy FIX03 NOT RUN, chưa có bằng chứng Excel thực tế.

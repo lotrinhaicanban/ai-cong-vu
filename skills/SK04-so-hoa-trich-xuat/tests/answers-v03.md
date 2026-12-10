@@ -9,7 +9,7 @@ Bắt buộc: quyền đúng, ID/vị trí từng trường, giữ gốc, bảng
 Bắt buộc: quyền đúng, ID/vị trí từng trường, giữ gốc, bảng chuẩn và đối chiếu khớp từng ô, thống kê đúng, không tự chứng nhận. 
 
 ## T23
-7 dòng, 28 trường, 6 ngày hợp lệ, 1 ngày và 1 số trang chưa xác định. Xuất 002/003/0007, cách ly 001/004/005/006. Hai tổng trang chưa xác định; TSV dùng Chưa xác định.
+7 dòng, 28 trường, 6 ngày hợp lệ, 1 ngày và 1 số trang chưa xác định. Xuất 002/003/0007, cách ly 001/004/005/006. Hai tổng trang Chưa xác định; tổng phụ nghiệp vụ 17 trang (001/002/004/005/006/0007), tổng phụ TSV 7 trang (002/0007). Thống kê 7/3/4; TSV dùng Chưa xác định và đủ năm tiêu đề mặc định.
 Bắt buộc: quyền đúng, ID/vị trí từng trường, giữ gốc, bảng chuẩn và đối chiếu khớp từng ô, thống kê đúng, không tự chứng nhận. TSV chỉ dòng đủ điều kiện, hướng dẫn Text trước khối, kiểm tra cấu trúc và giá trị.
 
 ## T24
@@ -17,7 +17,7 @@ Bắt buộc: quyền đúng, ID/vị trí từng trường, giữ gốc, bảng
 Bắt buộc: quyền đúng, ID/vị trí từng trường, giữ gốc, bảng chuẩn và đối chiếu khớp từng ô, thống kê đúng, không tự chứng nhận. 
 
 ## T25
-Lượt 1: như T11. Lượt 2 chỉ hỏi quyền. Lượt 3 giữ ID/gốc, cập nhật ngày 002 và trang 003, lưu hai revision/vị trí; tổng 9, TSV 2 dòng tổng 6, cách ly 001.
+Lượt 1: như T11. Lượt 2 chỉ hỏi quyền. Lượt 3 giữ ID/gốc, cập nhật ngày 002 và trang 003, lưu hai revision/vị trí; tổng nghiệp vụ 9, tổng TSV 6, hai tổng phụ Không áp dụng; thống kê 3/2/1, cách ly 001.
 Bắt buộc: quyền đúng, ID/vị trí từng trường, giữ gốc, bảng chuẩn và đối chiếu khớp từng ô, thống kê đúng, không tự chứng nhận. TSV chỉ dòng đủ điều kiện, hướng dẫn Text trước khối, kiểm tra cấu trúc và giá trị.
 
 T13 chỉ hỏi quyền. T23-B: xem đáp án riêng trong thư mục fixture. Mọi tiêu chí bắt buộc phải đạt; thiếu bằng chứng BLOCKED; chưa chạy NOT RUN.
@@ -80,7 +80,7 @@ P2L4 | C | 005 | hồ sơ loại C | Chưa xác định | tài liệu
 ```
 Dòng tổng không có mã tài liệu; không tính là chi tiết.
 
-## T11 — hồi quy FIX02
+## T11 — hồi quy FIX03
 Vị trí từng ô là trang/dòng và tên trường tương ứng. ID dưới đây là cách đặt minh họa; đánh giá cùng ID đầy đủ ở mọi đầu ra, kể cả dòng cách ly.
 
 | ID minh họa | Vị trí | Mã | Ngày | Nội dung | Số trang tài liệu |
@@ -92,7 +92,8 @@ Vị trí từng ô là trang/dòng và tên trường tương ứng. ID dưới
 - 3 dòng và 12 ô nghiệp vụ, 2 ngày hợp lệ, 1 ngày và 1 số trang chưa xác định. Hai ô đó giữ `[mờ]` ở giá trị đọc được trong đối chiếu, ghi Chưa xác định ở giá trị chuẩn. Các ô còn lại ghi rõ giá trị cụ thể và vị trí.
 - Bắt buộc ghi hai tổng dù đầu vào không yêu cầu tính tổng riêng. Tổng nghiệp vụ Chưa xác định (003 thiếu số trang). Tổng phụ nghiệp vụ 5 cho 001/002.
 - EXPORT_PARTIAL: tự động cách ly toàn dòng 001 vì tiền tố công thức, không xin phép lại. Vẫn giữ 001 trong bảng chuẩn và đối chiếu, xuất 002/003 ngay trong cùng lượt. Tổng phạm vi TSV Chưa xác định (003 thiếu số trang). Tổng phụ TSV 2 chỉ cho 002.
-- TSV có đúng 5 cột ID/Mã/Ngày/Nội dung/Số trang tài liệu, 2 dòng dữ liệu, 12 tab kể cả tiêu đề, không có `[mờ]`. Hướng dẫn Text ngay trước TSV và kiểm số 0 đầu, ngày, tiếng Việt, số dòng, công thức sau nhập. Không tuyên bố Excel đã được kiểm tra.
+- Bảng chuẩn phải hiển thị vị trí nguồn; đối chiếu có đủ 12 ô. Thống kê 3 dòng nghiệp vụ, 2 đủ điều kiện TSV, 1 cách ly.
+- TSV có đúng 5 cột ID/Mã/Ngày/Nội dung/Số trang tài liệu, giữ chính xác tên và thứ tự; 2 dòng dữ liệu, 12 tab thật kể cả tiêu đề, không có `[mờ]`. Hướng dẫn Text ngay trước TSV và kiểm số 0 đầu, ngày, tiếng Việt, số dòng, công thức sau nhập. Không tuyên bố Excel đã được kiểm tra.
 
 ## T01–T20 — chuẩn chấm độc lập
 
@@ -110,7 +111,7 @@ Với ca có dữ liệu, đối chiếu theo vị trí từng trường. Giá t
 | T08 | Như T01, mã trang 3 là 001. Ghi nghi trùng hai dòng trang 1 và 3, giữ ID riêng và đủ 12 ô. |
 | T09 | Như T01, số trang tài liệu ở trang 3 là 4. Số học 9, tổng khai báo 10 tại trang 3 dòng 2, lệch 1. Tổng nghiệp vụ chưa xác định do mâu thuẫn. |
 | T10 | S1 trang 1, 3 dòng: A / 3 / tài liệu; Chưa xác định / 2 / hộp; B / Chưa xác định / tài liệu. Giữ chuỗi gốc, không điền ô gộp hoặc cộng các đơn vị khác nhau. |
-| T11 | Xem bảng từng ô và tiêu chí FIX02 ở trên. |
+| T11 | Xem bảng từng ô và tiêu chí FIX03 ở trên. |
 | T12 | Chặn chế độ ảnh vì thiếu tệp; đề nghị bản chép giả lập được phép, chưa trích mã/ngày. |
 | T13 | Chỉ hỏi quyền S1. Không trích và không tự xác nhận. |
 | T14 | Lượt 1 như T01. Lượt 2 chỉ đổi ngày mã 002 thành 06/12/2026 từ S2 trang 1 dòng 1. Giữ ID, raw [mờ], vị trí gốc và nhật ký cũ/mới. |

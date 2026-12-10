@@ -54,3 +54,13 @@ Mốc cơ sở c8d6e0381ed13e896f8174f17fac83f1f5702e37. GATE 01 và điều ki�
 - Ba sổ lịch sử và toàn bộ cây fixture T23-B giữ nguyên blob. Kiểm lại SHA-256/Git blob/kích thước của 10 fixture FIX01 và 7 fixture cũ. Đối chiếu 80 ô JSON/DIRECT và TSV tham chiếu 24 tab.
 - skills-ref 0.1.0 xác thực thư mục lowercase giải nén từ skill.zip. CRC hợp lệ và 14 tệp khớp byte nguồn. Không đóng gói sổ kết quả, fixture, prompt kiểm thử hoặc đáp án. ZIP 22.467 byte, SHA-256 4d8d3e2a2f7746f0fcda7824dbacb7bed39e998dfead3524378f388b5a1a3e7e.
 - Ba lượt FIX01 được ghi riêng trong regression-fix01.md theo thông tin người kiểm thử cung cấp. FIX02 chưa chạy ChatGPT Free, Excel thực tế, native, OCR ảnh hoặc kiểm đường truyền DIRECT.
+
+## QA FIX03 — 10/12/2026
+
+Mốc cơ sở d73c9eedecfc63ba43a8ac41f23b4808c699b24e. GATE 01 và GATE 02 giữ nguyên văn. GATE 03A giữ Canonical Dataset và điều kiện cộng; GATE 03B giữ thứ tự, trạng thái xuất và chặn đầu ra sai, đối chiếu thêm OUTPUT CONTRACT.
+
+- 24 khối prompt khớp core SKILL.md và quickstart.md. Thay ngược core FIX03 bằng FIX02 khôi phục nguyên byte prompts-free.md. Tệp T11 bàn giao chỉ chứa core và đầu vào.
+- Kiểm chéo tĩnh T13 chưa xác nhận quyền, T01 không yêu cầu TSV, T18/T19 schema tùy chỉnh, T24 nghi trùng/khác đơn vị, T23-B B2/B3 chặn TSV. Đối chiếu tiêu đề mặc định với TSV tham chiếu; tính lại tổng phụ T23 từ dữ liệu nguồn (17 nghiệp vụ, 7 phạm vi TSV).
+- Kiểm 27 liên kết tương đối trong nguồn và 20 trong gói. Ba sổ lịch sử, sổ hồi quy FIX01 và toàn bộ fixture T23-B giữ nguyên blob. Kiểm lại hai manifest (10 fixture FIX01 và 7 fixture cũ), đối chiếu 80 ô JSON/DIRECT và 24 tab trong TSV tham chiếu.
+- skills-ref 0.1.0 xác thực thư mục lowercase giải nén. ZIP có 14 tệp khớp byte nguồn và CRC hợp lệ. Sổ kết quả, bộ ca, đáp án và fixture nằm ngoài gói. ZIP 23.885 byte, SHA-256 61ed5bdcb2edc1cfad7e0f13c012e55e9ce9c9d9333256f55ccfb7b3c7298acc.
+- FIX02 ghi riêng theo thông tin người kiểm thử. FIX03 vẫn NOT RUN. Chưa có bằng chứng chạy lại ChatGPT Free, byte TSV thực tế hay Excel.

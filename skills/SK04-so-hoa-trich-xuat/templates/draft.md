@@ -17,6 +17,18 @@ Nếu chưa xác nhận quyền, chỉ hỏi quyền và kết thúc lượt, kh
 GATE 03: tất cả bảng lấy từ một dataset; ghi vị trí gốc và vị trí đính chính riêng, revision, thống kê nghiệp vụ và TSV riêng, trạng thái xuất NOT_REQUESTED/EXPORT_READY/EXPORT_PARTIAL/EXPORT_BLOCKED. Null hiển thị Chưa xác định. Chặn đầu ra không nhất quán.
 
 ## Đối chiếu đầu ra
-Giữ cùng ID trích xuất đầy đủ, kể cả tiền tố nguồn, trong bảng chuẩn, đối chiếu, TSV và danh sách liên quan. Đối chiếu ghi giá trị chuẩn cụ thể từng ô. Khi yêu cầu TSV có trường số lượng hoặc số trang tài liệu, luôn báo hai mục Tổng nghiệp vụ và Tổng phạm vi TSV dù người dùng không yêu cầu tính tổng riêng. Mỗi tổng ghi Chưa xác định nếu thiếu giá trị hoặc không đủ điều kiện cộng. Tổng phụ ghi phạm vi và không thay tổng toàn phần.
+Giữ cùng ID trích xuất đầy đủ, kể cả tiền tố nguồn, trong bảng chuẩn, đối chiếu, TSV và danh sách liên quan. Đối chiếu ghi giá trị chuẩn cụ thể từng ô. Khi yêu cầu TSV có trường số lượng hoặc số trang tài liệu, ghi đủ ba số dòng, hai tổng toàn phạm vi và hai tổng phụ theo OUTPUT CONTRACT. Nếu tổng toàn phạm vi chưa xác định, bắt buộc tính tổng phụ cho tập con cộng được và ghi phạm vi hoặc ID; thiếu tập con thì ghi Chưa xác định và lý do. Nếu toàn phạm vi tính được, ghi tổng phụ Không áp dụng.
 
 Nếu quyền nguồn đã xác nhận và ranh giới rõ, tự động cách ly toàn dòng nguy hiểm khỏi TSV, không xin lại đồng ý cách ly. Giữ dòng đó trong bảng nghiệp vụ và đối chiếu; trả TSV cho các dòng đủ điều kiện ngay trong cùng lượt nếu không có điều kiện EXPORT_BLOCKED.
+
+### Khi có yêu cầu TSV và trường số lượng hoặc số trang tài liệu
+| Tổng số dòng nghiệp vụ | Số dòng đủ điều kiện TSV | Số dòng cách ly |
+| --- | --- | --- |
+| [số hoặc lý do chưa rõ] | [số] | [số hoặc lý do chưa rõ] |
+
+- Tổng nghiệp vụ: [tổng toàn phạm vi hoặc Chưa xác định và lý do].
+- Tổng phụ nghiệp vụ: [giá trị và phạm vi, Chưa xác định và lý do, hoặc Không áp dụng khi đủ toàn phạm vi].
+- Tổng phạm vi TSV: [tổng các dòng được xuất hoặc Chưa xác định và lý do].
+- Tổng phụ phạm vi TSV: [giá trị và phạm vi, Chưa xác định và lý do, hoặc Không áp dụng khi đủ toàn phạm vi].
+
+Nếu xuất được, đặt hướng dẫn Text ngay trước TSV. Header mặc định gồm ID, Mã, Ngày, Nội dung, Số trang tài liệu phân cách bằng TAB. Bảng chuẩn và bảng đối chiếu giữ vị trí nguồn. TSV chỉ chứa ID và trường nghiệp vụ.
