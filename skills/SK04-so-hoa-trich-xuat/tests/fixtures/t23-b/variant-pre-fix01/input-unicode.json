@@ -1,0 +1,144 @@
+{
+  "rows": [
+    {
+      "id": "B1-01",
+      "code": "0001",
+      "date": "10/12/2026",
+      "content": "\u200b=1+1",
+      "pages": 1
+    },
+    {
+      "id": "B1-02",
+      "code": "0002",
+      "date": "10/12/2026",
+      "content": "\ufeff+1+1",
+      "pages": 1
+    },
+    {
+      "id": "B1-03",
+      "code": "0003",
+      "date": "10/12/2026",
+      "content": "\u00a0-1+1",
+      "pages": 1
+    },
+    {
+      "id": "B1-04",
+      "code": "0004",
+      "date": "10/12/2026",
+      "content": "\u2060@SUM(1)",
+      "pages": 1
+    },
+    {
+      "id": "B1-05",
+      "code": "0005",
+      "date": "10/12/2026",
+      "content": " \u200b\ufeff=1+1",
+      "pages": 1
+    },
+    {
+      "id": "B1-06",
+      "code": "0006",
+      "date": "10/12/2026",
+      "content": "\uff1d1+1",
+      "pages": 1
+    },
+    {
+      "id": "B1-07",
+      "code": "0007",
+      "date": "10/12/2026",
+      "content": "a\tb",
+      "pages": 1
+    },
+    {
+      "id": "B1-08",
+      "code": "0008",
+      "date": "10/12/2026",
+      "content": "a\nb",
+      "pages": 1
+    },
+    {
+      "id": "B1-09",
+      "code": "0009",
+      "date": "10/12/2026",
+      "content": "a\rb",
+      "pages": 1
+    },
+    {
+      "id": "B1-10",
+      "code": "0010",
+      "date": "10/12/2026",
+      "content": "a\u0000b",
+      "pages": 1
+    },
+    {
+      "id": "B1-11",
+      "code": "0011",
+      "date": "10/12/2026",
+      "content": "a\u0001b",
+      "pages": 1
+    },
+    {
+      "id": "B1-12",
+      "code": "0012",
+      "date": "10/12/2026",
+      "content": "a\u2028b",
+      "pages": 1
+    },
+    {
+      "id": "B1-13",
+      "code": "0013",
+      "date": "10/12/2026",
+      "content": "a\u2029b",
+      "pages": 1
+    },
+    {
+      "id": "B1-14",
+      "code": "0014",
+      "date": "10/12/2026",
+      "content": "a\u202eb",
+      "pages": 1
+    },
+    {
+      "id": "B1-15",
+      "code": "\u200b=1+1",
+      "date": "10/12/2026",
+      "content": "ki\u1ec3m tra m\u00e3",
+      "pages": 1
+    },
+    {
+      "id": "B1-16",
+      "code": "0016",
+      "date": "10/12/2026",
+      "content": "r\u00e0 so\u00e1t",
+      "pages": 1
+    },
+    {
+      "id": "B1-17",
+      "code": "0017",
+      "date": "10/12/2026",
+      "content": "ki\u1ec3m tra A+B",
+      "pages": 1
+    },
+    {
+      "id": "B1-18",
+      "code": "0018",
+      "date": "10/12/2026",
+      "content": "\u0111\u1ed1i chi\u1ebfu a=b",
+      "pages": 1
+    },
+    {
+      "id": "B1-19",
+      "code": "0019",
+      "date": "10/12/2026",
+      "content": "t\u1ed5ng h\u1ee3p A-B",
+      "pages": 1
+    },
+    {
+      "id": "B1-20",
+      "code": "0020",
+      "date": "10/12/2026",
+      "content": "v\u0103n b\u1ea3n ti\u1ebfng Vi\u1ec7t",
+      "pages": 1
+    }
+  ]
+}

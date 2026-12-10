@@ -33,3 +33,14 @@ Mốc soát nguồn: `c4aba2f00c60129532b999aa08bf4d3b7a802bc1`, nhánh `task/sk
 ## Bước tiếp theo
 
 Chạy T13 × 3 trên ChatGPT Free trong ba phiên độc lập, chỉ dùng khối prompt và dữ liệu giả lập; không gửi đáp án. Lưu phiên bản/model và nguyên văn phản hồi mỗi lượt. Sau khi đối chiếu, tiếp tục T11 × 3, T23 × 3, T23-B (DIRECT/ESCAPED riêng), rồi Excel thực tế và hồi quy. Chưa nghiệm thu, phát hành hay merge.
+
+## QA FIX01 — 10/12/2026
+
+Mốc gốc `f1759ce050a571de5dac05d31a72be8abab56c1f`. Bằng chứng phía trên thuộc mốc cũ. T11/T13/T11-R đã có quan sát lịch sử trong results-v03.md. Core FIX01 chưa chạy hồi quy.
+
+- 24 khối prompt dùng cùng core với SKILL.md và quickstart. T15 dùng hai quy trình riêng; T23-B nạp fixture riêng. File prompt T11 bàn giao chứa chỉ core và đầu vào.
+- Đối chiếu 25 liên kết tương đối trong nguồn SK04 và 20 trong gói. F04 đã kiểm đích trong cây Git; đích pháp lý trong gói là liên kết GitHub cố định theo commit và có thể cần quyền repo.
+- Kiểm 10 hash SHA-256/Git blob/kích thước fixture FIX01 và 7 fixture cũ. JSON và DIRECT khớp 20 dòng theo đơn vị UTF-16, đủ 80 ô nghiệp vụ. TSV tham chiếu 5 dòng an toàn, 5 cột và 24 tab kể cả tiêu đề. Tổng nguồn 20, tổng TSV 5.
+- Cả ba blob results.md, results-v02.md và results-v03.md khớp mốc bàn giao.
+- `skills-ref validate` xác nhận thư mục lowercase giải nén từ `skill.zip`. ZIP có 14 tệp khớp byte nguồn, kiểm CRC, không có prompt kiểm thử, đáp án, fixture hay sổ kết quả. 20.772 byte, SHA-256 `b5b6151b2866229e5c6cb931272b2b27fb21cd56f381a9fa7f36d6f677e1a5a4`. Không thêm dependency runtime.
+- Chưa chạy ChatGPT Free, native, OCR ảnh, kiểm đường truyền DIRECT hoặc Excel. Chạy hồi quy T11 × 3 và T13 × 3 trước, sau đó các ca ưu tiên và E1–E4 theo kế hoạch. Không chuyển kết quả giữa các bản core.

@@ -1,0 +1,4 @@
+001	10/12/2026	Nội dung có thể chứa tab
+hoặc dòng mới	1
+002	10/12/2026	kiểm tra	1
+Không có quy ước escape hoặc ranh giới ô.

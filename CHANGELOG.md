@@ -71,4 +71,8 @@
 
 
 ## SK04 v0.3 — 10/12/2026
-Nhánh task/sk04-v03: draft, ba GATE, Canonical Dataset, T01–T25 và T23-B; chưa kiểm thử AI/Excel, chưa nghiệm thu hoặc merge. Kế hoạch cơ sở 36 lượt cộng biến thể; T11/T13/T23 mỗi ca 3 lần độc lập. Không chuyển PASS lịch sử.
+Nhánh task/sk04-v03: draft, ba GATE, Canonical Dataset, T01–T25 và T23-B; bằng chứng lịch sử T11/T13/T11-R lưu trong sổ v0.3; Excel chưa kiểm thử, chưa nghiệm thu hoặc merge. Kế hoạch cơ sở 36 lượt cộng biến thể; T11/T13/T23 mỗi ca 3 lần độc lập. Không chuyển PASS lịch sử.
+
+### TASK-006B-SK04-V03-FIX01 — 10/12/2026
+
+Đồng bộ hợp đồng đầu ra T11-R về ID đầy đủ, giá trị chuẩn từng ô và phạm vi tổng. Khôi phục baseline Unicode T23-B theo hồ sơ bàn giao. Giữ SK04 v0.3 draft và ba sổ lịch sử. Hồi quy FIX01, native, ảnh và Excel thực tế cần bằng chứng mới.

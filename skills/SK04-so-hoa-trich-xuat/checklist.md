@@ -10,3 +10,6 @@
 Ghi vai trò/ngày, vấn đề còn mở; không lưu định danh thật. Chưa duyệt thì không tự xác nhận.
 - [ ] GATE 03A: một dataset, kiểm tra đúng nguồn; ID ổn định, null logic, vị trí gốc và đính chính.
 - [ ] GATE 03B: đối chiếu từng ô, thống kê nghiệp vụ/TSV riêng, kiểm tra tiêu đề/cấu trúc, chặn đầu ra sai; không tự chứng nhận Excel.
+
+## Đối chiếu FIX01
+Giữ cùng ID trích xuất đầy đủ, kể cả tiền tố nguồn, trong bảng chuẩn, đối chiếu, TSV và danh sách liên quan. Đối chiếu ghi giá trị chuẩn cụ thể từng ô. Khi yêu cầu TSV và có trường cần tính tổng, trình bày riêng tổng nghiệp vụ và tổng phạm vi TSV, kể cả Chưa xác định. Ghi rõ phạm vi từng tổng phụ.

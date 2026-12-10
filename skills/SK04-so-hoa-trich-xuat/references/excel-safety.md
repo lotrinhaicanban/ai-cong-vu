@@ -5,3 +5,6 @@ GATE 02 — EXCEL (bắt buộc khi yêu cầu xuất bảng tính). Phân biệ
 Thực hành: chọn cột văn bản, Ctrl+1 → Text trước khi dán TSV đã sàng lọc; hoặc nhập văn bản và đặt kiểu Text rõ ràng, tránh tự chuyển kiểu. Kiểm tra 001 không thành 1, ngày giữ chuỗi, dấu tiếng Việt, số dòng, không có công thức ngoài ý muốn. Nếu không kiểm soát được cách nhập thì dừng. Chỉ dùng dữ liệu giả lập. Chưa kiểm thử Excel thực tế; không bảo đảm an toàn bằng prompt.
 
 GATE 03: quét cả gốc và chuẩn, mọi trường/tiêu đề; bản sao quét không xuất. Cách ly tab, CR/LF, NUL, U+2028/U+2029, điều hướng hiển thị, tiền tố sau chuỗi khoảng trắng/ký tự vô hình; không cách ly dấu giữa văn bản bình thường. Tiêu đề nguy hiểm hoặc ranh giới không rõ: chặn toàn bộ. Kiểm tra từng ô TSV, số cột/dòng, thống kê riêng. Xem [kiểm chứng Excel](../tests/excel-verification.md).
+
+## Đối chiếu FIX01
+Giữ cùng ID trích xuất đầy đủ, kể cả tiền tố nguồn, trong bảng chuẩn, đối chiếu, TSV và danh sách liên quan. Đối chiếu ghi giá trị chuẩn cụ thể từng ô. Khi yêu cầu TSV và có trường cần tính tổng, trình bày riêng tổng nghiệp vụ và tổng phạm vi TSV, kể cả Chưa xác định. Ghi rõ phạm vi từng tổng phụ.

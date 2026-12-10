@@ -15,3 +15,6 @@ Một tập logic duy nhất, không cần database. Mỗi trường: row_id, fi
 - INV10: Đúng cấu trúc và đủ dòng hợp lệ
 - INV11: Đính chính có căn cứ và đồng bộ
 - INV12: Không tự chứng nhận kiểm chứng
+
+## Đối chiếu FIX01
+Giữ cùng ID trích xuất đầy đủ, kể cả tiền tố nguồn, trong bảng chuẩn, đối chiếu, TSV và danh sách liên quan. Đối chiếu ghi giá trị chuẩn cụ thể từng ô. Khi yêu cầu TSV và có trường cần tính tổng, trình bày riêng tổng nghiệp vụ và tổng phạm vi TSV, kể cả Chưa xác định. Ghi rõ phạm vi từng tổng phụ.

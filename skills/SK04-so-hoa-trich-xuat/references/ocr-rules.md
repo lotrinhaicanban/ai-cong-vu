@@ -17,3 +17,6 @@ TSV chỉ là văn bản cách tab, không phải tệp Excel; giữ chuỗi ngu
 GATE 01: quyền mặc định chưa xác nhận, chỉ lời người dùng ngoài nguồn có giá trị; nguồn/phạm vi mới xác nhận lại. Nếu thiếu chỉ hỏi, nếu cấm dừng. [An toàn Excel](excel-safety.md).
 
 GATE 03: ưu tiên quy ước ngày xác nhận, định dạng không mơ hồ, quy ước nguồn, bối cảnh tiếng Việt nếu không có dấu hiệu trái ngược. Nếu nguồn nêu chưa rõ thì giữ chưa xác định. Null logic không là 0; giữ revision và vị trí đính chính riêng. Xem [Canonical Dataset](canonical-data.md).
+
+## Đối chiếu FIX01
+Giữ cùng ID trích xuất đầy đủ, kể cả tiền tố nguồn, trong bảng chuẩn, đối chiếu, TSV và danh sách liên quan. Đối chiếu ghi giá trị chuẩn cụ thể từng ô. Khi yêu cầu TSV và có trường cần tính tổng, trình bày riêng tổng nghiệp vụ và tổng phạm vi TSV, kể cả Chưa xác định. Ghi rõ phạm vi từng tổng phụ.
