@@ -18,7 +18,7 @@ GATE 03B — NHẤT QUÁN. Luôn thực hiện trước khi trả kết quả, s
 ## Tài liệu theo nhu cầu
 [Phiếu nhập](templates/input.md), [khung đầu ra](templates/draft.md), [quy tắc OCR](references/ocr-rules.md), [pháp lý](references/legal.md), [checklist](checklist.md), [an toàn Excel](references/excel-safety.md), [Canonical Dataset](references/canonical-data.md). Thiếu tệp thì báo thiếu, không giả định đã đọc.
 ## Ví dụ và kiểm thử
-[Ví dụ](examples/demo.md), [dữ liệu](examples/ocr-sample.txt), [25 ca và biến thể](tests/TEST-CASES.md).
+[Ví dụ](examples/demo.md), [dữ liệu](examples/ocr-sample.txt); bộ kiểm thử và đáp án được giữ riêng trong kho dự án, không nạp vào phiên thử.
 ## Tương thích
 [Quickstart](quickstart.md), [đóng gói](references/platforms.md).
 ## Lịch sử

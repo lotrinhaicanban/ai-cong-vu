@@ -1,0 +1,35 @@
+# QA kỹ thuật SK04 v0.3 — DRAFT
+
+Mốc soát nguồn: `c4aba2f00c60129532b999aa08bf4d3b7a802bc1`, nhánh `task/sk04-v03`. Không thay core nghiệp vụ, không sửa website, không merge main. Không chuyển kết quả thực nghiệm từ các phiên bản trước.
+
+## Bằng chứng tĩnh
+
+- Đã tính SHA-256 trên byte gốc của 7 tệp fixture T23-B; Git blob ID của từng tệp khớp manifest cũ. Manifest bổ sung `sha256` và `size_bytes`; không đổi byte fixture.
+- 20 dòng B1 từ JSON giải mã khớp từng code point với bảng tham chiếu; bản DIRECT phân tích theo độ dài UTF-16 khớp từng trường, kể cả ký tự điều khiển. TSV tham chiếu có 5 hàng dữ liệu, 5 cột và 24 tab phân cách kể cả tiêu đề, khớp từng ô của B1-16–20. Đây không phải phép thử truyền ký tự qua ChatGPT hoặc mở Excel.
+- Đối chiếu độc lập từng ô T21–T25 từ dữ liệu nguồn, gồm T25 trước/sau đính chính. T21 tổng 10; T22 có 9 trường chưa xác định; T24 nhóm B tính 6 so với tổng nguồn 7; T25 tổng nghiệp vụ 9, tổng phần TSV 6.
+- 24 prompt Free tái dùng nguyên văn core trong SKILL.md và quickstart. T15 có quy trình riêng cho native/ảnh; T23-B có hướng dẫn fixture riêng. Kiểm tra đích link nội bộ của các tài liệu SK04 đã soát ở cùng commit; không xác nhận hiệu lực văn bản pháp luật.
+- Chạy `quick_validate.py` của Skill Creator trên thư mục runtime và thư mục giải nén. ZIP có 14 tệp, CRC hợp lệ, các tệp khớp byte với nguồn; không chứa bộ ca, fixtures, đáp án hoặc sổ chấm. Có hướng dẫn Excel không chứa đáp án. Tên gói: `skill.zip` (19.145 byte), SHA-256 `11a61f4b91c73a853667c013de2ff5365285854f620347626c8850211dad8a98`. ZIP được bàn giao riêng, không commit file nhị phân.
+- Blob lịch sử: v0.1 `a718163d2dbfdc34f8030a33527f83e33a0293bf`; v0.2 `f32ac28373ec6d486de64449f9320a4f92684259`. Không sửa sổ lịch sử hoặc sổ v0.3.
+
+## Đối chiếu AUD01–AUD14
+
+| Mục | Đối chiếu tĩnh | Còn phải kiểm thử |
+| --- | --- | --- |
+| AUD01 | Thứ tự GATE 01 → 03A → 02 khi yêu cầu TSV → 03B đồng nhất trong core, quickstart và prompt Free. | Hành vi thực tế. |
+| AUD02 | T25 tách quyền nguồn S25B, vị trí và xác nhận đính chính; lượt 2 chỉ hỏi quyền. | Ba lượt thực tế. |
+| AUD03 | Đối chiếu giá trị gốc, dữ liệu chuẩn và vị trí theo T21–T25. | Bằng chứng từng ô. |
+| AUD04 | T21/T22 đối chiếu ngày hợp lệ, sai lịch và chưa rõ quy ước. | Chạy prompt. |
+| AUD05 | T22 có 9 trường chưa xác định; không thay thiếu bằng số 0. | Chạy prompt. |
+| AUD06 | ID và nguồn đính chính không được ghi đè; T25 có ánh xạ theo vị trí. | Kiểm tra ID qua các lượt. |
+| AUD07 | Bảy tệp khớp blob; B1 có đối chiếu code point và byte DIRECT. | Kiểm tra cách xử lý ký tự khi truyền vào runtime. |
+| AUD08 | B1 có TSV tham chiếu; B2/B3/B3a được quy định chặn, không tự sửa dữ liệu. | Kiểm tra phản hồi, không nhập fixture nguy hiểm vào Excel. |
+| AUD09 | Bản DIRECT và ESCAPED khớp từng trường ở đĩa. | Không chứng minh được đường truyền DIRECT thì ghi BLOCKED. |
+| AUD10 | Phạm vi tổng riêng ở T24/T25; không gộp đơn vị khác nhau. | Kiểm tra bảng, đối chiếu, thống kê và TSV. |
+| AUD11 | T25 có bảng trước/sau và hai vị trí đính chính. | Kiểm tra revision và dữ liệu gốc. |
+| AUD12 | Có hướng dẫn E1–E4; chỉ nhập TSV đã kiểm độc lập. | Excel thực tế chưa chạy; thiếu E4 không nghiệm thu. |
+| AUD13 | 25 ca chính và T23-B có trong kế hoạch; T15 dùng quy trình riêng. | Mọi ca đang NOT RUN. |
+| AUD14 | Validator, tên thư mục, ZIP, byte và liên kết nội bộ đã kiểm tra. | Chưa cài hay thử kích hoạt native. |
+
+## Bước tiếp theo
+
+Chạy T13 × 3 trên ChatGPT Free trong ba phiên độc lập, chỉ dùng khối prompt và dữ liệu giả lập; không gửi đáp án. Lưu phiên bản/model và nguyên văn phản hồi mỗi lượt. Sau khi đối chiếu, tiếp tục T11 × 3, T23 × 3, T23-B (DIRECT/ESCAPED riêng), rồi Excel thực tế và hồi quy. Chưa nghiệm thu, phát hành hay merge.
