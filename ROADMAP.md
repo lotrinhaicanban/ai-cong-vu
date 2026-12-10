@@ -26,15 +26,17 @@
   - [x] Đủ 5 bản nháp Skill; TASK-005 chưa nghiệm thu
 - [ ] TASK-006: kiểm thử nội bộ
   - [ ] 006A: đã kiểm tra tĩnh 75 kịch bản/70 Free, có đáp án riêng, đủ 3 fixture xác minh hash và 5 gói qua skills-ref. Còn xác minh hiệu lực hiện hành/lịch sử ở các nguồn chưa truy cập và quy chế áp dụng. Xem [ma trận và hồ sơ](pilot/TASK-006A/review.md).
-  - [ ] 006B: tiếp tục SK01 Free T04–T14, native; giữ 3 ca đã ghi nhận, chạy lại nếu đổi phiên bản
+  - [ ] 006B: [36 ca Free trọng điểm](pilot/teaching-priority-tests.md), 5 đã có bằng chứng trong tập chọn, 31 chưa chạy; giữ 7/44 SK01, native hoãn
   - [ ] 006C: chạy SK02–SK05 theo nền tảng và chế độ, ghi bằng chứng, sửa và kiểm thử lại; không tính ca bị chặn là đạt
   - [ ] 006D: kiểm thử liên Skill và 8 bài học, người mới/giảng viên, rà soát chuyên môn trước TASK-007
 - [ ] TASK-007: lớp thử nghiệm và đánh giá
 
-Website hoãn đến sau thử nghiệm. Mốc 6 tháng chốt sau phản hồi.
+Website preview phục vụ lớp thử, production chờ duyệt. Mốc 6 tháng chốt sau phản hồi.
 
 ## Nghiên cứu bổ sung (ngoài V1, không chặn TASK-006B)
 - [ ] TASK-008A: [báo cáo nghiên cứu Skill văn thư](research/TASK-008A-van-thu-skill-review.md) đã tạo; chờ quyền sử dụng, đối chiếu pháp lý/mẫu đầy đủ và duyệt thiết kế. Chưa tích hợp hoặc chạy renderer.
 
 - [x] TASK-008B: tạo 9 tài liệu [văn thư](standards/van-thu/README.md) draft; còn cổng đối chiếu PL II, từng mẫu PL III, lịch sử và duyệt chuyên môn.
 - [ ] [Kế hoạch lớp thử nghiệm rút gọn](pilot/teaching-launch-plan.md): Free trọng điểm, rà giáo trình, website Vercel preview, lớp thử; chưa chạy. Giữ 7/44 SK01. Website chỉ xây ở nhiệm vụ riêng, thay đề xuất hoãn cũ nếu được duyệt.
+
+- [x] Rà soát [8 LESSON](curriculum/teaching-review.md) và [đặc tả nội dung website](research/TASK-WEB-001-content-plan.md); chưa dạy thử, chưa xây/deploy.
