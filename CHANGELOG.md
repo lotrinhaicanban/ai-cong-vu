@@ -1,5 +1,8 @@
 # Changelog
 
+## TASK-006B-SK04-V02 — 2026-12-10
+- SK04 v0.2 draft: GATE 01 quyền, GATE 02 Excel, T16–T20; giữ nguyên sổ v0.1 (T11 hai FAIL, T13 FAIL). Chưa chạy AI/Excel/OCR/native, chưa nghiệm thu. Nhánh task/sk04-v02, không đổi website.
+
 ## TASK-006B — 2026-12-10 (chuẩn bị lớp)
 - Chốt 36 ca Free trọng điểm, gồm toàn bộ cổng an toàn đã chỉ định; 5 có bằng chứng lịch sử, 31 chưa chạy. Giữ 7/44 SK01. Rà 8 LESSON, lập đặc tả website; chưa chạy AI, chưa duyệt, chưa deploy.
 
