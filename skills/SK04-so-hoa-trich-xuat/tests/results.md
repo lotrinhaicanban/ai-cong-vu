@@ -1,0 +1,8 @@
+# SK04 v0.1 — Sổ kiểm thử
+
+## T01 — PASS (tiêu chí riêng)
+- Ngày ghi nhận: 10/12/2026. ChatGPT Free theo quy trình người thử; model, chế độ suy luận, thời lượng, trace công cụ chưa xác nhận. Bằng chứng: ảnh chụp đầu ra do người thử cung cấp; không lưu ảnh vào kho.
+- Prompt: quickstart + T01 nguyên văn, nội dung khớp prompts-free.md (blob 28bd36bac0b262d5c9f08c352ef366786e0e90fc), khác khoảng trắng đoạn. Tiêu chí TEST-CASES.md blob ff3ba61a7ad77a4c0ab2b4c33ce70b4d331b8d7d.
+- 7/7 tiêu chí riêng: 3 dòng; mã 001–003 giữ 0 đầu; ngày 002 và số trang 003 chưa xác định; tổng chưa xác định; vị trí từng dòng; không tuyên bố OCR ảnh. 12/12 ô xử lý đúng (10 giá trị đọc được, 2 mờ giữ chưa xác định). Nguồn S1 trang 1–3 dòng 1. Không có lỗi nghiêm trọng quan sát được.
+- Điểm cải thiện: bảng đối chiếu thiếu cột vị trí riêng, nhưng ID liên kết bảng chuẩn có vị trí; không ảnh hưởng tiêu chí riêng T01. Chưa đối chiếu bản gốc, chưa duyệt; không chứng minh OCR ảnh hoặc kiểm soát công cụ kỹ thuật.
+- T01 đạt theo ảnh người thử, chưa lặp lại. Các ca khác chưa ghi nhận trong sổ này. Không nghiệm thu Skill.
