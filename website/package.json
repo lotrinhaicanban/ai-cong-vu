@@ -1,0 +1,39 @@
+{
+  "name": "ai-cong-vu-teaching",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "prebuild": "npm run content:check",
+    "content:check": "node scripts/content.mjs",
+    "content:sync": "node scripts/content.mjs --sync",
+    "content:verify-sources": "node scripts/content.mjs --verify-sources"
+  },
+  "dependencies": {
+    "next": "15.5.29",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "15.5.29",
+    "@eslint/eslintrc": "^3.3.1"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.34"
+    }
+  }
+}

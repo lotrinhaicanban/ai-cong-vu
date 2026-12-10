@@ -1,0 +1,177 @@
+{
+  "lessons": [
+    {
+      "slug": "b01-lam-quen-ai",
+      "sources": [
+        {
+          "path": "curriculum/B01-lam-quen-ai/LESSON.md",
+          "blob": "a26a5945a29da8f4d4419d2494de7afc4c148fb9"
+        },
+        {
+          "path": "curriculum/B01-lam-quen-ai/EXERCISE.md",
+          "blob": "c2d75cbf091fd7beea2108a4c1269cb18f514a20"
+        },
+        {
+          "path": "datasets/B01-meeting.txt",
+          "blob": "97836ed6e8b780022d9976471e56f135915ebd32"
+        }
+      ]
+    },
+    {
+      "slug": "b02-giao-viec-cho-ai",
+      "sources": [
+        {
+          "path": "curriculum/B02-giao-viec-cho-ai/LESSON.md",
+          "blob": "8ab65ba45095598c4ee7aa8f8e020dd5df171350"
+        },
+        {
+          "path": "curriculum/B02-giao-viec-cho-ai/EXERCISE.md",
+          "blob": "7d872effcfdc513ceb7c95042d1d04413de46948"
+        },
+        {
+          "path": "datasets/B02-progress.txt",
+          "blob": "b3f54009ce4a387445f3879f1afa2c864d22b161"
+        }
+      ]
+    },
+    {
+      "slug": "b03-soan-thao-van-ban",
+      "sources": [
+        {
+          "path": "curriculum/B03-soan-thao-van-ban/LESSON.md",
+          "blob": "7d691936aa952ce00a7e9551e7a7c469e5c57411"
+        },
+        {
+          "path": "curriculum/B03-soan-thao-van-ban/EXERCISE.md",
+          "blob": "68169f46a591161c40ffc84177d5591dcb270591"
+        },
+        {
+          "path": "datasets/B03-soan-thao-van-ban.txt",
+          "blob": "f39a0a2514d5ccde62d47d4b4f4e89f5c14680d8"
+        }
+      ]
+    },
+    {
+      "slug": "b04-so-hoa-tai-lieu",
+      "sources": [
+        {
+          "path": "curriculum/B04-so-hoa-tai-lieu/LESSON.md",
+          "blob": "390bd7b98d3f35066225f353ce568f57a5f65820"
+        },
+        {
+          "path": "curriculum/B04-so-hoa-tai-lieu/EXERCISE.md",
+          "blob": "2ea3ec2a2fa64db1797e558554c6829d819b2c74"
+        },
+        {
+          "path": "datasets/B04-so-hoa-tai-lieu.txt",
+          "blob": "743a29b26cb166eda3f0865589e2706cf18e7b6c"
+        }
+      ]
+    },
+    {
+      "slug": "b05-bao-cao-so-lieu",
+      "sources": [
+        {
+          "path": "curriculum/B05-bao-cao-so-lieu/LESSON.md",
+          "blob": "9df53508bbd24ab95eb748e7d88a70f2d4a2fff6"
+        },
+        {
+          "path": "curriculum/B05-bao-cao-so-lieu/EXERCISE.md",
+          "blob": "9d3646635116866ea635bd219f9179eb27c90841"
+        },
+        {
+          "path": "datasets/B05-bao-cao-so-lieu.txt",
+          "blob": "1aea98bd089dd923f9bae5acf2deb53478da8f9e"
+        }
+      ]
+    },
+    {
+      "slug": "b06-tra-cuu-phap-luat",
+      "sources": [
+        {
+          "path": "curriculum/B06-tra-cuu-phap-luat/LESSON.md",
+          "blob": "9be4e118b257f356d9c1ce3c78eb9dba77f16398"
+        },
+        {
+          "path": "curriculum/B06-tra-cuu-phap-luat/EXERCISE.md",
+          "blob": "84cb08743ce572b677b71510c4c28bdbb69d393c"
+        },
+        {
+          "path": "datasets/B06-tra-cuu-phap-luat.txt",
+          "blob": "f2ba4713b2a1fa43c461cb89119d1ed87f0dc88d"
+        }
+      ]
+    },
+    {
+      "slug": "b07-su-dung-ai-skill",
+      "sources": [
+        {
+          "path": "curriculum/B07-su-dung-ai-skill/LESSON.md",
+          "blob": "9b8fd25bc9d801349241a9404a3a5ae8e231def9"
+        },
+        {
+          "path": "curriculum/B07-su-dung-ai-skill/EXERCISE.md",
+          "blob": "efab60bcfdb9e7cb8b3684e5f9c37a31ed24d4ed"
+        },
+        {
+          "path": "datasets/B07-su-dung-ai-skill.txt",
+          "blob": "7a0b00fd45c91a927cffc5d12cc7fad777837623"
+        }
+      ]
+    },
+    {
+      "slug": "b08-thuc-hanh-tong-hop",
+      "sources": [
+        {
+          "path": "curriculum/B08-thuc-hanh-tong-hop/LESSON.md",
+          "blob": "aa2124ab82a9178c46740cafa56e8357571da507"
+        },
+        {
+          "path": "curriculum/B08-thuc-hanh-tong-hop/EXERCISE.md",
+          "blob": "d676292f5d72fc55e061cf0a44217d0759588be9"
+        },
+        {
+          "path": "datasets/B08-thuc-hanh-tong-hop.txt",
+          "blob": "a521e6a274bcbfaa8672988c412afaca8108a0c2"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "slug": "sk01-soan-thao-cong-van",
+      "source": {
+        "path": "skills/SK01-soan-thao-cong-van/quickstart.md",
+        "blob": "3b15cd7b1917ff201c0df1ecc78b22a6152012ad"
+      }
+    },
+    {
+      "slug": "sk02-lap-bao-cao",
+      "source": {
+        "path": "skills/SK02-lap-bao-cao/quickstart.md",
+        "blob": "c0864603083e2f3df5e476fd140f383adaac5929"
+      }
+    },
+    {
+      "slug": "sk03-tom-tat-van-ban",
+      "source": {
+        "path": "skills/SK03-tom-tat-van-ban/quickstart.md",
+        "blob": "681b2c0a9b1324af820a0cdac5ed6069656b667f"
+      }
+    },
+    {
+      "slug": "sk04-so-hoa-trich-xuat",
+      "source": {
+        "path": "skills/SK04-so-hoa-trich-xuat/quickstart.md",
+        "blob": "ffd19cd9613afbbf0173fc450050c7ed12fdabf3"
+      }
+    },
+    {
+      "slug": "sk05-kiem-tra-the-thuc",
+      "source": {
+        "path": "skills/SK05-kiem-tra-the-thuc/quickstart.md",
+        "blob": "aefde63523468071c64f58558a582f7298101c7b"
+      }
+    }
+  ]
+}
