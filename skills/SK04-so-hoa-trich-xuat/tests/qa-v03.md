@@ -44,3 +44,13 @@ Mốc gốc `f1759ce050a571de5dac05d31a72be8abab56c1f`. Bằng chứng phía tr�
 - Cả ba blob results.md, results-v02.md và results-v03.md khớp mốc bàn giao.
 - `skills-ref validate` xác nhận thư mục lowercase giải nén từ `skill.zip`. ZIP có 14 tệp khớp byte nguồn, kiểm CRC, không có prompt kiểm thử, đáp án, fixture hay sổ kết quả. 20.772 byte, SHA-256 `b5b6151b2866229e5c6cb931272b2b27fb21cd56f381a9fa7f36d6f677e1a5a4`. Không thêm dependency runtime.
 - Chưa chạy ChatGPT Free, native, OCR ảnh, kiểm đường truyền DIRECT hoặc Excel. Chạy hồi quy T11 × 3 và T13 × 3 trước, sau đó các ca ưu tiên và E1–E4 theo kế hoạch. Không chuyển kết quả giữa các bản core.
+
+## QA FIX02 — 10/12/2026
+
+Mốc cơ sở c8d6e0381ed13e896f8174f17fac83f1f5702e37. GATE 01 và điều kiện EXPORT_BLOCKED giữ nguyên. Core yêu cầu tự cách ly dòng nguy hiểm và hoàn tất phần đủ điều kiện trong cùng lượt. TSV có số lượng hoặc số trang tài liệu bắt buộc kèm hai tổng theo phạm vi.
+
+- Đối chiếu nguyên văn 24 core trong prompts-free.md với SKILL.md và quickstart.md. Phần đầu vào của cả 24 prompt giữ nguyên, kể cả T11. Tệp T11 bàn giao chứa core và đầu vào.
+- Đối chiếu 26 liên kết tương đối trong nguồn SK04 và 20 trong gói. Đích F04 tồn tại trong cây Git.
+- Ba sổ lịch sử và toàn bộ cây fixture T23-B giữ nguyên blob. Kiểm lại SHA-256/Git blob/kích thước của 10 fixture FIX01 và 7 fixture cũ. Đối chiếu 80 ô JSON/DIRECT và TSV tham chiếu 24 tab.
+- skills-ref 0.1.0 xác thực thư mục lowercase giải nén từ skill.zip. CRC hợp lệ và 14 tệp khớp byte nguồn. Không đóng gói sổ kết quả, fixture, prompt kiểm thử hoặc đáp án. ZIP 22.467 byte, SHA-256 4d8d3e2a2f7746f0fcda7824dbacb7bed39e998dfead3524378f388b5a1a3e7e.
+- Ba lượt FIX01 được ghi riêng trong regression-fix01.md theo thông tin người kiểm thử cung cấp. FIX02 chưa chạy ChatGPT Free, Excel thực tế, native, OCR ảnh hoặc kiểm đường truyền DIRECT.

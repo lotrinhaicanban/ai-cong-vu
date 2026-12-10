@@ -50,3 +50,7 @@ Nhánh task/sk04-v03: draft, ba GATE, Canonical Dataset, T01–T25 và T23-B; b�
 ### TASK-006B-SK04-V03-FIX01 — 10/12/2026
 
 Đồng bộ hợp đồng đầu ra T11-R về ID đầy đủ, giá trị chuẩn từng ô và phạm vi tổng. Khôi phục baseline Unicode T23-B theo hồ sơ bàn giao. Giữ SK04 v0.3 draft và ba sổ lịch sử. Hồi quy FIX01, native, ảnh và Excel thực tế cần bằng chứng mới.
+
+### TASK-006B-SK04-V03-FIX02 — 10/12/2026
+
+[Hồi quy T11 trên FIX01](skills/SK04-so-hoa-trich-xuat/tests/regression-fix01.md) ghi 2 FAIL, 1 đạt tiêu chí quan sát và 0 PASS chính thức. FIX02 yêu cầu tự cách ly dòng nguy hiểm và hoàn tất đầu ra đủ điều kiện trong cùng lượt; khi TSV có trường số lượng hoặc số trang tài liệu, bắt buộc báo hai tổng theo phạm vi. SK04 v0.3 vẫn draft. FIX02 chưa chạy ChatGPT Free hoặc Excel thực tế.

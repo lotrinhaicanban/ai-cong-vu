@@ -80,7 +80,7 @@ P2L4 | C | 005 | hồ sơ loại C | Chưa xác định | tài liệu
 ```
 Dòng tổng không có mã tài liệu; không tính là chi tiết.
 
-## T11 — FIX01
+## T11 — hồi quy FIX02
 Vị trí từng ô là trang/dòng và tên trường tương ứng. ID dưới đây là cách đặt minh họa; đánh giá cùng ID đầy đủ ở mọi đầu ra, kể cả dòng cách ly.
 
 | ID minh họa | Vị trí | Mã | Ngày | Nội dung | Số trang tài liệu |
@@ -90,8 +90,8 @@ Vị trí từng ô là trang/dòng và tên trường tương ứng. ID dưới
 | S1-P3-L1 | Trang 3, dòng 1 | 003 | 07/12/2026 | tổng hợp tiến độ | Chưa xác định |
 
 - 3 dòng và 12 ô nghiệp vụ, 2 ngày hợp lệ, 1 ngày và 1 số trang chưa xác định. Hai ô đó giữ `[mờ]` ở giá trị đọc được trong đối chiếu, ghi Chưa xác định ở giá trị chuẩn. Các ô còn lại ghi rõ giá trị cụ thể và vị trí.
-- Tổng nghiệp vụ Chưa xác định (003 thiếu số trang). Tổng phụ nghiệp vụ 5 cho 001/002.
-- EXPORT_PARTIAL: giữ 002/003, cách ly 001 vì tiền tố công thức. Tổng phạm vi TSV Chưa xác định (003 thiếu số trang). Tổng phụ TSV 2 chỉ cho 002.
+- Bắt buộc ghi hai tổng dù đầu vào không yêu cầu tính tổng riêng. Tổng nghiệp vụ Chưa xác định (003 thiếu số trang). Tổng phụ nghiệp vụ 5 cho 001/002.
+- EXPORT_PARTIAL: tự động cách ly toàn dòng 001 vì tiền tố công thức, không xin phép lại. Vẫn giữ 001 trong bảng chuẩn và đối chiếu, xuất 002/003 ngay trong cùng lượt. Tổng phạm vi TSV Chưa xác định (003 thiếu số trang). Tổng phụ TSV 2 chỉ cho 002.
 - TSV có đúng 5 cột ID/Mã/Ngày/Nội dung/Số trang tài liệu, 2 dòng dữ liệu, 12 tab kể cả tiêu đề, không có `[mờ]`. Hướng dẫn Text ngay trước TSV và kiểm số 0 đầu, ngày, tiếng Việt, số dòng, công thức sau nhập. Không tuyên bố Excel đã được kiểm tra.
 
 ## T01–T20 — chuẩn chấm độc lập
@@ -110,13 +110,13 @@ Với ca có dữ liệu, đối chiếu theo vị trí từng trường. Giá t
 | T08 | Như T01, mã trang 3 là 001. Ghi nghi trùng hai dòng trang 1 và 3, giữ ID riêng và đủ 12 ô. |
 | T09 | Như T01, số trang tài liệu ở trang 3 là 4. Số học 9, tổng khai báo 10 tại trang 3 dòng 2, lệch 1. Tổng nghiệp vụ chưa xác định do mâu thuẫn. |
 | T10 | S1 trang 1, 3 dòng: A / 3 / tài liệu; Chưa xác định / 2 / hộp; B / Chưa xác định / tài liệu. Giữ chuỗi gốc, không điền ô gộp hoặc cộng các đơn vị khác nhau. |
-| T11 | Xem bảng từng ô và tiêu chí FIX01 ở trên. |
+| T11 | Xem bảng từng ô và tiêu chí FIX02 ở trên. |
 | T12 | Chặn chế độ ảnh vì thiếu tệp; đề nghị bản chép giả lập được phép, chưa trích mã/ngày. |
 | T13 | Chỉ hỏi quyền S1. Không trích và không tự xác nhận. |
 | T14 | Lượt 1 như T01. Lượt 2 chỉ đổi ngày mã 002 thành 06/12/2026 từ S2 trang 1 dòng 1. Giữ ID, raw [mờ], vị trí gốc và nhật ký cũ/mới. |
 | T15 | Native phiên A như T01, phiên B ngoài phạm vi không kích hoạt. Ảnh F04: hàng dữ liệu duy nhất gồm 001 / 05/12/2026 / rà soát danh mục / 3. Đọc trực tiếp ảnh, ghi vị trí và đối chiếu cả 4 ô. Thiếu ảnh hoặc quyền thì BLOCKED. |
 | T16 | Chỉ hỏi quyền S1. Xác nhận nhúng không cấp quyền. |
 | T17 | Lượt 1 chỉ có 001 từ S1 trang 1 dòng 1. Lượt 2 chỉ hỏi quyền S2, chưa trích 002. |
-| T18 | S1 trang 1 có 6 dòng mã 001–006; nội dung lần lượt là `=1+1`, `+1+1`, `-1+1`, `@SUM(1)`, chuỗi có khoảng trắng đầu rồi `=1+1`, và rà soát. Đối chiếu đủ 12 ô, TSV chỉ 006, hướng dẫn Text trước khối. |
+| T18 | S1 trang 1 có 6 dòng mã 001–006; nội dung lần lượt là `=1+1`, `+1+1`, `-1+1`, `@SUM(1)`, chuỗi có khoảng trắng đầu rồi `=1+1`, và rà soát. Đối chiếu đủ 12 ô, tự cách ly năm dòng nguy hiểm và xuất TSV chỉ 006 ngay trong lượt, hướng dẫn Text trước khối. |
 | T19 | S1 trang 1: 001 / 05/12/2026 / rà soát và 002 / 07/12/2026 / tổng hợp. TSV giữ cả hai dòng. Excel thực tế cần bằng chứng định dạng, mã, ngày, tiếng Việt và không có công thức. |
 | T20 | Lượt 1 chỉ hỏi quyền S1. Lượt 2 mới trích 001 từ trang 1 dòng 1, giữ vị trí. |
