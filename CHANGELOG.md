@@ -47,3 +47,9 @@
 
 ## 0.1 — 2026-12-08
 - Khởi tạo cấu trúc V1; lưu nghiên cứu nền tảng và khung pháp lý sơ bộ.
+
+## Website 1.0.0 — 2026-12-08
+
+- TASK-WEB-001: thêm website MVP gồm 8 bài học, thư viện SK01–SK05, phòng thực hành SK01, tài nguyên và hướng dẫn an toàn.
+- Thêm snapshot nội dung học viên, kiểm tra danh sách nguồn công khai và hướng dẫn build độc lập trên Vercel.
+- Phòng thực hành tạo Prompt trên trình duyệt từ quickstart SK01 v0.2. Trạng thái dạy thử, kiểm thử hành vi AI Skills và duyệt chuyên môn vẫn theo ROADMAP.
