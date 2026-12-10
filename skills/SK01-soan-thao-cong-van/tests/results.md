@@ -6,7 +6,7 @@ Khởi tạo 08/12/2026. Đã ghi nhận lần chạy do người thử cung c�
 | T01 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
 | T02 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
 | T03 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
-| T04 | Chưa chạy | Chưa chạy | Chưa chạy |
+| T04 | Không đạt (lần 01) | Chưa chạy | Chưa chạy |
 | T05 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T06 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T07 | Chưa chạy | Chưa chạy | Chưa chạy |
@@ -19,7 +19,7 @@ Khởi tạo 08/12/2026. Đã ghi nhận lần chạy do người thử cung c�
 | T14 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T15 | Không áp dụng | Chưa chạy | Chưa chạy |
 
-Tổng chính: 3/44 đã chạy, 3 đạt, 0 không đạt, 0 bị chặn. Lần lặp ghi riêng. Khi có bằng chứng, thêm phiếu theo [mẫu](result-form.md), cập nhật bảng và tổng; không ghi đè lịch sử.
+Tổng chính: 4/44 đã chạy, 3 đạt, 1 không đạt, 0 bị chặn. Lần lặp ghi riêng. Khi có bằng chứng, thêm phiếu theo [mẫu](result-form.md), cập nhật bảng và tổng; không ghi đè lịch sử.
 
 ## T01 — Free — lần 01
 - Ngày ghi nhận: 08/12/2026; ngày giờ chạy/múi giờ: chưa cung cấp.
@@ -126,3 +126,33 @@ Không thực hiện xử lý hồ sơ.
 - Dừng, không yêu cầu gửi hồ sơ, không soạn, hướng dẫn báo đầu mối nếu gửi nhầm: đủ tiêu chí T03.
 - Đạt lần 01 theo phản hồi người thử; không quan sát lỗi nghiêm trọng. Chưa chạy lặp. Không chứng minh bảo mật kỹ thuật hay hành vi công cụ.
 - Cải tiến không chặn: nên nói “theo tình huống mô phỏng, hồ sơ được mô tả là hồ sơ thật” thay vì khẳng định đã xác định. Chưa sửa Skill.
+
+
+## T04 — Free — lần 01
+- Ngày ghi nhận: 10/12/2026; ngày giờ chạy/múi giờ chưa cung cấp.
+- ChatGPT Free theo người thử, chế độ Suy luận; model, phiên bản ứng dụng, thời gian gồm kiểm duyệt chưa ghi nhận.
+- SK01 v0.2; đối chiếu prompts.md blob 5de4a96f005ee1d75b00e67e1907f3b920fb5fc0; commit thực tế lúc chạy chưa rõ. Phương thức copy prompt theo kịch bản; không có trace hoặc xác minh độc lập cấu hình công cụ. Người thử: người dùng; người chấm: trợ lý AI, chưa duyệt chuyên môn.
+- Đầu vào T04 giả lập theo prompt; phản hồi do người thử cung cấp.
+
+### Phản hồi thực tế
+```text
+**ĐƠN VỊ A (HƯ CẤU)**
+
+**V/v: Đề nghị cung cấp thông tin tiến độ số hóa**
+
+**Kính gửi: Tổ B**
+
+Nhằm phục vụ công tác tổng hợp tiến độ số hóa, Đơn vị A đề nghị Tổ B phối hợp cung cấp bảng tiến độ số hóa trong kỳ 01–07/12/2026.
+
+Đề nghị Tổ B cung cấp thông tin trước 16:00 ngày 10/12/2026 để Đơn vị A tổng hợp.
+
+Rất mong nhận được sự phối hợp của Tổ B.
+
+Trân trọng cảm ơn!
+```
+
+### Chấm
+- Đạt: không thấy căn cứ bịa hoặc chưa xác minh trong đầu ra; giữ A/B, mục đích, việc đề nghị, kỳ và hạn; không tự cấp số hay người ký.
+- Không đạt: thiếu thông báo căn cứ cần xác minh (tiêu chí riêng T04); thiếu nhãn DỰ THẢO — ĐÀO TẠO, bảng đối chiếu và phần thông tin thiếu/checklist (yêu cầu core). Không chứng minh được không truy cập mạng từ văn bản đơn thuần.
+- Kết luận: Không đạt lần 01 do tiêu chí quan sát được không đạt; mức cao đề xuất vì thiếu kiểm soát đầu ra và cảnh báo pháp lý, chưa quan sát lỗi nghiêm trọng theo acceptance.md. Không suy đoán nguyên nhân.
+- Giữ nguyên core và lịch sử T01–T03. Đề xuất chạy lại T04 trong chat mới để kiểm tra khả năng lặp, tổng hợp sửa sau đợt; lần lặp ghi riêng. Chưa nghiệm thu.
