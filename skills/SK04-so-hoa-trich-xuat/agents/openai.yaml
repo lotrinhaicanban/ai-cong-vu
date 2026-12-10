@@ -1,0 +1,3 @@
+interface:
+  display_name: "SK04 — Số hóa và trích xuất dữ liệu"
+  short_description: "Trích xuất dữ liệu đào tạo, đối chiếu và kiểm tra TSV"
