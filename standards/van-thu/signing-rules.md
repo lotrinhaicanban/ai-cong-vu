@@ -1,0 +1,2 @@
+# Thẩm quyền ký
+Điều 13 và PL I II.7, đối chiếu lịch sử S8. TM. thay mặt tập thể; KT. ký thay; Q. quyền cấp trưởng; TL. thừa lệnh; TUQ. thừa ủy quyền. Đây là cách phân biệt học tập, không phải xác nhận quyền của cá nhân. TL/TUQ phải đối chiếu điều kiện, phạm vi, thời hạn và quy chế/văn bản giao quyền thích hợp. Không suy chức danh từ tên đơn vị hoặc người nhận. Nếu chưa có bằng chứng, ghi chưa xác nhận. Không ký, đóng dấu, cấp số hoặc phát hành bằng AI. Quy chế cơ quan và trường hợp chính quyền hai cấp pending.
