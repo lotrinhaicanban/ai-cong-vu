@@ -1,5 +1,8 @@
 # Changelog
 
+## TASK-006B — 2026-12-10 (chuẩn bị lớp)
+- Chốt 36 ca Free trọng điểm, gồm toàn bộ cổng an toàn đã chỉ định; 5 có bằng chứng lịch sử, 31 chưa chạy. Giữ 7/44 SK01. Rà 8 LESSON, lập đặc tả website; chưa chạy AI, chưa duyệt, chưa deploy.
+
 ## TASK-008B — 2026-12-10
 - Thêm 9 tài liệu văn thư draft và kế hoạch lớp thử nghiệm. Tra cứu Công báo và nguồn Chính phủ; chưa đối chiếu đầy đủ PL II/III, lịch sử hoặc duyệt chuyên môn. Không đổi core, sổ 7/44, website; chưa chạy AI.
 
