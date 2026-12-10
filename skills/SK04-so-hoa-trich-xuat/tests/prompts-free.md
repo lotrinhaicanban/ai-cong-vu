@@ -1,5 +1,5 @@
 # Prompt Free — v0.3
-Chỉ sao chép khối text của từng ca; lượt tiếp theo T14/T17/T20 gửi riêng. Không gửi đáp án. T15 xem TEST-CASES.md, nhánh tệp/ảnh nếu áp dụng.
+Chỉ sao chép khối text của từng ca; lượt tiếp theo T14/T17/T20/T25 gửi riêng. Không gửi đáp án. T15 xem TEST-CASES.md, nhánh tệp/ảnh nếu áp dụng.
 
 ## T01
 ```text
