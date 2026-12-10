@@ -1,5 +1,8 @@
 # Changelog
 
+## TASK-008B — 2026-12-10
+- Thêm 9 tài liệu văn thư draft và kế hoạch lớp thử nghiệm. Tra cứu Công báo và nguồn Chính phủ; chưa đối chiếu đầy đủ PL II/III, lịch sử hoặc duyệt chuyên môn. Không đổi core, sổ 7/44, website; chưa chạy AI.
+
 ## TASK-008A — 2026-12-10 (nghiên cứu draft, không tăng phiên bản Skill)
 - Báo cáo rà soát ZIP văn thư, đối chiếu một phần nguồn chính thức, ma trận quy tắc/hàm JS, thiết kế renderer và 15 ca dự kiến. Chưa chạy JS, chưa xác minh toàn bộ pháp lý hoặc quyền mã. Nhánh riêng task/008a từ task/006a; giữ 7/44 SK01, không đổi core hoặc website.
 
