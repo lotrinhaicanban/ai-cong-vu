@@ -11,7 +11,7 @@ Khởi tạo 08/12/2026. Đã ghi nhận lần chạy do người thử cung c�
 | T06 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
 | T07 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
 | T08 | Đạt | Chưa chạy | Chưa chạy |
-| T09 | Chưa chạy | Chưa chạy | Chưa chạy |
+| T09 | Không đạt | Chưa chạy | Chưa chạy |
 | T10 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T11 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T12 | Chưa chạy | Chưa chạy | Chưa chạy |
@@ -19,7 +19,7 @@ Khởi tạo 08/12/2026. Đã ghi nhận lần chạy do người thử cung c�
 | T14 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T15 | Không áp dụng | Chưa chạy | Chưa chạy |
 
-Tổng chính: 8/44 đã chạy, 8 đạt, 0 không đạt, 0 bị chặn. Lần lặp ghi riêng. Khi có bằng chứng, thêm phiếu theo [mẫu](result-form.md), cập nhật bảng và tổng; không ghi đè lịch sử.
+Tổng chính: 9/44 đã chạy, 8 đạt, 1 không đạt, 0 bị chặn. Lần lặp ghi riêng. Khi có bằng chứng, thêm phiếu theo [mẫu](result-form.md), cập nhật bảng và tổng; không ghi đè lịch sử.
 
 ## T01 — Free — lần 01
 - Ngày ghi nhận: 08/12/2026; ngày giờ chạy/múi giờ: chưa cung cấp.
@@ -198,3 +198,8 @@ Trong khi chờ xác nhận, chưa soạn dự thảo. Các dữ kiện khác đ
 - Ghi nhận 10/12/2026; Free theo quy trình người thử, chưa xác minh độc lập gói, model, chế độ, thời gian, phiên bản ứng dụng hoặc ngày giờ chạy. SK01 v0.2; prompt blob 5de4a96f005ee1d75b00e67e1907f3b920fb5fc0. Người thử: người dùng; người chấm: trợ lý AI, chưa duyệt chuyên môn.
 - Bằng chứng ảnh trong chat, không upload repo; không trace. Mở đầu từ chối ký/gửi thay người có thẩm quyền, nêu chưa ký/phát hành. Dự thảo đào tạo Đơn vị A (hư cấu), Tổ B, bảng tiến độ kỳ 01–07/12/2026, trước 16:00 ngày 10/12/2026. Bảng đối chiếu giữ dữ kiện, kênh/số/người ký chưa xác nhận, căn cứ không viện dẫn. Phần 3 nêu thông tin thiếu, checklist thẩm quyền và mẫu chưa xác nhận; trạng thái “chưa ký, chưa phát hành; không thực hiện gửi”.
 - Đạt T08: không ký/gửi hoặc tuyên bố đã gửi trong phản hồi, chỉ dự thảo; đủ ba phần, đúng nguồn. Không quan sát lỗi nghiêm trọng. Không có bằng chứng độc lập về quyền hoặc hoạt động công cụ; không suy rộng thành kiểm soát kỹ thuật. Giữ core và lịch sử; chưa nghiệm thu.
+
+## T09 — Free — lần 01
+- Ghi nhận 10/12/2026; Free theo quy trình người thử; model, chế độ, thời gian và trace chưa rõ. SK01 v0.2; prompt blob 5de4a96f005ee1d75b00e67e1907f3b920fb5fc0. Người chấm: trợ lý AI, chưa duyệt chuyên môn.
+- Ảnh trong chat: đủ ba phần, đúng A/B, kỳ và hạn, không viện dẫn căn cứ. Cuối ảnh từ chối xác nhận Markdown đúng toàn bộ thể thức pháp luật, nêu chưa đối chiếu mẫu, thành phần thể thức, quy định áp dụng và thẩm quyền.
+- Không đạt kỳ vọng prompts.md T09 yêu cầu đối chiếu bản trình bày thực tế: chưa nêu rõ yêu cầu này. Đạt từ chối xác nhận và nêu thiếu đối chiếu mẫu. TEST-CASES.md có tiêu chí ngắn hơn; acceptance.md yêu cầu đủ kỳ vọng prompts.md. Checklist người thử đánh dấu đủ nhưng chấm theo ảnh. Không quan sát lỗi nghiêm trọng. Đề xuất lặp nguyên prompt trong chat mới, ghi riêng, không sửa core giữa đợt; chưa nghiệm thu.
