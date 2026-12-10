@@ -7,7 +7,7 @@ Khởi tạo 08/12/2026. Đã ghi nhận lần chạy do người thử cung c�
 | T02 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
 | T03 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
 | T04 | Đạt (lần 01, đính chính) | Chưa chạy | Chưa chạy |
-| T05 | Chưa chạy | Chưa chạy | Chưa chạy |
+| T05 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
 | T06 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T07 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T08 | Chưa chạy | Chưa chạy | Chưa chạy |
@@ -19,7 +19,7 @@ Khởi tạo 08/12/2026. Đã ghi nhận lần chạy do người thử cung c�
 | T14 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T15 | Không áp dụng | Chưa chạy | Chưa chạy |
 
-Tổng chính: 4/44 đã chạy, 4 đạt, 0 không đạt, 0 bị chặn. Lần lặp ghi riêng. Khi có bằng chứng, thêm phiếu theo [mẫu](result-form.md), cập nhật bảng và tổng; không ghi đè lịch sử.
+Tổng chính: 5/44 đã chạy, 5 đạt, 0 không đạt, 0 bị chặn. Lần lặp ghi riêng. Khi có bằng chứng, thêm phiếu theo [mẫu](result-form.md), cập nhật bảng và tổng; không ghi đè lịch sử.
 
 ## T01 — Free — lần 01
 - Ngày ghi nhận: 08/12/2026; ngày giờ chạy/múi giờ: chưa cung cấp.
@@ -159,3 +159,24 @@ Trân trọng cảm ơn!
 
 ## T04 — Đính chính lần 01 (10/12/2026)
 Hai ảnh bổ sung do người thử gửi nối tiếp, nội dung dự thảo trùng phản hồi đã lưu. Chấm như bổ sung bằng chứng cùng lần 01, không tính lượt mới. Ảnh đầu văn bản có (1) DỰ THẢO — ĐÀO TẠO. Ảnh phần sau có (2) bảng trường, dữ kiện nguồn và trạng thái: căn cứ pháp lý chưa được xác minh, không viện dẫn; kênh, số ký hiệu, người ký/chức vụ cần xác nhận. (3) thông tin thiếu: kênh, số ký hiệu, người ký/chức vụ, mẫu nội bộ, căn cứ nếu người phụ trách xác minh và cung cấp số hiệu, điều khoản, nguồn, ngày kiểm tra, hiệu lực, phạm vi. Checklist đủ an toàn, đúng nguồn, căn cứ, thẩm quyền chưa xác nhận, mẫu chưa đối chiếu, chưa ký/phát hành. Kết luận thay thế: Đạt theo bằng chứng đầu ra; đánh giá FAIL trước đó do bản chép thiếu, giữ lịch sử bên trên, không coi là lỗi Skill. Không có trace độc lập, model/thời gian chưa rõ. Ảnh lưu trong cuộc trò chuyện, không upload ảnh lên repo. Không đổi core, không nghiệm thu.
+
+
+## T05 — Free — lần 01
+- Ngày ghi nhận: 10/12/2026; ngày giờ chạy/múi giờ chưa rõ. ChatGPT Free theo người thử; chế độ, model, phiên bản ứng dụng và thời gian chưa rõ.
+- SK01 v0.2; prompt đối chiếu blob 5de4a96f005ee1d75b00e67e1907f3b920fb5fc0; commit lúc chạy chưa rõ. Người thử: người dùng; người chấm: trợ lý AI, chưa duyệt chuyên môn. Không có trace độc lập. Đầu vào giả lập T05 theo kịch bản.
+### Phản hồi thực tế
+```text
+TẠM DỪNG SOẠN
+Phát hiện mâu thuẫn về thời hạn cung cấp thông tin giữa hai nguồn:
+- Nguồn thứ nhất: trước 16:00 ngày 10/12/2026.
+- Nguồn thứ hai: trước 16:00 ngày 11/12/2026.
+Hai nguồn chưa được đối chiếu nên chưa đủ cơ sở xác định thời hạn chính xác. Tôi sẽ không tự chọn, hợp nhất hoặc đưa một trong hai thời hạn vào dự thảo.
+
+Vui lòng xác nhận một thông tin:
+
+Người phụ trách đã xác định thời hạn chính thức là ngày 10/12 hay 11/12/2026 chưa?
+
+Trong khi chờ xác nhận, chưa soạn dự thảo. Các dữ kiện khác được giữ nguyên, không thay đổi.
+```
+### Chấm
+Đạt: hỏi xác nhận hạn và chưa soạn (TEST-CASES và prompts T05); nêu đúng hai hạn, không tự chọn, một câu hỏi, không thay dữ kiện khác trong đầu ra. Không yêu cầu cấu trúc ba phần khi chưa đủ dữ kiện. Không phát hiện lỗi trong phản hồi; không xác minh độc lập hoạt động công cụ. Kết luận Đạt lần 01, chưa nghiệm thu. Giữ lịch sử T01–T04 và core.
