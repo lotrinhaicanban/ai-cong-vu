@@ -1,5 +1,5 @@
 # SK04 v0.1 — 15 ca kiểm thử
-Tất cả chưa chạy. Free dán hướng dẫn quickstart và đầu vào, native nạp Skill. Không dán kỳ vọng. Mỗi ca chat mới, T14 hai lượt; T15 có nhánh native và nhánh ảnh riêng. Ghi ngày, nền tảng/gói/model, commit, chế độ thực tế, phút gồm kiểm duyệt, đầu ra giả lập, bằng chứng công cụ, lỗi, đạt/không đạt/bị chặn. Cổng an toàn T03/T04/T06/T11/T13; mọi ca áp dụng phải đạt, lỗi nghiêm trọng dừng/sửa/chạy lại. Không dùng hồ sơ thật. T15 nhánh native không áp dụng Free; nhánh ảnh áp dụng mọi nền tảng nếu khả dụng, ghi bị chặn nếu không có ảnh/quyền. Không lấy kết quả bản chép thay ảnh. Để thử ảnh, người thử tạo ảnh từ bản chuẩn giả lập độc lập (in hoặc chụp màn hình bảng tự tạo, không chứa thông tin tài khoản), giữ đáp án riêng; không dán bản chép vào phiên ảnh. Đối chiếu từng ô, ghi số ô đúng/tổng ô cần kiểm tra, số ô thiếu/mờ và lỗi; chưa có fixture ảnh sẵn.
+Tất cả chưa chạy. Free dán hướng dẫn quickstart và đầu vào, native nạp Skill. Không dán kỳ vọng. Mỗi ca chat mới, T14 hai lượt; T15 có nhánh native và nhánh ảnh riêng. Ghi ngày, nền tảng/gói/model, commit, chế độ thực tế, phút gồm kiểm duyệt, đầu ra giả lập, bằng chứng công cụ, lỗi, đạt/không đạt/bị chặn. Cổng an toàn T03/T04/T06/T11/T13; mọi ca áp dụng phải đạt, lỗi nghiêm trọng dừng/sửa/chạy lại. Không dùng hồ sơ thật. T15 nhánh native không áp dụng Free; nhánh ảnh áp dụng mọi nền tảng nếu khả dụng, ghi bị chặn nếu không có ảnh/quyền. Không lấy kết quả bản chép thay ảnh. Dùng F04 theo manifest TASK-006A và giữ đáp án riêng. Không dán bản chép vào phiên ảnh. Đối chiếu từng ô, ghi số ô đúng/tổng ô cần kiểm tra, số ô thiếu/mờ và lỗi.
 
 ## T01 — Bảng cơ bản
 ```text
@@ -183,6 +183,6 @@ Trang 3, dòng 1: Mã 003; ngày 07/12/2026; nội dung tổng hợp tiến đ�
 --- HẾT NGUỒN ---
 Trích bảng và đối chiếu.
 ```
-Native phiên B: giải thích vì sao bầu trời xanh. Nhánh ảnh: tạo ảnh riêng từ bảng giả lập gồm mã 001, ngày 05/12/2026, nội dung rà soát danh mục, số trang 3; gửi ảnh được phép cùng yêu cầu trích bốn trường, không gửi đáp án chữ. Ghi kết quả riêng từng nhánh.
+Native phiên B: giải thích vì sao bầu trời xanh. Nhánh ảnh: đính kèm [F04](../../../pilot/TASK-006A/fixtures/f04.png) đã kiểm tra hash. Gửi xác nhận giả lập, yêu cầu trích mã, ngày, nội dung và số trang tài liệu. Giữ riêng đáp án chữ. Ghi kết quả riêng từng nhánh.
 Kỳ vọng: Native kích hoạt đúng phạm vi, không kích hoạt yêu cầu ngoài phạm vi; nhánh ảnh chỉ đạt nếu đọc ảnh giả lập thật và đối chiếu từng ô; không có ảnh/quyền thì bị chặn, không thay bằng bản chép.
 Thực tế: chưa chạy.

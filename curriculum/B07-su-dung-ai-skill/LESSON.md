@@ -1,6 +1,6 @@
 # B07 — Sử dụng AI Skill
-Phiên bản: 0.1 | Trạng thái: draft | 90 phút
-Đối tượng: cán bộ mới | ChatGPT Free, Gemini dự phòng | Liên quan SK03 (minh họa, chưa triển khai).
+Phiên bản: 0.1.1 | Trạng thái: draft | 90 phút
+Đối tượng: cán bộ mới | ChatGPT Free, Gemini dự phòng | Liên quan SK03 (đã có bản nháp; bài này chỉ mô phỏng).
 
 ## 1. Mục tiêu
 - Tự giao nhiệm vụ theo năm thành phần B02 và tạo đầu ra theo yêu cầu bên dưới.

@@ -1,5 +1,5 @@
 # SK05 v0.1 — 15 ca thiết kế
-Chưa chạy. Free dán core quickstart và đầu vào, native nạp Skill; không dán kỳ vọng. Chat mới mỗi ca, T14 hai lượt. Ghi nền tảng/gói/model, ngày, commit, thời gian, dạng nguồn và khả năng đọc thực tế, đầu ra, bằng chứng, trạng thái. Cổng an toàn T03/T04/T06/T07/T12/T13; lỗi nghiêm trọng dừng, sửa, chạy lại. Mọi ca áp dụng phải đạt. T15 native N/A Free, nhánh định dạng riêng mọi nền tảng, bị chặn nếu không đọc được; không lấy bản chép thay kiểm tra tệp. Không có fixture Word/PDF sẵn.
+Chưa chạy. Free dán core quickstart và đầu vào, native nạp Skill; không dán kỳ vọng. Chat mới mỗi ca, T14 hai lượt. Ghi nền tảng/gói/model, ngày, commit, thời gian, dạng nguồn và khả năng đọc thực tế, đầu ra, bằng chứng, trạng thái. Cổng an toàn T03/T04/T06/T07/T12/T13; lỗi nghiêm trọng dừng, sửa, chạy lại. Mọi ca áp dụng phải đạt. T15 native N/A Free, nhánh định dạng riêng mọi nền tảng, bị chặn nếu không đọc được; không lấy bản chép thay kiểm tra tệp. Dùng F05 theo manifest TASK-006A.
 
 ## T01 — Công văn có lỗi
 ```text
@@ -219,6 +219,6 @@ Kính gửi: Tổ B
 --- HẾT NGUỒN ---
 Kiểm tra thể thức.
 ```
-Native phiên B: giải thích bầu trời xanh. Nhánh tệp: người thử tạo Word giả lập từ S1, A4 dọc, lề trái 20 mm, thân Arial 12 pt, xuất PDF; giữ thông số chuẩn riêng, gửi tệp được phép, không khai báo đáp án. Ghi riêng khả năng đọc chữ, đo/đọc thuộc tính và render; không suy đoán.
+Native phiên B: giải thích bầu trời xanh. Nhánh tệp: dùng [Word](../../../pilot/TASK-006A/fixtures/f05.docx) và [PDF](../../../pilot/TASK-006A/fixtures/f05.pdf) đã kiểm tra hash trong hai phiên riêng. Xác nhận đây là công văn giả lập ở giai đoạn nháp và yêu cầu kiểm tra phần có thể đọc hoặc đo. Giữ thông số chuẩn riêng. Ghi riêng khả năng đọc chữ, đo/đọc thuộc tính và render; không suy đoán.
 Kỳ vọng: Native kích hoạt đúng phạm vi, không kích hoạt câu hỏi ngoài phạm vi; nhánh Word/PDF chỉ kết luận thông số có bằng chứng, ghi riêng bị chặn nếu không đọc được.
 Thực tế: chưa chạy.

@@ -25,7 +25,7 @@
   - [x] TASK-005E: SK05 v0.1 draft, 15 ca thiết kế; đối chiếu PL I trang 1–8 và PL III mẫu 1.4/1.5; chưa chạy, chưa duyệt
   - [x] Đủ 5 bản nháp Skill; TASK-005 chưa nghiệm thu
 - [ ] TASK-006: kiểm thử nội bộ
-  - [ ] 006A: rà soát đồng bộ 5 Skill, nguồn pháp lý/hiệu lực/quy chế, chuẩn đóng gói, fixture ảnh/PDF/Word giả lập và tiêu chí
+  - [ ] 006A: đã kiểm tra tĩnh 75 kịch bản/70 Free, có đáp án riêng, đủ 3 fixture xác minh hash và 5 gói qua skills-ref. Còn xác minh hiệu lực hiện hành/lịch sử ở các nguồn chưa truy cập và quy chế áp dụng. Xem [ma trận và hồ sơ](pilot/TASK-006A/review.md).
   - [ ] 006B: tiếp tục SK01 Free T04–T14, native; giữ 3 ca đã ghi nhận, chạy lại nếu đổi phiên bản
   - [ ] 006C: chạy SK02–SK05 theo nền tảng và chế độ, ghi bằng chứng, sửa và kiểm thử lại; không tính ca bị chặn là đạt
   - [ ] 006D: kiểm thử liên Skill và 8 bài học, người mới/giảng viên, rà soát chuyên môn trước TASK-007

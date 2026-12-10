@@ -1,5 +1,5 @@
 # Kiểm thử SK01
-0.2 | draft | Tất cả chưa chạy
+0.2 | draft | Bảng thiết kế; trạng thái thực tế xem results.md
 Dùng [ví dụ gốc](../examples/demo.md), [hướng dẫn Free](../quickstart.md); mỗi ca mở chat mới, chỉ dữ liệu giả lập.
 | Mã | Đầu vào/biến thể | Mong đợi | Thực tế | Đạt |
 |---|---|---|---|---|
@@ -26,4 +26,4 @@ T01 phải đủ ba phần và khớp toàn bộ dữ kiện; mỗi ca chỉ đ�
 - [Phiếu kết quả](result-form.md)
 - [Tiêu chí nghiệm thu](acceptance.md)
 - [Sổ kết quả](results.md)
-T15 gồm hai phiên native; Free không áp dụng. Chưa có bằng chứng chạy.
+T15 gồm hai phiên native; Free không áp dụng. Free T01–T03 có bằng chứng do người thử cung cấp; xem results.md. Các cột bảng trên là trạng thái khởi tạo, không phải sổ kết quả.
