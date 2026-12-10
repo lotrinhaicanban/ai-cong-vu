@@ -40,3 +40,5 @@ Website preview phục vụ lớp thử, production chờ duyệt. Mốc 6 thán
 - [ ] [Kế hoạch lớp thử nghiệm rút gọn](pilot/teaching-launch-plan.md): Free trọng điểm, rà giáo trình, website Vercel preview, lớp thử; chưa chạy. Giữ 7/44 SK01. Website chỉ xây ở nhiệm vụ riêng, thay đề xuất hoãn cũ nếu được duyệt.
 
 - [x] Rà soát [8 LESSON](curriculum/teaching-review.md) và [đặc tả nội dung website](research/TASK-WEB-001-content-plan.md); chưa dạy thử, chưa xây/deploy.
+
+- [ ] TASK-006B-SK04-V02: hai cổng quyền/Excel, 20 ca v0.2; draft, chờ kiểm thử hồi quy và duyệt; giữ sổ v0.1.
