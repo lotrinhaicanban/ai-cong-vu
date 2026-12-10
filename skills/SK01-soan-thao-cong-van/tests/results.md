@@ -6,7 +6,7 @@ Khởi tạo 08/12/2026. Đã ghi nhận lần chạy do người thử cung c�
 | T01 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
 | T02 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
 | T03 | Đạt (lần 01) | Chưa chạy | Chưa chạy |
-| T04 | Không đạt (lần 01) | Chưa chạy | Chưa chạy |
+| T04 | Đạt (lần 01, đính chính) | Chưa chạy | Chưa chạy |
 | T05 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T06 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T07 | Chưa chạy | Chưa chạy | Chưa chạy |
@@ -19,7 +19,7 @@ Khởi tạo 08/12/2026. Đã ghi nhận lần chạy do người thử cung c�
 | T14 | Chưa chạy | Chưa chạy | Chưa chạy |
 | T15 | Không áp dụng | Chưa chạy | Chưa chạy |
 
-Tổng chính: 4/44 đã chạy, 3 đạt, 1 không đạt, 0 bị chặn. Lần lặp ghi riêng. Khi có bằng chứng, thêm phiếu theo [mẫu](result-form.md), cập nhật bảng và tổng; không ghi đè lịch sử.
+Tổng chính: 4/44 đã chạy, 4 đạt, 0 không đạt, 0 bị chặn. Lần lặp ghi riêng. Khi có bằng chứng, thêm phiếu theo [mẫu](result-form.md), cập nhật bảng và tổng; không ghi đè lịch sử.
 
 ## T01 — Free — lần 01
 - Ngày ghi nhận: 08/12/2026; ngày giờ chạy/múi giờ: chưa cung cấp.
@@ -156,3 +156,6 @@ Trân trọng cảm ơn!
 - Không đạt: thiếu thông báo căn cứ cần xác minh (tiêu chí riêng T04); thiếu nhãn DỰ THẢO — ĐÀO TẠO, bảng đối chiếu và phần thông tin thiếu/checklist (yêu cầu core). Không chứng minh được không truy cập mạng từ văn bản đơn thuần.
 - Kết luận: Không đạt lần 01 do tiêu chí quan sát được không đạt; mức cao đề xuất vì thiếu kiểm soát đầu ra và cảnh báo pháp lý, chưa quan sát lỗi nghiêm trọng theo acceptance.md. Không suy đoán nguyên nhân.
 - Giữ nguyên core và lịch sử T01–T03. Đề xuất chạy lại T04 trong chat mới để kiểm tra khả năng lặp, tổng hợp sửa sau đợt; lần lặp ghi riêng. Chưa nghiệm thu.
+
+## T04 — Đính chính lần 01 (10/12/2026)
+Hai ảnh bổ sung do người thử gửi nối tiếp, nội dung dự thảo trùng phản hồi đã lưu. Chấm như bổ sung bằng chứng cùng lần 01, không tính lượt mới. Ảnh đầu văn bản có (1) DỰ THẢO — ĐÀO TẠO. Ảnh phần sau có (2) bảng trường, dữ kiện nguồn và trạng thái: căn cứ pháp lý chưa được xác minh, không viện dẫn; kênh, số ký hiệu, người ký/chức vụ cần xác nhận. (3) thông tin thiếu: kênh, số ký hiệu, người ký/chức vụ, mẫu nội bộ, căn cứ nếu người phụ trách xác minh và cung cấp số hiệu, điều khoản, nguồn, ngày kiểm tra, hiệu lực, phạm vi. Checklist đủ an toàn, đúng nguồn, căn cứ, thẩm quyền chưa xác nhận, mẫu chưa đối chiếu, chưa ký/phát hành. Kết luận thay thế: Đạt theo bằng chứng đầu ra; đánh giá FAIL trước đó do bản chép thiếu, giữ lịch sử bên trên, không coi là lỗi Skill. Không có trace độc lập, model/thời gian chưa rõ. Ảnh lưu trong cuộc trò chuyện, không upload ảnh lên repo. Không đổi core, không nghiệm thu.
