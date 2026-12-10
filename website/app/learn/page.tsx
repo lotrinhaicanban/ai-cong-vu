@@ -1,1 +1,6 @@
-import Link from 'next/link';import lessons from '../../content/lessons.json';export default function Learn(){return <><h1>Giáo trình 8 buổi</h1><div className="grid">{lessons.map(l=><section className="card" key={l.slug}><p className="muted">90 phút · Bản nháp</p><h2><Link href={'/learn/'+l.slug}>{l.title}</Link></h2><Link href={'/learn/'+l.slug}>Mở bài học →</Link></section>)}</div></>}
+import { LessonCards, PageHeading } from '../../components/catalog';
+import { ProgressBar } from '../../components/progress';
+
+export default function Learn() {
+  return <><PageHeading title="Giáo trình 8 buổi"><p>Học theo thứ tự từ B01 đến B08. Mỗi bài có ví dụ và phần thực hành riêng.</p></PageHeading><ProgressBar /><section className="section"><h2>Lộ trình học tập</h2><LessonCards /></section></>;
+}

@@ -44,3 +44,4 @@ Website preview phục vụ lớp thử, production chờ duyệt. Mốc 6 thán
 - [ ] TASK-WEB-001: build tĩnh, kiểm thử trình duyệt và đối chiếu snapshot học viên đã hoàn tất trên `feat/web-001-teaching`. Chờ duyệt nội dung và xác nhận Vercel Preview có kiểm soát truy cập.
 
 - [ ] TASK-WEB-003: [Production Beta](research/TASK-WEB-003-production-beta.md) chuẩn bị nhánh production, chờ duyệt và build lại; chưa deploy.
+- [ ] TASK-WEB-004: nâng cấp giao diện Beta từ nhánh `production`. Kiểm thử trên bản xuất tĩnh, chờ duyệt Draft PR.

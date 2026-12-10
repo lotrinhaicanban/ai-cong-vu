@@ -1,5 +1,9 @@
 # Changelog
 
+## TASK-WEB-004 — 2026-12-10
+- Nâng cấp giao diện 19 trang Beta, gồm mục lục bài học, thẻ Skill, phòng thực hành, chế độ sáng/tối và tiến độ cục bộ. Giữ nguyên snapshot, core Skill và 7/44 kết quả SK01.
+- Kiểm thử Node.js 22 và Chromium. Nhánh UI tắt Git auto-deploy để chờ duyệt.
+
 ## TASK-WEB-003 — 2026-12-10
 - Tạo production từ 53f9114, nhãn Beta và tắt auto-deploy nhánh này. Rà tĩnh nội dung, chờ duyệt/build lại; không deploy, không merge main, giữ 7/44.
 
