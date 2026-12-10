@@ -1,4 +1,4 @@
-# Ví dụ SK04 v0.2
+# Ví dụ SK04 v0.3
 Minh họa do người soạn viết, không phải kết quả chạy AI/OCR. [Đầu vào giả lập](ocr-sample.txt).
 ## 1. DỰ THẢO — ĐÀO TẠO
 Giả định người dùng đã xác nhận rõ ngoài nguồn quyền đào tạo S1 toàn bộ 3 trang. S1, bản chép OCR giả lập, 3/3 trang theo khai báo; chưa đọc ảnh hoặc đối chiếu bản gốc.
@@ -26,3 +26,5 @@ Giả định người dùng đã xác nhận rõ ngoài nguồn quyền đào t
 3 dòng, 2 trường mờ; không thấy mã trùng trong phần cung cấp. Tổng số trang tài liệu chưa xác định (thiếu R3; chưa xác nhận độc lập). Không có nhật ký sửa. An toàn giả lập; phạm vi theo khai báo; kiểu và nguồn đã đối chiếu bản chép; chưa đối chiếu ảnh/bản gốc, chưa duyệt. Không dùng làm hồ sơ chính thức.
 
 Không yêu cầu TSV trong ví dụ này; GATE 02 không áp dụng. Nếu yêu cầu, xem [an toàn Excel](../references/excel-safety.md).
+
+GATE 03 minh họa: 12 trường, 2 trường chưa xác định (1 ngày, 1 số trang), 2 ngày hợp lệ; ID R1–R3 ổn định; bảng chuẩn và đối chiếu dùng cùng giá trị chuẩn. EXPORT: NOT_REQUESTED.
