@@ -52,7 +52,7 @@ Rà soát website và trải nghiệm khóa học được ưu tiên theo lộ t
 | Mốc | Phạm vi | Trạng thái |
 | --- | --- | --- |
 | WEB-004 | Ổn định UI/UX Beta | Rà soát kỹ thuật trên Draft PR #4; chờ duyệt giao diện/phát hành |
-| WEB-005 | Nâng cấp trải nghiệm học tập | [Đặc tả triển khai](research/TASK-WEB-005-learning-experience.md); chờ duyệt chi tiết |
+| WEB-005 | Nâng cấp trải nghiệm học tập | Tổng quan 8 bài và mẫu B01 trên nhánh riêng; [QA và học thử B01](research/TASK-WEB-005-qa.md), chờ chủ dự án đánh giá |
 | WEB-006 | Hoàn thiện phòng thực hành | Đã duyệt định hướng |
 | WEB-007 | Thư viện ứng dụng theo công việc | Đã duyệt định hướng |
 | WEB-008 | Trải nghiệm đủ 8 bài học | Đã duyệt định hướng |

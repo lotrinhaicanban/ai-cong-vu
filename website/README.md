@@ -20,7 +20,9 @@ Next.js và cấu hình ESLint dùng cùng bản 15.5.29. Bản này kéo PostCS
 
 ## Giao diện học tập
 
-Tiến độ chỉ lưu danh sách mã B01–B08 đã hoàn thành trong trình duyệt. Checklist tự đánh giá và lab dùng trong phiên hiện tại. Giao diện mặc định theo hệ thống và có nút đổi sáng/tối trong phiên.
+Tổng quan /learn hiển thị mục tiêu của 8 bài. Nút học dẫn đến B01 khi tiến độ rỗng, bài chưa hoàn thành đầu tiên khi đang học, hoặc danh sách bài khi đủ 8/8. Tiến độ chỉ lưu mã B01–B08 đã hoàn thành. Nếu trình duyệt chặn đọc hoặc ghi, thông báo xuất hiện ở tổng quan và B01, tiến độ dùng bộ nhớ của trang đang mở và có thể mất khi tải lại. Checklist tự đánh giá và lab dùng trong phiên hiện tại.
+
+B01 là bài mẫu microlearning. B02–B08 dùng bố cục WEB-004 trong khi chủ dự án học thử B01. Giao diện mặc định theo hệ thống và có nút đổi sáng/tối trong phiên. [Cách học thử B01](../research/TASK-WEB-005-qa.md#học-thử-b01).
 
 ## Nguồn và snapshot
 
@@ -41,7 +43,7 @@ npm run content:verify-sources
 - Đặt Root Directory `website`, Node.js 22.x và kiểm tra cấu hình trong `vercel.json`. Preset Next.js, Install Command `npm ci`, Build Command `npm run build`, giữ Output Directory mặc định của Next.js. Không yêu cầu biến môi trường của ứng dụng.
 - Trong dự án, bật **Vercel Authentication** với phạm vi bao phủ Preview, chẳng hạn **Standard Protection**. Kiểm tra Preview domain không nằm trong danh sách ngoại lệ. Sau đó triển khai thủ công dưới môi trường Preview từ commit đã kiểm thử của nhánh `feat/web-001-teaching`.
 - Mở URL Preview trong phiên ẩn danh để xác nhận người lạ bị yêu cầu xác thực. Dùng tài khoản có quyền để thử B01, SK01, lab và 404 trước khi chia sẻ URL cho nhóm.
-- `vercel.json` tắt Git auto-deploy cho nhánh dạy thử, production và nhánh rà soát UI để việc đẩy commit chờ xác nhận bảo vệ Preview. Giữ dự án và nhánh production hiện tại. Hướng dẫn chính thức [Deployment Protection](https://vercel.com/docs/deployment-protection) và [Git Configuration](https://vercel.com/docs/project-configuration/git-configuration).
+- `vercel.json` tắt Git auto-deploy cho nhánh dạy thử, production, nhánh rà soát UI và nhánh WEB-005 để việc đẩy commit chờ xác nhận bảo vệ Preview. Giữ dự án và nhánh production hiện tại. Hướng dẫn chính thức [Deployment Protection](https://vercel.com/docs/deployment-protection) và [Git Configuration](https://vercel.com/docs/project-configuration/git-configuration).
 
 Chưa xác nhận được dự án Vercel đã liên kết, quyền deploy, thiết lập bảo vệ Preview hoặc duyệt nội dung. Chưa có URL Preview.
 

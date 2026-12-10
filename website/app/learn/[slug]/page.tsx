@@ -1,3 +1,4 @@
+import { IntroLesson } from '../../../components/intro-lesson';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import lessons from '../../../content/lessons.json';
@@ -29,9 +30,11 @@ export default async function Lesson({ params }: { params: Promise<{ slug: strin
     <header className="page-heading">
       <div className="lesson-meta"><span className="pill">{code} · Bài {index + 1}/{lessons.length}</span><span><Icon name="clock" size={17} />{duration}</span><span>Bản nháp v{lesson.version}</span></div>
       <h1>{name ?? lesson.title}</h1>
-      <p>Nội dung học viên. Giáo án dành cho giảng viên và đáp án riêng được quản lý ngoài website.</p>
+      {code === 'B01'
+        ? <p>27 phút lý thuyết · 63 phút thực hành với dữ liệu giả lập</p>
+        : <p>Nội dung học viên. Giáo án dành cho giảng viên và đáp án riêng được quản lý ngoài website.</p>}
     </header>
-    <div className="reading-layout">
+    {code === 'B01' && next ? <IntroLesson lesson={lesson} nextHref={'/learn/' + next.slug} /> : <div className="reading-layout">
       <aside className="reading-aside">
         <nav className="toc" aria-label="Mục lục"><strong>Mục lục</strong><ul>
           {sections.map(section => <li key={section.id}><a href={'#' + section.id}>{section.title}</a></li>)}
@@ -63,6 +66,6 @@ export default async function Lesson({ params }: { params: Promise<{ slug: strin
           <Link href="/lab">Phòng thực hành</Link>
         </nav>
       </div>
-    </div>
+    </div>}
   </>;
 }
