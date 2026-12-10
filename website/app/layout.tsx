@@ -23,7 +23,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <ThemeToggle />
     </div></header>
     <ProgressProvider codes={codes}>
-      <main className="shell" id="main">
+      <main className="shell" id="main" tabIndex={-1}>
         <aside className="notice"><span className="beta">Beta</span><span>Bản thử nghiệm đào tạo. Chỉ dùng dữ liệu giả lập. Chưa duyệt chuyên môn, không dùng để ban hành.</span></aside>
         {children}
       </main>

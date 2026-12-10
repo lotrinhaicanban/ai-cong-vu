@@ -44,3 +44,7 @@ npm run content:verify-sources
 - `vercel.json` tắt Git auto-deploy cho nhánh dạy thử, production và nhánh rà soát UI để việc đẩy commit chờ xác nhận bảo vệ Preview. Giữ dự án và nhánh production hiện tại. Hướng dẫn chính thức [Deployment Protection](https://vercel.com/docs/deployment-protection) và [Git Configuration](https://vercel.com/docs/project-configuration/git-configuration).
 
 Chưa xác nhận được dự án Vercel đã liên kết, quyền deploy, thiết lập bảo vệ Preview hoặc duyệt nội dung. Chưa có URL Preview.
+
+## Lộ trình sau Beta
+
+[WEB-004–WEB-010](../ROADMAP.md#lộ-trình-website-đã-duyệt) ưu tiên trải nghiệm toàn khóa trước kiểm thử Skill chuyên sâu. Xem [báo cáo rà soát WEB-004](../research/TASK-WEB-004-review.md) và [đặc tả trải nghiệm WEB-005](../research/TASK-WEB-005-learning-experience.md).

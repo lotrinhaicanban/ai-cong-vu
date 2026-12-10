@@ -1,5 +1,11 @@
 # Changelog
 
+## TASK-WEB-004-REVIEW — 2026-12-10
+
+- Ổn định điều hướng bàn phím trên mobile và đưa focus vào nội dung chính khi dùng liên kết bỏ qua. Kế thừa giao diện Beta và static export.
+- Ghi lộ trình WEB-004–WEB-010 đã duyệt, ưu tiên trải nghiệm khóa học. TASK-006 và bằng chứng Skill tiếp tục được bảo lưu; kiểm thử chuyên sâu tạm hoãn.
+- Đối chiếu 29 nguồn snapshot, chạy build và kiểm 19 trang ở ba kích thước, hai giao diện. Xem [QA WEB-004](research/TASK-WEB-004-review.md) và [đặc tả WEB-005](research/TASK-WEB-005-learning-experience.md). Draft PR chờ duyệt, chưa triển khai bản rà soát.
+
 ## TASK-WEB-004 — 2026-12-10
 - Nâng cấp giao diện 19 trang Beta, gồm mục lục bài học, thẻ Skill, phòng thực hành, chế độ sáng/tối và tiến độ cục bộ. Giữ nguyên snapshot, core Skill và 7/44 kết quả SK01.
 - Kiểm thử Node.js 22 và Chromium. Nhánh UI tắt Git auto-deploy để chờ duyệt.
