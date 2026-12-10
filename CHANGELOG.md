@@ -1,5 +1,8 @@
 # Changelog
 
+## TASK-008A — 2026-12-10 (nghiên cứu draft, không tăng phiên bản Skill)
+- Báo cáo rà soát ZIP văn thư, đối chiếu một phần nguồn chính thức, ma trận quy tắc/hàm JS, thiết kế renderer và 15 ca dự kiến. Chưa chạy JS, chưa xác minh toàn bộ pháp lý hoặc quyền mã. Nhánh riêng task/008a từ task/006a; giữ 7/44 SK01, không đổi core hoặc website.
+
 ## 0.8.2-draft — 2026-12-08
 - TASK-006A: thêm F04 PNG và F05 DOCX/PDF khớp SHA-256, đáp án độc lập 75 ca, đối chiếu 70 prompt Free và kiểm tra năm gói lowercase bằng skills-ref chính thức.
 - Đồng bộ hướng dẫn fixture và trạng thái SK01, giữ v0.2 và 3/44 kết quả lịch sử. Core và tiêu chí giữ nguyên. Hồ sơ nguồn pháp lý ghi phần đã đọc và các mục chưa xác minh. TASK-006A còn mở.
