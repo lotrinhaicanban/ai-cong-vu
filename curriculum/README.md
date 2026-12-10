@@ -19,3 +19,7 @@ Chưa chạy thử Free hoặc duyệt chuyên môn; rà soát trước B03–B0
 - B07: [giáo trình](B07-su-dung-ai-skill/LESSON.md), [bài tập](B07-su-dung-ai-skill/EXERCISE.md), [đáp án](B07-su-dung-ai-skill/ANSWER-KEY.md), [dữ liệu](../datasets/B07-su-dung-ai-skill.txt).
 - B08: [giáo trình](B08-thuc-hanh-tong-hop/LESSON.md), [bài tập](B08-thuc-hanh-tong-hop/EXERCISE.md), [đáp án](B08-thuc-hanh-tong-hop/ANSWER-KEY.md), [dữ liệu](../datasets/B08-thuc-hanh-tong-hop.txt).
 Chưa chạy thử; giữ cổng kiểm thử B01/B02.
+
+## Trình bày trên website
+
+Các bản LESSON và EXERCISE tiếp tục là nguồn giáo trình. [Đặc tả WEB-005](../research/TASK-WEB-005-learning-experience.md) chia phần học viên thành các đơn vị ngắn trên website; giữ 8 buổi × 90 phút, 30% lý thuyết và 70% thực hành. Mỗi đơn vị có mục tiêu, ví dụ, thao tác và tự kiểm; kiểm an toàn và tiêu chí nghiệp vụ luôn hiển thị ở bước sử dụng. Đáp án riêng và giáo án giảng viên tiếp tục quản lý trong kho dự án.

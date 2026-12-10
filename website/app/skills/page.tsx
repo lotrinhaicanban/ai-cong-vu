@@ -1,1 +1,5 @@
-import Link from 'next/link';import skills from '../../content/skills.json';const names=['Soạn thảo công văn','Lập báo cáo','Tóm tắt văn bản','Số hóa và trích xuất','Kiểm tra thể thức'];export default function Skills(){return <><h1>5 AI Skill nghiệp vụ</h1><p>Dùng hướng dẫn văn bản trên ChatGPT Free, không cần cài đặt Skill.</p><div className="grid">{skills.map((s,i)=><section className="card" key={s.slug}><p className="muted">SK0{i+1} · Bản nháp</p><h2><Link href={'/skills/'+s.slug}>{names[i]}</Link></h2><Link href={'/skills/'+s.slug}>Xem hướng dẫn →</Link></section>)}</div></>}
+import { PageHeading, SkillCards } from '../../components/catalog';
+
+export default function Skills() {
+  return <><PageHeading title="5 AI Skill nghiệp vụ"><p>Dùng hướng dẫn văn bản trên ChatGPT Free, không cần cài đặt Skill.</p></PageHeading><section className="section"><h2>Chọn nghiệp vụ</h2><SkillCards /></section></>;
+}

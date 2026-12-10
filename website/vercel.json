@@ -6,7 +6,9 @@
   "git": {
     "deploymentEnabled": {
       "feat/web-001-teaching": false,
-      "production": false
+      "production": false,
+      "feat/web-004-ui-ux": false,
+      "codex/web-005-learning-experience": false
     }
   }
 }

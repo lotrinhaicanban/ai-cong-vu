@@ -1,5 +1,21 @@
 # Changelog
 
+## TASK-WEB-005 — 2026-12-10
+
+- Thêm tổng quan tại /learn với ba trạng thái bắt đầu, tiếp tục và ôn lại; tiến độ dùng mã bài hoàn thành, có thông báo khi trình duyệt chặn lưu trữ.
+- Áp dụng khung microlearning riêng cho B01. Giữ ví dụ, prompt, dữ liệu và bài tập theo snapshot; trình bày quy tắc an toàn trước thao tác gửi. Chương trình giữ 8 buổi × 90 phút, 30% lý thuyết và 70% thực hành.
+- [QA và kịch bản học thử B01](research/TASK-WEB-005-qa.md). Chờ đánh giá trước khi áp dụng cho B02–B08. TASK-006 và trạng thái Skill bảo lưu.
+
+## TASK-WEB-004-REVIEW — 2026-12-10
+
+- Ổn định điều hướng bàn phím trên mobile và đưa focus vào nội dung chính khi dùng liên kết bỏ qua. Kế thừa giao diện Beta và static export.
+- Ghi lộ trình WEB-004–WEB-010 đã duyệt, ưu tiên trải nghiệm khóa học. TASK-006 và bằng chứng Skill tiếp tục được bảo lưu; kiểm thử chuyên sâu tạm hoãn.
+- Đối chiếu 29 nguồn snapshot, chạy build và kiểm 19 trang ở ba kích thước, hai giao diện. Xem [QA WEB-004](research/TASK-WEB-004-review.md) và [đặc tả WEB-005](research/TASK-WEB-005-learning-experience.md). Draft PR chờ duyệt, chưa triển khai bản rà soát.
+
+## TASK-WEB-004 — 2026-12-10
+- Nâng cấp giao diện 19 trang Beta, gồm mục lục bài học, thẻ Skill, phòng thực hành, chế độ sáng/tối và tiến độ cục bộ. Giữ nguyên snapshot, core Skill và 7/44 kết quả SK01.
+- Kiểm thử Node.js 22 và Chromium. Nhánh UI tắt Git auto-deploy để chờ duyệt.
+
 ## TASK-WEB-003 — 2026-12-10
 - Tạo production từ 53f9114, nhãn Beta và tắt auto-deploy nhánh này. Rà tĩnh nội dung, chờ duyệt/build lại; không deploy, không merge main, giữ 7/44.
 

@@ -31,7 +31,7 @@
   - [ ] 006D: kiểm thử liên Skill và 8 bài học, người mới/giảng viên, rà soát chuyên môn trước TASK-007
 - [ ] TASK-007: lớp thử nghiệm và đánh giá
 
-Website preview phục vụ lớp thử, production chờ duyệt. Mốc 6 tháng chốt sau phản hồi.
+Rà soát website và trải nghiệm khóa học được ưu tiên theo lộ trình bên dưới. TASK-006 vẫn mở; tạm hoãn kiểm thử Skill chuyên sâu và giữ nguyên toàn bộ bằng chứng, trong đó có mốc 7/44 SK01.
 
 ## Nghiên cứu bổ sung (ngoài V1, không chặn TASK-006B)
 - [ ] TASK-008A: [báo cáo nghiên cứu Skill văn thư](research/TASK-008A-van-thu-skill-review.md) đã tạo; chờ quyền sử dụng, đối chiếu pháp lý/mẫu đầy đủ và duyệt thiết kế. Chưa tích hợp hoặc chạy renderer.
@@ -43,4 +43,18 @@ Website preview phục vụ lớp thử, production chờ duyệt. Mốc 6 thán
 
 - [ ] TASK-WEB-001: build tĩnh, kiểm thử trình duyệt và đối chiếu snapshot học viên đã hoàn tất trên `feat/web-001-teaching`. Chờ duyệt nội dung và xác nhận Vercel Preview có kiểm soát truy cập.
 
-- [ ] TASK-WEB-003: [Production Beta](research/TASK-WEB-003-production-beta.md) chuẩn bị nhánh production, chờ duyệt và build lại; chưa deploy.
+- [ ] TASK-WEB-003: [Production Beta](research/TASK-WEB-003-production-beta.md). URL công khai đã phản hồi; xác minh cấu hình triển khai và phê duyệt phát hành thuộc phạm vi riêng.
+
+## Lộ trình website đã duyệt
+
+Đối tượng: cán bộ học tập, thực hành và ứng dụng AI vào công việc. Ưu tiên trải nghiệm toàn khóa trước kiểm thử Skill chuyên sâu. Giữ 8 buổi × 90 phút, 30% lý thuyết và 70% thực hành. Microlearning chia nội dung thành mục tiêu, kiến thức ngắn, ví dụ, thực hành và tự kiểm, giữ đầy đủ an toàn, pháp lý và tiêu chí nghiệp vụ.
+
+| Mốc | Phạm vi | Trạng thái |
+| --- | --- | --- |
+| WEB-004 | Ổn định UI/UX Beta | Rà soát kỹ thuật trên Draft PR #4; chờ duyệt giao diện/phát hành |
+| WEB-005 | Nâng cấp trải nghiệm học tập | Tổng quan 8 bài và mẫu B01 trên nhánh riêng; [QA và học thử B01](research/TASK-WEB-005-qa.md), chờ chủ dự án đánh giá |
+| WEB-006 | Hoàn thiện phòng thực hành | Đã duyệt định hướng |
+| WEB-007 | Thư viện ứng dụng theo công việc | Đã duyệt định hướng |
+| WEB-008 | Trải nghiệm đủ 8 bài học | Đã duyệt định hướng |
+| WEB-009 | Hoàn thiện Skill theo kết quả thực tế | Tiếp tục TASK-006 theo bằng chứng và phạm vi đã duyệt |
+| WEB-010 | Nghiệm thu website V1.0 | Chờ đủ bằng chứng kỹ thuật, dạy thử, duyệt nội dung và phát hành |

@@ -20,4 +20,4 @@
 ## An toàn
 Chỉ lưu tài liệu công khai được phép sử dụng và dữ liệu giả lập. Không lưu hồ sơ thật, bí mật nhà nước, dữ liệu cá nhân, mật khẩu hoặc API key. AI hỗ trợ dự thảo; con người kiểm duyệt.
 
-Website học tập preview phục vụ lớp thử theo [đặc tả](research/TASK-WEB-001-content-plan.md); chưa xây/deploy. Tự động hóa hoãn. [Kế hoạch kiểm thử trọng điểm](pilot/teaching-priority-tests.md).
+Website [AI Công Vụ Beta](https://ai-cong-vu-website.vercel.app/) phục vụ học tập và thực hành với dữ liệu giả lập. Chủ dự án đã duyệt [lộ trình WEB-004–WEB-010](ROADMAP.md#lộ-trình-website-đã-duyệt), ưu tiên trải nghiệm khóa học trước khi tiếp tục [kiểm thử Skill chuyên sâu](pilot/teaching-priority-tests.md).
