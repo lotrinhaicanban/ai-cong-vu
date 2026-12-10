@@ -42,3 +42,7 @@ Website preview phục vụ lớp thử, production chờ duyệt. Mốc 6 thán
 - [x] Rà soát [8 LESSON](curriculum/teaching-review.md) và [đặc tả nội dung website](research/TASK-WEB-001-content-plan.md); chưa dạy thử, chưa xây/deploy.
 
 - [ ] TASK-006B-SK04-V02: hai cổng quyền/Excel, 20 ca v0.2; draft, chờ kiểm thử hồi quy và duyệt; giữ sổ v0.1.
+
+
+## SK04 v0.3 — 10/12/2026
+Nhánh task/sk04-v03: draft, ba GATE, Canonical Dataset, T01–T25 và T23-B; chưa kiểm thử AI/Excel, chưa nghiệm thu hoặc merge. Kế hoạch cơ sở 36 lượt cộng biến thể; T11/T13/T23 mỗi ca 3 lần độc lập. Không chuyển PASS lịch sử.
