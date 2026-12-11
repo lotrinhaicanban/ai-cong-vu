@@ -14,11 +14,11 @@ export default function Home() {
   const course = lessons.map(row => ({ code: row.title.split(' — ')[0], href: '/learn/' + row.slug }));
   return <>
     <section className="hero visual-hero studio-hero">
-      <div><h1>Học để làm,<br /> dùng để phát triển</h1>
+      <div><h1>Học để làm,<br /> dùng để <span className="hero-keep">phát triển</span></h1>
         <p>Học dùng AI qua công việc hành chính. Từ lời nhắc họp đầu tiên đến một bản nháp bạn tự kiểm chứng.</p>
         <LearningAction course={course} reviewHref="/learn/" />
       </div>
-      <figure><Image src="/illustrations/studio-editorial.webp" width={960} height={640} alt="Hai đồng nghiệp đối chiếu bản nháp trên giấy bên cạnh máy tính" loading="eager" unoptimized /><figcaption>AI hỗ trợ soạn thảo. Bạn chịu trách nhiệm kiểm chứng.</figcaption></figure>
+      <figure><Image src="/illustrations/digital-workspace.svg" width={720} height={480} alt="Bàn làm việc số với bản nháp trên màn hình và tài liệu đã đối chiếu" loading="eager" unoptimized /><figcaption>AI hỗ trợ soạn thảo. Bạn chịu trách nhiệm kiểm chứng.</figcaption></figure>
     </section>
     <ul className="learning-facts" aria-label="Chương trình học">
       <li><Icon name="book" /><strong>8 bài</strong><span>90 phút mỗi buổi</span></li>

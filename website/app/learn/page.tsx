@@ -1,9 +1,10 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import lessons from '../../content/lessons.json';
 import { LearningAction, LessonStatus, ProgressBar } from '../../components/progress';
-import { Icon, type IconName } from '../../components/icon';
+import { Icon } from '../../components/icon';
 
-const topics: IconName[] = ['info', 'layers', 'file', 'scan', 'chart', 'shield', 'lab', 'check'];
+const topics = ['ai', 'learning', 'document', 'digitization', 'data', 'safety', 'ai', 'verification'];
 
 const goals = [
   'Viết bản nháp nhắc họp và kiểm tra từng chi tiết với dữ liệu giả lập.',
@@ -42,7 +43,7 @@ export default function Learn() {
         {course.map(({ code, title, href, goal, topic }) => (
           <li key={code}>
             <Link className="card card-link course-card" href={href}>
-              <div className="card-meta"><span className="course-topic"><Icon name={topic} /><span className="pill">{code}</span></span><LessonStatus code={code} showIncomplete /></div>
+              <div className="card-meta"><span className="course-topic"><Image src={`/illustrations/topic-${topic}.svg`} width={54} height={43} alt="" unoptimized /><span className="pill">{code}</span></span><LessonStatus code={code} showIncomplete /></div>
               <h3>{title}</h3>
               <p>{goal}</p>
               <div className="card-meta muted studio-course-tail"><span><Icon name="clock" size={16} />90 phút</span><Icon name="arrow" size={18} /></div>

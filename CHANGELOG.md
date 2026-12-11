@@ -1,5 +1,11 @@
 # Changelog
 
+## TASK-WEB-005D — 2026-12-11
+
+- Khắc phục font fallback hỗn hợp ở tiêu đề tiếng Việt bằng Be Vietnam Pro WOFF2 tự lưu trữ. Giữ Unicode nguồn và kiểm NFC/NFD qua DevTools.
+- Áp dụng hệ Modern AI Learning xanh lam/navy trên 19 trang. Thay hero và minh họa chủ đề bằng SVG cục bộ, giữ năm bước B01 và tiến độ.
+- [Thiết kế](DESIGN.md) · [Nguồn và giấy phép](research/TASK-WEB-005D-research.md) · [QA](research/TASK-WEB-005D-qa.md). Chưa tự chấm điểm thẩm mỹ.
+
 ## TASK-WEB-005C — 2026-12-11
 
 - Đổi trang chủ và tổng quan theo Digital Learning Studio. Dùng minh họa biên tập nguyên bản, dải thông tin khóa học và danh sách bài dễ quét.
