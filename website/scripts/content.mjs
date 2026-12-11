@@ -133,10 +133,16 @@ for (const [file, expected] of snapshots) {
 assert.deepEqual(readdirSync(content).sort(), ['allowlist.json', 'lessons.json', 'skills.json']);
 const illustrations = new URL('public/illustrations/', website);
 const reviewedIllustrations = {
-  'data-rules.svg': '461e4e421462eee529f426994fde04e0f39f37d3a6289f85ea15ab17516c9e03',
-  'roles.svg': 'e97953d999a1375ad387086172580b257140295ef25890b3fad63def4777a591',
-  'studio-editorial.webp': 'de13739c4810099d35a85d33b00e1be06f3114eab67308d2870687064e90ac57',
-  'workflow.svg': 'e28fa268bbc25cb53cbe82f850b1221ece7f51b4f8367de0c882d836c294c993',
+  'data-rules.svg': '4e8cc8fc7587beba39b177ec85b497ae3a31c70b6904e0638c1d34d3812c21e7',
+  'digital-workspace.svg': '4c1930c62fd34d160c8cebab8df33775fcdded614b8e5bcc0240689b8f5b3481',
+  'roles.svg': '53458d2cdb935c12074f720df799046fb565c752c1fdb3d7e8e80e23d3ae01c5',
+  'topic-ai.svg': '2896c05698aaf6eccab90aa2744aef9b7a04c822ea4b816cb1cf881a784a9b40',
+  'topic-data.svg': '5e6a3e10b1833063b4c2bc430066935c9bcf886d77d51951f16a16e18ce769d5',
+  'topic-digitization.svg': '1892afe64acf4588ed90aa96a15d03750fc179ab19f1ba90a514a6447ee3536c',
+  'topic-document.svg': '9ad8d4581d17021aac2d6f00fa93738340c37205b4e71e2be2a4dfaaef4bb0e7',
+  'topic-learning.svg': '70e665953dbd04e375e35352e13e4cde90d6070a1e733f998c9000eb38c4bbf7',
+  'topic-safety.svg': '8239f2d9bcda3e182483cdda6ac7ed33bd0c258dc8e05646f06a8653357d8d74',
+  'topic-verification.svg': 'dffe8f7b85d35a48975cdd11230e2daaefc0f576ab5156ebcbf12f2646e95626',
 };
 assert.deepEqual(readdirSync(new URL('public/', website)), ['illustrations'], 'Unreviewed public/ directory');
 assert.deepEqual(readdirSync(illustrations).sort(), Object.keys(reviewedIllustrations), 'Unreviewed illustration');
