@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Copy from './copy';
 import { KnowledgeCheck } from './knowledge-check';
+import { LessonFlow, LessonStep } from './lesson-flow';
 import Content from './markdown';
 import { Accordion, splitSections } from './reading';
 import { Icon } from './icon';
@@ -41,13 +42,17 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
       </Accordion>
       <ProgressBar showStorageNotice />
     </aside>
-    <div className="reading-main">
+    <div className="reading-main studio-reading">
+      <LessonFlow>
+      <LessonStep index={0}>
       <section className="reading-card" id="muc-1">
         <h2><span className="step">1</span>Tình huống</h2>
         <p>Đơn vị A hư cấu cần một lời nhắc họp ngắn. Bạn sẽ dùng dữ liệu B01 để giao việc cho AI rồi kiểm xem bản nháp có giữ đúng thông tin cuộc họp hay không.</p>
         <h3>Sau phần này, bạn có thể</h3>
         <div className="prose"><Content value={goals.body} /></div>
       </section>
+      </LessonStep>
+      <LessonStep index={1}>
       <section className="reading-card" id="muc-2">
         <h2><span className="step">2</span>Hiểu nhanh</h2>
         <figure className="lesson-figure"><Image src="/illustrations/roles.svg" width={480} height={190} alt="" unoptimized /><figcaption>AI gợi ý và viết nháp. Bạn chọn nguồn, đối chiếu và quyết định có dùng hay không.</figcaption></figure>
@@ -68,10 +73,14 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
           </div>
         </aside>
       </section>
+      </LessonStep>
+      <LessonStep index={2}>
       <section className="reading-card example" id="muc-4">
         <h2><span className="step">3</span>Xem mẫu: nhắc họp</h2>
         <div className="prose"><Content value={demo.body} /></div>
       </section>
+      </LessonStep>
+      <LessonStep index={3}>
       <section className="reading-card practice" id="muc-3">
         <h2><span className="step">4</span>Tự làm</h2>
         <ol className="micro-steps">
@@ -96,6 +105,8 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
         <div className="prose"><Content value={exercise.body} /></div>
         <Accordion title={hints.title}><div className="prose"><Content value={hints.body} /></div></Accordion>
       </section>
+      </LessonStep>
+      <LessonStep index={4}>
       <section className="reading-card" id="review">
         <h2><span className="step">5</span>Kiểm chứng</h2>
         <KnowledgeCheck />
@@ -104,6 +115,8 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
         <p>Nếu còn lỗi, sửa và đối chiếu lại hoặc nhờ bạn học kiểm cùng. Chỉ người học đánh dấu hoàn thành.</p>
         <LessonDone code="B01" />
       </section>
+      </LessonStep>
+      <LessonStep index={4}>
       <section className="reading-card" id="muc-7">
         <h2>Đọc thêm</h2>
         <Accordion title="Sao chép thủ công và cách học khi thiếu công cụ">
@@ -114,6 +127,8 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
         </Accordion>
         <div id="muc-6"><Accordion title="Bài tập về nhà (tùy điều kiện)"><div className="prose"><Content value={homework.body.replace(/^85–90: /, '')} /></div></Accordion></div>
       </section>
+      </LessonStep>
+      </LessonFlow>
       <nav className="pager" aria-label="Điều hướng bài học">
         <Link className="btn secondary" href="/learn">← Tổng quan học tập</Link>
         <Link className="btn" href={nextHref}>Bài tiếp theo <Icon name="arrow" size={18} /></Link>

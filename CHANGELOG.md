@@ -1,5 +1,11 @@
 # Changelog
 
+## TASK-WEB-005C — 2026-12-11
+
+- Đổi trang chủ và tổng quan theo Digital Learning Studio. Dùng minh họa biên tập nguyên bản, dải thông tin khóa học và danh sách bài dễ quét.
+- B01 có chế độ học từng phần và xem toàn bài, giữ trạng thái tự kiểm khi chuyển. Giữ nguyên nguồn, dữ liệu, prompt, snapshot và lịch sử TASK-006.
+- [Nghiên cứu](research/TASK-WEB-005C-design-research.md) · [Thiết kế](DESIGN.md) · [QA](research/TASK-WEB-005C-qa.md). Chờ đánh giá thực tế của chủ dự án.
+
 ## TASK-WEB-005B — 2026-12-11
 
 - Trang chủ trực quan hơn, lộ trình phân cấp, tổng quan có biểu tượng theo bài và một nút học theo tiến độ. Mobile có thanh điều hướng dưới với vùng chạm lớn và khoảng trống cuối trang.
