@@ -56,11 +56,11 @@ export function ProgressBar({ showStorageNotice = false }: { showStorageNotice?:
   </div>;
 }
 
-export function LearningAction({ course }: { course: { code: string; href: string }[] }) {
+export function LearningAction({ course, reviewHref = '#course-lessons-title' }: { course: { code: string; href: string }[]; reviewHref?: string }) {
   const { completed, storage } = useContext(Context);
   if (storage === 'loading') return <p className="learning-loading">Đang đọc tiến độ học tập…</p>;
   const next = course.find(lesson => !completed.includes(lesson.code));
-  if (!next) return <a className="btn" href="#course-lessons-title">Ôn lại giáo trình <Icon name="arrow" size={18} /></a>;
+  if (!next) return <a className="btn" href={reviewHref}>Ôn lại giáo trình <Icon name="arrow" size={18} /></a>;
   return <Link className="btn" href={next.href}>
     {completed.length ? 'Tiếp tục học' : 'Bắt đầu học'}
     <Icon name="arrow" size={18} />

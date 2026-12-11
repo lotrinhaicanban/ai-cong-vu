@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import lessons from '../../content/lessons.json';
 import { LearningAction, LessonStatus, ProgressBar } from '../../components/progress';
-import { Icon } from '../../components/icon';
+import { Icon, type IconName } from '../../components/icon';
+
+const topics: IconName[] = ['info', 'layers', 'file', 'scan', 'chart', 'shield', 'lab', 'check'];
 
 const goals = [
   'Viết bản nháp nhắc họp và kiểm tra từng chi tiết với dữ liệu giả lập.',
@@ -17,7 +19,7 @@ const goals = [
 export default function Learn() {
   const course = lessons.map((lesson, index) => {
     const [code, title] = lesson.title.split(' — ');
-    return { code, title, href: '/learn/' + lesson.slug, goal: goals[index] };
+    return { code, title, href: '/learn/' + lesson.slug, goal: goals[index], topic: topics[index] };
   });
 
   return <>
@@ -31,15 +33,16 @@ export default function Learn() {
         <p>8 buổi · 90 phút mỗi buổi</p>
         <p>30% lý thuyết · 70% thực hành</p>
         <ProgressBar showStorageNotice />
+        <p className="progress-note">Tiến độ do bạn tự đánh dấu để dễ theo dõi việc học.</p>
       </div>
     </section>
     <section className="section" aria-labelledby="course-lessons-title">
       <h2 id="course-lessons-title" tabIndex={-1}>Lộ trình 8 bài</h2>
       <ol className="course-lessons">
-        {course.map(({ code, title, href, goal }) => (
+        {course.map(({ code, title, href, goal, topic }) => (
           <li key={code}>
             <Link className="card card-link course-card" href={href}>
-              <div className="card-meta"><span className="pill">{code}</span><LessonStatus code={code} showIncomplete /></div>
+              <div className="card-meta"><span className="course-topic"><Icon name={topic} /><span className="pill">{code}</span></span><LessonStatus code={code} showIncomplete /></div>
               <h3>{title}</h3>
               <p>{goal}</p>
               <div className="card-meta muted"><span><Icon name="clock" size={16} />90 phút</span><Icon name="arrow" size={18} /></div>

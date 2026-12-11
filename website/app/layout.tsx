@@ -1,7 +1,8 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import lessons from '../content/lessons.json';
 import { Icon } from '../components/icon';
+import { Navigation } from '../components/navigation';
 import { ThemeToggle } from '../components/theme';
 import { ProgressProvider } from '../components/progress';
 import './style.css';
@@ -11,16 +12,17 @@ export const metadata: Metadata = {
   description: 'Đào tạo AI với dữ liệu giả lập',
   robots: { index: false, follow: false },
 };
+export const viewport: Viewport = { viewportFit: 'cover' };
+
 const codes = lessons.map(lesson => lesson.title.split(' — ')[0]);
-const navigation = [['/learn', 'Giáo trình'], ['/skills', 'AI Skills'], ['/lab', 'Thực hành'], ['/resources', 'Văn thư'], ['/safety', 'An toàn']];
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <html lang="vi"><body>
     <a className="skip btn" href="#main">Đến nội dung chính</a>
     <header className="site-header"><div className="shell nav">
       <Link className="brand" href="/"><span className="brand-icon"><Icon name="book" size={20} /></span>AI Công Vụ</Link>
-      <nav aria-label="Điều hướng chính">{navigation.map(([url, label]) => <Link key={url} href={url}>{label}</Link>)}</nav>
       <ThemeToggle />
+      <Navigation />
     </div></header>
     <ProgressProvider codes={codes}>
       <main className="shell" id="main" tabIndex={-1}>
