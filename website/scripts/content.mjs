@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, lstatSync } from 'node:fs';
 import { posix } from 'node:path';
 
 const website = new URL('../', import.meta.url);
@@ -131,7 +131,19 @@ for (const [file, expected] of snapshots) {
 }
 
 assert.deepEqual(readdirSync(content).sort(), ['allowlist.json', 'lessons.json', 'skills.json']);
-assert(!existsSync(new URL('public/', website)), 'Unreviewed public/ directory');
+const illustrations = new URL('public/illustrations/', website);
+const reviewedIllustrations = {
+  'data-rules.svg': '461e4e421462eee529f426994fde04e0f39f37d3a6289f85ea15ab17516c9e03',
+  'roles.svg': 'e97953d999a1375ad387086172580b257140295ef25890b3fad63def4777a591',
+  'workflow.svg': 'e28fa268bbc25cb53cbe82f850b1221ece7f51b4f8367de0c882d836c294c993',
+};
+assert.deepEqual(readdirSync(new URL('public/', website)), ['illustrations'], 'Unreviewed public/ directory');
+assert.deepEqual(readdirSync(illustrations).sort(), Object.keys(reviewedIllustrations), 'Unreviewed illustration');
+for (const [name, sha] of Object.entries(reviewedIllustrations)) {
+  const svg = new URL(name, illustrations);
+  assert(lstatSync(svg).isFile(), 'Illustration must be a regular file: ' + name);
+  assert.equal(createHash('sha256').update(readFileSync(svg)).digest('hex'), sha, 'Unreviewed illustration change: ' + name);
+}
 
 const [lessons, skills] = snapshots.map(([file]) => JSON.parse(readFileSync(new URL(file, content), 'utf8')));
 assert.equal(lessons.length, 8);

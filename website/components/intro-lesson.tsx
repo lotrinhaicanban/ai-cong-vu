@@ -1,17 +1,19 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import Copy from './copy';
+import { KnowledgeCheck } from './knowledge-check';
 import Content from './markdown';
 import { Accordion, splitSections } from './reading';
 import { Icon } from './icon';
 import { LessonDone, ProgressBar } from './progress';
 
 const contents = [
-  ['muc-1', 'Mục tiêu'],
-  ['muc-2', 'Kiến thức cốt lõi'],
-  ['muc-4', 'Ví dụ giả lập'],
-  ['muc-3', 'Thực hành từng bước'],
+  ['muc-1', 'Tình huống'],
+  ['muc-2', 'Hiểu nhanh'],
+  ['muc-4', 'Xem mẫu'],
+  ['muc-3', 'Tự làm'],
   ['exercise', 'Bài tập'],
-  ['review', 'Tự kiểm'],
+  ['review', 'Kiểm chứng'],
   ['muc-7', 'Đọc thêm'],
 ];
 
@@ -41,11 +43,14 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
     </aside>
     <div className="reading-main">
       <section className="reading-card" id="muc-1">
-        <h2>Mục tiêu</h2>
+        <h2><span className="step">1</span>Tình huống</h2>
+        <p>Đơn vị A hư cấu cần một lời nhắc họp ngắn. Bạn sẽ dùng dữ liệu B01 để giao việc cho AI rồi kiểm xem bản nháp có giữ đúng thông tin cuộc họp hay không.</p>
+        <h3>Sau phần này, bạn có thể</h3>
         <div className="prose"><Content value={goals.body} /></div>
       </section>
       <section className="reading-card" id="muc-2">
-        <h2>Kiến thức cốt lõi</h2>
+        <h2><span className="step">2</span>Hiểu nhanh</h2>
+        <figure className="lesson-figure"><Image src="/illustrations/roles.svg" width={480} height={190} alt="" unoptimized /><figcaption>AI gợi ý và viết nháp. Bạn chọn nguồn, đối chiếu và quyết định có dùng hay không.</figcaption></figure>
         <div className="micro-topics">
           <div><h3>AI tạo sinh giúp gì?</h3><p>AI tạo câu trả lời từ yêu cầu và thông tin bạn cung cấp. Có thể dùng để tóm tắt, viết nháp hoặc sắp xếp ý. AI không có thẩm quyền quyết định.</p></div>
           <div><h3>Kiểm tra trước khi dùng</h3><p>AI có thể trả lời rất tự tin nhưng vẫn sai. Đối chiếu với dữ liệu nguồn và không dùng câu trả lời làm căn cứ pháp lý.</p></div>
@@ -53,6 +58,7 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
         <aside className="notice micro-warning" aria-label="Quy tắc dữ liệu trước khi gửi">
           <div>
             <h3>Quy tắc xanh, vàng, đỏ của lớp</h3>
+            <Image className="data-figure" src="/illustrations/data-rules.svg" width={480} height={102} alt="" unoptimized />
             <ul>
               <li><strong>Xanh:</strong> dùng dữ liệu giả lập hoặc công khai đã được phép.</li>
               <li><strong>Vàng:</strong> dữ liệu nội bộ hoặc cá nhân, không dùng trong V1.</li>
@@ -63,11 +69,11 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
         </aside>
       </section>
       <section className="reading-card example" id="muc-4">
-        <h2>Ví dụ giả lập: nhắc họp</h2>
+        <h2><span className="step">3</span>Xem mẫu: nhắc họp</h2>
         <div className="prose"><Content value={demo.body} /></div>
       </section>
       <section className="reading-card practice" id="muc-3">
-        <h2>Thực hành từng bước</h2>
+        <h2><span className="step">4</span>Tự làm</h2>
         <ol className="micro-steps">
           <li><strong>Mở chat mới.</strong> Kiểm tra đúng tên miền <a href="https://chatgpt.com/">chatgpt.com</a>; chỉ đăng nhập hoặc đăng ký nếu được phép. Không chia sẻ mật khẩu hoặc mã xác thực. Nếu chưa có tài khoản, học theo cặp với người được phép hoặc dùng bản in và ghi chưa đánh giá thao tác độc lập.</li>
           <li><strong>Thử một yêu cầu ngắn.</strong> Gõ “Giải thích AI tạo sinh bằng 3 câu dễ hiểu cho người mới”. Đọc phản hồi rồi hỏi “Cho một ví dụ giả lập về công việc văn phòng”. Vị trí nút gửi có thể khác theo thiết bị.</li>
@@ -91,7 +97,9 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
         <Accordion title={hints.title}><div className="prose"><Content value={hints.body} /></div></Accordion>
       </section>
       <section className="reading-card" id="review">
-        <h2>Tự kiểm trước khi hoàn thành</h2>
+        <h2><span className="step">5</span>Kiểm chứng</h2>
+        <KnowledgeCheck />
+        <h3>Tự kiểm bản nháp</h3>
         <div className="checklist">{selfChecks.map(item => <label key={item}><input type="checkbox" />{item}</label>)}</div>
         <p>Nếu còn lỗi, sửa và đối chiếu lại hoặc nhờ bạn học kiểm cùng. Chỉ người học đánh dấu hoàn thành.</p>
         <LessonDone code="B01" />

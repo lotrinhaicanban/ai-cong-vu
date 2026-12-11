@@ -22,7 +22,7 @@ Next.js và cấu hình ESLint dùng cùng bản 15.5.29. Bản này kéo PostCS
 
 Tổng quan /learn hiển thị mục tiêu của 8 bài. Nút học dẫn đến B01 khi tiến độ rỗng, bài chưa hoàn thành đầu tiên khi đang học, hoặc danh sách bài khi đủ 8/8. Tiến độ chỉ lưu mã B01–B08 đã hoàn thành. Nếu trình duyệt chặn đọc hoặc ghi, thông báo xuất hiện ở tổng quan và B01, tiến độ dùng bộ nhớ của trang đang mở và có thể mất khi tải lại. Checklist tự đánh giá và lab dùng trong phiên hiện tại.
 
-B01 là bài mẫu microlearning. B02–B08 dùng bố cục WEB-004 trong khi chủ dự án học thử B01. Giao diện mặc định theo hệ thống và có nút đổi sáng/tối trong phiên. [Cách học thử B01](../research/TASK-WEB-005-qa.md#học-thử-b01).
+B01 dùng năm bước Tình huống, Hiểu nhanh, Xem mẫu, Tự làm và Kiểm chứng. Thanh điều hướng dưới trên mobile có khoảng trống cuối trang và hỗ trợ vùng an toàn. Ba SVG trong public/illustrations được kiểm tên tệp và SHA-256 trước khi build. B02–B08 dùng bố cục WEB-004 trong khi chủ dự án học thử B01. Giao diện mặc định theo hệ thống và có nút đổi sáng/tối trong phiên. [Cách học thử B01](../research/TASK-WEB-005-qa.md#học-thử-b01).
 
 ## Nguồn và snapshot
 

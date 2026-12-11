@@ -1,5 +1,11 @@
 # Changelog
 
+## TASK-WEB-005B — 2026-12-11
+
+- Trang chủ trực quan hơn, lộ trình phân cấp, tổng quan có biểu tượng theo bài và một nút học theo tiến độ. Mobile có thanh điều hướng dưới với vùng chạm lớn và khoảng trống cuối trang.
+- B01 áp dụng Tình huống → Hiểu nhanh → Xem mẫu → Tự làm → Kiểm chứng, có ba SVG nguyên bản và câu hỏi tương tác. Giữ snapshot, prompt, dữ liệu giả lập và hồ sơ TASK-006.
+- Đã chạy QA kỹ thuật trên 19 trang ở sáu kích thước và hai chế độ màu. [Báo cáo QA và cách học thử](research/TASK-WEB-005B-qa.md). Điểm trải nghiệm chờ chủ dự án đánh giá lại.
+
 ## TASK-WEB-005-DEPLOY — 2026-12-10
 
 - Chủ dự án phê duyệt cập nhật Beta công khai. PR #4 hợp nhất WEB-004/005 vào production, giữ nguyên lịch sử PR #5.

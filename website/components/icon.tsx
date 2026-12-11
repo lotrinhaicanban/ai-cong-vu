@@ -1,4 +1,6 @@
 const paths = {
+  scan: 'M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M3 12h18M8 8h8v8H8z',
+  chart: 'M4 4v16h16M8 16v-4m4 4V9m4 7V6',
   book: 'M4 19V5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1 0-4h14M8 7h8m-8 4h6',
   layers: 'm12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5',
   lab: 'M9 3h6m-5 0v7l-6 8a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-8V3M7 15h10',
