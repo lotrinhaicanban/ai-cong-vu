@@ -1,5 +1,10 @@
 # Changelog
 
+## TASK-WEB-008 — 2026-12-13
+
+- Từ WEB-007 đã phát hành qua PR #12, dùng chung năm bước cho B01–B08, bổ sung tự kiểm, liên kết ứng dụng theo mã bài và đặt lại tiến độ có xác nhận.
+- [Ma trận, QA và tám phiếu học thử](research/TASK-WEB-008-qa.md). Chưa chạy ChatGPT Free, chưa nghiệm thu nghiệp vụ, chưa phát hành WEB-008. Bảo toàn 29 nguồn, MEDIA-001, Skill và hồ sơ TASK-006.
+
 ## TASK-WEB-007 — 2026-12-13
 
 - Thêm thư viện /ung-dung với 4 nhóm, tìm tiếng Việt có hoặc không dấu, 8 mục thực hành và hướng dẫn SK05. Dùng ma trận WEB-006 cho các liên kết phòng thực hành. [Danh mục và QA](research/TASK-WEB-007-qa.md). Chờ duyệt, chưa triển khai.

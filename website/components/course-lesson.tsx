@@ -1,3 +1,4 @@
+import { guides } from './lesson-guides';
 import Image from 'next/image';
 import Link from 'next/link';
 import Copy from './copy';
@@ -28,15 +29,27 @@ const selfChecks = [
 
 type Lesson = { body: string; exercise: string; prompt: string; data: string };
 
-export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: string }) {
-  const { sections } = splitSections(lesson.body);
-  const [goals, , , demo, , homework, learnerNotes] = sections;
+function Paragraphs({ value }: { value: string }) {
+  return <div className="prose"><Content value={value.replace(/\n(?=\d+–\d+)/g, '\n\n')} /></div>;
+}
+
+export function CourseLesson({ lesson, code, checks, previousHref, nextHref }: {
+  lesson: Lesson; code: string; checks: readonly string[]; previousHref?: string; nextHref?: string;
+}) {
+  const { intro, sections } = splitSections(lesson.body);
+  const [goals, knowledge, instructions, demo, practice, homework, learnerNotes] = sections;
+  const first = code === 'B01';
+  const guide = guides[code];
+  const criteria = first ? selfChecks : [
+    selfChecks[0], ...checks, 'Tôi đã thử biến thể trong bài tập, sửa sai và đối chiếu lại với nguồn.',
+    'Tôi đã lưu bản dự thảo và ghi thời gian gồm cả bước kiểm tra. Tôi không ký hay phát hành.'
+  ];
   const [exercise, hints] = splitSections(lesson.exercise).sections;
 
   return <div className="reading-layout micro-layout">
     <aside className="reading-aside">
-      <Accordion title="Mục lục bài B01">
-        <nav aria-label="Mục lục bài B01"><ol className="micro-toc">
+      <Accordion title={'Mục lục bài ' + code}>
+        <nav aria-label={'Mục lục bài ' + code}><ol className="micro-toc">
           {contents.map(([id, title]) => <li key={id}><a href={'#' + id}>{title}</a></li>)}
         </ol></nav>
       </Accordion>
@@ -47,7 +60,8 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
       <LessonStep index={0}>
       <section className="reading-card" id="muc-1">
         <h2><span className="step">1</span>Tình huống</h2>
-        <p>Đơn vị A hư cấu cần một lời nhắc họp ngắn. Bạn sẽ dùng dữ liệu B01 để giao việc cho AI rồi kiểm xem bản nháp có giữ đúng thông tin cuộc họp hay không.</p>
+        <p>{first ? 'Đơn vị A hư cấu cần một lời nhắc họp ngắn. Bạn sẽ dùng dữ liệu B01 để giao việc cho AI rồi kiểm xem bản nháp có giữ đúng thông tin cuộc họp hay không.' : guide[0]}</p>
+        <p className="muted">{intro}</p>
         <h3>Sau phần này, bạn có thể</h3>
         <div className="prose"><Content value={goals.body} /></div>
       </section>
@@ -55,6 +69,7 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
       <LessonStep index={1}>
       <section className="reading-card" id="muc-2">
         <h2><span className="step">2</span>Hiểu nhanh</h2>
+        {first ? <>
         <figure className="lesson-figure"><Image src="/illustrations/roles.svg" width={480} height={190} alt="" unoptimized /><figcaption>AI gợi ý và viết nháp. Bạn chọn nguồn, đối chiếu và quyết định có dùng hay không.</figcaption></figure>
         <div className="micro-topics">
           <div><h3>AI tạo sinh giúp gì?</h3><p>AI tạo câu trả lời từ yêu cầu và thông tin bạn cung cấp. Có thể dùng để tóm tắt, viết nháp hoặc sắp xếp ý. AI không có thẩm quyền quyết định.</p></div>
@@ -72,30 +87,36 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
             <p>Nếu chưa rõ quyền, dừng. Tắt huấn luyện không thay thế phê duyệt. Nếu gửi nhầm, dừng, không gửi thêm hoặc chép dữ liệu vào báo cáo sự cố. Báo đầu mối theo quy trình đơn vị. Xóa chat không bảo đảm thu hồi hoàn toàn.</p>
           </div>
         </aside>
+        </> : <Paragraphs value={knowledge.body} />}
       </section>
       </LessonStep>
       <LessonStep index={2}>
       <section className="reading-card example" id="muc-4">
-        <h2><span className="step">3</span>Xem mẫu: nhắc họp</h2>
-        <div className="prose"><Content value={demo.body} /></div>
+        <h2><span className="step">3</span>Xem mẫu{first && ' · Nhắc họp'}</h2>
+        <h3>Thao tác minh họa · 20 phút</h3>
+        <Paragraphs value={instructions.body} />
+        <p>Đọc yêu cầu, tìm dữ kiện nguồn rồi so với ví dụ do người soạn chuẩn bị.</p>
+        <div className="prose"><Content value={demo.body.replace(/\n(?=Bối cảnh:|Dữ liệu:|Đầu ra:|Kiểm soát:|Dán dữ liệu|Đầu ra minh họa|Đối chiếu)/g, '\n\n')} /></div>
       </section>
       </LessonStep>
       <LessonStep index={3}>
       <section className="reading-card practice" id="muc-3">
         <h2><span className="step">4</span>Tự làm</h2>
-        <ol className="micro-steps">
+        {first && <ol className="micro-steps">
           <li><strong>Mở chat mới.</strong> Kiểm tra đúng tên miền <a href="https://chatgpt.com/">chatgpt.com</a>; chỉ đăng nhập hoặc đăng ký nếu được phép. Không chia sẻ mật khẩu hoặc mã xác thực. Nếu chưa có tài khoản, học theo cặp với người được phép hoặc dùng bản in và ghi chưa đánh giá thao tác độc lập.</li>
           <li><strong>Thử một yêu cầu ngắn.</strong> Gõ “Giải thích AI tạo sinh bằng 3 câu dễ hiểu cho người mới”. Đọc phản hồi rồi hỏi “Cho một ví dụ giả lập về công việc văn phòng”. Vị trí nút gửi có thể khác theo thiết bị.</li>
           <li><strong>Tạo bản nháp nhắc họp.</strong> Mở chat mới khi chuyển sang nhiệm vụ này. Dán <a href="#prompt">prompt mẫu</a> và <a href="#data">dữ liệu B01</a>. Kiểm tra toàn bộ nội dung và quyền sử dụng trước khi gửi.</li>
           <li><strong>Sửa rồi kiểm lại.</strong> Đối chiếu từng dòng với nguồn, nêu lỗi cụ thể và yêu cầu sửa trong cùng chat. Lưu bản đã kiểm trong trình soạn thảo cục bộ được phép và ghi thời gian gồm kiểm duyệt.</li>
-        </ol>
+        </ol>}
+        <div id="muc-5"><h3>{practice.title}</h3><Paragraphs value={practice.body} /></div>
+        <p>Chỉ gửi dữ liệu giả lập đã được phép. Nếu chưa rõ quyền, dừng lại. Dán prompt trước rồi mới sao chép dữ liệu. Kiểm tra cả hai trước khi tự gửi.</p>
         <section className="micro-copy" id="prompt">
           <h3>Prompt mẫu</h3>
           <Copy value={lesson.prompt} label="Sao chép prompt mẫu" />
           <pre>{lesson.prompt}</pre>
         </section>
         <section className="micro-copy" id="data">
-          <h3>Dữ liệu B01 giả lập</h3>
+          <h3>Dữ liệu {code} giả lập</h3>
           <Copy value={lesson.data} label="Sao chép dữ liệu" />
           <Accordion title="Xem dữ liệu giả lập"><pre>{lesson.data}</pre></Accordion>
         </section>
@@ -109,30 +130,36 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
       <LessonStep index={4}>
       <section className="reading-card" id="review">
         <h2><span className="step">5</span>Kiểm chứng</h2>
-        <KnowledgeCheck />
+        <p>Phút 70–85 · Tự đối chiếu với nguồn trước khi xem gợi ý.</p>
+        {first ? <KnowledgeCheck /> : <>
+          <h3>{guide[1]}</h3>
+          <Accordion title="Gợi ý tự kiểm"><p>{guide[2]}</p></Accordion>
+        </>}
         <h3>Tự kiểm bản nháp</h3>
-        <div className="checklist">{selfChecks.map(item => <label key={item}><input type="checkbox" />{item}</label>)}</div>
+        <div className="checklist">{criteria.map(item => <label key={item}><input type="checkbox" />{item}</label>)}</div>
         <p>Nếu còn lỗi, sửa và đối chiếu lại hoặc nhờ bạn học kiểm cùng. Chỉ người học đánh dấu hoàn thành.</p>
-        <LessonDone code="B01" />
+        <LessonDone code={code} />
       </section>
       </LessonStep>
       <LessonStep index={4}>
       <section className="reading-card" id="muc-7">
         <h2>Đọc thêm</h2>
+        {first && <Accordion title={knowledge.title}><Paragraphs value={knowledge.body} /></Accordion>}
         <Accordion title="Sao chép thủ công và cách học khi thiếu công cụ">
           <p>Trên Windows, bôi đen nội dung, dùng Ctrl+C rồi Ctrl+V. Trên Mac dùng Command thay Ctrl. Prompt là lời yêu cầu AI. OTP là mã xác thực một lần và phải giữ riêng.</p>
-          <p>Bài này không cần tải tệp, tìm kiếm web, GPT tùy chỉnh hay gói trả phí. Có thể dùng Gemini dự phòng khi được phép. Bản in giúp luyện quy trình; nếu chỉ dùng bản in, ghi chưa đánh giá thao tác trực tiếp.</p>
+          <p>Có thể luyện với văn bản giả lập trên ChatGPT Free. Có thể dùng Gemini dự phòng khi được phép. Bản in giúp luyện quy trình; nếu chỉ dùng bản in, ghi chưa đánh giá thao tác trực tiếp.</p>
           <div className="prose"><Content value={learnerNotes.body} /></div>
           <Link href="/safety">Xem hướng dẫn an toàn AI</Link>
         </Accordion>
-        <div id="muc-6"><Accordion title="Bài tập về nhà (tùy điều kiện)"><div className="prose"><Content value={homework.body.replace(/^85–90: /, '')} /></div></Accordion></div>
+        <div id="muc-6"><Accordion title="Bài tập về nhà (tùy điều kiện)"><div className="prose"><Content value={homework.body} /></div></Accordion></div>
       </section>
       </LessonStep>
       </LessonFlow>
       <nav className="pager" aria-label="Điều hướng bài học">
-        <Link className="btn secondary" href="/learn">← Tổng quan học tập</Link>
-        <Link href="/lab/?lesson=B01">Phòng thực hành</Link>
-        <Link className="btn" href={nextHref}>Bài tiếp theo <Icon name="arrow" size={18} /></Link>
+        <Link className="btn secondary" href={previousHref ?? '/learn'}>← {previousHref ? 'Bài trước' : 'Tổng quan học tập'}</Link>
+        <Link href={'/lab/?lesson=' + code}>Phòng thực hành</Link>
+        <Link href={'/ung-dung/#' + code}>Thư viện ứng dụng</Link>
+        <Link className="btn" href={nextHref ?? '/learn'}>{nextHref ? 'Bài tiếp theo' : 'Xem tiến độ'} <Icon name="arrow" size={18} /></Link>
       </nav>
     </div>
   </div>;

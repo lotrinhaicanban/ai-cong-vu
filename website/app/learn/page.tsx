@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import lessons from '../../content/lessons.json';
-import { LearningAction, LessonStatus, ProgressBar } from '../../components/progress';
+import { LearningAction, LessonStatus, ProgressBar, ResetProgress } from '../../components/progress';
 import { Icon } from '../../components/icon';
 
 const topics = ['ai', 'learning', 'document', 'digitization', 'data', 'safety', 'ai', 'verification'];
@@ -35,6 +35,7 @@ export default function Learn() {
         <p>30% lý thuyết · 70% thực hành</p>
         <ProgressBar showStorageNotice />
         <p className="progress-note">Tiến độ do bạn tự đánh dấu để dễ theo dõi việc học.</p>
+        <ResetProgress />
       </div>
     </section>
     <section className="section" aria-labelledby="course-lessons-title">

@@ -5,12 +5,12 @@ import type { ReactNode } from 'react';
 
 const titles = ['Tình huống', 'Hiểu nhanh', 'Xem mẫu', 'Tự làm', 'Kiểm chứng'];
 const stepByAnchor: Record<string, number> = {
-  'muc-1': 0, 'muc-2': 1, 'muc-4': 2, 'muc-3': 3, prompt: 3, data: 3, exercise: 3, review: 4,
+  'muc-1': 0, 'muc-2': 1, 'muc-4': 2, 'muc-3': 3, prompt: 3, data: 3, exercise: 3, 'muc-5': 3, 'muc-6': 4, 'muc-7': 4, review: 4,
 };
 const StepContext = createContext({ guided: false, step: 0 });
 
 export function LessonFlow({ children }: { children: ReactNode }) {
-  const [guided, setGuided] = useState(false);
+  const [guided, setGuided] = useState(true);
   const [step, setStep] = useState(0);
   const controls = useRef<HTMLDivElement>(null);
 
