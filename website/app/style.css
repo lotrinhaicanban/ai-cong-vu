@@ -354,3 +354,8 @@ select,.studio-mode button,.studio-steps button,.theme { border-color:var(--cont
  .studio-reading .reading-card h2 { line-height:1.29; }
  .nav .primary-nav a { font-size:.67rem; }
 }
+
+.lab { grid-template-columns:minmax(0,1fr); }
+.lab .checklist label { min-height:44px; }
+.lab .lab-grid > div { min-width:0; }
+.lab select { min-height:44px; text-overflow:ellipsis; }

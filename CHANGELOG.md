@@ -1,5 +1,10 @@
 # Changelog
 
+## TASK-WEB-006 — 2026-12-13
+
+- Tạm dừng thay đổi thẩm mỹ ở WEB-005D. Phòng thực hành mở theo bài hoặc Skill, kiểm tra nguồn và quyền trước khi sao chép, có hướng dẫn điền phiếu và tự kiểm theo nhiệm vụ.
+- [Ma trận và QA](research/TASK-WEB-006-qa.md) giới hạn 5 cặp luyện tập. SK05 chưa có văn bản phù hợp. Giữ nguyên nội dung, snapshot, Skill và bằng chứng TASK-006. Chờ học thử Free.
+
 ## TASK-WEB-005D — 2026-12-11
 
 - Khắc phục font fallback hỗn hợp ở tiêu đề tiếng Việt bằng Be Vietnam Pro WOFF2 tự lưu trữ. Giữ Unicode nguồn và kiểm NFC/NFD qua DevTools.
