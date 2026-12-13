@@ -61,3 +61,7 @@ Rà soát website và trải nghiệm khóa học được ưu tiên theo lộ t
 | WEB-008 | Trải nghiệm đủ 8 bài học | Đã duyệt định hướng |
 | WEB-009 | Hoàn thiện Skill theo kết quả thực tế | Tiếp tục TASK-006 theo bằng chứng và phạm vi đã duyệt |
 | WEB-010 | Nghiệm thu website V1.0 | Chờ đủ bằng chứng kỹ thuật, dạy thử, duyệt nội dung và phát hành |
+
+## Giới thiệu khóa học
+
+- TASK-MEDIA-001-DEPLOY · [Course Showcase Premium V1.0](media/course-showcase/README.md) đã được duyệt công khai bản HTML 16 slide. Tách biệt với WEB-006, chưa nghiệm thu Skill.
