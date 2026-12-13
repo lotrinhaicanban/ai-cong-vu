@@ -1,22 +1,7 @@
-'use client';
+import { readFileSync } from 'node:fs';
+import Deck from './deck';
 
-import { useEffect, useRef } from 'react';
-import styles from './showcase.module.css';
-
+// Embed the reviewed HTML at export time. Vercel normalizes static .html paths.
 export default function CourseShowcase() {
-  const frame = useRef<HTMLIFrameElement>(null);
-
-  // A cached document can finish loading before React attaches the load handler.
-  useEffect(() => {
-    frame.current?.contentWindow?.focus();
-  }, []);
-
-  return <iframe
-    ref={frame}
-    className={styles.deck}
-    title="Giới thiệu khóa học AI Công Vụ · 16 slide"
-    src="/course-showcase.html"
-    allowFullScreen
-    onLoad={event => event.currentTarget.contentWindow?.focus()}
-  />;
+  return <Deck html={readFileSync('public/course-showcase.html', 'utf8')} />;
 }
