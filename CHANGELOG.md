@@ -1,5 +1,10 @@
 # Changelog
 
+## TASK-WEB-007 — 2026-12-13
+
+- Thêm thư viện /ung-dung với 4 nhóm, tìm tiếng Việt có hoặc không dấu, 8 mục thực hành và hướng dẫn SK05. Dùng ma trận WEB-006 cho các liên kết phòng thực hành. [Danh mục và QA](research/TASK-WEB-007-qa.md). Chờ duyệt, chưa triển khai.
+- Phản hồi WEB-006 sau PR #9 ghi nhận 4 tiêu chí được chấm 3/5 và 3 tiêu chí chưa đánh giá. Chưa có bằng chứng đầu ra AI để nghiệm thu nghiệp vụ. Giữ nguyên lịch sử kiểm thử.
+
 ## TASK-WEB-006 — 2026-12-13
 
 - Tạm dừng thay đổi thẩm mỹ ở WEB-005D. Phòng thực hành mở theo bài hoặc Skill, kiểm tra nguồn và quyền trước khi sao chép, có hướng dẫn điền phiếu và tự kiểm theo nhiệm vụ.
