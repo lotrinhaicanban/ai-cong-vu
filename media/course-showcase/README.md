@@ -28,3 +28,7 @@ WEB-006 giữ riêng tại PR #9. Xác minh triển khai thực tế theo trạn
 Node 22, npm ci, lint, typecheck, content:verify-sources (29 nguồn) và Next.js static build thành công. Tệp ngoài danh sách hoặc HTML sai hash đều bị từ chối trong hai thử nghiệm trên bản sao. Không có PPTX, PDF hay ghi chú trong out.
 
 Đã sửa tiêu điểm khi iframe tải trước React. Chromium, Firefox và WebKit mở từ trang chủ và kiểm 16 slide ở 320×640, 390×844, 844×390, 768×1024, 1440×900. Đã thử Trước/Tiếp, phím mũi tên, Space, Page Up/Down, Home/End, animation và reduced motion. Chromium kiểm bật/tắt toàn màn hình, 404 cho ba tệp lưu trữ và nhận diện Arial dự phòng trên mẫu chữ tiếng Việt. Chưa kiểm trên điện thoại vật lý. Không thay đổi slide, core Skill, lịch sử hoặc snapshot.
+
+### Điều chỉnh đường dẫn trên Vercel
+
+Bản triển khai đầu trả 200 cho trang ngoài nhưng 404 cho /course-showcase.html. Vercel phục vụ đúng hash tại /course-showcase/. Để thống nhất với máy chủ tĩnh, trang đọc HTML đã kiểm hash lúc build và truyền nguyên văn qua srcDoc. Khi xác minh cần kiểm hash srcDoc và tương tác thực tế trong khung.
