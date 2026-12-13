@@ -17,6 +17,7 @@ export default function Home() {
       <div><h1>Học để làm,<br /> dùng để <span className="hero-keep">phát triển</span></h1>
         <p>Học dùng AI qua công việc hành chính. Từ lời nhắc họp đầu tiên đến một bản nháp bạn tự kiểm chứng.</p>
         <LearningAction course={course} reviewHref="/learn/" />
+        <p><a href="/gioi-thieu/">Giới thiệu khóa học</a> · 16 slide · 10–15 phút</p>
       </div>
       <figure><Image src="/illustrations/digital-workspace.svg" width={720} height={480} alt="Bàn làm việc số với bản nháp trên màn hình và tài liệu đã đối chiếu" loading="eager" unoptimized /><figcaption>AI hỗ trợ soạn thảo. Bạn chịu trách nhiệm kiểm chứng.</figcaption></figure>
     </section>

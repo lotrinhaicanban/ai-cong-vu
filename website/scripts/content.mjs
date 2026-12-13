@@ -144,7 +144,17 @@ const reviewedIllustrations = {
   'topic-safety.svg': '8239f2d9bcda3e182483cdda6ac7ed33bd0c258dc8e05646f06a8653357d8d74',
   'topic-verification.svg': 'dffe8f7b85d35a48975cdd11230e2daaefc0f576ab5156ebcbf12f2646e95626',
 };
-assert.deepEqual(readdirSync(new URL('public/', website)), ['illustrations'], 'Unreviewed public/ directory');
+assert.deepEqual(readdirSync(new URL('public/', website)).sort(), ['course-showcase.html', 'illustrations'], 'Unreviewed public/ directory');
+const showcase = new URL('public/course-showcase.html', website);
+assert(lstatSync(showcase).isFile(), 'Expected a regular showcase HTML file');
+assert.equal(createHash('sha256').update(readFileSync(showcase)).digest('hex'),
+  '04fe81b8b8efafa20cbae93c059566ce46b9994b2502047be5dcab3648c752bb',
+  'Unreviewed course showcase');
+if (build) {
+  assert.deepEqual(readFileSync(showcase),
+    readFileSync(new URL('media/course-showcase/AI-Cong-Vu-Premium.html', repository)),
+    'Showcase differs from approved archive');
+}
 assert.deepEqual(readdirSync(illustrations).sort(), Object.keys(reviewedIllustrations), 'Unreviewed illustration');
 for (const [name, sha] of Object.entries(reviewedIllustrations)) {
   const svg = new URL(name, illustrations);
