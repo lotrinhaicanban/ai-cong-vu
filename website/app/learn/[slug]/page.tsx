@@ -63,7 +63,7 @@ export default async function Lesson({ params }: { params: Promise<{ slug: strin
         <nav className="pager" aria-label="Điều hướng bài học">
           {previous && <Link className="btn secondary" href={'/learn/' + previous.slug}>← Bài trước</Link>}
           {next && <Link className="btn" href={'/learn/' + next.slug}>Bài tiếp theo →</Link>}
-          <Link href="/lab">Phòng thực hành</Link>
+          <Link href={'/lab/?lesson=' + code}>Phòng thực hành</Link>
         </nav>
       </div>
     </div>}

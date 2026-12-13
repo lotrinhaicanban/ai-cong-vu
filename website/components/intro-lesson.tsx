@@ -131,6 +131,7 @@ export function IntroLesson({ lesson, nextHref }: { lesson: Lesson; nextHref: st
       </LessonFlow>
       <nav className="pager" aria-label="Điều hướng bài học">
         <Link className="btn secondary" href="/learn">← Tổng quan học tập</Link>
+        <Link href="/lab/?lesson=B01">Phòng thực hành</Link>
         <Link className="btn" href={nextHref}>Bài tiếp theo <Icon name="arrow" size={18} /></Link>
       </nav>
     </div>

@@ -27,7 +27,7 @@ export default async function Skill({ params }: { params: Promise<{ slug: string
       <div className="reading-main">
         <section className="reading-card practice"><h2>Quickstart trên ChatGPT</h2><div className="prose"><Content value={intro} /></div><Copy value={skill.prompt} label="Sao chép quickstart nguyên văn" /><Accordion title="Xem prompt nguyên văn"><pre>{skill.prompt}</pre></Accordion></section>
         {sections.map((section, i) => <section className="reading-card" id={section.id} key={section.id}><h2><span className="step">{i + 1}</span>{section.title}</h2><div className="prose"><Content value={section.body} /></div></section>)}
-        <Link className="btn" href="/lab">Thực hành với dữ liệu giả lập <Icon name="arrow" size={18} /></Link>
+        <Link className="btn" href={'/lab/?skill=' + slug.split('-')[0].toUpperCase()}>Mở phòng thực hành <Icon name="arrow" size={18} /></Link>
       </div>
     </div>
   </>;

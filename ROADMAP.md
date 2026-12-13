@@ -56,7 +56,7 @@ Rà soát website và trải nghiệm khóa học được ưu tiên theo lộ t
 | WEB-005B | Học trực quan và mobile-first | Giao diện, lộ trình và B01 năm bước đã QA kỹ thuật; chờ đánh giá thực tế của chủ dự án. [Báo cáo QA](research/TASK-WEB-005B-qa.md) |
 | WEB-005C | Digital Learning Studio | [Thiết kế](DESIGN.md) và [QA](research/TASK-WEB-005C-qa.md); điểm trải nghiệm chờ chủ dự án đánh giá |
 | WEB-005D | Typography tiếng Việt và Modern AI Learning | Be Vietnam Pro, hệ thống xanh lam và SVG công việc số; [QA](research/TASK-WEB-005D-qa.md), chờ đánh giá thẩm mỹ |
-| WEB-006 | Hoàn thiện phòng thực hành | Đã duyệt định hướng |
+| WEB-006 | Hoàn thiện phòng thực hành | [Ma trận và QA Beta](research/TASK-WEB-006-qa.md) cho 8 bài và 5 cặp luyện Skill. Chờ chủ dự án học thử Free trước WEB-007 |
 | WEB-007 | Thư viện ứng dụng theo công việc | Đã duyệt định hướng |
 | WEB-008 | Trải nghiệm đủ 8 bài học | Đã duyệt định hướng |
 | WEB-009 | Hoàn thiện Skill theo kết quả thực tế | Tiếp tục TASK-006 theo bằng chứng và phạm vi đã duyệt |
