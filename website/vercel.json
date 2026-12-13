@@ -7,6 +7,7 @@
     "deploymentEnabled": {
       "feat/web-001-teaching": false,
       "production": true,
+      "codex/web-007-work-library": false,
       "codex/web-006-lab": false,
       "codex/web-005d-vietnamese-design": false,
       "codex/web-005c-learning-studio": false,

@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Icon, type IconName } from './icon';
 
-const links: { path: string; label: string; icon: IconName }[] = [
+const links: { path: string; label: string; short?: string; icon: IconName }[] = [
   { path: '/learn', label: 'Giáo trình', icon: 'book' },
+  { path: '/ung-dung', label: 'Thư viện ứng dụng', short: 'Ứng dụng', icon: 'scan' },
   { path: '/skills', label: 'AI Skills', icon: 'layers' },
   { path: '/lab', label: 'Thực hành', icon: 'lab' },
   { path: '/resources', label: 'Văn thư', icon: 'file' },
@@ -14,9 +15,13 @@ const links: { path: string; label: string; icon: IconName }[] = [
 
 export function Navigation() {
   const pathname = usePathname();
-  return <nav aria-label="Điều hướng chính" className="primary-nav">{links.map(({ path, label, icon }) => {
+  return <nav aria-label="Điều hướng chính" className="primary-nav">{links.map(({ path, label, short, icon }) => {
     const exact = pathname === path || pathname === path + '/';
     const active = exact || pathname.startsWith(path + '/');
-    return <Link key={path} href={path} aria-current={exact ? 'page' : active ? 'location' : undefined}><Icon name={icon} size={19} /><span>{label}</span></Link>;
+    return <Link key={path} href={path} aria-label={label} aria-current={exact ? 'page' : active ? 'location' : undefined}>
+      <Icon name={icon} size={19} />
+      <span className={short ? 'nav-long' : undefined}>{label}</span>
+      {short && <span className="nav-short">{short}</span>}
+    </Link>;
   })}</nav>;
 }
