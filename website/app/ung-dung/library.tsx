@@ -19,7 +19,7 @@ function matches(item: Application, query: string) {
 
 function WorkCard({ item }: { item: Application }) {
   const { lesson, skill } = item;
-  return <article className={'card ' + styles.card}>
+  return <article id={lesson?.code ?? skill?.code} className={'card ' + styles.card}>
     <div className={styles.meta}>
       <span className="icon-tile"><Icon name={item.icon} /></span>
       {item.group}

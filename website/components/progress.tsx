@@ -6,8 +6,8 @@ import { Icon } from './icon';
 
 const key = 'ai-cong-vu:completed-lessons';
 type StorageState = 'loading' | 'available' | 'session';
-const Context = createContext<{ completed: string[]; total: number; storage: StorageState; toggle: (id: string) => void }>({
-  completed: [], total: 0, storage: 'loading', toggle: () => {},
+const Context = createContext<{ completed: string[]; total: number; storage: StorageState; toggle: (id: string) => void; reset: () => void }>({
+  completed: [], total: 0, storage: 'loading', toggle: () => {}, reset: () => {},
 });
 
 export function ProgressProvider({ codes, children }: { codes: string[]; children: React.ReactNode }) {
@@ -34,7 +34,10 @@ export function ProgressProvider({ codes, children }: { codes: string[]; childre
 
   function toggle(id: string) {
     if (!codes.includes(id)) return;
-    const next = completed.includes(id) ? completed.filter(code => code !== id) : [...completed, id];
+    save(completed.includes(id) ? completed.filter(code => code !== id) : [...completed, id]);
+  }
+
+  function save(next: string[]) {
     setCompleted(next);
     if (storage === 'session') return;
     try {
@@ -44,7 +47,7 @@ export function ProgressProvider({ codes, children }: { codes: string[]; childre
     }
   }
 
-  return <Context.Provider value={{ completed, total: codes.length, storage, toggle }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ completed, total: codes.length, storage, toggle, reset: () => save([]) }}>{children}</Context.Provider>;
 }
 
 export function ProgressBar({ showStorageNotice = false }: { showStorageNotice?: boolean }) {
@@ -77,4 +80,12 @@ export function LessonStatus({ code, showIncomplete = false }: { code: string; s
   const { completed, storage } = useContext(Context);
   if (completed.includes(code)) return <span className="done-pill"><Icon name="check" size={15} /> Đã học</span>;
   return showIncomplete && storage !== 'loading' ? <span className="muted">Chưa hoàn thành</span> : null;
+}
+
+export function ResetProgress() {
+  const { completed, reset } = useContext(Context);
+  if (!completed.length) return null;
+  return <button className="btn secondary" type="button" onClick={() => {
+    if (window.confirm('Xóa các dấu hoàn thành của 8 bài trên trình duyệt này để học lại?')) reset();
+  }}>Đặt lại tiến độ</button>;
 }
