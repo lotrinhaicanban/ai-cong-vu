@@ -1,0 +1,2 @@
+# Phiếu nhập SK03 v0.1
+Bắt buộc: xác nhận giả lập/công khai được phép; mục đích; mã nguồn duy nhất; phạm vi toàn văn/trích đoạn/chưa rõ; nội dung đọc được. Mỗi nguồn ghi riêng. Nếu có: loại, số hiệu, ngày, cơ quan, phiên bản, tổng trang, trang cung cấp, phụ lục, nhãn trang/mục. Giữ chữ mờ và phần thiếu; không tự sửa. Nếu không có trang thì ghi rõ. Tùy chọn: độ dài, yêu cầu nhận xét riêng, bằng chứng xác minh pháp lý. Không gửi hồ sơ thật.

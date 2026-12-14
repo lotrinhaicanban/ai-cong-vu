@@ -19,12 +19,12 @@ const pairs = [
   ['SK02', 'B02', 'Rà đầu vào báo cáo', 'Dùng bối cảnh đơn vị ở prompt B02. Kiểm tra loại báo cáo, kỳ, mã nguồn và loại số. Thiếu điều kiện thì luyện bước hỏi lại.', reports],
   ['SK02', 'B05', 'Nhận diện thông tin thiếu', 'Bảng chưa nêu đơn vị báo cáo. Luyện bước yêu cầu bổ sung, không tự điền để tạo báo cáo.', reports],
   ['SK03', 'B07', 'Tóm tắt theo nguồn', 'Luyện riêng phần tóm tắt. Tách hai lượt, ghi mã tự đặt và phạm vi từng đoạn. Dán vào giữa các mốc nguồn.', ['So từng ý và số liệu với mã nguồn, vị trí đoạn.', 'Rà nhiệm vụ, thời hạn và dữ kiện chưa rõ, tránh trộn hai lượt.']],
-  ['SK04', 'B04', 'Trích xuất và đối chiếu', 'Chọn văn bản OCR giả lập. Ghi mã nguồn, phạm vi trang và trường cần trích. Dán bản chép giữa hai mốc nguồn.'],
+  ['SK04', 'B04', 'Đang hoàn thiện · Tự đối chiếu', 'Chỉ đọc bản chép giả lập. Ghi mã nguồn, phạm vi và vị trí từng trường vào biểu mẫu. Không nhập TSV vào Excel.'],
 ] as const;
 
 export type Task = {
   lesson: typeof lessons[number];
-  skill?: typeof skills[number];
+  skill?: { slug: string; title: string; prompt: string | null };
   query: string;
   label: string;
   hint: string;
@@ -41,9 +41,11 @@ export const practice: Task[] = lessonsByCode.map(([code, title, ...checks]) => 
 
 export const drills: Task[] = pairs.map(([skill, code, title, hint, checks]) => {
   const task = practice.find(item => item.query === 'lesson=' + code)!;
+  // Only serialize approved fields to the client. Never import the snapshot in Workspace.
+  const item = skills.find(row => row.slug.startsWith(skill.toLowerCase() + '-'))!;
   return {
     ...task,
-    skill: skills.find(item => item.slug.startsWith(skill.toLowerCase() + '-'))!,
+    skill: { slug: item.slug, title: item.title, prompt: skill === 'SK04' ? null : item.prompt },
     query: 'skill=' + skill + '&' + task.query,
     label: skill + ' · ' + code + ' · ' + title,
     hint,
@@ -52,16 +54,3 @@ export const drills: Task[] = pairs.map(([skill, code, title, hint, checks]) => 
 });
 
 export const unavailable = skills.find(item => item.slug.startsWith('sk05-'))!;
-
-// Compare the whole query so duplicate, unknown and conflicting keys fail closed.
-export function resolveTask(params: URLSearchParams) {
-  params.sort();
-  const query = params.toString();
-  if (!query) return practice[0];
-  return [...practice, ...drills].find(task => {
-    const expected = new URLSearchParams(task.query);
-    expected.sort();
-    return query === expected.toString() ||
-      (task.skill && query === 'skill=' + expected.get('skill'));
-  });
-}

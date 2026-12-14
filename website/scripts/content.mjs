@@ -144,7 +144,22 @@ const reviewedIllustrations = {
   'topic-safety.svg': '8239f2d9bcda3e182483cdda6ac7ed33bd0c258dc8e05646f06a8653357d8d74',
   'topic-verification.svg': 'dffe8f7b85d35a48975cdd11230e2daaefc0f576ab5156ebcbf12f2646e95626',
 };
-assert.deepEqual(readdirSync(new URL('public/', website)).sort(), ['course-showcase.html', 'illustrations'], 'Unreviewed public/ directory');
+assert.deepEqual(readdirSync(new URL('public/', website)).sort(), ['course-showcase.html', 'illustrations', 'toolkit'], 'Unreviewed public/ directory');
+const toolkit = new URL('public/toolkit/', website);
+const downloads = JSON.parse(readFileSync(new URL('toolkit-hashes.json', import.meta.url), 'utf8'));
+const expectedNames = manifest.skills.flatMap(({ slug }) =>
+  (slug.startsWith('sk04-') ? ['-form.md'] : ['.zip', '-prompt.txt', '-form.md'])
+    .map(suffix => slug.slice(0, 4) + suffix)).sort();
+assert.equal(expectedNames.length, 13);
+assert(lstatSync(toolkit).isDirectory(), 'Expected toolkit directory');
+assert.deepEqual(Object.keys(downloads).sort(), expectedNames);
+assert.deepEqual(readdirSync(toolkit).sort(), expectedNames);
+for (const name of expectedNames) {
+  assert.match(name, /^sk0[1-5](?:\.zip|-prompt\.txt|-form\.md)$/);
+  const asset = new URL(name, toolkit);
+  assert(lstatSync(asset).isFile(), 'Expected regular download');
+  assert.equal(createHash('sha256').update(readFileSync(asset)).digest('hex'), downloads[name], name);
+}
 const showcase = new URL('public/course-showcase.html', website);
 assert(lstatSync(showcase).isFile(), 'Expected a regular showcase HTML file');
 assert.equal(createHash('sha256').update(readFileSync(showcase)).digest('hex'),

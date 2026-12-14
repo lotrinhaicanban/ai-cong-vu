@@ -1,5 +1,9 @@
 # Roadmap V1
 
+- 14/12/2026 · [TASK-WEB-009G · Toolkit đào tạo](research/TASK-WEB-009G-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
+
+- 14/12/2026 · [TASK-WEB-009G-FIX01](research/TASK-WEB-009G-FIX01-qa.md) — SK04 đang hoàn thiện, chỉ còn biểu mẫu MD và tự đối chiếu. 13 tệp công khai. Giữ 7/44, 5/36 và FIX03 NOT RUN. Chờ duyệt.
+
 - 14/12/2026 · [TASK-WEB-009F · SK05 và đối chiếu bản trình bày](research/TASK-WEB-009F-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
 
 - 14/12/2026 · [TASK-WEB-009E · SK02, SK03 và xuất báo cáo XLSX, DOCX](research/TASK-WEB-009E-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.

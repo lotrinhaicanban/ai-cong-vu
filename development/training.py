@@ -1,0 +1,37 @@
+"""Rebuild public training bundles only from the five pinned baseline Skills."""
+from build import Path, json, read, write, digest, pack, re
+
+if not __debug__:
+    raise SystemExit('Assertions required')
+site = Path('website')
+dest = site/'public/toolkit'
+hashes = {}
+for n, item in enumerate(json.loads(read(site/'content/skills.json')),1):
+    code = f'SK{n:02}'
+    slug = item['slug']
+    assert slug.startswith(code.lower()+'-')
+    folder = Path('skills')/(code + slug[4:])
+    quick = read(folder/'quickstart.md')
+    assert quick == item['prompt']
+    prompt = quick.split('## Hướng dẫn tự chứa')[1].split('## Sau khi nhận')[0].strip()+'\n'
+    form = read(folder/'templates/input.md')
+    skill = read(folder/'SKILL.md').split('## Tài liệu theo nhu cầu')[0]
+    assert prompt.split('## Phiếu nhập')[0].strip() in skill
+    skill += '\n## Đào tạo · Chưa nghiệm thu\n[Phiếu nhập](templates/input.md) · [Khung](templates/draft.md) · [Tự kiểm](checklist.md) · [Hướng dẫn](README.md)\n'
+    usage = read(Path('development/training-guide.md'))
+    files = {'SKILL.md':skill,'templates/input.md':form,'templates/draft.md':read(folder/'templates/draft.md'),
+             'checklist.md':read(folder/'checklist.md'),'README.md':usage,'prompt.txt':prompt}
+    for value in files.values():
+        assert not re.search(r'(?i)answer-key|đáp án|/tests/|/pilot/|T\d\d\b|results\.md|giáo án|FIX03',value)
+    prefix = code.lower()
+    names = [prefix+'-form.md']
+    write(dest/names[0], form)
+    if code != 'SK04':
+        names.extend([prefix+'.zip', prefix+'-prompt.txt'])
+        pack(files, slug, dest/names[1])
+        write(dest/names[2], prompt)
+    for name in names:
+        hashes[name] = digest((dest/name).read_bytes())
+assert len(hashes) == 13
+assert set(hashes) == {p.name for p in dest.iterdir()}, 'Unexpected download, check toolkit directory'
+write(site/'scripts/toolkit-hashes.json',json.dumps(hashes,indent=2,sort_keys=True)+'\n')

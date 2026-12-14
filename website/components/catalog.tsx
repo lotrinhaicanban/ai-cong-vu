@@ -25,7 +25,7 @@ export function SkillCards() {
     <li key={skill.slug}><Link href={'/skills/' + skill.slug} className="card card-link">
       <div className="card-meta"><span className="icon-tile"><Icon name={skillIcons[index]} /></span><span className="muted">SK0{index + 1}</span></div>
       <h3>{skillNames[index]}</h3>
-      <div className="card-meta muted"><span>Bản nháp v{skill.version}</span><Icon name="arrow" size={18} /></div>
+      <div className="card-meta muted"><span>{skill.slug.startsWith('sk04-') ? 'Đang hoàn thiện' : 'Bản nháp v' + skill.version}</span><Icon name="arrow" size={18} /></div>
     </Link></li>)}</ul>;
 }
 

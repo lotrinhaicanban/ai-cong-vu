@@ -36,7 +36,7 @@ function WorkCard({ item }: { item: Application }) {
       {skill?.exercise && <>
         <h3>{skill.code} · {skill.exercise.label}</h3>
         <p>{skill.exercise.hint}</p>
-        <Link href={'/lab/?' + skill.exercise.query}>Luyện {skill.code} với {lesson?.code} <Icon name="arrow" size={16} /></Link>
+        <Link href={'/lab/?' + skill.exercise.query}>{skill.code === 'SK04' ? 'Tự đối chiếu B04 trên biểu mẫu' : 'Luyện ' + skill.code + ' với ' + lesson?.code} <Icon name="arrow" size={16} /></Link>
       </>}
     </details>
     <div className={styles.actions}>
