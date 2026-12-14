@@ -1,0 +1,27 @@
+{
+  "skill": "SK03",
+  "version": "0.3",
+  "core": "ac11c6dfaefde3373528e5b385b7120cf34b96c61ef0ebc925871cb4a622fb2e",
+  "archive": "30d841881beb0e4ac28e5d7c2d3c4b86656f5bf1d55ebd5719c27d111328d309",
+  "change": "Văn bản đọc được · ứng viên riêng với công cụ ngoại tuyến",
+  "verified": "G01 đối soát tệp, G04 chỉ mẫu",
+  "platforms_verified": [],
+  "counts": {
+    "NOT RUN": 108,
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "issues": "Không OCR",
+  "gates": [
+    "G01 đối soát",
+    "G02 chờ",
+    "G03 chờ",
+    "G04 mẫu",
+    "G05 chờ",
+    "G06 chờ",
+    "G07 chưa cấp"
+  ],
+  "rollback": "Thu hồi ứng viên, giữ Toolkit 0.1",
+  "status": "draft"
+}

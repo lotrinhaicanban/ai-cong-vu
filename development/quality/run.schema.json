@@ -1,0 +1,281 @@
+{
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "case_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "skill": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "commit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "core": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "archive": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "adapter": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "platform": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "account": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "fixture": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "file",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+[.][a-zA-Z0-9]+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "permission": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "prompt": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "file",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+[.][a-zA-Z0-9]+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "response": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "file",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+[.][a-zA-Z0-9]+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]+[.][a-zA-Z0-9]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "criteria": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "PASS",
+          "FAIL",
+          "NEED REVIEW"
+        ]
+      }
+    },
+    "reviewer": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "result": {
+      "enum": [
+        "NOT RUN",
+        "BLOCKED",
+        "PASS",
+        "FAIL",
+        "NEED REVIEW"
+      ]
+    },
+    "limits": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "session": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    }
+  },
+  "required": [
+    "run_id",
+    "case_id",
+    "skill",
+    "version",
+    "commit",
+    "core",
+    "archive",
+    "adapter",
+    "platform",
+    "model",
+    "account",
+    "time",
+    "tools",
+    "fixture",
+    "permission",
+    "prompt",
+    "response",
+    "outputs",
+    "checks",
+    "criteria",
+    "reviewer",
+    "result",
+    "limits",
+    "reason",
+    "session"
+  ],
+  "additionalProperties": false
+}

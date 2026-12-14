@@ -1,0 +1,6 @@
+# WEB-013G · Bàn giao nội bộ
+Mở [dashboard](../development/quality/samples/index.html) trên máy hoặc đọc [hướng dẫn](../development/quality/manual/START-HERE.md). Không xuất ra website. Xem [kiểm kê](TASK-WEB-013G-audit.md), [thiết kế](TASK-WEB-013G-design.md), [nền tảng](TASK-WEB-013G-platforms.md), [kế hoạch](TASK-WEB-013G-test-plan.md), [cổng](TASK-WEB-013G-acceptance.md), [QA](TASK-WEB-013G-qa.md).
+
+Trong development/quality dùng Python UTF-8, jsonschema và PyYAML ngoài runtime website. Chạy registry.py, cases.py, test_runner.py, runner.py rồi verify.py (cần openpyxl, python-docx, PyMuPDF). center.py sinh snapshot nội bộ. Dùng runner.py hoặc center.py với đường dẫn thư mục cha các lượt bên ngoài Git để kiểm hoặc dựng local.html. Không lưu dữ liệu vào website. node browser.cjs dùng Playwright Chromium. Tái tạo tệp trên bản sao qua reports.py, render.ps1, workbook.mjs với @oai/artifact-tool rồi excel.ps1 trong Office.
+
+Validator hỗ trợ phiếu prompt và kiểm T13, không thay chấm riêng T11, native, biến thể, chuỗi và Office. Chưa có xác minh tài khoản hoặc cơ chế xác thực người duyệt. Cần rà chứng cứ gốc thủ công trước quyết định. Không dùng nút xuất làm ủy quyền. Không merge hoặc deploy.

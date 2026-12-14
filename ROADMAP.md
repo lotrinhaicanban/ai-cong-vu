@@ -100,3 +100,7 @@ Chờ 3 phiên Free T13 liên tiếp được duyệt trước T11. Giữ khóa 
 ## TASK-WEB-013F · 14/12/2026
 
 Chờ rà chuyên môn và thử độc lập SK05, giữ khóa SK04. [Bàn giao](research/TASK-WEB-013F-handover.md)
+
+## TASK-WEB-013G · 14/12/2026
+
+Chờ bằng chứng sàng lọc thật và G02–G07 từng Skill. SK04 vẫn khóa. [Bàn giao](research/TASK-WEB-013G-handover.md)

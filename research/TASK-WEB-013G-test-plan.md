@@ -1,0 +1,4 @@
+# WEB-013G · Kế hoạch
+[Thứ tự 22 mục, phút dự kiến và cách chấm](../development/quality/manual/review/grading.md). Dùng [START-HERE](../development/quality/manual/START-HERE.md). Chỉ cần bắt đầu SK01 T01 trong chat mới. T09d cần mẫu và trình xem PDF. SK05 cần đọc thuộc tính Word và PDF, G01 là ca mới so hai tệp, ngoài ma trận cũ. Với SK02 T12 so 66/90, không trung bình tỷ lệ từng tổ. Với SK03 D03 kiểm riêng đề xuất mở kho. Cần Excel thật ở T11. Mọi ca thiếu công cụ ghi giới hạn.
+
+Đếm từng ô của 14, 14, 36, 20, 44 hàng ứng viên trên mỗi nền tảng. 384 prompt. Theo dõi riêng 87 website AI, sáu T09, sáu lượt Free, năm kế hoạch native, năm kiểm Office, năm duyệt chuyên môn và năm chuỗi. Tổng 503 mục quản lý gồm cả đầu việc, không phải số lần chạy AI độc lập. T15 native theo môi trường đủ quyền, không phải cam kết nền tảng hỗ trợ. [Chỉ mục lịch sử](../development/quality/historical.json) không cộng vào tổng. Sàng lọc không thay nghiệm thu.

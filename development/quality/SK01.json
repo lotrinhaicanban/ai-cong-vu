@@ -1,0 +1,27 @@
+{
+  "skill": "SK01",
+  "version": "0.4",
+  "core": "232151ab0ba79929f0039bb53fa55e6984ddacdbd0f7253ed41857db363d97f4",
+  "archive": "70e94566257efed0ecf8d973fda7190b01e2e29b8b40de12d55b0904f9cbb8f1",
+  "change": "Đề nghị, phối hợp, cung cấp thông tin · ứng viên riêng với công cụ ngoại tuyến",
+  "verified": "G01 đối soát tệp, G04 chỉ mẫu",
+  "platforms_verified": [],
+  "counts": {
+    "NOT RUN": 42,
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "issues": "Không cấp số hoặc ký",
+  "gates": [
+    "G01 đối soát",
+    "G02 chờ",
+    "G03 chờ",
+    "G04 mẫu",
+    "G05 chờ",
+    "G06 chờ",
+    "G07 chưa cấp"
+  ],
+  "rollback": "Thu hồi ứng viên, giữ Toolkit 0.2",
+  "status": "draft"
+}

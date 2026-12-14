@@ -1,0 +1,28 @@
+{
+  "skill": "SK05",
+  "version": "0.3",
+  "core": "35d0100af23121670a8672da37bb0907daaf8d694621e845f40cc342e13bca7c",
+  "archive": "95f1f57abcc3f5d5fbf0180c535f8da9330e18b7ce5c71f7e71cd74b24104156",
+  "change": "Công văn và báo cáo độc lập · ứng viên riêng với công cụ ngoại tuyến",
+  "verified": "G01 đối soát tệp, G04 chỉ mẫu",
+  "platforms_verified": [],
+  "counts": {
+    "NOT RUN": 132,
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "issues": "Không chứng nhận pháp lý",
+  "gates": [
+    "G01 đối soát",
+    "G02 chờ",
+    "G03 chờ",
+    "G04 mẫu",
+    "G05 chờ",
+    "G06 chờ",
+    "G07 chưa cấp",
+    "Hiệu lực cần xác minh"
+  ],
+  "rollback": "Thu hồi ứng viên, giữ Toolkit 0.1",
+  "status": "draft"
+}

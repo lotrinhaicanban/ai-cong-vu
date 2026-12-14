@@ -1,0 +1,14 @@
+[
+  {
+    "group": "Historical",
+    "scope": "SK01 7/44",
+    "source": "skills/SK01-soan-thao-cong-van/tests/results.md",
+    "transfer": false
+  },
+  {
+    "group": "Historical",
+    "scope": "5/36",
+    "source": "pilot/teaching-priority-tests.md",
+    "transfer": false
+  }
+]
