@@ -55,3 +55,6 @@
 .bar { position:sticky; top:0; z-index:2; background:var(--surface); display:flex; gap:.5rem; align-items:center; padding:.65rem 0; border-bottom:1px solid var(--line); margin-bottom:1rem; }
 .bar strong { margin-right:auto; color:var(--teal); }
 .bar button { width:auto; padding-inline:.75rem; }
+.sheet { display:grid; gap:1rem; }
+.sheet section { min-width:0; }
+@media(min-width:690px) { .sheet { grid-template-columns:repeat(3, minmax(0,1fr)); font-size:.92rem; } .sheet label { display:grid; grid-template-rows:3.4em auto; } }
