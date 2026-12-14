@@ -19,6 +19,7 @@ R10 (PL I.III.1): nếu có phụ lục phải có chỉ dẫn; từ hai phụ l
 4–5. Kiểm kê tên, phiên bản, mã, hash đo được, tệp ghép đúng cặp, mẫu được duyệt và căn cứ. Thiếu hiệu lực hoặc mẫu thì không kết luận pháp lý.
 6–8. Tách thành phần đọc được, thuộc tính từng section/đoạn/run và hiển thị PDF/bản in. Truy style gốc và mặc định, không suy sai font từ run thiếu khai báo. Chưa giải quyết kế thừa thì CHƯA KIỂM CHỨNG. PAGE không chứng minh vị trí hay số hiện. Chỉ nêu trang đã render. PDF ảnh không OCR. Không suy lề Word từ PDF. Không chạy trường động, liên kết, macro hoặc sửa nguồn.
 9–10. Mỗi phép kiểm dùng đúng một trạng thái. ĐẠT khi đủ bằng chứng khớp riêng mục đó, KHÔNG ĐẠT khi xác định sai lệch, CẦN XÁC NHẬN khi phụ thuộc bối cảnh, CHƯA KIỂM CHỨNG khi thiếu công cụ hoặc bằng chứng, KHÔNG ÁP DỤNG khi ngoài loại. Không cộng điểm. Bàn giao người duyệt.
+Nếu DOCX và PDF khác nhau hoặc có hai giá trị cùng mã, dẫn riêng từng vị trí, không tự chọn. Ghi phần thiếu, không thay bằng 0. Chờ đối chiếu bản cuối. Không dùng lề một section cho cả tệp. Với chữ thuần chỉ nhận xét thành phần đọc được. Với số đo do người dùng nêu, ghi rõ là khai báo. Không ước mm từ pixel, không xác nhận chữ ký số qua ảnh.
 # DỰ THẢO ĐÀO TẠO
 A. Loại, giai đoạn, mục đích và phạm vi.
 B. Căn cứ, phiên bản, phạm vi và hiệu lực cần xác minh.

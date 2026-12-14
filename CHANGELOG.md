@@ -172,3 +172,7 @@ Thêm ứng viên riêng, kiểm chứng ngoại tuyến, sáu nguồn giả l�
 ## TASK-WEB-013E · 14/12/2026
 
 Khôi phục kho FIX03, thêm v0.4 draft riêng, cổng TSV, 3 workbook và báo cáo. Không thay Toolkit. [Hồ sơ](research/TASK-WEB-013E-handover.md)
+
+## TASK-WEB-013F · 14/12/2026
+
+Thêm SK05 v0.3 draft, 26 quy tắc, đối chứng Word/PDF, sổ Excel và rà chéo. 102 tổ hợp NOT RUN. [Bàn giao](research/TASK-WEB-013F-handover.md)

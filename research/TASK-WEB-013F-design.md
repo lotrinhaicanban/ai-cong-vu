@@ -1,0 +1,11 @@
+# WEB-013F · Kiểm tra ba lớp
+[Core và phiếu](../development/candidates/SK05/v0.3/quickstart.md) hướng dẫn, không chạy công cụ. [Registry](../development/sk05-professional/registry.json) ánh xạ 26 phép kiểm, gồm 20 mục gắn R01–R10 và 6 mục QA nội bộ. Mẫu 1.5 cho công văn, 1.4 cho báo cáo có tên loại. Không suy trách nhiệm ký, mã đơn vị hay quan hệ gửi.
+
+1. Phạm vi theo khai báo, đối chiếu thành phần thủ công. Công cụ kiểm riêng Nơi nhận theo nhãn mẫu. A1 và A2 là bản nháp có chỗ chờ cấp. A3 là đối chứng thông báo, không mở rộng kết luận. D dùng ảnh sinh từ chữ giả lập, PDF ảnh và văn bản có lệnh. Chỉ đọc mẫu được phép và khớp pins.json.
+2. [DOCX](../development/sk05-professional/engine.py) chỉ đọc python-docx và XML. Phân biệt trực tiếp, style, docDefaults và chưa giải. Đọc từng section, tham chiếu header/footer, tín hiệu PAGE, lưới bảng, hàng đầu, ngắt và giữ đoạn. Đánh giá phần thân ở đoạn bắt đầu bằng “Tổ giả lập”. Không triển khai toàn bộ cascade Word như theme, script phức tạp, style bảng, đánh số hay toggle. Đơn vị thụt và cách đoạn là twip, cỡ chữ OOXML theo nửa pt. So khoảng sau đoạn ở mẫu có khoảng trước xác định, không đại diện mọi cặp đoạn.
+3. [PDF](../development/sk05-professional/visual.py) render PyMuPDF, lưu kích thước, hướng, font trích xuất, bbox, nét vẽ, hash raster. Không chứng minh font thay thế trên máy in. Ngưỡng sát phải 42 pt chỉ dùng sàng lọc. Nhận diện tách tiêu đề và ký bằng nhãn mẫu, so chuỗi sau gộp khoảng trắng. Không tự suy bảng bất kỳ từ khung chữ. Lặp tiêu đề qua trang, dấu, cắt bảng và khoảng trắng cần xem ảnh. Không OCR hoặc in giấy.
+
+[Phát hiện](../development/sk05-professional/samples/findings.json) liên kết [phép đo](../development/sk05-professional/samples/measurements.json) bằng tên và hash. Báo cáo và Excel là ảnh chụp cùng bộ phát hiện. Workbook thống kê dữ liệu hiện có, không cập nhật nhận định khi thay tệp nguồn. Nhãn Mở theo bản gốc, không tự đóng khi có bản sửa. Không có dòng phát hiện không đồng nghĩa ĐẠT.
+
+## Cặp trước và sau
+B và after được tạo riêng từ cùng dữ kiện, không ghi đè. So SHA-256 trong pins.json và đối chiếu báo cáo. Giữ đoạn, ô, nơi nhận, khối ký. Đổi khổ, lề, căn, thụt, dòng, cách đoạn, font, cỡ, PAGE và lặp hàng. PDF mỗi bản một trang. Không chứng minh số trang sau trang đầu. C tạo riêng từ PDF A2 với thay đổi cố ý để thử lỗi xuất, không thuộc cặp sửa định dạng.

@@ -96,3 +96,7 @@ Chờ kiểm chứng AI độc lập và duyệt chuyên môn. Giữ nguyên Too
 ## TASK-WEB-013E · 14/12/2026
 
 Chờ 3 phiên Free T13 liên tiếp được duyệt trước T11. Giữ khóa SK04. [Hồ sơ](research/TASK-WEB-013E-handover.md)
+
+## TASK-WEB-013F · 14/12/2026
+
+Chờ rà chuyên môn và thử độc lập SK05, giữ khóa SK04. [Bàn giao](research/TASK-WEB-013F-handover.md)
