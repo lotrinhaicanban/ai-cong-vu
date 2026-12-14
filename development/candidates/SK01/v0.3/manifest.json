@@ -1,0 +1,18 @@
+{
+  "code": "SK01",
+  "version": "0.3",
+  "base": "0.2",
+  "status": "draft",
+  "regression": "NOT RUN",
+  "source": "3f84f217fb671bcee9c16a4ad17340e7aa72fff13268454aa3cef1ca7334878d",
+  "core": "8c3601966c75d148112be538597c4e19a6c8fcd0b264966a6d88909d8b41ceb1",
+  "files": {
+    "SKILL.md": "1077fb0d4e8c540eeef544a38abf1e3d6e6c6d708db82b133ccc201df4b8a2bc",
+    "quickstart.md": "0f57fcc2f6c8619099c922cd55f0e01ea0b92fa41cd7de27126afe1f1a1ef550",
+    "checklist.md": "9ecd120a3f887f32ffe6885f78ede693bd537196b2945bb51d67077d29a7032a",
+    "templates/input.md": "f4cbab1fc5667207db9be6010b5fc1cceb5a5d2cb063c8ec0ac9fec6bf8557d9",
+    "templates/draft.md": "dcd41f66b0ad96dca43617f8bd3b56bbeba232250c31fbdef40a0673963f021b"
+  },
+  "prompts": "6c67dd7741af226b85939e265ee42aa430ec27d51059d1a01a9c1799bbd6da12",
+  "archive": "c359796620249a61b575678232db768c2013f62aa8317c0a022de5321a8cd784"
+}

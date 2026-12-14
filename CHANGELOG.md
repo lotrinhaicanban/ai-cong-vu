@@ -1,5 +1,7 @@
 # Changelog
 
+- 14/12/2026 · [TASK-WEB-009C · SK01 v0.3 và nguyên mẫu công văn DOCX](research/TASK-WEB-009C-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
+
 ## TASK-WEB-009B — 2026-12-14
 
 - [Đối soát](research/TASK-WEB-009B-reconciliation.md) 31 ca trên bốn nhánh. 28 mục thuộc 24 ca và một mục bổ sung ngoài tập. Chưa truy xuất được ảnh gốc. Bảo lưu 7/44, 5/36 và các FAIL.
