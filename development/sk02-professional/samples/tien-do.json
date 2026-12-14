@@ -1,0 +1,186 @@
+{
+  "subtotal": {
+    "plan": 40,
+    "done": 20,
+    "sources": [
+      "S1",
+      "S2"
+    ]
+  },
+  "trace": [
+    {
+      "formula": "Σ kế hoạch",
+      "operands": [
+        16,
+        24
+      ],
+      "result": "40",
+      "unit": "tài liệu",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "formula": "Σ hoàn thành",
+      "operands": [
+        1,
+        19
+      ],
+      "result": "20",
+      "unit": "tài liệu",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "formula": "Kế hoạch − thực hiện",
+      "operands": [
+        40,
+        20
+      ],
+      "result": "20",
+      "unit": "tài liệu",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "formula": "Thực hiện / kế hoạch",
+      "operands": [
+        20,
+        40
+      ],
+      "result": "50.0",
+      "unit": "%",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "formula": "Σ đúng hạn",
+      "operands": [
+        1,
+        17
+      ],
+      "result": "18",
+      "unit": "tài liệu",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "formula": "Hoàn thành − đúng hạn",
+      "operands": [
+        20,
+        18
+      ],
+      "result": "2",
+      "unit": "tài liệu",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "formula": "Đúng hạn / hoàn thành",
+      "operands": [
+        18,
+        20
+      ],
+      "result": "90.0",
+      "unit": "%",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "formula": "Trễ / hoàn thành",
+      "operands": [
+        2,
+        20
+      ],
+      "result": "10.0",
+      "unit": "%",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "formula": "Σ kỳ trước",
+      "operands": [
+        0,
+        16
+      ],
+      "result": "16",
+      "unit": "tài liệu",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "formula": "Hiện tại − trước",
+      "operands": [
+        20,
+        16
+      ],
+      "result": "4",
+      "unit": "tài liệu",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "formula": "|Chênh lệch|",
+      "operands": [
+        4
+      ],
+      "result": "4",
+      "unit": "tài liệu",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "formula": "Chênh lệch / trước",
+      "operands": [
+        4,
+        16
+      ],
+      "result": "25.0",
+      "unit": "%",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "formula": "Σ(tỷ lệ × kế hoạch) / Σ kế hoạch",
+      "operands": [
+        [
+          1,
+          16
+        ],
+        [
+          19,
+          24
+        ]
+      ],
+      "result": "50.0",
+      "unit": "%",
+      "source": [
+        "S1",
+        "S2"
+      ]
+    }
+  ]
+}
