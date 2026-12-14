@@ -5,6 +5,7 @@
   "buildCommand": "npm run build",
   "git": {
     "deploymentEnabled": {
+      "codex/web-009d-sk04-fix03-regression": false,
       "feat/web-001-teaching": false,
       "production": true,
       "codex/web-009b-evidence-reconciliation": false,

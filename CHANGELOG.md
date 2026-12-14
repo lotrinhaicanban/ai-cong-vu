@@ -141,3 +141,5 @@
 ## Media · TASK-MEDIA-001-DEPLOY — 2026-12-13
 
 - Nhập [bốn bản gốc và đối chiếu SHA-256](media/course-showcase/README.md). Thêm liên kết trang chủ và /gioi-thieu/ với bản HTML đã duyệt. Allowlist kiểm hash trước build. PPTX, PDF và ghi chú không thuộc public.
+
+- 14/12/2026 · [TASK-WEB-009D · Khóa hồi quy SK04 FIX03 và kiểm tra tĩnh](research/TASK-WEB-009D-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
