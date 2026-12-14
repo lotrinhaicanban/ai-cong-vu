@@ -62,6 +62,7 @@ def candidate(change):
             data = data.split('## Tài liệu theo nhu cầu')[0].replace('version: "'+old+'"','version: "'+version+'"')
             data += '\n## Tài liệu\n[Nhập](templates/input.md) · [Khung](templates/draft.md) · [Tự kiểm](checklist.md) · [Hướng dẫn](quickstart.md)\n\nỨng viên đào tạo, chưa nghiệm thu. Người phụ trách đối chiếu nguồn, mẫu, thẩm quyền và duyệt trước sử dụng.\n'
         elif name == 'quickstart.md':
+            data = data.replace('[Ví dụ](examples/demo.md)', 'Ghi riêng nhận xét về từng trang')
             data = data.replace('## Sau khi nhận',fields+'\n## Sau khi nhận')
             data = re.sub(r'\[([^\]]+)\]\(references/[^)]+\)',r'\1 (xem hướng dẫn ngoài gói)',data)
         else:
