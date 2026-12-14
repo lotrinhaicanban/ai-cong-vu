@@ -1,0 +1,28 @@
+{
+  "skill": "SK04",
+  "version": "0.4",
+  "core": "95d7e814d7ea42fe7707b258e51df3afd2b10a0a1581b397ca2f764ff0921ed7",
+  "archive": "8678a40ff08652338541243ea65dab9a8de0a12a4efa328ffa0bb24c2bf94fb5",
+  "change": "Chữ giả lập, kiểm TSV · ứng viên riêng với công cụ ngoại tuyến",
+  "verified": "G01 đối soát tệp, G04 chỉ mẫu",
+  "platforms_verified": [],
+  "counts": {
+    "NOT RUN": 60,
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "issues": "Khóa phân phối, chưa thử OCR",
+  "gates": [
+    "G01 đối soát",
+    "G02 chờ",
+    "G03 chờ",
+    "G04 mẫu",
+    "G05 chờ",
+    "G06 chờ",
+    "G07 chưa cấp",
+    "T13 rồi T11 và duyệt mở khóa"
+  ],
+  "rollback": "Thu hồi ứng viên, giữ Toolkit Khóa · chỉ MD",
+  "status": "draft"
+}
