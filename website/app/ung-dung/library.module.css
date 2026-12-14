@@ -37,3 +37,11 @@
 @media (min-width:1120px) {
   .grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+.tag { align-self:flex-start; background:var(--soft); color:var(--ink); border-radius:6px; padding:.2rem .6rem; font-size:.85rem; margin-top:.8rem; }
+.sample { white-space:pre-line; border-inline-start:3px solid var(--teal); padding:.6rem .8rem; background:var(--soft); }
+.card { min-width:0; }
+@media (min-width:740px) { .filters { grid-template-columns:1fr 1fr; } }
+@media (min-width:1050px) { .filters { grid-template-columns:1.5fr 1fr 1fr auto; } }
+@media (max-width:739px) { .filters { grid-template-columns:1fr 1fr; } .filters button { grid-column:1/-1; } }
+@media (max-width:389px) { .filters { grid-template-columns:1fr; } }

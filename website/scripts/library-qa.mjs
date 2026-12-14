@@ -19,13 +19,13 @@ try {
   await page.getByRole('link', { name: 'Thư viện ứng dụng' }).click();
   await page.waitForURL(base + '/ung-dung/');
   const input = page.getByRole('searchbox');
-  const select = page.getByRole('combobox');
+  const select = page.getByLabel('Nhóm công việc');
   const cards = page.locator('main article');
   const titles = async query => {
     await input.fill(query);
     return cards.locator('h2').allTextContents();
   };
-  assert.equal(await cards.count(), 9);
+  assert.equal(await cards.count(), 30);
   for (const phrase of ['công văn', 'đề nghị', 'số hóa', 'thể thức', 'tóm tắt', 'dữ liệu']) {
     const expected = await titles(phrase);
     assert(expected.length > 0, phrase);
@@ -36,7 +36,7 @@ try {
   }
   await input.fill('');
   for (const [name, total] of Object.entries({
-    'Soạn thảo': 2, 'Báo cáo và số liệu': 3, 'Xử lý tài liệu': 2, 'Tra cứu và kiểm tra': 2
+    'Họp và điều phối': 6, 'Soạn thảo': 6, 'Báo cáo và số liệu': 6, 'Xử lý tài liệu': 6, 'Tra cứu và kiểm tra': 6
   })) {
     await select.selectOption(name);
     assert.equal(await cards.count(), total);
@@ -49,14 +49,14 @@ try {
   await reset.focus();
   await page.keyboard.press('Enter');
   assert(await input.evaluate(element => element === document.activeElement));
-  assert.equal(await cards.count(), 9);
+  assert.equal(await cards.count(), 30);
   assert.equal((await titles('SK02')).length, 2);
   await input.fill('');
   for (const summary of await cards.locator('summary').all()) {
     await summary.focus();
     await page.keyboard.press('Space');
   }
-  assert.equal(await cards.locator('details[open]').count(), 9);
+  assert.equal(await cards.locator('details[open]').count(), 30);
   for (const card of await cards.all()) {
     const headings = await card.locator('h3').allTextContents();
     assert.deepEqual(headings.slice(0, 5), ['Mục tiêu', 'Chuẩn bị', 'Các bước', 'Giới hạn', 'Kiểm chứng']);
@@ -82,7 +82,7 @@ try {
     }
   }
   assert.deepEqual(errors, []);
-  console.log('9 cards, 6 search phrases, 4 filters, empty state, keyboard, 26 destinations and 13 permission gates OK');
+  console.log('30 cards, 6 search phrases, 5 filters, empty state, keyboard, 26 destinations and 13 permission gates OK');
 } finally {
   await browser.close();
 }

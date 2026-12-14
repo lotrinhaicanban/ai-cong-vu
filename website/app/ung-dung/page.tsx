@@ -7,7 +7,7 @@ export default function WorkLibrary() {
   return <>
     <header className="page-heading">
       <h1>Thư viện ứng dụng</h1>
-      <p>Chọn việc cần làm để học hoặc thực hành. Các Skill là bản nháp.</p>
+      <p>30 tình huống giả lập · 5 nhóm công việc. Chọn việc cần làm để xem mẫu và tự kiểm tra.</p>
     </header>
     <Library items={catalog} />
   </>;

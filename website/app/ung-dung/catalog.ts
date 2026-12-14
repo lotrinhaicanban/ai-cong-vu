@@ -1,9 +1,10 @@
+import { guides } from './guides';
 import type { IconName } from '../../components/icon';
 import { drills, practice, unavailable } from '../lab/tasks';
 
 type Guide = {
   title: string;
-  group: 'Soạn thảo' | 'Báo cáo và số liệu' | 'Xử lý tài liệu' | 'Tra cứu và kiểm tra';
+  group: 'Soạn thảo' | 'Báo cáo và số liệu' | 'Xử lý tài liệu' | 'Tra cứu và kiểm tra' | 'Họp và điều phối';
   icon: IconName;
   description: string;
   goal: string;
@@ -14,13 +15,13 @@ type Guide = {
 
 type Skill = { code: string; slug: string };
 type Exercise = { label: string; query: string; hint: string };
-export type Application = Guide & { checks: readonly string[] } & (
+type Original = Guide & { checks: readonly string[] } & (
   | { lesson: { code: string; title: string; slug: string; query: string }; skill: (Skill & { exercise: Exercise }) | null }
   | { lesson: null; skill: Skill & { exercise: null } }
 );
 
 // Send only display fields and destinations. The lab owns all pairings.
-function fromLesson(code: string, guide: Guide): Application {
+function fromLesson(code: string, guide: Guide): Original {
   const task = practice.find(item => item.query === 'lesson=' + code);
   if (!task) throw new Error('Unknown lab lesson: ' + code);
   const drill = drills.find(item => item.lesson.slug === task.lesson.slug);
@@ -36,9 +37,9 @@ function fromLesson(code: string, guide: Guide): Application {
   };
 }
 
-export const catalog: Application[] = [
+const original: Original[] = [
   fromLesson('B01', {
-    title: 'Viết lời nhắc lịch họp', group: 'Soạn thảo', icon: 'clock',
+    title: 'Viết lời nhắc lịch họp', group: 'Họp và điều phối', icon: 'clock',
     description: 'Chuyển ghi chú cuộc họp thành lời nhắc ngắn cho các tổ.',
     goal: 'Có bản nháp nêu rõ ai tham dự và cần chuẩn bị gì.',
     data: 'Lịch họp giả lập có thời gian, địa điểm, thành phần và nội dung chuẩn bị.',
@@ -66,8 +67,8 @@ export const catalog: Application[] = [
     description: 'Lấy mã, ngày và số trang từ bản chép mô phỏng OCR.',
     goal: 'Tạo bảng có vị trí nguồn để tìm lại từng trường cần kiểm tra.',
     data: 'Bản chép giả lập theo trang, có cả những chỗ đánh dấu [mờ].',
-    steps: ['Chọn các trường cần trích và giữ nhãn trang.', 'Yêu cầu lập bảng rồi so lại từng ô với bản chép.'],
-    limit: 'Không đoán chữ mờ. Bài này không kiểm thử nhận dạng ảnh thật.'
+    steps: ['Chọn các trường cần trích và giữ nhãn trang.', 'Tự điền biểu mẫu và so lại từng ô với bản chép.'],
+    limit: 'Chỉ tự đối chiếu. Không gửi bản chép cho AI hoặc nhập TSV vào Excel.'
   }),
   fromLesson('B05', {
     title: 'Lập báo cáo số liệu', group: 'Báo cáo và số liệu', icon: 'chart',
@@ -112,4 +113,36 @@ export const catalog: Application[] = [
     lesson: null,
     skill: { code: 'SK05', slug: unavailable.slug, exercise: null }
   }
+];
+
+export type Application = Guide & {
+  id: string;
+  sample: string;
+  output: string;
+  checks: readonly string[];
+  status: 'Có Skill hỗ trợ' | 'Hướng dẫn' | 'Đang phát triển';
+} & (Original | { lesson: null; skill: null });
+
+const legacy = {
+  B01: ['UD01', 'Lời nhắc · Thời gian · Địa điểm · Chuẩn bị'],
+  B03: ['UD02', 'V/v … · Kính gửi … · Nội dung đề nghị … · Thông tin thiếu …'],
+  B02: ['UD03', 'Tổ · Kế hoạch · Kết quả · Tỷ lệ · Tổng'],
+  B04: ['UD04', 'Mã · Ngày · Nội dung · Số trang · Vị trí · Chỗ mờ'],
+  B05: ['UD05', 'Tổ · Kế hoạch · Hoàn thành · Còn lại · Nhận xét'],
+  B07: ['UD06', 'Mã nguồn · Tóm tắt · Việc · Điều kiện · Hạn'],
+  B06: ['UD07', 'Quy tắc mô phỏng · Mục · Đối tượng · Giới hạn'],
+  B08: ['UD08', 'Bảng tiến độ · Danh mục · Đề nghị bổ sung'],
+  SK05: ['UD09', 'Phần đọc được · Phần cần xem bản in · Câu hỏi cho người duyệt']
+} as const;
+
+export const catalog: Application[] = [
+  ...original.map((app): Application => {
+    const key = app.lesson?.code ?? 'SK05';
+    const [id, output] = legacy[key as keyof typeof legacy];
+    const sample = practice.find(task => task.query === 'lesson='+key)?.lesson.data
+      ?? 'Trích đoạn giả lập của dự thảo báo cáo, chỉ có tiêu đề, chưa có thông tin định dạng.';
+    return { ...app, id, sample, output, status: key === 'B04' ? 'Đang phát triển'
+      : app.skill?.exercise ? 'Có Skill hỗ trợ' : 'Hướng dẫn' };
+  }),
+  ...guides
 ];

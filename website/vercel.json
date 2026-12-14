@@ -23,7 +23,8 @@
       "codex/web-009g-toolkit": false,
       "codex/web-010-beta": false,
       "codex/web-009d-sk04-fix03-regression": false,
-      "codex/web-009g-fix01-integration": false
+      "codex/web-009g-fix01-integration": false,
+      "codex/web-011-multi-ai": false
     }
   },
   "headers": [
