@@ -175,4 +175,4 @@ Khôi phục kho FIX03, thêm v0.4 draft riêng, cổng TSV, 3 workbook và báo
 
 ## TASK-WEB-013F · 14/12/2026
 
-Thêm SK05 v0.3 draft, 26 quy tắc, đối chứng Word/PDF, sổ Excel và rà chéo. 102 tổ hợp NOT RUN. [Bàn giao](research/TASK-WEB-013F-handover.md)
+Thêm SK05 v0.3 draft, 26 quy tắc, đối chứng Word/PDF, sổ Excel và rà chéo. 132 tổ hợp NOT RUN. [Bàn giao](research/TASK-WEB-013F-handover.md)
