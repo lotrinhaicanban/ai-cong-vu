@@ -1,0 +1,270 @@
+{
+  "group": "B",
+  "sources": [
+    {
+      "id": "B1",
+      "name": "Bảng kiểm kê B1",
+      "kind": "Chữ OCR giả lập",
+      "sha": "d58ea6a5192fe3cb7fab1641020e2237fdaaf674f263066b0b5efb55b845ff0e",
+      "declared": 2,
+      "scope": [
+        1,
+        2
+      ],
+      "purpose": "Đào tạo",
+      "permission": true,
+      "restricted": false,
+      "pages": [
+        1
+      ],
+      "missing": [
+        2
+      ],
+      "notes": [],
+      "fields": [
+        "Mã",
+        "Ngày",
+        "Nội dung",
+        "Số trang tài liệu"
+      ],
+      "limit": "Chỉ đọc chữ giả lập, không OCR"
+    }
+  ],
+  "rows": [
+    {
+      "id": "B1-P1-L3",
+      "cells": [
+        {
+          "field": "Mã",
+          "raw": "002",
+          "norm": "002",
+          "source": "B1",
+          "location": "B1-P1-L3",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Ngày",
+          "raw": "31/02/2026",
+          "norm": null,
+          "source": "B1",
+          "location": "B1-P1-L3",
+          "status": "Mâu thuẫn",
+          "reason": "Ngày không hợp lệ Khác giá trị cùng mã",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Nội dung",
+          "raw": "[mờ]",
+          "norm": null,
+          "source": "B1",
+          "location": "B1-P1-L3",
+          "status": "Không đọc được",
+          "reason": "Không đọc được",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Số trang tài liệu",
+          "raw": "0",
+          "norm": null,
+          "source": "B1",
+          "location": "B1-P1-L3",
+          "status": "Đọc được",
+          "reason": "Số trang phải dương",
+          "review": "Chưa kiểm chứng"
+        }
+      ],
+      "eligible": true,
+      "duplicate": true
+    },
+    {
+      "id": "B1-P1-L4",
+      "cells": [
+        {
+          "field": "Mã",
+          "raw": "002",
+          "norm": "002",
+          "source": "B1",
+          "location": "B1-P1-L4",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Ngày",
+          "raw": "07/12/2026",
+          "norm": null,
+          "source": "B1",
+          "location": "B1-P1-L4",
+          "status": "Mâu thuẫn",
+          "reason": "Khác giá trị cùng mã",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Nội dung",
+          "raw": "Ki[mờ] tra",
+          "norm": null,
+          "source": "B1",
+          "location": "B1-P1-L4",
+          "status": "Mờ một phần",
+          "reason": "Mờ một phần",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Số trang tài liệu",
+          "raw": "",
+          "norm": null,
+          "source": "B1",
+          "location": "B1-P1-L4",
+          "status": "Ô trống",
+          "reason": "Ô trống",
+          "review": "Chưa kiểm chứng"
+        }
+      ],
+      "eligible": true,
+      "duplicate": true
+    },
+    {
+      "id": "B1-P1-L5",
+      "cells": [
+        {
+          "field": "Mã",
+          "raw": "002",
+          "norm": "002",
+          "source": "B1",
+          "location": "B1-P1-L5",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Ngày",
+          "raw": "07/12/2026",
+          "norm": null,
+          "source": "B1",
+          "location": "B1-P1-L5",
+          "status": "Mâu thuẫn",
+          "reason": "Khác giá trị cùng mã",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Nội dung",
+          "raw": "Ki[mờ] tra",
+          "norm": null,
+          "source": "B1",
+          "location": "B1-P1-L5",
+          "status": "Mờ một phần",
+          "reason": "Mờ một phần",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Số trang tài liệu",
+          "raw": "",
+          "norm": null,
+          "source": "B1",
+          "location": "B1-P1-L5",
+          "status": "Ô trống",
+          "reason": "Ô trống",
+          "review": "Chưa kiểm chứng"
+        }
+      ],
+      "eligible": true,
+      "duplicate": true
+    },
+    {
+      "id": "B1-P1-L6",
+      "cells": [
+        {
+          "field": "Mã",
+          "raw": "003",
+          "norm": "003",
+          "source": "B1",
+          "location": "B1-P1-L6",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Ngày",
+          "raw": "08/12/2026",
+          "norm": "08/12/2026",
+          "source": "B1",
+          "location": "B1-P1-L6",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Nội dung",
+          "raw": "=1+1",
+          "norm": "=1+1",
+          "source": "B1",
+          "location": "B1-P1-L6",
+          "status": "Đọc được",
+          "reason": "Cách ly nguy cơ công thức hoặc điều khiển",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Số trang tài liệu",
+          "raw": "1",
+          "norm": "1",
+          "source": "B1",
+          "location": "B1-P1-L6",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        }
+      ],
+      "eligible": false,
+      "duplicate": false
+    },
+    {
+      "id": "B1-P1-L7",
+      "cells": [
+        {
+          "field": "Mã",
+          "raw": "004",
+          "norm": "004",
+          "source": "B1",
+          "location": "B1-P1-L7",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Ngày",
+          "raw": "09/12/2026",
+          "norm": "09/12/2026",
+          "source": "B1",
+          "location": "B1-P1-L7",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Nội dung",
+          "raw": "Thiếu trường",
+          "norm": "Thiếu trường",
+          "source": "B1",
+          "location": "B1-P1-L7",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Số trang tài liệu",
+          "raw": null,
+          "norm": null,
+          "source": "B1",
+          "location": "B1-P1-L7",
+          "status": "Không có trường",
+          "reason": "Không có trường",
+          "review": "Chưa kiểm chứng"
+        }
+      ],
+      "eligible": true,
+      "duplicate": false
+    }
+  ]
+}

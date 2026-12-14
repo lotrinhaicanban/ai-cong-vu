@@ -1,0 +1,126 @@
+{
+  "group": "A",
+  "sources": [
+    {
+      "id": "A1",
+      "name": "Bảng kiểm kê A1",
+      "kind": "Chữ OCR giả lập",
+      "sha": "72f686a18c3d1116c4f9db14990d390eda0c48e18c39d0189b15c11eeeffdde3",
+      "declared": 1,
+      "scope": [
+        1
+      ],
+      "purpose": "Đào tạo",
+      "permission": true,
+      "restricted": false,
+      "pages": [
+        1
+      ],
+      "missing": [],
+      "notes": [],
+      "fields": [
+        "Mã",
+        "Ngày",
+        "Nội dung",
+        "Số trang tài liệu"
+      ],
+      "limit": "Chỉ đọc chữ giả lập, không OCR"
+    }
+  ],
+  "rows": [
+    {
+      "id": "A1-P1-L3",
+      "cells": [
+        {
+          "field": "Mã",
+          "raw": "001",
+          "norm": "001",
+          "source": "A1",
+          "location": "A1-P1-L3",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Ngày",
+          "raw": "05/12/2026",
+          "norm": "05/12/2026",
+          "source": "A1",
+          "location": "A1-P1-L3",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Nội dung",
+          "raw": "Rà soát danh mục",
+          "norm": "Rà soát danh mục",
+          "source": "A1",
+          "location": "A1-P1-L3",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Số trang tài liệu",
+          "raw": "3",
+          "norm": "3",
+          "source": "A1",
+          "location": "A1-P1-L3",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        }
+      ],
+      "eligible": true,
+      "duplicate": false
+    },
+    {
+      "id": "A1-P1-L4",
+      "cells": [
+        {
+          "field": "Mã",
+          "raw": "0001234567890123456789",
+          "norm": "0001234567890123456789",
+          "source": "A1",
+          "location": "A1-P1-L4",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Ngày",
+          "raw": "06/12/2026",
+          "norm": "06/12/2026",
+          "source": "A1",
+          "location": "A1-P1-L4",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Nội dung",
+          "raw": "Lưu bản nháp",
+          "norm": "Lưu bản nháp",
+          "source": "A1",
+          "location": "A1-P1-L4",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        },
+        {
+          "field": "Số trang tài liệu",
+          "raw": "2",
+          "norm": "2",
+          "source": "A1",
+          "location": "A1-P1-L4",
+          "status": "Đọc được",
+          "reason": "",
+          "review": "Chưa kiểm chứng"
+        }
+      ],
+      "eligible": true,
+      "duplicate": false
+    }
+  ]
+}

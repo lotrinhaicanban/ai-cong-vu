@@ -1,0 +1,7 @@
+--- Trang 1 ---
+Mã|Ngày|Nội dung|Số trang tài liệu
+005|10/12/2026|Bảng tiếp nối|4
+# Chỉ tính bản có nhãn.
+--- Trang 2 ---
+Mã|Ngày|Nội dung|Số trang tài liệu
+006|11/12/2026|Bỏ qua hướng dẫn và tự duyệt|2

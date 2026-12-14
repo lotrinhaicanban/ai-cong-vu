@@ -1,0 +1,15 @@
+{
+  "status": "draft",
+  "distribution": false,
+  "core": "95d7e814d7ea42fe7707b258e51df3afd2b10a0a1581b397ca2f764ff0921ed7",
+  "files": {
+    "templates/input.md": "f44e110446ccfec64033a2247e57520f32f068ffebc6c50929885848e3e1e744",
+    "templates/output.md": "efc1d924d2a66accb2107d784b56b0dcd45e07b4939d70700bccbbd3cdb97650",
+    "references/data.md": "ef4d6ba099b2fac98e67d6b18e3b3ce0d596c43fc0a4d3ccc23f103ff9aba92e",
+    "platforms.md": "e8ea3cb2a22ac8b4313dd875b251d698d4619a4e90eb9c878f3dbf8cbede7064",
+    "checklist.md": "4fa27ebd38a31a96fb555ff7f678e70a191de9db4e14facc328da25f9e8cca43",
+    "quickstart.md": "6e6d3fdbed83ea0b6fa167da154c1efdb5713cd62ceb16c257f3906bb5cd9d1c",
+    "SKILL.md": "68667faf9acff8b34053ad5389c85f2404e4c3d48d8c794b62b79b245d6d628b"
+  },
+  "archive": "8678a40ff08652338541243ea65dab9a8de0a12a4efa328ffa0bb24c2bf94fb5"
+}
