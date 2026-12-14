@@ -1,0 +1,3 @@
+Đợt A có 14 tập.
+
+Tổ B chủ trì lập biên bản ngoại lệ nếu thiếu nhãn.

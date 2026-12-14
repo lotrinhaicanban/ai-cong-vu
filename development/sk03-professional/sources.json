@@ -1,0 +1,56 @@
+[
+  {
+    "id": "S01",
+    "name": "Thông báo kiểm kê",
+    "type": "txt",
+    "version": "GL-01",
+    "permitted": true,
+    "count": 2,
+    "sha256": "08f61e830959478a807c46dc23f6726e81cb420b654fd24c1db052bab1f3a547"
+  },
+  {
+    "id": "S02",
+    "name": "Yêu cầu rà soát",
+    "type": "txt",
+    "version": "GL-01",
+    "permitted": true,
+    "count": 1,
+    "sha256": "d8a9dc37e11c32b13f1359356ad0e6918e322d5310c436a4ea8f5bc51160c772"
+  },
+  {
+    "id": "S03",
+    "name": "Biên bản đối chiếu",
+    "type": "txt",
+    "version": "GL-01",
+    "permitted": true,
+    "count": 2,
+    "sha256": "2356eb380c695b0f2d898a663de086e37b5961fc05477dc1996f46ff12b0c1e8"
+  },
+  {
+    "id": "S04",
+    "name": "Dự kiến",
+    "type": "txt",
+    "version": "GL-01",
+    "permitted": true,
+    "count": 2,
+    "sha256": "4298c311661aab5c325b433e599ce9fa8028fd197e32c8a3349f5d51f59f0f1d"
+  },
+  {
+    "id": "S05",
+    "name": "Bản thiếu đoạn",
+    "type": "txt",
+    "version": "GL-01",
+    "permitted": true,
+    "count": 3,
+    "sha256": "d4456f2dcaf993bb71a060ca5bf67b10731e6c0b1346ad207af5ed9c6b20b74f"
+  },
+  {
+    "id": "S06",
+    "name": "Sổ kiểm kê",
+    "type": "pdf",
+    "version": "GL-01",
+    "permitted": true,
+    "count": 20,
+    "sha256": "b467913a20c33fb3fc0f3f894c982e978144481e6e58a20678d5b7ced4a82af7"
+  }
+]
