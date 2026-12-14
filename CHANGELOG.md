@@ -1,5 +1,10 @@
 # Changelog
 
+## TASK-WEB-009B — 2026-12-14
+
+- [Đối soát](research/TASK-WEB-009B-reconciliation.md) 31 ca trên bốn nhánh. 28 mục thuộc 24 ca và một mục bổ sung ngoài tập. Chưa truy xuất được ảnh gốc. Bảo lưu 7/44, 5/36 và các FAIL.
+- [Bàn giao](research/web-009b/handover.md) bộ SK05 và kế hoạch SK04 FIX03 riêng, chưa chạy AI hoặc Excel. Chặn deployment riêng nhánh WEB-009B. Không sửa Skill, snapshot hay sổ.
+
 ## TASK-WEB-009A — 2026-12-14
 
 - Xác nhận WEB-008 Beta đã phát hành tại 2c8d1e3. B01 UAT 19/35, chưa chạy Free. Hoãn UAT và WEB-008D. Giữ phản hồi học để hiểu, hiểu để làm, giảm chữ, thêm minh họa họp giao ban, báo cáo và văn bản, ưu tiên mobile và phản hồi thực tế.
