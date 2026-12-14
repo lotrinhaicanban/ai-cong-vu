@@ -1,4 +1,6 @@
 # Roadmap V1
+- 14/12/2026 · [WEB-013A · Skill Foundation](research/TASK-WEB-013A-handover.md) — Đề xuất 013B–G, chờ duyệt. Giữ V1.1 Beta và lịch sử.
+
 - 14/12/2026 · [WEB-012B](research/TASK-WEB-012B-handover.md) — Chờ duyệt PR #22. 87 ca AI thực tế NOT RUN. [QA](research/TASK-WEB-012B-qa.md)
 
 - 14/12/2026 · [TASK-WEB-011 · V1.1 Beta đa nền tảng](research/TASK-WEB-011-handover.md) — Đã phát triển cục bộ WEB-011, 011A, 012 và 012A. Chờ đối chiếu GitHub, Draft PR và phản hồi. Hoãn nghiệm thu nghiệp vụ. [QA](research/TASK-WEB-011-qa.md)
