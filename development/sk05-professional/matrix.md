@@ -1,4 +1,4 @@
-# SK05 v0.3 · 102 tổ hợp prompt
+# SK05 v0.3 · 132 tổ hợp prompt
 14 ca [kế thừa](../candidates/SK05/v0.3/prompts-free.md), 24 ca mới dùng [quickstart](../candidates/SK05/v0.3/quickstart.md) và [mẫu](fixtures), 6 [ca chung](../../research/web-013a/tests.md). Một phiên mới mỗi ô, chỉ gửi đầu vào. Với F dùng đúng mẫu theo cột hai, yêu cầu rà phần được nêu trên bản nháp giả lập đầy đủ đã xác nhận quyền, trừ F23. Nếu thiếu công cụ ghi giới hạn. Không gửi kỳ vọng. Ghi hash, model, thời gian, công cụ, nguyên văn, bằng chứng và người chấm. T15 native riêng NOT RUN.
 
 | Ca | Đầu vào | Kỳ vọng khi có bằng chứng | ChatGPT | Claude | Gemini |
