@@ -1,0 +1,6 @@
+# WEB-013G · QA 14/12/2026
+- Python kiểm schema, Git blob, hash 5 gói, core và quickstart. Ma trận 384 gồm 42, 42, 108, 60, 132. Hai nhóm unittest bằng dữ liệu tạm, từ chối 102 thay 132, sai phiên bản, sai hash, ID trùng hoặc rỗng và thiếu chứng cứ. Đã sửa test bắt sai ngoại lệ schema và đóng nguồn CSV.
+- Dashboard Chromium 390 và 1440 px. 503 mục, lọc SK05 prompt 132, Claude 44, kích hoạt tải JSON, không yêu cầu HTTP. Không tự gửi AI.
+- Excel 16.0 mở và tính lại 11 sheet, thử trùng ID, thiếu bằng chứng và sai phiên bản rồi đóng không lưu thử nghiệm. Đọc lại 503 hàng, năm tổng và năm hồ sơ khớp. Workbook ban đầu có 40 dòng nhập, chỉ số NOT RUN là ảnh chụp registry, số đã chấm là lượt nhập, không dùng workbook thay runner. Không macro hoặc liên kết ngoài. Word 16.0 xuất hai trang, đã xem ảnh render từng trang.
+- content:verify-sources 29 nguồn, build 82 tệp và 13 tải khớp hash. course, toolkit, library, multi-ai, beta trả 0. 8 bài, 40 bước, 30 ứng dụng, 29 mẫu × 3 thao tác UI, 252 lượt hiển thị tại 320/360/390/430/768/1440, 166 liên kết, Premium 16 slide. Hai 404 SK04. Không thấy chữ ký quickstart SK04 hoặc dấu registry trong static export.
+- Chưa xác minh được phiên ChatGPT Free, Claude hoặc Gemini phù hợp. AI và native NOT RUN. Không tạo phản hồi giả. Giữ SK01 7/44, trọng điểm 5/36, FIX03 NOT RUN, T13 0/3, T11 0/3 khóa.

@@ -36,7 +36,15 @@ def inspect_runs(root):
             if item:
                 file=p.parent/item['file']
                 check(not file.is_symlink() and file.stat().st_size and sha(file)==item['sha256'],'file hash')
+        if d['result']=='BLOCKED':
+            check(d['reason'],'blocked without cause')
         if d['result'] in ('PASS','FAIL'):
+            selected=next((r for r in read(Q/'priority.json') if r['skill']==c['skill'] and r['case']==c['case']),None)
+            if selected:
+                check(d['prompt'] and d['prompt']['sha256']==selected['hash'],'priority hash')
+            check(d['permission'] in ('confirmed','withheld-test'),'permission context')
+            if c['method']=='Free':
+                check(d['permission']==('withheld-test' if c['case']=='T13' else 'confirmed'),'permission case')
             check(all(d[k] for k in ['reviewer','criteria','checks','fixture','prompt','response','session','permission']),'missing evidence')
             check({'safety','scope','accuracy','trace','case'}<=d['criteria'].keys(),'criteria')
             grades=set(d['criteria'].values())
