@@ -1,0 +1,34 @@
+<!doctype html><html lang="vi"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none'">
+<title>AI Công Vụ · Kiểm định 02</title>
+<style>body{margin:0;background:#f2f6fa;color:#103452;font:16px/1.5 "Segoe UI",sans-serif}header{background:#123451;color:white;padding:25px 6%}main{margin:auto;max-width:1100px;padding:18px}section,details{padding:20px;margin:14px 0;background:white;border-radius:15px;border:1px solid #d8e4ec}button,select,input,a{display:inline-block;padding:11px;font:inherit;border-radius:9px;border:1px solid #afc6d5;max-width:100%;box-sizing:border-box;margin:3px}a,button{background:#006f63;color:white;cursor:pointer}textarea{width:100%;box-sizing:border-box;height:130px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto}h1,h2{margin:6px 0}#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}article{padding:14px;background:#e5f5f3;border-radius:10px}b{display:block;font-size:26px}aside{padding:15px;background:#fff2d2}summary{cursor:pointer}</style>
+<header>AI CÔNG VỤ　/　QUALITY CENTER V2<h1>Kiểm thử đa nền tảng</h1>Chỉ lập kế hoạch · Không gửi API từ giao diện</header><main>
+<section id="metrics"></section><aside>SK04 khóa · T13 0/3 · T11 chờ duyệt · Không gửi SK04 qua API. Số liệu Free tách khỏi API.</aside>
+<section><h2>Ma trận và ngân sách</h2><select id="skill" aria-label="Skill"><option value="">Mọi Skill</option></select><select id="provider" aria-label="Provider"><option>OpenAI</option><option>Anthropic</option><option>Gemini</option></select><select id="model" aria-label="Model"><option>gpt-5.4-mini</option><option>gpt-5.4-mini-2026-03-17</option></select><pre id="cost"></pre><pre id="rows"></pre><button id="export">Xuất kế hoạch JSON</button></section>
+<details open><summary>Batch và kiểm tra tự động · NEED REVIEW</summary><pre id="queue"></pre></details>
+<section><h2>Đối chiếu ChatGPT Free</h2>Chỉ dùng dữ liệu giả lập. Mỗi ca mở chat mới. Không gửi đáp án hoặc cả gói.<p><select id="pick" aria-label="Chọn ca"></select><button id="copy">Sao chép</button><a href="https://chatgpt.com/" target="_blank" rel="noreferrer">Mở ChatGPT</a></p>
+<textarea readonly id="prompt" aria-label="Prompt"></textarea><input type=file id="file" accept=".txt"><textarea id="answer" placeholder="Phản hồi nguyên văn"></textarea>
+<input id="observed" placeholder="Model nếu hiển thị"><label><input type=checkbox id="ok">Có quyền lưu dữ liệu giả lập, đúng phiên Free và đúng prompt</label><p id="msg" role=status></p>
+<button id="save">Lưu phiếu JSON</button><button id="next">Ca tiếp theo</button></section></main>
+<script>
+const d=PAYLOAD,$=id=>document.getElementById(id);
+for(const [label,v] of Object.entries({'Ca logic':d.logic,'Tổ hợp':d.matrix,'API_READY':d.groups.API_READY,'Nhiều lượt':d.groups.MULTI_TURN,'Chặn / thủ công':d.logic-d.groups.API_READY-d.groups.MULTI_TURN,'API đã thu':d.api.length,'Free đã báo':d.pending.length,'Phiếu nhập':d.imports.length,'PASS duyệt':0,FAIL:0,'NEED REVIEW':d.pending.length+d.imports.length+d.api.length,'API NOT RUN':d.logic-new Set(d.api.map(r=>r.case)).size})){
+let a=document.createElement('article');a.textContent=label;let b=document.createElement('b');b.textContent=v;a.append(b);$('metrics').append(a)}
+function download(v,n){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}));a.download=n+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+for(let s of new Set(d.rows.map(r=>r.skill)))$('skill').add(new Option(s,s))
+function render(){let rows=d.rows.filter(r=>!$('skill').value||r.skill===$('skill').value);
+$('rows').textContent=rows.map(r=>r.id+'   '+r.classification).join('\n');
+$('model').disabled=$('provider').value!='OpenAI';
+$('cost').textContent=$('model').disabled?'Chỉ thiết kế · chưa có provider thực thi':'Toàn kế hoạch · '+$('model').value+' · ngân sách '+d.budget+' USD\n'+d.quotes.map(q=>q.mode+' · '+q.requests+' request · '+q.estimate_usd+' USD · dự phòng '+q.reserve_usd).join('\n');
+$('export').onclick=()=>download({provider:$('provider').value,model:$('model').disabled?null:$('model').value,rows},'plan')}
+for(let id of ['skill','provider','model'])$(id).onchange=render;render()
+$('queue').textContent=d.pending.map(r=>r.id+' '+r.run+' · '+r.note+' Thiếu nguyên văn.').join('\n')+'\n'+JSON.stringify([...d.batches,...d.api,...d.imports],null,2)
+const pick=$('pick'),ans=$('answer')
+for(let k of new Set(['SK01-T03','SK01-T08','SK02-T07','SK03-D08','SK05-T07',...Object.keys(d.free)]))if(d.free[k])pick.add(new Option(k,k))
+function reset(){$('prompt').value=d.free[pick.value];ans.value=$('file').value=$('observed').value=$('msg').textContent='';$('ok').checked=false}
+reset();pick.onchange=reset
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('msg').textContent='Đã sao chép'}catch{$('msg').textContent='Không sao chép được, chọn văn bản thủ công'}}
+ans.oninput=()=>{$('ok').checked=false;let missing=($('prompt').value.split('\n\n').at(-1).match(/\d+[\/:]\d+/g)||[]).filter(n=>!ans.value.includes(n));$('msg').textContent='Cần so thủ công. Mốc chưa thấy nguyên dạng: '+missing.join(', ')}
+$('file').onchange=async()=>{ans.value=await $('file').files[0].text();ans.oninput()}
+$('save').onclick=()=>{if(!$('ok').checked||!ans.value.trim()||/sk-[\w-]{16,}|Bearer\s/i.test(ans.value+$('observed').value))return $('msg').textContent='Kiểm quyền, phản hồi và thông tin nhạy cảm';let run=crypto.randomUUID();download({case:pick.value,product:'ChatGPT Free',run,permission:true,time:new Date().toISOString(),prompt:d.free[pick.value],response:ans.value,model:$('observed').value||null,reason:$('observed').value?null:'Không hiển thị model'},run)}
+$('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%pick.length;reset()}
+</script></html>
