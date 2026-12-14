@@ -1,5 +1,10 @@
 # Changelog
 
+## TASK-WEB-009A — 2026-12-14
+
+- Xác nhận WEB-008 Beta đã phát hành tại 2c8d1e3. B01 UAT 19/35, chưa chạy Free. Hoãn UAT và WEB-008D. Giữ phản hồi học để hiểu, hiểu để làm, giảm chữ, thêm minh họa họp giao ban, báo cáo và văn bản, ưu tiên mobile và phản hồi thực tế.
+- [Đối soát năm Skill](research/TASK-WEB-009A-audit.md), [31 ca](research/web-009a/queue.md) và bốn prompt SK01 v0.2. Bảo lưu 7/44 và 5/36. Tách sổ nhánh, lỗi T09 và hồi quy SK04 FIX03 chưa chạy. Không nghiệm thu, không sửa core, không triển khai renderer.
+
 ## TASK-WEB-008 — 2026-12-13
 
 - Từ WEB-007 đã phát hành qua PR #12, dùng chung năm bước cho B01–B08, bổ sung tự kiểm, liên kết ứng dụng theo mã bài và đặt lại tiến độ có xác nhận.

@@ -31,7 +31,7 @@
   - [ ] 006D: kiểm thử liên Skill và 8 bài học, người mới/giảng viên, rà soát chuyên môn trước TASK-007
 - [ ] TASK-007: lớp thử nghiệm và đánh giá
 
-Rà soát website và trải nghiệm khóa học được ưu tiên theo lộ trình bên dưới. TASK-006 vẫn mở; tạm hoãn kiểm thử Skill chuyên sâu và giữ nguyên toàn bộ bằng chứng, trong đó có mốc 7/44 SK01.
+Từ 14/12/2026 ưu tiên WEB-009 và TASK-006. Giữ mốc production SK01 7/44 và 5/36 trọng điểm. Trong 31 ca còn mở theo mốc này, 24 có sổ nhánh cần đối soát, 7 SK05 chưa thấy bằng chứng. Không cộng kết quả giữa các phiên bản.
 
 ## Nghiên cứu bổ sung (ngoài V1, không chặn TASK-006B)
 - [ ] TASK-008A: [báo cáo nghiên cứu Skill văn thư](research/TASK-008A-van-thu-skill-review.md) đã tạo; chờ quyền sử dụng, đối chiếu pháp lý/mẫu đầy đủ và duyệt thiết kế. Chưa tích hợp hoặc chạy renderer.
@@ -58,8 +58,8 @@ Rà soát website và trải nghiệm khóa học được ưu tiên theo lộ t
 | WEB-005D | Typography tiếng Việt và Modern AI Learning | Be Vietnam Pro, hệ thống xanh lam và SVG công việc số; [QA](research/TASK-WEB-005D-qa.md), chờ đánh giá thẩm mỹ |
 | WEB-006 | Hoàn thiện phòng thực hành | [Ma trận và QA Beta](research/TASK-WEB-006-qa.md) cho 8 bài và 5 cặp luyện Skill. Đã hợp nhất PR #9. Học thử có 4 tiêu chí ở mức 3/5 và 3 tiêu chí chưa đánh giá. Chưa có đầu ra AI để nghiệm thu nghiệp vụ |
 | WEB-007 | Thư viện ứng dụng theo công việc | [Danh mục, nguồn và QA](research/TASK-WEB-007-qa.md) · 9 mục đã vào production qua PR #12, Vercel READY |
-| WEB-008 | Trải nghiệm đủ 8 bài học | [Đối chiếu, QA và 8 phiếu Free](research/TASK-WEB-008-qa.md) · bản nháp đã kiểm tra kỹ thuật, chờ học thử và duyệt phát hành |
-| WEB-009 | Hoàn thiện Skill theo kết quả thực tế | Tiếp tục TASK-006 theo bằng chứng và phạm vi đã duyệt |
+| WEB-008 | Trải nghiệm đủ 8 bài học | [Đối chiếu, QA và 8 phiếu Free](research/TASK-WEB-008-qa.md) · Beta đã phát hành PR #13. B01 UAT 19/35, chưa chạy Free. Hoãn WEB-008-UAT và WEB-008D, chưa nghiệm thu |
+| WEB-009 | Hoàn thiện Skill theo kết quả thực tế | [009A · Ma trận và nhiệm vụ B–G](research/TASK-WEB-009A-audit.md). Tiếp tục TASK-006, đối soát sổ riêng trước khi ghi nhận. FIX03 chưa chạy |
 | WEB-010 | Nghiệm thu website V1.0 | Chờ đủ bằng chứng kỹ thuật, dạy thử, duyệt nội dung và phát hành |
 
 ## Giới thiệu khóa học
