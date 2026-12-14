@@ -1,0 +1,11 @@
+{
+  "model": "gpt-5.4-mini",
+  "max_budget_usd": 0,
+  "max_requests": 0,
+  "max_output_tokens": 2048,
+  "max_retries": 0,
+  "max_concurrency": 1,
+  "max_evaluator_requests": 0,
+  "evaluator_budget_usd": 0,
+  "price_verified_on": "2026-12-14"
+}
