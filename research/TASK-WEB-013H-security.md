@@ -1,0 +1,4 @@
+# WEB-013H · Bảo vệ dữ liệu
+Chỉ OPENAI_API_KEY của môi trường local, không dán vào chat, không đưa vào tệp hoặc trình duyệt. SDK không tự retry, chỉ dùng endpoint chính thức. Không dùng cookie hoặc điều khiển Free tự động. .local và tệp nhạy cảm bị loại khỏi Git. Chỉ nhận giả lập đã kiểm. Kiểm mẫu chuỗi bí mật không thay thế kiểm duyệt dữ liệu. Không ghi log lỗi thô. Không gửi lịch sử phiên khác. Không có backend hoặc khóa trong HTML. Bản tải từ trình duyệt nằm ngoài Git, lưu nơi được bảo vệ.
+
+Digest ràng buộc phạm vi, cấu hình và lần chạy. Đây là xác nhận vận hành tại máy tin cậy, không phải xác thực người duyệt. Không thay đổi tệp registry, mã hoặc ledger sau duyệt. Khi trạng thái gửi không chắc chắn đối soát nhà cung cấp trước mọi hành động. Không có tự nạp tiền. SK04 dùng bộ riêng ngoại tuyến, không gửi judge hoặc Batch.

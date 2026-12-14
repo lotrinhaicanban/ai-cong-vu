@@ -1,0 +1,8 @@
+# WEB-013H · Kiến trúc ngoại tuyến
+[Compiler](../development/quality/automation/planner.py) kiểm lại ma trận WEB-013G, hash và phiên bản. Full Matrix là 128 dòng logic nhân ánh xạ OpenAI, Anthropic, Gemini. Chỉ OpenAI có thực thi. Tách nền tảng ứng dụng và API. Native không thuộc tập prompt. Không gộp Office, lịch sử, mock, T09, ca web và Free vào số API. SK04 chặn ở planner, lựa chọn, dự toán và nhập phiếu. Hồi quy T13/T11 vẫn dùng giao thức riêng.
+
+PLAN → READY khi có đầu vào → APPROVED khi digest, giá và hạn mức hợp lệ. Ghi dự phòng SQLite trước khi gửi. Lưu Batch ID ở .local/API/run/batch, SUBMITTED rồi đọc trạng thái nhà cung cấp bằng status. in_progress tương ứng IN_PROGRESS. collect hoặc resume đối soát theo custom_id kể cả tệp lỗi sau khi kết thúc. COMPLETED, PARTIAL, FAILED, EXPIRED, CANCELLED là trạng thái thực thi, không phải điểm. Chỉ 429 và batch_expired có ID rõ mới vào retry. Thiếu hàng hoặc timeout giữ NEED REVIEW, không tự gửi lại. Chỉ một đợt retry riêng. Không dùng lại Run ID kể cả sau lỗi.
+
+SK01 T10, SK02/03/05 T14 có hai lượt. Mỗi lượt sau chỉ nối câu trả lời nguyên văn cùng ca và yêu cầu sửa đã ghim. Không tự thêm câu trả lời quyền. Ca thiếu công cụ chuyển người thử. Kiểm định lượng chỉ phát hiện dấu hiệu cần duyệt, không bao phủ mọi cách viết số hoặc ý nghĩa. Dùng lại công cụ ngoại tuyến WEB-013C–F để kiểm tệp khi có đầu ra phù hợp. Không nhập TSV FIX03 qua runner này.
+
+Schema v2 là bản ghi kiểm tra bổ sung. Ghép tệp plan, request, response, review theo thư mục và custom_id. Chứng cứ và quyết định chuyên môn tiếp tục theo phiếu WEB-013G. Không tự chuyển trạng thái chính thức. Tách SQL dự phòng với tệp chứng cứ ghi mới. Người vận hành phải bảo vệ bản gốc ngoài Git.

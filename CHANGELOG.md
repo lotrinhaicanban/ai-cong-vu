@@ -180,3 +180,7 @@ Thêm SK05 v0.3 draft, 26 quy tắc, đối chứng Word/PDF, sổ Excel và rà
 ## TASK-WEB-013G · 14/12/2026
 
 Thêm registry, dashboard local, bộ thử và báo cáo. 384 tổ hợp prompt NOT RUN, SK05 132. [Bàn giao](research/TASK-WEB-013G-handover.md)
+
+## TASK-WEB-013H · 14/12/2026
+
+Runner local dry-run, 128 ca logic, 58 Batch và 4 nhiều lượt. Hai ghi nhận Free NEED REVIEW, chưa gọi API. [Bàn giao](research/TASK-WEB-013H-handover.md)

@@ -16,7 +16,8 @@ def write(path,value):
 
 def reserve(root,cfg,quote,approval,token,run):
     root.mkdir(exist_ok=True,parents=True)
-    with sqlite3.connect(root/'budget.sqlite') as db:
+    from contextlib import closing
+    with closing(sqlite3.connect(root/'budget.sqlite')) as db, db:
         db.execute('CREATE TABLE IF NOT EXISTS ledger(id TEXT PRIMARY KEY, cost REAL, requests INTEGER)')
         db.execute('BEGIN IMMEDIATE')
         spent,n=db.execute('SELECT coalesce(sum(cost),0),coalesce(sum(requests),0) FROM ledger').fetchone()
@@ -141,6 +142,8 @@ def execute(cfg,mode,run,approval=None,smoke=None,parent=None):
         check(smoke and (root/smoke/'complete').exists(),'smoke required')
         prev=read(root/smoke/'plan')['quote']
         check(prev['mode']=='smoke' and prev['model']==cfg['model'],'smoke mismatch')
+    check(cfg['max_budget_usd']>0 and cfg['max_requests']>0,'no budget')
+    check(not (root/run).exists(),'used run')
     client=OpenAIProvider()
     reserve(LOCAL,cfg,meta['quote'],approval,meta['approval'],run)
     folder=root/run

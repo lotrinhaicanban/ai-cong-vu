@@ -75,6 +75,7 @@ def evaluate(folder):
         k=plan['mapping'][cid]['key']
         check(plans[k]['classification'] in ('API_READY','MULTI_TURN'),'blocked')
         res=read(path)
+        check(res.get('model') not in (None,'MOCK'),'not real API')
         if res.get('status')!='completed':continue
         usage=res.get('usage') or {}
         if (folder/(path.stem+'.review')).exists(): continue

@@ -22,7 +22,10 @@ class Mock:
 
 def estimate(cfg,ids,mode,turns):
     import tiktoken
-    enc=tiktoken.get_encoding('o200k_base')
+    # Dry plans must never fetch a tokenizer over the network.
+    from unittest.mock import patch
+    with patch('tiktoken.load.read_file',side_effect=ValueError('Install tokenizer cache offline first')):
+        enc=tiktoken.get_encoding('o200k_base')
     check(cfg['model'] in MODELS and cfg['price_verified_on']=='2026-12-14','unverified pricing')
     limit=cfg['max_output_tokens']
     check(type(limit)==int and 16<=limit<=16384,'token cap')
