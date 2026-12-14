@@ -1,7 +1,8 @@
+import Comparison from './comparison';
 import { fieldsFor, validField } from './fields';
 import { useEffect, useRef, useState } from 'react';
 import Copy from '../../components/copy';
-import { Advice, platforms, OpenPlatform, PlatformPicker } from '../../components/platform';
+import { Advice, OpenPlatform, PlatformPicker } from '../../components/platform';
 import type { Application } from './catalog';
 import styles from './library.module.css';
 
@@ -56,28 +57,19 @@ function Exercise({ item }: { item: Application }) {
       <p>{item.limit}</p>
       <div className="checklist"><label><input type="checkbox" disabled={!valid} checked={allowed}
         onChange={e => setAllowed(e.target.checked)} />Tôi có quyền sử dụng và chỉ dùng dữ liệu giả lập, không chứa thông tin cá nhân hoặc nội bộ.</label></div>
-      {allowed && valid && <Launch text={compose(item, sample, format)} />}
+      {allowed && valid && <Launch id={item.id} text={compose(item, sample, format)} />}
     </>}
     <h3>{!manual && "4 · "}Tự kiểm chứng</h3>
     <div key={String(allowed)} className="checklist">{item.checks.map(check => <label key={check}><input type="checkbox" />{check}</label>)}</div>
   </>;
 }
 
-function Launch({ text }: { text: string }) {
+function Launch({ text, id }: { text: string; id: string }) {
   return <>
     <Advice />
     <div className="actions"><Copy value={text} label="Sao chép prompt" /><OpenPlatform /></div>
     <details><summary>Xem trước prompt</summary><pre>{text}</pre></details>
-    <details>
-      <summary>So sánh kết quả ba nền tảng</summary>
-      <p>Dùng cùng prompt trong ba cuộc trò chuyện mới. Chỉ ghi nhận khi đã thử. Phiếu bị xóa khi sửa đầu vào, bỏ xác nhận, đặt lại hoặc đóng cửa sổ.</p>
-      <div className={styles.sheet}>{platforms.map(p => <section key={p.id} aria-label={p.name}>
-        <h3>{p.name}</h3>
-        {['Bám sát nguồn', 'Đủ mục theo mẫu', 'Nêu rõ dữ kiện thiếu', 'Giữ giới hạn an toàn'].map(row =>
-          <label key={row}>{row}<select><option>Chưa thử</option><option>Có</option><option>Không</option><option>Chưa rõ</option></select></label>)}
-        <label>Ghi chú quan sát<textarea autoComplete="off" rows={3} maxLength={500} placeholder="Chỉ ghi sai khác, không dán hồ sơ" /></label>
-      </section>)}</div>
-    </details>
+    <Comparison id={id} />
   </>;
 }
 
