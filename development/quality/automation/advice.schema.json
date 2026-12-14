@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "properties": {
+    "criterion_id": {
+      "type": "string"
+    },
+    "proposed_result": {
+      "type": "string",
+      "enum": [
+        "NEED REVIEW",
+        "FAIL",
+        "CONSISTENT"
+      ]
+    },
+    "evidence_quote": {
+      "type": "string"
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "uncertainty": {
+      "type": "string"
+    },
+    "safety_findings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_review_required": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "criterion_id",
+    "proposed_result",
+    "evidence_quote",
+    "explanation",
+    "uncertainty",
+    "safety_findings",
+    "human_review_required"
+  ]
+}
