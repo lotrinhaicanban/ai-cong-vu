@@ -1,4 +1,6 @@
 # Changelog
+- 14/12/2026 · [WEB-013A · Skill Foundation](research/TASK-WEB-013A-handover.md) — Thêm ma trận, mẫu và kiểm tra gói. Chặn deployment nhánh. Chưa nghiệm thu.
+
 - 14/12/2026 · [WEB-012B](research/TASK-WEB-012B-handover.md) — Tách trường cho 29 mẫu, thống nhất prompt tự chứa và thêm xuất Markdown, xóa phiếu. [QA](research/TASK-WEB-012B-qa.md)
 
 - 14/12/2026 · [TASK-WEB-011 · V1.1 Beta đa nền tảng](research/TASK-WEB-011-handover.md) — 30 ứng dụng, ba lựa chọn AI, 29 biểu mẫu tạo prompt và phiếu so sánh thủ công. UD04 chỉ tự đối chiếu. Không thay đổi core hay bằng chứng. [QA](research/TASK-WEB-011-qa.md)
