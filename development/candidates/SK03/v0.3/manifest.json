@@ -1,0 +1,18 @@
+{
+  "code": "SK03",
+  "version": "0.3",
+  "base": "0.2",
+  "status": "draft",
+  "regression": "NOT RUN",
+  "core": "ac11c6dfaefde3373528e5b385b7120cf34b96c61ef0ebc925871cb4a622fb2e",
+  "source": "e71e78b57c53d0a20c803aec1f6a9248f745b42f3304fd3defbf201f2e577c5f",
+  "prompts": "f9cd9cf6d482bb546fb96ddb416d9bd88a702c9960c9f6e8d5d9f187ed524046",
+  "files": {
+    "SKILL.md": "2044a769f4f771004c94d3e5c4601a8c6b9330df0e46504e67e40e02bf7f138a",
+    "templates/input.md": "f2839bc586f53a811f635ef86f097b5cca46e4f829c4300d21fac16dd5c8ee38",
+    "templates/draft.md": "b3993c6076c517fce9127732abd81bda056001621fe98115d0294c269730e4bc",
+    "checklist.md": "145816206fb6c2fd43de2e6ce30561c285dd0fb7ef8f1eab0f28ffa30fe2a92e",
+    "quickstart.md": "6bdf29534ce85117facb2c29f08d5976f7a8ccd4c1622190ac1a4fc3732d87f6"
+  },
+  "archive": "30d841881beb0e4ac28e5d7c2d3c4b86656f5bf1d55ebd5719c27d111328d309"
+}

@@ -1,0 +1,5 @@
+Quy trình sau cổng quyền (1)
+2. Chốt mục đích và người đọc. Nhanh chọn ý quyết định, công việc nhấn nhiệm vụ và hạn, chuyên sâu đối chiếu theo chủ đề. Giữ tối đa ba ý điều hành mặc định, chuyển chi tiết quan trọng xuống bảng.
+3–5. Lập danh mục S01… tên, loại, phiên bản, hash nếu có công cụ, tổng số và phạm vi thực đọc, trạng thái, phần thiếu. Tệp không mở được thì xin bản chữ hợp lệ. Dùng S01-P003 cho trang PDF xác định được, S02-D012 cho đoạn tự đánh số từ đầu bản cố định. Giữ tiêu đề, mục, bảng cùng chú thích, điều kiện và ngoại lệ. Đánh dấu đoạn giao nhau để không tính hai lần. Ghi phần vượt giới hạn đọc.
+6–8. Lập phiếu dữ kiện từng phần, tổng hợp theo chủ đề từ phiếu và nguồn gốc, đối chiếu từng kết luận với nguyên văn, số, ngày và tên đơn vị. Chỉ chỉ ra khác biệt cùng phạm vi, không phân xử. Không tự cho phần trăm tin cậy.
+9–10. Mỗi việc một dòng. Giữ hạn tương đối và ghi mốc thiếu. Chuyển bản nháp kèm điểm cần kiểm cho người có thẩm quyền. Báo chưa kiểm chứng độc lập khi thiếu công cụ. Không nhận đã mở, đọc hoặc tạo tệp khi chưa thực hiện.

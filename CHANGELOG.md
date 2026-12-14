@@ -164,3 +164,7 @@
 - Nhập [bốn bản gốc và đối chiếu SHA-256](media/course-showcase/README.md). Thêm liên kết trang chủ và /gioi-thieu/ với bản HTML đã duyệt. Allowlist kiểm hash trước build. PPTX, PDF và ghi chú không thuộc public.
 
 - 14/12/2026 · [TASK-WEB-009D · Khóa hồi quy SK04 FIX03 và kiểm tra tĩnh](research/TASK-WEB-009D-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
+
+## TASK-WEB-013D · 14/12/2026 · SK03 v0.3 draft
+
+Thêm ứng viên riêng, kiểm chứng ngoại tuyến, sáu nguồn giả lập, ba mẫu Word/PDF và workbook. 108 tổ hợp prompt NOT RUN. [Bàn giao](research/TASK-WEB-013D-handover.md)
