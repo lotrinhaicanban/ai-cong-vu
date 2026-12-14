@@ -122,14 +122,16 @@ def word(path,kind,inventory):
             if val is None or key=='line' and v['mode'][0]!='auto':
                 flag(key,at,'Chưa giải thuộc tính',UNK)
             elif not fn(val):
-                flag(key,at,f'{val} ({origin})')
+                unit=' twip' if key in ('indent','space') else ' /240 dòng' if key=='line' else ''
+                flag(key,at,f'{val}{unit} ({origin})')
         for j,r in enumerate(p['runs'],1):
             for key,fn in [('font',lambda x:x=='Times New Roman'),('size',lambda x:26<=int(x)<=28),('italic',lambda x:not x)]:
                 val,origin=r[key]
                 if val is None or key=='font' and val!=r['hAnsi'][0]:
                     flag(key,at+f' run {j}','Chưa giải thuộc tính',UNK)
                 elif not fn(val):
-                    flag(key,at+f' run {j}',f'{val} ({origin})')
+                    measure=str(int(val)/2)+' pt' if key=='size' else val
+                    flag(key,at+f' run {j}',f'{measure} ({origin})')
     for i,t in enumerate(inventory['tables'],1):
         if not t['repeat']:
             flag('repeat',f'Bảng {i} hàng 1','Chưa bật lặp',ASK)

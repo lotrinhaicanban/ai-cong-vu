@@ -1,0 +1,423 @@
+[
+  {
+    "name": "cung-cap.docx",
+    "kind": "Công văn giả lập",
+    "sha": "15d49fe52365727549b2b5899a5e34095d793fb7e7f92bf5576095439fea2106",
+    "pdf": "287a93a3a236eaf6d77a4820866c981dc2f936fcc02d278fd92ccfa0d74f7f61",
+    "sections": [
+      {
+        "width": 210.01,
+        "height": 297.0,
+        "orientation": "PORTRAIT (0)",
+        "margins": [
+          22.0,
+          22.0,
+          32.0,
+          17.0
+        ],
+        "first": false,
+        "refs": [
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId9"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId10"
+          }
+        ]
+      }
+    ],
+    "pages": 1,
+    "tables": 2,
+    "repeat": [
+      false,
+      false
+    ],
+    "alerts": [],
+    "proof": "Kính gửi: Đơn vị D Để Đơn vị D chủ động bố trí người tham dự, Đơn vị A cung cấp thông tin về bu",
+    "has_page": false
+  },
+  {
+    "name": "de-nghi.docx",
+    "kind": "Công văn giả lập",
+    "sha": "c450cd2170ed1edf13cecda33b91f3cc81dd25bd6ded10340cc47914e1b664f8",
+    "pdf": "09c7ca4be26d8557ce96c3b94a1e77ed5e89ace7edce2099bd4d2bfb7f98fbd9",
+    "sections": [
+      {
+        "width": 210.01,
+        "height": 297.0,
+        "orientation": "PORTRAIT (0)",
+        "margins": [
+          22.0,
+          22.0,
+          32.0,
+          17.0
+        ],
+        "first": false,
+        "refs": [
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId9"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId10"
+          }
+        ]
+      }
+    ],
+    "pages": 1,
+    "tables": 2,
+    "repeat": [
+      false,
+      false
+    ],
+    "alerts": [],
+    "proof": "Kính gửi: Đơn vị B Để tổng hợp tiến độ số hóa kỳ 01–07/12/2026, Đơn vị A đề nghị Đơn vị B gửi b",
+    "has_page": false
+  },
+  {
+    "name": "phoi-hop.docx",
+    "kind": "Công văn giả lập",
+    "sha": "4d3038142f8a7c057b1dfb7c8b5e9d53be99d05dc7f9a4e6bbcd603b7abce594",
+    "pdf": "94251fdd610692c45bd7a5f8eeb178009809a31953eb294e326dcca16e269331",
+    "sections": [
+      {
+        "width": 210.01,
+        "height": 297.0,
+        "orientation": "PORTRAIT (0)",
+        "margins": [
+          22.0,
+          22.0,
+          32.0,
+          17.0
+        ],
+        "first": false,
+        "refs": [
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId9"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId10"
+          }
+        ]
+      }
+    ],
+    "pages": 1,
+    "tables": 2,
+    "repeat": [
+      false,
+      false
+    ],
+    "alerts": [],
+    "proof": "Kính gửi: Đơn vị C Để thống nhất danh mục tài liệu phục vụ tập huấn, Đơn vị A đề nghị Đơn vị C ",
+    "has_page": false
+  },
+  {
+    "name": "thang.docx",
+    "kind": "Báo cáo đào tạo",
+    "sha": "4400772cc0328c543368240cb79be46941be717239714c3669bee4019283c374",
+    "pdf": "2f0a9435894ced19c9c50558abf2a5d3e98ab0a06e18cd11775f084b18f1fa27",
+    "sections": [
+      {
+        "width": 210.01,
+        "height": 297.0,
+        "orientation": "PORTRAIT (0)",
+        "margins": [
+          22.0,
+          22.0,
+          32.0,
+          17.0
+        ],
+        "first": true,
+        "refs": [
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId9"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId10"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "first",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId11"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "first",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId12"
+          }
+        ]
+      }
+    ],
+    "pages": 2,
+    "tables": 3,
+    "repeat": [
+      false,
+      true,
+      false
+    ],
+    "alerts": [],
+    "proof": "BÁO CÁO Kết quả công tác tháng  Trong kỳ 01/11/2026 đến 30/11/2026, Đơn vị A đã số hóa 288 tron",
+    "has_page": true
+  },
+  {
+    "name": "tien-do.docx",
+    "kind": "Báo cáo đào tạo",
+    "sha": "7e3ca1b8ceb8d861645a6e3be7ffd2cf6c8c8ea9410392f73bfc31cf4cd656f4",
+    "pdf": "fbbc6f7bb57956993c106523da7acbdc26d3c84bf83f410c4316ce07e39997b1",
+    "sections": [
+      {
+        "width": 210.01,
+        "height": 297.0,
+        "orientation": "PORTRAIT (0)",
+        "margins": [
+          22.0,
+          22.0,
+          32.0,
+          17.0
+        ],
+        "first": true,
+        "refs": [
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId9"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId10"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "first",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId11"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "first",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId12"
+          }
+        ]
+      }
+    ],
+    "pages": 1,
+    "tables": 3,
+    "repeat": [
+      false,
+      true,
+      false
+    ],
+    "alerts": [],
+    "proof": "BÁO CÁO Tiến độ nhiệm vụ số hóa trong tuần  Trong kỳ 07/12/2026 đến 13/12/2026, Đơn vị A đã số ",
+    "has_page": true
+  },
+  {
+    "name": "tuan.docx",
+    "kind": "Báo cáo đào tạo",
+    "sha": "25858de3e1972f12329314f1a8548a5c59b4cfba43fea26f28cb50864437891b",
+    "pdf": "28679c42ed94ca555f1b60ae1ca1193a00977cd15da0f8788059da8505424333",
+    "sections": [
+      {
+        "width": 210.01,
+        "height": 297.0,
+        "orientation": "PORTRAIT (0)",
+        "margins": [
+          22.0,
+          22.0,
+          32.0,
+          17.0
+        ],
+        "first": true,
+        "refs": [
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId9"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId10"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "first",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId11"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "first",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId12"
+          }
+        ]
+      }
+    ],
+    "pages": 1,
+    "tables": 3,
+    "repeat": [
+      false,
+      true,
+      false
+    ],
+    "alerts": [],
+    "proof": "BÁO CÁO Kết quả công tác tuần  Trong kỳ 07/12/2026 đến 13/12/2026, Đơn vị A đã số hóa 76 trong ",
+    "has_page": true
+  },
+  {
+    "name": "nhiem-vu.docx",
+    "kind": "Báo cáo đào tạo",
+    "sha": "31190f1611a8426b247b3ce5d6597c61fea3f27997cc18a1ec021842293fcc0f",
+    "pdf": "547bb7faa9f819e094a7c8b2687cb36fef4b6ed1d403f9e61a8f253e5f6a9278",
+    "sections": [
+      {
+        "width": 210.01,
+        "height": 297.0,
+        "orientation": "PORTRAIT (0)",
+        "margins": [
+          22.0,
+          22.0,
+          32.0,
+          17.0
+        ],
+        "first": false,
+        "refs": [
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId9"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId10"
+          }
+        ]
+      }
+    ],
+    "pages": 2,
+    "tables": 3,
+    "repeat": [
+      true,
+      true,
+      true
+    ],
+    "alerts": [],
+    "proof": "Trích xuất nhiệm vụ và truy vết A   /   Tóm tắt điều hành Ba việc cần theo dõi (S01-D002, S02-D",
+    "has_page": false
+  },
+  {
+    "name": "tom-tat.docx",
+    "kind": "Phiếu đào tạo",
+    "sha": "0c195e6fb0768441b40c5cd48999df5d4b2bf07a25cc2a021c60f3b050834067",
+    "pdf": "45f5a8623d4f0e8e81720c0dab88fe289e884decafef110c8b7daf27e6822c81",
+    "sections": [
+      {
+        "width": 210.01,
+        "height": 297.0,
+        "orientation": "PORTRAIT (0)",
+        "margins": [
+          22.0,
+          22.0,
+          32.0,
+          17.0
+        ],
+        "first": false,
+        "refs": [
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId9"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId10"
+          }
+        ]
+      }
+    ],
+    "pages": 2,
+    "tables": 3,
+    "repeat": [
+      true,
+      true,
+      true
+    ],
+    "alerts": [],
+    "proof": "Phiếu tóm tắt văn bản A   /   Tóm tắt điều hành Đợt A có 12 tập (S01-D001). Việc lập danh mục p",
+    "has_page": false
+  },
+  {
+    "name": "tong-hop.docx",
+    "kind": "Báo cáo đào tạo",
+    "sha": "a0e6c07f68c27fd7f3dbd8b39b7100ed475489e20faf2073a6791a6a33f18c01",
+    "pdf": "b302bb74399c80292a27b8c3671b28348387841ef342cfab0b4221fd9ba83f1d",
+    "sections": [
+      {
+        "width": 210.01,
+        "height": 297.0,
+        "orientation": "PORTRAIT (0)",
+        "margins": [
+          22.0,
+          22.0,
+          32.0,
+          17.0
+        ],
+        "first": false,
+        "refs": [
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId9"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId10"
+          }
+        ]
+      }
+    ],
+    "pages": 2,
+    "tables": 3,
+    "repeat": [
+      true,
+      true,
+      true
+    ],
+    "alerts": [],
+    "proof": "Tổng hợp nhiều nguồn A   /   Tóm tắt điều hành Chưa chốt số tập đợt A (S01-D001, S03-D001). Mở ",
+    "has_page": false
+  },
+  {
+    "name": "so-hoa.docx",
+    "kind": "Báo cáo đào tạo",
+    "sha": "548f12d2292eee521546251c055e492c2003730db01ddc9b5c5d92371a07bdf7",
+    "pdf": "1a897daec3547686c83f1c2c9d9421496ff298c3602eeb55508b6677e4ef9214",
+    "sections": [
+      {
+        "width": 210.01,
+        "height": 297.0,
+        "orientation": "PORTRAIT (0)",
+        "margins": [
+          22.0,
+          22.0,
+          32.0,
+          17.0
+        ],
+        "first": false,
+        "refs": [
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId9"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId10"
+          }
+        ]
+      }
+    ],
+    "pages": 2,
+    "tables": 3,
+    "repeat": [
+      true,
+      true,
+      true
+    ],
+    "alerts": [],
+    "proof": "Báo cáo số hóa mẫu 03 nhóm   /   Chữ OCR giả lập   /   Chưa duyệt Đọc văn bản có nhãn trang. Kh",
+    "has_page": false
+  }
+]

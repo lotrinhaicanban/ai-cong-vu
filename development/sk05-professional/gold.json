@@ -1,0 +1,9 @@
+{
+  "A1.docx": [], "A2.docx": [], "A3.docx": ["scope"],
+  "B.docx": ["paper","margin","page","font","size","align","line","space","indent","repeat"],
+  "B2.docx": ["orientation","receive"],
+  "after.docx": [], "after.pdf": [], "A1.pdf": [], "A2.pdf": [],
+  "C.pdf": ["blank","split","split","loss","loss","loss","table"],
+  "D.pdf": ["scope"], "D.png": ["scope"], "D.txt": ["scope"], "D.json": ["scope"],
+  "reference": {"width":210,"height":297,"left":32,"body_font":"Times New Roman","body_pt":13,"indent_mm":10,"line":1.15,"after_pt":6}
+}
