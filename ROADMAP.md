@@ -1,7 +1,5 @@
 # Roadmap V1
 
-- 14/12/2026 · [TASK-WEB-009D · Khóa hồi quy SK04 FIX03 và kiểm tra tĩnh](research/TASK-WEB-009D-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
-
 - [x] INIT: kết nối GitHub
 - [x] TASK-001: lựa chọn nền tảng (bản 0.1, chờ kiểm thử)
 - [x] TASK-002: khung pháp lý sơ bộ (chờ rà soát chuyên môn)
@@ -67,3 +65,5 @@ Từ 14/12/2026 ưu tiên WEB-009 và TASK-006. Giữ mốc production SK01 7/44
 ## Giới thiệu khóa học
 
 - TASK-MEDIA-001-DEPLOY · [Course Showcase Premium V1.0](media/course-showcase/README.md) đã được duyệt công khai bản HTML 16 slide. Tách biệt với WEB-006, chưa nghiệm thu Skill.
+
+- 14/12/2026 · [TASK-WEB-009D · Khóa hồi quy SK04 FIX03 và kiểm tra tĩnh](research/TASK-WEB-009D-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
