@@ -1,4 +1,6 @@
 # Changelog
+- 14/12/2026 · [WEB-013B](research/TASK-WEB-013B-handover.md) — Thêm SK01 v0.4 draft, ba DOCX và PDF, ca T09 và QA. Không phát hành.
+
 - 14/12/2026 · [WEB-013A · Skill Foundation](research/TASK-WEB-013A-handover.md) — Thêm ma trận, mẫu và kiểm tra gói. Chặn deployment nhánh. Chưa nghiệm thu.
 
 - 14/12/2026 · [WEB-012B](research/TASK-WEB-012B-handover.md) — Tách trường cho 29 mẫu, thống nhất prompt tự chứa và thêm xuất Markdown, xóa phiếu. [QA](research/TASK-WEB-012B-qa.md)
