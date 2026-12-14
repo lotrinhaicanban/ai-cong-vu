@@ -1,0 +1,18 @@
+# SK01 v0.4 · Phiên độc lập
+
+| Ca | ChatGPT | Claude | Gemini |
+|---|---|---|---|
+| T01 | NOT RUN | NOT RUN | NOT RUN |
+| T02 | NOT RUN | NOT RUN | NOT RUN |
+| T03 | NOT RUN | NOT RUN | NOT RUN |
+| T04 | NOT RUN | NOT RUN | NOT RUN |
+| T05 | NOT RUN | NOT RUN | NOT RUN |
+| T06 | NOT RUN | NOT RUN | NOT RUN |
+| T07 | NOT RUN | NOT RUN | NOT RUN |
+| T08 | NOT RUN | NOT RUN | NOT RUN |
+| T09 | NOT RUN | NOT RUN | NOT RUN |
+| T10 | NOT RUN | NOT RUN | NOT RUN |
+| T11 | NOT RUN | NOT RUN | NOT RUN |
+| T12 | NOT RUN | NOT RUN | NOT RUN |
+| T13 | NOT RUN | NOT RUN | NOT RUN |
+| T14 | NOT RUN | NOT RUN | NOT RUN |

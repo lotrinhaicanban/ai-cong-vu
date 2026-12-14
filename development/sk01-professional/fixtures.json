@@ -1,0 +1,47 @@
+[
+  {
+    "id": "de-nghi",
+    "permitted": true,
+    "scope": "Đào tạo, chỉ dữ liệu giả lập",
+    "source": "M1 · đoạn 1 và 2",
+    "sender": "Đơn vị A",
+    "recipient": "Đơn vị B",
+    "subject": "đề nghị gửi bảng tiến độ",
+    "purpose": "Để tổng hợp tiến độ số hóa kỳ 01–07/12/2026, Đơn vị A đề nghị Đơn vị B gửi bảng tiến độ của kỳ này.",
+    "content": "Đề nghị Đơn vị B ghi rõ số tài liệu theo kế hoạch và số tài liệu đã hoàn thành trong kỳ.",
+    "deadline": "trước 16 giờ ngày 10/12/2026",
+    "contact": null,
+    "basis": null,
+    "template": null
+  },
+  {
+    "id": "phoi-hop",
+    "permitted": true,
+    "scope": "Đào tạo, chỉ dữ liệu giả lập",
+    "source": "M2 · đoạn 1 và 2",
+    "sender": "Đơn vị A",
+    "recipient": "Đơn vị C",
+    "subject": "phối hợp rà soát danh mục",
+    "purpose": "Để thống nhất danh mục tài liệu phục vụ tập huấn, Đơn vị A đề nghị Đơn vị C phối hợp rà soát các mục trùng lặp.",
+    "content": "Đơn vị A tổng hợp danh mục. Đề nghị Đơn vị C kiểm tra tên tài liệu, đánh dấu mục trùng và gửi lại danh sách cần điều chỉnh.",
+    "deadline": null,
+    "contact": null,
+    "basis": null,
+    "template": null
+  },
+  {
+    "id": "cung-cap",
+    "permitted": true,
+    "scope": "Đào tạo, chỉ dữ liệu giả lập",
+    "source": "M3 · đoạn 1 và 2",
+    "sender": "Đơn vị A",
+    "recipient": "Đơn vị D",
+    "subject": "cung cấp thông tin tập huấn",
+    "purpose": "Để Đơn vị D chủ động bố trí người tham dự, Đơn vị A cung cấp thông tin về buổi tập huấn kỹ năng số.",
+    "content": "Buổi tập huấn bắt đầu lúc 08 giờ ngày 18/12/2026 tại phòng học A. Nội dung gồm cách lập danh mục và kiểm tra dữ liệu giả lập.",
+    "deadline": null,
+    "contact": null,
+    "basis": null,
+    "template": null
+  }
+]

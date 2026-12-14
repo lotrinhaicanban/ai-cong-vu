@@ -25,7 +25,8 @@
       "codex/web-009d-sk04-fix03-regression": false,
       "codex/web-009g-fix01-integration": false,
       "codex/web-011-multi-ai": false,
-      "codex/web-013a-skill-foundation": false
+      "codex/web-013a-skill-foundation": false,
+      "codex/web-013b-sk01-professional": false
     }
   },
   "headers": [
