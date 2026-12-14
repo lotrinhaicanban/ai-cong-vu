@@ -1,5 +1,7 @@
 # Roadmap V1
 
+- 14/12/2026 · [TASK-WEB-010 · Beta kỹ thuật và hồ sơ nghiệm thu tổng thể](research/TASK-WEB-010-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
+
 - 14/12/2026 · [TASK-WEB-009G · Bộ tải 5 Skill đào tạo](research/TASK-WEB-009G-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
 
 - 14/12/2026 · [TASK-WEB-009F · SK05 và đối chiếu bản trình bày](research/TASK-WEB-009F-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.

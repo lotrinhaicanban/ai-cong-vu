@@ -18,7 +18,7 @@ export function Navigation() {
   return <nav aria-label="Điều hướng chính" className="primary-nav">{links.map(({ path, label, short, icon }) => {
     const exact = pathname === path || pathname === path + '/';
     const active = exact || pathname.startsWith(path + '/');
-    return <Link key={path} href={path} aria-label={label} aria-current={exact ? 'page' : active ? 'location' : undefined}>
+    return <Link prefetch={false} key={path} href={path} aria-label={label} aria-current={exact ? 'page' : active ? 'location' : undefined}>
       <Icon name={icon} size={19} />
       <span className={short ? 'nav-long' : undefined}>{label}</span>
       {short && <span className="nav-short">{short}</span>}
