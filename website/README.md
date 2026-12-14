@@ -56,3 +56,9 @@ Chưa xác nhận được dự án Vercel đã liên kết, quyền deploy, thi
 ## Lộ trình sau Beta
 
 [WEB-004–WEB-010](../ROADMAP.md#lộ-trình-website-đã-duyệt) ưu tiên trải nghiệm toàn khóa trước kiểm thử Skill chuyên sâu. Xem [báo cáo rà soát WEB-004](../research/TASK-WEB-004-review.md) và [đặc tả trải nghiệm WEB-005](../research/TASK-WEB-005-learning-experience.md).
+
+## V1.0 Beta · Bản chờ duyệt
+
+Trang AI Skills có 13 tệp tại public/toolkit. Xem [hướng dẫn](../development/training-guide.md) và [bàn giao](../research/TASK-WEB-010-handover.md). Không đưa development, research, pilot hoặc tests vào thư mục public. Từ gốc repo chạy python development/training.py chỉ khi cần tái tạo bộ đào tạo và duyệt lại từng hash.
+
+Kiểm thử cục bộ với Chromium Playwright ngoài dự án, đặt NODE_PATH tương ứng. Phục vụ website/out trên localhost với đường dẫn thư mục và trang lỗi 404.html trả HTTP 404. Từ website chạy node scripts/beta-qa.mjs http://127.0.0.1:3299 rồi lặp với course-qa, library-qa, lab-qa và toolkit-qa. Không trỏ bộ thử vào production.
