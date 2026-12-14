@@ -66,7 +66,7 @@ try {
     await link('Thư viện ứng dụng').last().click();
     const code = lesson.title.slice(0, 3);
     await page.waitForURL('**/ung-dung/#' + code);
-    await page.locator('#' + code + ' a.btn').click();
+    await page.locator('#' + code + ' a[href="/lab/?lesson=' + code + '"]').click();
     await page.waitForSelector('#permission');
     assert.equal(await page.locator('#task').inputValue(), 'lesson=' + code);
   }

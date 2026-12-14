@@ -1,4 +1,6 @@
 # Changelog
+- 14/12/2026 · [TASK-WEB-011 · V1.1 Beta đa nền tảng](research/TASK-WEB-011-handover.md) — 30 ứng dụng, ba lựa chọn AI, 29 biểu mẫu tạo prompt và phiếu so sánh thủ công. UD04 chỉ tự đối chiếu. Không thay đổi core hay bằng chứng. [QA](research/TASK-WEB-011-qa.md)
+
 - 14/12/2026 · [TASK-WEB-010 · Beta kỹ thuật và hồ sơ nghiệm thu tổng thể](research/TASK-WEB-010-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
 
 - 14/12/2026 · [TASK-WEB-009G · Toolkit đào tạo](research/TASK-WEB-009G-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.

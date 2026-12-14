@@ -1,4 +1,6 @@
 # Roadmap V1
+- 14/12/2026 · [TASK-WEB-011 · V1.1 Beta đa nền tảng](research/TASK-WEB-011-handover.md) — Đã phát triển cục bộ WEB-011, 011A, 012 và 012A. Chờ đối chiếu GitHub, Draft PR và phản hồi. Hoãn nghiệm thu nghiệp vụ. [QA](research/TASK-WEB-011-qa.md)
+
 - 14/12/2026 · [TASK-WEB-010 · Beta kỹ thuật và hồ sơ nghiệm thu tổng thể](research/TASK-WEB-010-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
 
 - 14/12/2026 · [TASK-WEB-009G · Toolkit đào tạo](research/TASK-WEB-009G-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
