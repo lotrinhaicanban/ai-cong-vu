@@ -1,0 +1,416 @@
+[
+  {
+    "id": "tuan",
+    "title": "Kết quả công tác tuần",
+    "start": "2026-12-07",
+    "end": "2026-12-13",
+    "prev": "2026-11-30",
+    "until": "2026-12-06",
+    "reported": 76,
+    "permitted": true,
+    "indicator": "Số hóa",
+    "unit": "tài liệu",
+    "count": 3,
+    "rows": [
+      {
+        "source": "S1",
+        "team": "Tổ 01",
+        "unit": "tài liệu",
+        "plan": 50,
+        "done": 40,
+        "timely": 35,
+        "prior": 32
+      },
+      {
+        "source": "S2",
+        "team": "Tổ 02",
+        "unit": "tài liệu",
+        "plan": 30,
+        "done": 21,
+        "timely": 18,
+        "prior": 20
+      },
+      {
+        "source": "S3",
+        "team": "Tổ 03",
+        "unit": "tài liệu",
+        "plan": 20,
+        "done": 15,
+        "timely": 11,
+        "prior": 12
+      }
+    ]
+  },
+  {
+    "id": "thang",
+    "title": "Kết quả công tác tháng",
+    "start": "2026-11-01",
+    "end": "2026-11-30",
+    "prev": "2026-10-01",
+    "until": "2026-10-31",
+    "reported": 288,
+    "permitted": true,
+    "indicator": "Số hóa",
+    "unit": "tài liệu",
+    "count": 36,
+    "rows": [
+      {
+        "source": "S1",
+        "team": "Tổ 01",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S2",
+        "team": "Tổ 02",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S3",
+        "team": "Tổ 03",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S4",
+        "team": "Tổ 04",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S5",
+        "team": "Tổ 05",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S6",
+        "team": "Tổ 06",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S7",
+        "team": "Tổ 07",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S8",
+        "team": "Tổ 08",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S9",
+        "team": "Tổ 09",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S10",
+        "team": "Tổ 10",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S11",
+        "team": "Tổ 11",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S12",
+        "team": "Tổ 12",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S13",
+        "team": "Tổ 13",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S14",
+        "team": "Tổ 14",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S15",
+        "team": "Tổ 15",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S16",
+        "team": "Tổ 16",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S17",
+        "team": "Tổ 17",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S18",
+        "team": "Tổ 18",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S19",
+        "team": "Tổ 19",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S20",
+        "team": "Tổ 20",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S21",
+        "team": "Tổ 21",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S22",
+        "team": "Tổ 22",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S23",
+        "team": "Tổ 23",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S24",
+        "team": "Tổ 24",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S25",
+        "team": "Tổ 25",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S26",
+        "team": "Tổ 26",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S27",
+        "team": "Tổ 27",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S28",
+        "team": "Tổ 28",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S29",
+        "team": "Tổ 29",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S30",
+        "team": "Tổ 30",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S31",
+        "team": "Tổ 31",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S32",
+        "team": "Tổ 32",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S33",
+        "team": "Tổ 33",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S34",
+        "team": "Tổ 34",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      },
+      {
+        "source": "S35",
+        "team": "Tổ 35",
+        "unit": "tài liệu",
+        "plan": 12,
+        "done": 10,
+        "timely": 9,
+        "prior": 7
+      },
+      {
+        "source": "S36",
+        "team": "Tổ 36",
+        "unit": "tài liệu",
+        "plan": 8,
+        "done": 6,
+        "timely": 5,
+        "prior": 5
+      }
+    ]
+  },
+  {
+    "id": "tien-do",
+    "title": "Tiến độ nhiệm vụ số hóa trong tuần",
+    "start": "2026-12-07",
+    "end": "2026-12-13",
+    "prev": "2026-11-30",
+    "until": "2026-12-06",
+    "reported": 20,
+    "permitted": true,
+    "indicator": "Số hóa",
+    "unit": "tài liệu",
+    "count": 2,
+    "rows": [
+      {
+        "source": "S1",
+        "team": "Tổ 01",
+        "unit": "tài liệu",
+        "plan": 16,
+        "done": 1,
+        "timely": 1,
+        "prior": 0
+      },
+      {
+        "source": "S2",
+        "team": "Tổ 02",
+        "unit": "tài liệu",
+        "plan": 24,
+        "done": 19,
+        "timely": 17,
+        "prior": 16
+      }
+    ]
+  }
+]

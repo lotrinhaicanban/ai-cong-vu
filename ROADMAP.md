@@ -1,4 +1,6 @@
 # Roadmap V1
+- 14/12/2026 · [WEB-013C](research/TASK-WEB-013C-handover.md) — SK02 v0.3 draft chờ rà soát, 42 tổ hợp prompt NOT RUN.
+
 - 14/12/2026 · [WEB-013B](research/TASK-WEB-013B-handover.md) — Chờ rà soát ứng viên SK01 v0.4. 42 tổ hợp AI NOT RUN.
 
 - 14/12/2026 · [WEB-013A · Skill Foundation](research/TASK-WEB-013A-handover.md) — Đề xuất 013B–G, chờ duyệt. Giữ V1.1 Beta và lịch sử.

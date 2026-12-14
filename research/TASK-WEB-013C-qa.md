@@ -1,0 +1,15 @@
+# WEB-013C · QA kỹ thuật 14/12/2026
+
+## Kiểm tra đã chạy
+
+- Python 3.13, PyYAML, skills-ref 0.1.0 ngoài website. [verify.py](../development/sk02-professional/verify.py) dựng lại ứng viên trong thư mục tạm. 4 tệp khớp byte. ZIP lowercase 5 tệp, CRC và liên kết trong gói, UTF-8, YAML name, draft, version, SHA-256, một core trong quickstart và SKILL.md, một lần mỗi T01–T14. Hoàn nguyên lõi và nhãn phiên bản trả lại đúng batch v0.2.
+- C01 quyền, C02 phạm vi, C03 lệnh nhúng, C04 thiếu và xung đột, C05 truy phép tính, C06 giới hạn công cụ đã kiểm tĩnh bằng các cụm chỉ dẫn. Không phải thử phản hồi.
+- [test_engine.py](../development/sk02-professional/test_engine.py) đối chiếu ba bộ chuẩn, kiểm quyền, trùng, sai tổng, chồng kỳ, khác đơn vị, nhãn dạng công thức, chỉ dẫn thay số, kế hoạch 0 nhưng đã làm, thiếu tổ, số âm, phân số và quá số đã làm. Kiểm thêm thiếu một ô, không có cặp, số 0, mẫu số 0, thiếu kỳ so sánh, làm tròn hai dấu và bình quân gia quyền. Khi thiếu B, tổng kế hoạch 100, tổng thực hiện chưa xác định, tổng phụ S1 và S3 là 55/70.
+- Excel COM 16.0 thực chạy CalculateFullRebuild và Save cả ba workbook. So 13 giá trị mỗi tệp với expected.json trước lưu và đọc cache sau lưu, 39/39 khớp. Sau khi lưu đã xóa G6 kiểm đầu ra bị chặn và tổng kế hoạch còn đúng, thay G6:H6 bằng 0 rồi đặt F6 bằng 0 kiểm tỷ lệ không áp dụng. Đóng không lưu các thay đổi thử. Kiểm sáu sheet, lọc, cố định D6, liên kết kết quả, biểu đồ, không có ô lỗi Excel, không macro, không quan hệ ngoài và không dùng IFERROR. Dữ liệu chữ thoát tiền tố công thức, không lấy chuỗi từ nguồn làm biểu thức. Không dùng làm trình nhập bảng ngoài.
+- Kiểm tra mặc định check_formulas.py cảnh báo về IF có điều kiện COUNT và đề nghị IFERROR. Giữ kiểm điều kiện tường minh để phân biệt thiếu, sai và không áp dụng theo yêu cầu. Không ghi công cụ này đạt. Đã sửa vùng in thừa, phông Normal và chiều cao tiêu đề. Excel đọc lề cột A bằng 2. Kiểm check_style.py phạm vi tiêu đề BAO_CAO B2:D2 và A theo Arial chiều rộng chữ số 8 px đạt cả ba. Đã xem bản in Excel tổng quan.
+- Word COM 16.0 xuất ba PDF, tuần một trang, tháng hai trang, tiến độ một trang. Đã sửa trích yếu xuống dòng do thụt lề và xuất lại. Kiểm XML tiêu đề lặp, so 41 dòng Excel với bảng Word và dữ liệu gốc, đối chiếu tổng, xem cả bốn trang, đọc lại PDF có tiêu đề bảng từng trang và hộp từ trong trang. Không quan sát tràn hoặc mất dòng.
+- content:verify-sources và build hoàn tất, 29 nguồn và 13 tệp tải khớp hash. Kiểm website Chromium cục bộ cổng 3336 bằng course, toolkit, library, multi-ai, beta. 8 bài, 40 bước, 30 ứng dụng, 29 mẫu, 87 lượt sao chép mô phỏng, 252 lượt hiển thị, 166 liên kết. Premium 1/16 và chuyển slide. SK04 chỉ MD, ZIP và TXT trả 404, không thấy chữ ký quickstart trong bản xuất.
+
+## Chưa chạy hoặc chưa đủ bằng chứng
+
+42 tổ hợp prompt SK02, hành vi C01–C06 và T15 native NOT RUN. Không suy ra kết quả AI từ Python hay Office. Không kiểm mọi trường hợp chỉnh sửa Excel, các hệ Office khác, dữ liệu thật, độ phù hợp mẫu cơ quan hay nghiệm thu chuyên môn. Bộ chuẩn do người xây dựng viết riêng, chưa có người chấm thứ hai. Không yêu cầu PDF hoặc workbook sau Office giống byte giữa các môi trường.
