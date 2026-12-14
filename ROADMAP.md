@@ -1,5 +1,7 @@
 # Roadmap V1
 
+- 14/12/2026 · [TASK-WEB-009D · Khóa hồi quy SK04 FIX03 và kiểm tra tĩnh](research/TASK-WEB-009D-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
+
 - [x] INIT: kết nối GitHub
 - [x] TASK-001: lựa chọn nền tảng (bản 0.1, chờ kiểm thử)
 - [x] TASK-002: khung pháp lý sơ bộ (chờ rà soát chuyên môn)
