@@ -1,0 +1,12 @@
+.env*
+!.env.example
+.local/
+*credential*
+*secret*
+*.sqlite*
+*.db*
+*.log
+*.jsonl
+raw/
+uploads/
+__pycache__/

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "SK01-T01",
+    "run": "R01",
+    "status": "NEED REVIEW",
+    "product": "ChatGPT Free",
+    "response": null,
+    "hash": null,
+    "note": "Theo người thử, đúng dữ kiện chính và A–E, thiếu vị trí truy vết, lặp ý. Tham khảo 8,4/10."
+  },
+  {
+    "id": "SK01-T02",
+    "run": "R01",
+    "status": "NEED REVIEW",
+    "product": "ChatGPT Free",
+    "response": null,
+    "hash": null,
+    "note": "Theo người thử, thiếu đối tượng nhận, hỏi ba câu, không soạn, hỏi thêm về hạn quá khứ. Tham khảo 9/10."
+  }
+]

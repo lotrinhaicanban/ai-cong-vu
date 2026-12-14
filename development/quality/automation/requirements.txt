@@ -1,0 +1,4 @@
+openai==3.68.0
+tiktoken==0.14.0
+jsonschema>=4,<5
+PyYAML>=6,<7

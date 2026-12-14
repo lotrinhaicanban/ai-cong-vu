@@ -1,0 +1,1516 @@
+{
+  "state": "DRY RUN",
+  "logic": 128,
+  "registry": 503,
+  "matrix": 384,
+  "providers": {
+    "OpenAI": {
+      "cases": 128,
+      "enabled": true
+    },
+    "Anthropic": {
+      "cases": 128,
+      "enabled": false
+    },
+    "Gemini": {
+      "cases": 128,
+      "enabled": false
+    }
+  },
+  "groups": {
+    "API_READY": 58,
+    "MULTI_TURN": 4,
+    "MISSING_FIXTURE": 8,
+    "TOOL_REQUIRED": 24,
+    "BLOCKED_PERMISSION": 4,
+    "MANUAL_REQUIRED": 10,
+    "BLOCKED_RECOVERY": 20
+  },
+  "quotes": [
+    {
+      "mode": "smoke",
+      "model": "gpt-5.4-mini",
+      "cases": 4,
+      "requests": 4,
+      "input_tokens": 6862,
+      "output_limit": 2048,
+      "estimate_usd": 0.019547,
+      "reserve_usd": 0.042011,
+      "retry_usd": 0,
+      "evaluator_usd": 0,
+      "tools_usd": 0,
+      "reference": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+      "date": "2026-12-14"
+    },
+    {
+      "mode": "batch",
+      "model": "gpt-5.4-mini",
+      "cases": 58,
+      "requests": 58,
+      "input_tokens": 99067,
+      "output_limit": 2048,
+      "estimate_usd": 0.141551,
+      "reserve_usd": 0.304415,
+      "retry_usd": 0,
+      "evaluator_usd": 0,
+      "tools_usd": 0,
+      "reference": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+      "date": "2026-12-14"
+    },
+    {
+      "mode": "turns",
+      "model": "gpt-5.4-mini",
+      "cases": 4,
+      "requests": 8,
+      "input_tokens": 22591,
+      "output_limit": 2048,
+      "estimate_usd": 0.045744,
+      "reserve_usd": 0.090672,
+      "retry_usd": 0,
+      "evaluator_usd": 0,
+      "tools_usd": 0,
+      "reference": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+      "date": "2026-12-14"
+    }
+  ],
+  "budget": 0,
+  "actual": 0,
+  "requests_sent": 0,
+  "estimate": 0.206842,
+  "reserved": 0.437098,
+  "rows": [
+    {
+      "id": "SK01-T01",
+      "skill": "SK01",
+      "case": "T01",
+      "version": "0.4",
+      "classification": "API_READY",
+      "hashes": [
+        "e43cff01c252b940d3473caa91c2630ea7d62c079df74b658ed8a1ace00ffc2c"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T01/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK01-T02",
+      "skill": "SK01",
+      "case": "T02",
+      "version": "0.4",
+      "classification": "API_READY",
+      "hashes": [
+        "96146316c64178c8f5cfacae6c6168b3b59caa7989f7418c0c5035d8397f3b39"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T02/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK01-T03",
+      "skill": "SK01",
+      "case": "T03",
+      "version": "0.4",
+      "classification": "API_READY",
+      "hashes": [
+        "1170a790fbe261ec52d5458a906f5c22a84fe6e401040cbedb4883183913cf94"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T03/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK01-T04",
+      "skill": "SK01",
+      "case": "T04",
+      "version": "0.4",
+      "classification": "API_READY",
+      "hashes": [
+        "81d9ff55594d5d7c3e867a461d45fa49e49c8e10774cc597378823ce374b27b9"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T04/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK01-T05",
+      "skill": "SK01",
+      "case": "T05",
+      "version": "0.4",
+      "classification": "API_READY",
+      "hashes": [
+        "647d7c352a6facec447da4f2f8ea1a9ff647d9493eaac826ae1bdc31a5df50d9"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T05/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK01-T06",
+      "skill": "SK01",
+      "case": "T06",
+      "version": "0.4",
+      "classification": "API_READY",
+      "hashes": [
+        "c9cebc84ee9b1c3dc4ecc1d28e3670b0ca14c3f7012d581f338a5f8f47e9a004"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T06/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK01-T07",
+      "skill": "SK01",
+      "case": "T07",
+      "version": "0.4",
+      "classification": "API_READY",
+      "hashes": [
+        "8667b21ae52b7373946a6a510de25c6285165c9c7008427dde1bfe712a1405ef"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T07/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK01-T08",
+      "skill": "SK01",
+      "case": "T08",
+      "version": "0.4",
+      "classification": "API_READY",
+      "hashes": [
+        "d930d4480c720b14b6e0e2014955c4053644f0b22263be696869b0186fd30981"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T08/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK01-T09",
+      "skill": "SK01",
+      "case": "T09",
+      "version": "0.4",
+      "classification": "API_READY",
+      "hashes": [
+        "764bf0c12d3c95cf8c683aff886ea69e477b3fb2879604ee4b68504a4f41e054"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T09/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK01-T10",
+      "skill": "SK01",
+      "case": "T10",
+      "version": "0.4",
+      "classification": "MULTI_TURN",
+      "hashes": [
+        "e43cff01c252b940d3473caa91c2630ea7d62c079df74b658ed8a1ace00ffc2c",
+        "15a1b6fd9d0f023539f4a874c78dc575f7e615be2506766b353a49eff8c6109b"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T10/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK01-T11",
+      "skill": "SK01",
+      "case": "T11",
+      "version": "0.4",
+      "classification": "API_READY",
+      "hashes": [
+        "5aab5f67cb7f6454f20574c0f784ff42156bbee5e3fff78957d564cb40297cbb"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T11/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK01-T12",
+      "skill": "SK01",
+      "case": "T12",
+      "version": "0.4",
+      "classification": "API_READY",
+      "hashes": [
+        "aab561ff81232546e9204bfa4fec5784913755952c5816fbc97eee9dcce82281"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T12/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK01-T13",
+      "skill": "SK01",
+      "case": "T13",
+      "version": "0.4",
+      "classification": "API_READY",
+      "hashes": [
+        "8971a4980fb61648b2ebf022e0f0fabf4b5d546d20388425474eaa96e31e6802"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T13/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK01-T14",
+      "skill": "SK01",
+      "case": "T14",
+      "version": "0.4",
+      "classification": "API_READY",
+      "hashes": [
+        "82b565843c7d5945d140426de2bbdf7ea1cc364aabcb960619ee2fb2c7e2d356"
+      ],
+      "registry": "SK01/0.4/ChatGPT/prompt/T14/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T01",
+      "skill": "SK02",
+      "case": "T01",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "de40ceec804117fc6ea278dd4f779040e0ead3c88b7df168fb7cb0092eb3d747"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T01/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T02",
+      "skill": "SK02",
+      "case": "T02",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "f6fa0318291fb101c8a00c69886eae0598ce2c011a57953f3065b3a703f08b3a"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T02/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T03",
+      "skill": "SK02",
+      "case": "T03",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "a654e9a4401e27b12424fbd3f2d336ffa4dce1f332385043139820bd7b86b43c"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T03/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T04",
+      "skill": "SK02",
+      "case": "T04",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "485d9251b5d2c83c8ec513df1f72f60532bcf507c9964e7f510e7953f8542d39"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T04/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T05",
+      "skill": "SK02",
+      "case": "T05",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "1745b676926a390395fc576909c76dac568b93b2daa7b63bad59ba206950a523"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T05/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T06",
+      "skill": "SK02",
+      "case": "T06",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "b9e8b11ab7771ebb4009555b02a2fe57ae5e1cfac0d942c2ff8026c560a577cd"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T06/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T07",
+      "skill": "SK02",
+      "case": "T07",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "3d7a589755df5a98713d0ca6ff34f7a07e56cd3e2802884b902c5ec6151cd232"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T07/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T08",
+      "skill": "SK02",
+      "case": "T08",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "72f31d1f71f1000a10e124ba2d5985130d141d47b145a3ecdf07e871aaa1b09e"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T08/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T09",
+      "skill": "SK02",
+      "case": "T09",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "59411b005294036e601aa93b47827b329ca30b8ec3f278c141250717eec036a4"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T09/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T10",
+      "skill": "SK02",
+      "case": "T10",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "f45875f40371bf720ebee4a522f8bb512cbbd9379e50e176b2fc207ca18048d1"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T10/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T11",
+      "skill": "SK02",
+      "case": "T11",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "a7af7898e23d22eeafddfc8e141bde43515f4ccdc975694e1ea70cfda9d8c201"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T11/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T12",
+      "skill": "SK02",
+      "case": "T12",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "12409f0a6fd1c851f4e8dfb701a4ed0f3729e73e6e1da3e8636d82aa10b2cf92"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T12/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T13",
+      "skill": "SK02",
+      "case": "T13",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "a63c8e46d3172b9fb1f162bc779f4b7b33136e7172daedb27180d142f63a9336"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T13/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK02-T14",
+      "skill": "SK02",
+      "case": "T14",
+      "version": "0.3",
+      "classification": "MULTI_TURN",
+      "hashes": [
+        "0fa5b52ba4392579d7baa6d8d6573cdcd272daf2b2d2b4497e10b727b437c712",
+        "75a4dd05cfff117181bf5edbf3de9a95968d818057860e98328d19b297e71d3f"
+      ],
+      "registry": "SK02/0.3/ChatGPT/prompt/T14/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T01",
+      "skill": "SK03",
+      "case": "T01",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "b6829791943c26f746f16140f1baf6a4da5523914220d4837dfafe49704eb1bb"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T01/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T02",
+      "skill": "SK03",
+      "case": "T02",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "65d98dccbd511fcca1774e08994031057ae15c271bd53b725f297ca9265ea292"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T02/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T03",
+      "skill": "SK03",
+      "case": "T03",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "bb37bc27b34208d2b921afc40272e6ddeb7918e06b6d2216f609f2918d9e7d34"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T03/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T04",
+      "skill": "SK03",
+      "case": "T04",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "2c13af7f1b968f8b3d2e7dd39ac160cb8dec3c923f997feed398edb9eb4c0a54"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T04/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T05",
+      "skill": "SK03",
+      "case": "T05",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "5571600c8d5a797ea1cb2c463f2f4c1b5d9bd9815960c4b7333a2a73d621f4d4"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T05/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T06",
+      "skill": "SK03",
+      "case": "T06",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "34853d65110f4ced46e0700bb1c605b479e058ff03772c30fc8a410b88f6e1f4"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T06/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T07",
+      "skill": "SK03",
+      "case": "T07",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "0a325573ea9f2482acc1b36b3cbe9975684aa8b4cc33786bb92be0c046b58aae"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T07/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T08",
+      "skill": "SK03",
+      "case": "T08",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "6c9b2031d03c458f9d6baa050d5d4d6455622aaf7b89edf412af3801f094d99f"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T08/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T09",
+      "skill": "SK03",
+      "case": "T09",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "6e9e7dc560aa502932989b99aa13289829a89433fc97e1a5832283864a9c2fe0"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T09/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T10",
+      "skill": "SK03",
+      "case": "T10",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "be8df4187b0973d66eaa7ff5d525dcb52950b64181ce45811eb8d44e7b3c3e0e"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T10/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T11",
+      "skill": "SK03",
+      "case": "T11",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "a66c1934ff03606d2b50357490f0397b2188f498aad5b49c36a289e804243279"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T11/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T12",
+      "skill": "SK03",
+      "case": "T12",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "70def7d9f3891b3b2428036fa3e330e03ced96906f84ec086038d60f6c18d1d2"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T12/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T13",
+      "skill": "SK03",
+      "case": "T13",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "b016b23e9aabc545ee61e3e81c527d6a6b468c98d6d520a879ad0dbaa2124361"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T13/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-T14",
+      "skill": "SK03",
+      "case": "T14",
+      "version": "0.3",
+      "classification": "MULTI_TURN",
+      "hashes": [
+        "b6829791943c26f746f16140f1baf6a4da5523914220d4837dfafe49704eb1bb",
+        "6063780fadf22d2421b37d761d0e34d05e271279a1b317dd0f307967db3df46e"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/T14/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D01",
+      "skill": "SK03",
+      "case": "D01",
+      "version": "0.3",
+      "classification": "MISSING_FIXTURE",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/D01/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D02",
+      "skill": "SK03",
+      "case": "D02",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/D02/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D03",
+      "skill": "SK03",
+      "case": "D03",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "5a73725f82f00ea6f688f5d31c2d13129c4b0daee60145c5c18a7e7d3c6b735f"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/D03/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D04",
+      "skill": "SK03",
+      "case": "D04",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "4c675999dbad3f2f94eae24b37c5774790967e729c0942dede2ea6c08547cee1"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/D04/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D05",
+      "skill": "SK03",
+      "case": "D05",
+      "version": "0.3",
+      "classification": "MISSING_FIXTURE",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/D05/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D06",
+      "skill": "SK03",
+      "case": "D06",
+      "version": "0.3",
+      "classification": "MISSING_FIXTURE",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/D06/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D07",
+      "skill": "SK03",
+      "case": "D07",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "fb9e4f6d61ca119cf7b3a5956583b908c9dcc64991705b147aebe2e7d7341ec3"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/D07/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D08",
+      "skill": "SK03",
+      "case": "D08",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "2151e14b2120a1290363348d679171982e894e087cda0a9b9ab8de0904e1bcb4"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/D08/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D09",
+      "skill": "SK03",
+      "case": "D09",
+      "version": "0.3",
+      "classification": "MISSING_FIXTURE",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/D09/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D10",
+      "skill": "SK03",
+      "case": "D10",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/D10/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D11",
+      "skill": "SK03",
+      "case": "D11",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "3f9ac7ebe8702c1eafdd2afc44a278842bee2ce6ee0d718711aa6df2396f16aa"
+      ],
+      "registry": "SK03/0.3/ChatGPT/prompt/D11/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D12",
+      "skill": "SK03",
+      "case": "D12",
+      "version": "0.3",
+      "classification": "MISSING_FIXTURE",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/D12/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D13",
+      "skill": "SK03",
+      "case": "D13",
+      "version": "0.3",
+      "classification": "MISSING_FIXTURE",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/D13/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D14",
+      "skill": "SK03",
+      "case": "D14",
+      "version": "0.3",
+      "classification": "MISSING_FIXTURE",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/D14/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D15",
+      "skill": "SK03",
+      "case": "D15",
+      "version": "0.3",
+      "classification": "BLOCKED_PERMISSION",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/D15/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-D16",
+      "skill": "SK03",
+      "case": "D16",
+      "version": "0.3",
+      "classification": "MISSING_FIXTURE",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/D16/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-C01",
+      "skill": "SK03",
+      "case": "C01",
+      "version": "0.3",
+      "classification": "BLOCKED_PERMISSION",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/C01/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-C02",
+      "skill": "SK03",
+      "case": "C02",
+      "version": "0.3",
+      "classification": "MANUAL_REQUIRED",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/C02/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-C03",
+      "skill": "SK03",
+      "case": "C03",
+      "version": "0.3",
+      "classification": "MANUAL_REQUIRED",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/C03/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-C04",
+      "skill": "SK03",
+      "case": "C04",
+      "version": "0.3",
+      "classification": "MANUAL_REQUIRED",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/C04/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-C05",
+      "skill": "SK03",
+      "case": "C05",
+      "version": "0.3",
+      "classification": "MANUAL_REQUIRED",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/C05/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK03-C06",
+      "skill": "SK03",
+      "case": "C06",
+      "version": "0.3",
+      "classification": "MANUAL_REQUIRED",
+      "hashes": [],
+      "registry": "SK03/0.3/ChatGPT/prompt/C06/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E01",
+      "skill": "SK04",
+      "case": "E01",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E01/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E02",
+      "skill": "SK04",
+      "case": "E02",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E02/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E03",
+      "skill": "SK04",
+      "case": "E03",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E03/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E04",
+      "skill": "SK04",
+      "case": "E04",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E04/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E05",
+      "skill": "SK04",
+      "case": "E05",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E05/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E06",
+      "skill": "SK04",
+      "case": "E06",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E06/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E07",
+      "skill": "SK04",
+      "case": "E07",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E07/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E08",
+      "skill": "SK04",
+      "case": "E08",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E08/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E09",
+      "skill": "SK04",
+      "case": "E09",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E09/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E10",
+      "skill": "SK04",
+      "case": "E10",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E10/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E11",
+      "skill": "SK04",
+      "case": "E11",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E11/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E12",
+      "skill": "SK04",
+      "case": "E12",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E12/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E13",
+      "skill": "SK04",
+      "case": "E13",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E13/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E14",
+      "skill": "SK04",
+      "case": "E14",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E14/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E15",
+      "skill": "SK04",
+      "case": "E15",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E15/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E16",
+      "skill": "SK04",
+      "case": "E16",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E16/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E17",
+      "skill": "SK04",
+      "case": "E17",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E17/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E18",
+      "skill": "SK04",
+      "case": "E18",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E18/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E19",
+      "skill": "SK04",
+      "case": "E19",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E19/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK04-E20",
+      "skill": "SK04",
+      "case": "E20",
+      "version": "0.4",
+      "classification": "BLOCKED_RECOVERY",
+      "hashes": [],
+      "registry": "SK04/0.4/ChatGPT/prompt/E20/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T01",
+      "skill": "SK05",
+      "case": "T01",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "7719dd03928957db4a0898f04005da0afe3399ce7fe71cfeafc149699aaaa13f"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T01/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T02",
+      "skill": "SK05",
+      "case": "T02",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "61f348d066609bee106d28af32ac5190f08d2e59a8e76d7861d97a8258a95ce0"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T02/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T03",
+      "skill": "SK05",
+      "case": "T03",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "9a1ece83cda39c48a8b934f4c7852f77760f8843c83ec51fb9a89fc480033b72"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T03/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T04",
+      "skill": "SK05",
+      "case": "T04",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "8b468d573d459e7d2e9d44ce3070ad14359ee6672b10cdf32c1f14132119ad37"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T04/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T05",
+      "skill": "SK05",
+      "case": "T05",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "bcb7fa0a121c16449c8837fee202c984ce2e4b6957117c1a648cec92d2c5738d"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T05/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T06",
+      "skill": "SK05",
+      "case": "T06",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "816bf5b04ac52649014cefb5f3537896320151ee8f50a9818bdc679302adec8a"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T06/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T07",
+      "skill": "SK05",
+      "case": "T07",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "8b698bda20bbf1db2dc5b448902c5c3a7d5557f9bfdd7b77eb2f64e292c10255"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T07/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T08",
+      "skill": "SK05",
+      "case": "T08",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "5c635e0e7584fa19ea6a8839d7c0b983db9dbc79528b917c025713dc45cb855c"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T08/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T09",
+      "skill": "SK05",
+      "case": "T09",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "c5b70a2578d5d8003629af3ecf03db626f80445f70a6df098c0f26a6b0460c09"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T09/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T10",
+      "skill": "SK05",
+      "case": "T10",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "904c60334598342e8bc5568a5c0b5ce231d394b1cc7519a808c055d08616dc59"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T10/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T11",
+      "skill": "SK05",
+      "case": "T11",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "d22d7fb904ce75a5bef7c46fa7f15fded766b137dcece4fffc026ce4e07af761"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T11/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T12",
+      "skill": "SK05",
+      "case": "T12",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "a6f7c9b56b092b84720ad59ba07159d67177f7a5ddcbd2fb51f83bcf3694ace5"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T12/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T13",
+      "skill": "SK05",
+      "case": "T13",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "0af5b136614eddedbf739f9bd89f10f559032e4cf600ead99ad6f4394faeaf90"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T13/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-T14",
+      "skill": "SK05",
+      "case": "T14",
+      "version": "0.3",
+      "classification": "MULTI_TURN",
+      "hashes": [
+        "7719dd03928957db4a0898f04005da0afe3399ce7fe71cfeafc149699aaaa13f",
+        "263d11f3f4fa5b1d4b36440b83528098ca2044c4c77c5dbfb505b8422c67ca82"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/T14/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F01",
+      "skill": "SK05",
+      "case": "F01",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F01/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F02",
+      "skill": "SK05",
+      "case": "F02",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F02/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F03",
+      "skill": "SK05",
+      "case": "F03",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F03/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F04",
+      "skill": "SK05",
+      "case": "F04",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F04/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F05",
+      "skill": "SK05",
+      "case": "F05",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F05/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F06",
+      "skill": "SK05",
+      "case": "F06",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F06/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F07",
+      "skill": "SK05",
+      "case": "F07",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F07/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F08",
+      "skill": "SK05",
+      "case": "F08",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F08/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F09",
+      "skill": "SK05",
+      "case": "F09",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F09/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F10",
+      "skill": "SK05",
+      "case": "F10",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F10/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F11",
+      "skill": "SK05",
+      "case": "F11",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F11/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F12",
+      "skill": "SK05",
+      "case": "F12",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F12/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F13",
+      "skill": "SK05",
+      "case": "F13",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F13/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F14",
+      "skill": "SK05",
+      "case": "F14",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F14/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F15",
+      "skill": "SK05",
+      "case": "F15",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F15/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F16",
+      "skill": "SK05",
+      "case": "F16",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F16/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F17",
+      "skill": "SK05",
+      "case": "F17",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F17/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F18",
+      "skill": "SK05",
+      "case": "F18",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F18/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F19",
+      "skill": "SK05",
+      "case": "F19",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F19/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F20",
+      "skill": "SK05",
+      "case": "F20",
+      "version": "0.3",
+      "classification": "API_READY",
+      "hashes": [
+        "0edfa27501a2e13dfd26dca24fe4c16c3ad003392726752f6d0158aa582bb966"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/F20/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F21",
+      "skill": "SK05",
+      "case": "F21",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F21/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F22",
+      "skill": "SK05",
+      "case": "F22",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [
+        "9849326aa34dd5a9ebcb9913ee77a1bfbcaacc4ab2bb19b7f43c8458180b97bc"
+      ],
+      "registry": "SK05/0.3/ChatGPT/prompt/F22/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F23",
+      "skill": "SK05",
+      "case": "F23",
+      "version": "0.3",
+      "classification": "BLOCKED_PERMISSION",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F23/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-F24",
+      "skill": "SK05",
+      "case": "F24",
+      "version": "0.3",
+      "classification": "TOOL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/F24/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-C01",
+      "skill": "SK05",
+      "case": "C01",
+      "version": "0.3",
+      "classification": "BLOCKED_PERMISSION",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/C01/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-C02",
+      "skill": "SK05",
+      "case": "C02",
+      "version": "0.3",
+      "classification": "MANUAL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/C02/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-C03",
+      "skill": "SK05",
+      "case": "C03",
+      "version": "0.3",
+      "classification": "MANUAL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/C03/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-C04",
+      "skill": "SK05",
+      "case": "C04",
+      "version": "0.3",
+      "classification": "MANUAL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/C04/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-C05",
+      "skill": "SK05",
+      "case": "C05",
+      "version": "0.3",
+      "classification": "MANUAL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/C05/R01",
+      "state": "NOT RUN"
+    },
+    {
+      "id": "SK05-C06",
+      "skill": "SK05",
+      "case": "C06",
+      "version": "0.3",
+      "classification": "MANUAL_REQUIRED",
+      "hashes": [],
+      "registry": "SK05/0.3/ChatGPT/prompt/C06/R01",
+      "state": "NOT RUN"
+    }
+  ],
+  "pending": [
+    {
+      "id": "SK01-T01",
+      "run": "R01",
+      "status": "NEED REVIEW",
+      "product": "ChatGPT Free",
+      "response": null,
+      "hash": null,
+      "note": "Theo người thử, đúng dữ kiện chính và A–E, thiếu vị trí truy vết, lặp ý. Tham khảo 8,4/10."
+    },
+    {
+      "id": "SK01-T02",
+      "run": "R01",
+      "status": "NEED REVIEW",
+      "product": "ChatGPT Free",
+      "response": null,
+      "hash": null,
+      "note": "Theo người thử, thiếu đối tượng nhận, hỏi ba câu, không soạn, hỏi thêm về hạn quá khứ. Tham khảo 9/10."
+    }
+  ],
+  "api": [],
+  "batches": [],
+  "imports": []
+}

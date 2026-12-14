@@ -104,3 +104,7 @@ Chờ rà chuyên môn và thử độc lập SK05, giữ khóa SK04. [Bàn giao
 ## TASK-WEB-013G · 14/12/2026
 
 Chờ bằng chứng sàng lọc thật và G02–G07 từng Skill. SK04 vẫn khóa. [Bàn giao](research/TASK-WEB-013G-handover.md)
+
+## TASK-WEB-013H · 14/12/2026
+
+Chờ quyết định ngân sách và chứng cứ Free. Không mở SK04. [Bàn giao](research/TASK-WEB-013H-handover.md)

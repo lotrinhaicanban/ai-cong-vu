@@ -1,0 +1,139 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 2
+    },
+    "case": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prompt_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "response_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "execution_method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requested_model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observed_model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "api_request_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "batch_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "custom_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "input_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "output_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "estimated_cost": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "observed_usage": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "pricing_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evaluator_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "deterministic_checks": {
+      "type": "object"
+    },
+    "reviewer_decision": {
+      "const": "NEED REVIEW"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "case",
+    "prompt_sha256",
+    "response_sha256",
+    "execution_method",
+    "provider",
+    "product",
+    "requested_model",
+    "observed_model",
+    "api_request_id",
+    "batch_id",
+    "custom_id",
+    "input_tokens",
+    "output_tokens",
+    "estimated_cost",
+    "observed_usage",
+    "pricing_reference",
+    "evaluator_version",
+    "deterministic_checks",
+    "reviewer_decision"
+  ]
+}

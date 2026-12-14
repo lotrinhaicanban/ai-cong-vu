@@ -1,0 +1,12 @@
+test_budget (__main__.Test.test_budget) ... ok
+test_dry (__main__.Test.test_dry) ... ok
+test_integrity (__main__.Test.test_integrity) ... ok
+test_mock_flow (__main__.Test.test_mock_flow) ... ok
+test_resume (__main__.Test.test_resume) ... ok
+test_timeout (__main__.Test.test_timeout) ... ok
+test_turns (__main__.Test.test_turns) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.006s
+
+OK
