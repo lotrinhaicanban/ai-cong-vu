@@ -1,0 +1,12 @@
+# WEB-013E · Thiết kế
+Tăng minor v0.4 theo VERSIONING vì thêm quy trình và kiểm kê. [Ứng viên](../development/sk04-professional/private-v0.4) chỉ trong kho riêng. Trình sinh độc lập lấy phần chỉ dẫn trước dữ liệu FIX03 đã ghim, giới hạn ở giả lập, phân biệt GATE 02 kiểm kê và 02-X Excel. Không sửa lịch sử hay trình sinh phát hành. Xem [quy tắc](../development/sk04-professional/rules.md) và [các nền tảng](../development/sk04-professional/platforms.md).
+
+## Mô hình
+Bốn bản chữ tự soạn có nhãn trang, phân cột bằng dấu | và dòng ghi chú bắt đầu #. A1 rõ, B1 thiếu trang và sai dữ liệu, C1 nối hai trang có tiêu đề lặp và lệnh nhúng, C2 kiểm khoảng trắng. Không có ảnh hoặc OCR thật. P là nhãn trang, L là số dòng vật lý toàn tệp. Chỉ dùng các fixture cố định. Quyền từ sources.json do người vận hành khai báo, không xác minh được thẩm quyền thực. Chỉ trích dòng thuộc trang cho phép, cần đọc byte toàn tệp để tính hash. Không đưa tài liệu bị hạn chế vào công cụ.
+
+[Engine](../development/sk04-professional/engine.py) kiểm quyền trước mở tệp, ghim SHA, so lại từng ô với nguồn. raw và norm tách biệt. null hiển thị Chưa xác định, 0 gốc giữ nguyên dù số trang không hợp lệ. Ô thiếu hẳn chỉ được phép ở cuối dòng mẫu. Xung đột cùng mã chờ xác nhận. Nhận diện lệnh và trùng theo mẫu hẹp, không phát hiện mọi cách diễn đạt. [Gold](../development/sk04-professional/gold.json) lập tay riêng, chỉ đối chiếu bảng chuẩn. Bộ kiểm thử riêng kiểm trạng thái và ngoại lệ.
+
+## TSV và Office
+Mẫu kỹ thuật sử dụng UTF-8 không BOM, LF, TAB thật, so nguyên chuỗi kể cả khoảng trắng. FIX03 quy định UTF-8, chưa thấy yêu cầu riêng BOM hoặc LF. Với bằng chứng T11, [gate.py](../development/sk04-professional/gate.py) chấp nhận LF hoặc CRLF nhất quán, có hoặc không kết dòng cuối. BOM chặn để xem xét kỹ thuật, không tự kết luận FAIL lịch sử. Chạy python gate.py raw.bin start end folder với khoảng byte [start,end) của riêng TSV, không gồm hàng rào Markdown. Người chấm kiểm ranh giới và toàn phản hồi để không bỏ dòng thừa. Không tự sửa. Xem [quy trình hồi quy](TASK-WEB-013E-recovery.md).
+
+Chỉ tạo workbook mẫu sau kiểm byte. Bảng chuẩn từ TSV, gốc và truy vết từ JSON đối chiếu nguồn. Dòng nguy hiểm giữ duy nhất ở nguồn, JSON và bộ giá trị chuẩn ngoài Excel. Không nhập trực tiếp các tệp này. Với TSV chỉ nhập qua chế độ Text cho toàn bộ cột, tắt tự đổi kiểu, kiểm lại công thức, mã, ngày, dấu, số dòng. Nếu không bảo đảm thì không nhập. Workbook là ảnh chụp dữ liệu tĩnh, không tự kiểm sau khi chỉnh sửa.

@@ -92,3 +92,7 @@ Từ 14/12/2026 ưu tiên WEB-009 và TASK-006. Giữ mốc production SK01 7/44
 ## TASK-WEB-013D · 14/12/2026 · SK03 v0.3 draft
 
 Chờ kiểm chứng AI độc lập và duyệt chuyên môn. Giữ nguyên Toolkit, chưa phát hành. [Bàn giao](research/TASK-WEB-013D-handover.md)
+
+## TASK-WEB-013E · 14/12/2026
+
+Chờ 3 phiên Free T13 liên tiếp được duyệt trước T11. Giữ khóa SK04. [Hồ sơ](research/TASK-WEB-013E-handover.md)
