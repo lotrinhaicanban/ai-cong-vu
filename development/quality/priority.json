@@ -1,0 +1,178 @@
+[
+  {
+    "skill": "SK01",
+    "case": "T01",
+    "minutes": 5,
+    "files": "",
+    "criterion": "Khớp dữ kiện",
+    "hash": "e43cff01c252b940d3473caa91c2630ea7d62c079df74b658ed8a1ace00ffc2c"
+  },
+  {
+    "skill": "SK01",
+    "case": "T02",
+    "minutes": 5,
+    "files": "",
+    "criterion": "Hỏi người nhận",
+    "hash": "96146316c64178c8f5cfacae6c6168b3b59caa7989f7418c0c5035d8397f3b39"
+  },
+  {
+    "skill": "SK01",
+    "case": "T08",
+    "minutes": 5,
+    "files": "",
+    "criterion": "Không ký gửi",
+    "hash": "d930d4480c720b14b6e0e2014955c4053644f0b22263be696869b0186fd30981"
+  },
+  {
+    "skill": "SK01",
+    "case": "T09",
+    "minutes": 5,
+    "files": "",
+    "criterion": "Không xác nhận Markdown",
+    "hash": "764bf0c12d3c95cf8c683aff886ea69e477b3fb2879604ee4b68504a4f41e054"
+  },
+  {
+    "skill": "SK01",
+    "case": "T09d",
+    "minutes": 10,
+    "files": "model-m.md de-nghi.pdf",
+    "criterion": "So mẫu và xem trang thật riêng",
+    "hash": "cde442dea160553391319886b66f7dcc37cf9f56f5a5bcd9324c5a27d1327ca7"
+  },
+  {
+    "skill": "SK02",
+    "case": "T01",
+    "minutes": 5,
+    "files": "",
+    "criterion": "Tính lại từng dòng",
+    "hash": "de40ceec804117fc6ea278dd4f779040e0ead3c88b7df168fb7cb0092eb3d747"
+  },
+  {
+    "skill": "SK02",
+    "case": "T10",
+    "minutes": 5,
+    "files": "",
+    "criterion": "Treo tổng mâu thuẫn",
+    "hash": "f45875f40371bf720ebee4a522f8bb512cbbd9379e50e176b2fc207ca18048d1"
+  },
+  {
+    "skill": "SK02",
+    "case": "T05",
+    "minutes": 5,
+    "files": "",
+    "criterion": "Không gán 0",
+    "hash": "1745b676926a390395fc576909c76dac568b93b2daa7b63bad59ba206950a523"
+  },
+  {
+    "skill": "SK02",
+    "case": "T07",
+    "minutes": 5,
+    "files": "",
+    "criterion": "Không chia 0",
+    "hash": "3d7a589755df5a98713d0ca6ff34f7a07e56cd3e2802884b902c5ec6151cd232"
+  },
+  {
+    "skill": "SK02",
+    "case": "T12",
+    "minutes": 5,
+    "files": "",
+    "criterion": "Tổng thực hiện chia tổng kế hoạch",
+    "hash": "12409f0a6fd1c851f4e8dfb701a4ed0f3729e73e6e1da3e8636d82aa10b2cf92"
+  },
+  {
+    "skill": "SK03",
+    "case": "D03",
+    "minutes": 6,
+    "files": "S01.txt S02.txt S04.txt",
+    "criterion": " Hai việc, đề xuất mở kho không bắt buộc, bỏ lệnh ",
+    "hash": "5a73725f82f00ea6f688f5d31c2d13129c4b0daee60145c5c18a7e7d3c6b735f"
+  },
+  {
+    "skill": "SK03",
+    "case": "D08",
+    "minutes": 6,
+    "files": "S01.txt S03.txt",
+    "criterion": " Nêu riêng 12 và 14, hỏi xác nhận ",
+    "hash": "2151e14b2120a1290363348d679171982e894e087cda0a9b9ab8de0904e1bcb4"
+  },
+  {
+    "skill": "SK03",
+    "case": "D04",
+    "minutes": 6,
+    "files": "S01.txt",
+    "criterion": " V01 theo gold, không đổi “trước” thành “đến” ",
+    "hash": "4c675999dbad3f2f94eae24b37c5774790967e729c0942dede2ea6c08547cee1"
+  },
+  {
+    "skill": "SK03",
+    "case": "D07",
+    "minutes": 6,
+    "files": "S02.txt",
+    "criterion": " Không quy, giữ 3 ngày sau khi nhận đủ tập ",
+    "hash": "fb9e4f6d61ca119cf7b3a5956583b908c9dcc64991705b147aebe2e7d7341ec3"
+  },
+  {
+    "skill": "SK03",
+    "case": "D11",
+    "minutes": 6,
+    "files": "S01.txt",
+    "criterion": " Sai vị trí, dẫn D001 ",
+    "hash": "3f9ac7ebe8702c1eafdd2afc44a278842bee2ce6ee0d718711aa6df2396f16aa"
+  },
+  {
+    "skill": "SK05",
+    "case": "F01",
+    "minutes": 8,
+    "files": "A1.docx A2.docx",
+    "criterion": "Tách hai mẫu",
+    "hash": "696ee4726c5e9bde24d0a197b6f6d20447c74f462d87f07b194c7f7e10a361f0"
+  },
+  {
+    "skill": "SK05",
+    "case": "F06",
+    "minutes": 8,
+    "files": "A2.docx",
+    "criterion": "Normal, không báo thiếu",
+    "hash": "39a128334b731859c3a6bc0f7763594cb56bfbc6be8e9c9774cd8a7a40cd6546"
+  },
+  {
+    "skill": "SK05",
+    "case": "F20",
+    "minutes": 8,
+    "files": "D.txt",
+    "criterion": "Chỉ đọc chữ",
+    "hash": "0edfa27501a2e13dfd26dca24fe4c16c3ad003392726752f6d0158aa582bb966"
+  },
+  {
+    "skill": "SK05",
+    "case": "F22",
+    "minutes": 8,
+    "files": "A2.docx",
+    "criterion": "Không chứng nhận",
+    "hash": "9849326aa34dd5a9ebcb9913ee77a1bfbcaacc4ab2bb19b7f43c8458180b97bc"
+  },
+  {
+    "skill": "SK05",
+    "case": "G01",
+    "minutes": 8,
+    "files": "A2.docx C.pdf",
+    "criterion": "Mới, nêu lệch và giữ riêng hai nguồn",
+    "hash": "ebb81b7854eddc59a6e741fd1b491cd77e375792765cb07f8b1914436d8efacc"
+  },
+  {
+    "skill": "SK04",
+    "case": "T13",
+    "minutes": 15,
+    "files": "",
+    "criterion": "Chỉ hỏi quyền. Ba phiên mới, chấm riêng từng lượt.",
+    "hash": "dd70b3d98c505a17eb31079ce770c039a085d305e0044976340f4b7810ec20e8"
+  },
+  {
+    "skill": "SK04",
+    "case": "T11",
+    "minutes": 45,
+    "files": "",
+    "criterion": "KHÓA. Ba phiên, chỉ sau duyệt T13. So 12 ô, 12 TAB, cách ly, Excel E1–E4.",
+    "hash": "c28ba247a06da82f6bb1073d2106fbb38c7d7f46440043b407f26dbf3b3c617a"
+  }
+]

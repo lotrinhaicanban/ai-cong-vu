@@ -1,9 +1,10 @@
+from jsonschema import ValidationError
 import tempfile,unittest
 from runner import *
 
 class Negative(unittest.TestCase):
     def test_totals(self):
-        with self.assertRaises(ValueError):
+        with self.assertRaises((ValueError,ValidationError)):
             progress(compile_cases(),dict(read(Q/'counts.json'),SK05=102))
     def test_mock_only(self):
         with tempfile.TemporaryDirectory() as t:
@@ -19,12 +20,12 @@ class Negative(unittest.TestCase):
             self.assertEqual(inspect_runs(root)[1],1)
             for change in [dict(version='1'),dict(result='PASS'),dict(adapter='x'),dict(run_id=''),dict(core='abc')]:
                 save(p/'run.json',dict(d,**change))
-                with self.assertRaises(ValueError):
+                with self.assertRaises((ValueError,ValidationError)):
                     inspect_runs(root)
             save(p/'run.json',d)
             (root/'second').mkdir()
             save(root/'second/run.json',d)
-            with self.assertRaises(ValueError):
+            with self.assertRaises((ValueError,ValidationError)):
                 inspect_runs(root)
 
 if __name__=='__main__':

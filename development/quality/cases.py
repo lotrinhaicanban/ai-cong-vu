@@ -28,7 +28,7 @@ def compile_cases():
             check(row['status']=='NOT RUN','variant')
             add('SK01','0.4',row['id'],'Regression','TBD','variant','development/sk01-professional/cases.json')
     check(sha(REC/'fix03.zip')==PIN['archive'],'archive')
-    for row in csv.DictReader((REC/'runs.csv').open(encoding='utf8')):
+    for row in csv.DictReader((REC/'runs.csv').read_text('utf8').splitlines()):
         c=row['case']
         check(row['status']=='NOT RUN' and PIN[c]==row['prompt_sha256']==sha(REC/(c+'.txt')),'PIN')
         add('SK04','FIX03',c,'Regression','ChatGPT','Free',rel(REC/(c+'.txt')),int(row['run'][1:]))

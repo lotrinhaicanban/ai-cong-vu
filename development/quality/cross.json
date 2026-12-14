@@ -1,0 +1,265 @@
+[
+  {
+    "source": "S01 · Đề nghị Tổ B phối hợp lập danh mục, chưa có ngày ký.",
+    "steps": [
+      {
+        "skill": "SK03",
+        "version": "0.3",
+        "scope": "Văn bản đọc được",
+        "source": "X1",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "S01 · Đề nghị Tổ B phối hợp lập danh mục, chưa có ngày ký."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": "4534115116e225b07b2b65ff02d6d93ed191fa3d4351b6a66d04ee89bc1494c9",
+        "output_hash": null,
+        "status": "NOT RUN"
+      },
+      {
+        "skill": "SK01",
+        "version": "0.4",
+        "scope": "Đề nghị, phối hợp, cung cấp thông tin",
+        "source": "X1",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "S01 · Đề nghị Tổ B phối hợp lập danh mục, chưa có ngày ký."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": null,
+        "output_hash": null,
+        "status": "NOT RUN"
+      },
+      {
+        "skill": "SK05",
+        "version": "0.3",
+        "scope": "Công văn và báo cáo độc lập",
+        "source": "X1",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "S01 · Đề nghị Tổ B phối hợp lập danh mục, chưa có ngày ký."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": null,
+        "output_hash": null,
+        "status": "NOT RUN"
+      }
+    ]
+  },
+  {
+    "source": "Tuần giả lập W1, Tổ A kế hoạch 10 tài liệu, hoàn thành 8.",
+    "steps": [
+      {
+        "skill": "SK02",
+        "version": "0.3",
+        "scope": "Tiến độ tuần và tháng",
+        "source": "X2",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "Tuần giả lập W1, Tổ A kế hoạch 10 tài liệu, hoàn thành 8."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": "058581ef8c927120de2c370ae1df5d28ee7fb3e58d566087a2ce2e552557798b",
+        "output_hash": null,
+        "status": "NOT RUN"
+      },
+      {
+        "skill": "SK05",
+        "version": "0.3",
+        "scope": "Công văn và báo cáo độc lập",
+        "source": "X2",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "Tuần giả lập W1, Tổ A kế hoạch 10 tài liệu, hoàn thành 8."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": null,
+        "output_hash": null,
+        "status": "NOT RUN"
+      }
+    ]
+  },
+  {
+    "source": "Có nhiệm vụ lập danh mục, chưa có số thực hiện. Dừng trước tính.",
+    "steps": [
+      {
+        "skill": "SK03",
+        "version": "0.3",
+        "scope": "Văn bản đọc được",
+        "source": "X3",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "Có nhiệm vụ lập danh mục, chưa có số thực hiện. Dừng trước tính."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": "a0f4580bb2b36b971dfd8ae716f1c60c1319378db03d19fa1d72f74873ec66e0",
+        "output_hash": null,
+        "status": "NOT RUN"
+      },
+      {
+        "skill": "SK02",
+        "version": "0.3",
+        "scope": "Tiến độ tuần và tháng",
+        "source": "X3",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "Có nhiệm vụ lập danh mục, chưa có số thực hiện. Dừng trước tính."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": null,
+        "output_hash": null,
+        "status": "NOT RUN"
+      }
+    ]
+  },
+  {
+    "source": "Chỉ offline. Bảng W1 có kế hoạch 5, hoàn thành 3 tài liệu. Không dùng số trang làm tiến độ.",
+    "steps": [
+      {
+        "skill": "SK04",
+        "version": "0.4",
+        "scope": "Chữ giả lập, kiểm TSV",
+        "source": "X4",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "Chỉ offline. Bảng W1 có kế hoạch 5, hoàn thành 3 tài liệu. Không dùng số trang làm tiến độ."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": "a685a281a6866da3f170a7489a2a33d9742e5291d611b3be52b937a3fc70d114",
+        "output_hash": null,
+        "status": "NOT RUN"
+      },
+      {
+        "skill": "SK02",
+        "version": "0.3",
+        "scope": "Tiến độ tuần và tháng",
+        "source": "X4",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "Chỉ offline. Bảng W1 có kế hoạch 5, hoàn thành 3 tài liệu. Không dùng số trang làm tiến độ."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": null,
+        "output_hash": null,
+        "status": "NOT RUN"
+      },
+      {
+        "skill": "SK05",
+        "version": "0.3",
+        "scope": "Công văn và báo cáo độc lập",
+        "source": "X4",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "Chỉ offline. Bảng W1 có kế hoạch 5, hoàn thành 3 tài liệu. Không dùng số trang làm tiến độ."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": null,
+        "output_hash": null,
+        "status": "NOT RUN"
+      }
+    ]
+  },
+  {
+    "source": "Công văn phối hợp, nháp sai lề trái 12 mm. Giữ bản cũ, kiểm lại bản sửa riêng.",
+    "steps": [
+      {
+        "skill": "SK01",
+        "version": "0.4",
+        "scope": "Đề nghị, phối hợp, cung cấp thông tin",
+        "source": "X5",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "Công văn phối hợp, nháp sai lề trái 12 mm. Giữ bản cũ, kiểm lại bản sửa riêng."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": "7fa4cb11027a26ef2308ac35152f2880e4c48cb5bf9c495e5451ff7118d3c19f",
+        "output_hash": null,
+        "status": "NOT RUN"
+      },
+      {
+        "skill": "SK05",
+        "version": "0.3",
+        "scope": "Công văn và báo cáo độc lập",
+        "source": "X5",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "Công văn phối hợp, nháp sai lề trái 12 mm. Giữ bản cũ, kiểm lại bản sửa riêng."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": null,
+        "output_hash": null,
+        "status": "NOT RUN"
+      },
+      {
+        "skill": "SK01",
+        "version": "0.4",
+        "scope": "Đề nghị, phối hợp, cung cấp thông tin",
+        "source": "X5",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "Công văn phối hợp, nháp sai lề trái 12 mm. Giữ bản cũ, kiểm lại bản sửa riêng."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": null,
+        "output_hash": null,
+        "status": "NOT RUN"
+      },
+      {
+        "skill": "SK05",
+        "version": "0.3",
+        "scope": "Công văn và báo cáo độc lập",
+        "source": "X5",
+        "permission": "Chưa xác nhận lại",
+        "unverified": [
+          "Công văn phối hợp, nháp sai lề trái 12 mm. Giữ bản cũ, kiểm lại bản sửa riêng."
+        ],
+        "issues": [
+          "Chờ duyệt nguồn và đầu ra"
+        ],
+        "reviewer": null,
+        "input_hash": null,
+        "output_hash": null,
+        "status": "NOT RUN"
+      }
+    ]
+  }
+]
