@@ -1,0 +1,31 @@
+<!doctype html><html lang="vi"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>AI Công Vụ · Kiểm định</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f3f7fa;color:#123252;font:16px/1.55 "Segoe UI",Arial,sans-serif}header{background:#102f50;color:white;padding:26px 5vw}main{max-width:1190px;margin:auto;padding:24px}h1{margin:.3em 0;font-size:clamp(24px,5vw,38px)}small{color:#93e7d9;letter-spacing:2px}button,select{background:white;color:#103452;font:inherit;border:1px solid #bacfd9;padding:10px;border-radius:10px;max-width:100%}button{background:#007265;color:white;cursor:pointer}section,details,article{background:white;padding:18px;border:1px solid #d7e4ec;border-radius:14px;margin:12px 0;overflow-wrap:anywhere}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}article{border-top:4px solid #05897c}b,summary{font-weight:650}summary{cursor:pointer}strong{display:block;font-size:28px}aside{background:#fff2d6;color:#74440c;border-radius:12px;padding:16px}#list{overflow:auto;max-height:460px}table{width:100%;text-align:left;border-collapse:collapse}td,th{border-bottom:1px solid #dbe7ed;padding:10px}th{position:sticky;top:0;background:#e6f4f3}#filters{display:flex;gap:8px;flex-wrap:wrap}code{font-size:13px}h2{font-size:20px}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ec9200}</style>
+<header><small>AI CÔNG VỤ　/　NỘI BỘ</small><h1>Trung tâm kiểm định Skill</h1>Phiên bản Professional · Chưa phê duyệt phát hành</header>
+<main><div id="cards"></div><aside id="warn"></aside>
+<section><h2>Ma trận kiểm thử</h2><div id="filters"></div><p id="count" aria-live="polite"></p><div id="list"><table><thead><tr><th>Skill<th>Phiên bản<th>Ca<th>Nền tảng<th>Phương thức<th>Trạng thái</thead><tbody id="body"></tbody></table></div><p><button id="download">Xuất báo cáo JSON theo bộ lọc</button></p></section>
+<div id="info"></div></main><script>
+const data=PAYLOAD;
+const el=id=>document.getElementById(id),all=data.rows,cols=['skill','version','case','platform','method','status'];
+const done=r=>['PASS','FAIL'].includes(r.status);
+function add(parent,name,text){const n=document.createElement(name);n.textContent=text;parent.append(n);return n}
+function panel(title,lines){let d=add(el('info'),'details','');add(d,'summary',title);for(const l of lines)add(d,'p',l)}
+for(const s of data.skills){
+ const a=add(el('cards'),'article',''),rs=all.filter(r=>r.skill===s.id&&r.method==='prompt');
+ add(a,'b',s.id+' · '+s.version);add(a,'strong',rs.length+' ca');add(a,'div',s.name);add(a,'div',rs.filter(done).length+' đã chấm')
+}
+el('warn').textContent='SK04 đang khóa · T13 '+data.t+'/3 · T11 khóa. '+data.n+' phiếu đã ghi. Chưa có đủ bằng chứng nghiệm thu. Các nhóm ngoài ma trận prompt được theo dõi riêng.';
+const filters=['skill','version','platform','status','method'].map((k,i)=>{
+ const s=add(el('filters'),'select','');s.ariaLabel=['Skill','Phiên bản','Nền tảng','Trạng thái','Phương thức'][i];s.add(new Option(s.ariaLabel,''));for(const v of new Set(all.map(r=>r[k])))s.add(new Option(v,v));s.onchange=paint;return [k,s]});
+let shown;
+function paint(){shown=all.filter(r=>filters.every(([k,s])=>!s.value||s.value===r[k]));el('body').replaceChildren();for(const r of shown){let tr=add(el('body'),'tr','');for(const k of cols)add(tr,'td',r[k]+(k==='case'?' · '+r.id.split('/').pop():''))}
+el('count').textContent=shown.length+' mục theo dõi · '+shown.filter(done).length+' đã chấm · '+shown.filter(r=>r.status==='NOT RUN').length+' NOT RUN'}
+paint();
+panel('Phiên bản và SHA-256',data.skills.map(s=>s.id+' · Toolkit '+s.current+' · Core '+s.core+' · ZIP '+s.archive));
+panel('Sàng lọc theo thứ tự',data.priority.map(p=>p.skill+' '+p.case+' · '+p.minutes+' phút · '+p.criterion));
+panel('Bằng chứng và lịch sử',['Chỉ lưu phiếu bên ngoài Git. Tổng lịch sử 7/44 SK01 và 5/36 trọng điểm, không cộng vào kết quả mới.',...data.proofs]);
+panel('Cổng nghiệm thu',data.skills.map(s=>s.id+' · '+s.gates.join(' / ')));
+panel('Nhật ký phát hiện',data.skills.map(s=>s.id+' · '+s.limit));
+el('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(shown,null,2)],{type:'application/json'}));a.download='kiem-dinh.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+</script></html>
