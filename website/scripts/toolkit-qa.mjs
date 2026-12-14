@@ -18,7 +18,15 @@ try {
     assert.equal(response.status(), 200);
     const box = page.locator('section[aria-labelledby="toolkit"]');
     assert((await box.innerText()).includes('v' + version + ' · Chưa nghiệm thu'));
-    assert.equal(await box.locator('a[download]').count(), 3);
+    const locked = slug.startsWith('sk04-');
+    assert.equal(await box.locator('a[download]').count(), locked ? 1 : 3);
+    if (locked) {
+      const main = page.locator('main');
+      assert((await main.innerText()).includes('Đang hoàn thiện'));
+      assert.equal(await main.locator('pre, .copy-control, a[download]:not([href$="-form.md"])').count(), 0);
+    } else {
+      assert.equal(await page.locator('main .copy-control').count(), 1);
+    }
     for (const link of await box.locator('a[download]').all()) {
       await link.focus();
       const [download] = await Promise.all([page.waitForEvent('download'),page.keyboard.press('Enter')]);
@@ -30,7 +38,12 @@ try {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   assert.deepEqual([...found].sort(), Object.keys(manifest).sort());
-  console.log('15 keyboard downloads matched SHA-256, 5 labels and mobile widths checked');
+  assert.equal(found.size, 13);
+  for (const name of ['sk04.zip','sk04-prompt.txt']) {
+    const response = await page.request.get(base+'/toolkit/'+name);
+    assert.equal(response.status(),404,name);
+  }
+  console.log('Two 404s, 13 keyboard downloads matched SHA-256, 5 labels and mobile widths checked');
 } finally {
   await browser.close();
 }

@@ -18,6 +18,27 @@ export default async function Skill({ params }: { params: Promise<{ slug: string
   const skill = skills[index];
   if (!skill) notFound();
   const code = skill.slug.slice(0, 4);
+  if (code === 'sk04') return <>
+    <Link className="back" href="/skills">← AI Skills</Link>
+    <PageHeading title={skillNames[index]}>
+      <p><span className="pill">SK04</span> Đang hoàn thiện</p>
+    </PageHeading>
+    <section className="reading-card" aria-labelledby="toolkit">
+      <h2 id="toolkit">Đối chiếu bản chép giả lập</h2>
+      <p><strong>Bản đào tạo v{skill.version} · Chưa nghiệm thu</strong></p>
+      <p>Chỉ tải được biểu mẫu. Quickstart, prompt và gói ZIP tạm khóa trong khi rà soát an toàn.</p>
+      <ol>
+        <li>Xác nhận quyền dùng bản chép giả lập cho toàn bộ trang trước khi đọc. Nếu chưa rõ, hãy dừng.</li>
+        <li>Ghi mã nguồn và vị trí từng dòng. So lại mã, ngày, nội dung và số trang. Không đoán chữ mờ.</li>
+        <li>Không dùng hồ sơ thật, không chạy công thức hoặc nhập TSV vào Excel.</li>
+      </ol>
+      <div className="actions">
+        <a className="btn" href="/toolkit/sk04-form.md" download>Tải biểu mẫu MD</a>
+        <Link className="btn secondary" href="/lab/?skill=SK04">Tự đối chiếu trong phòng thực hành</Link>
+        <Link href="/safety">Quy tắc an toàn</Link>
+      </div>
+    </section>
+  </>;
   const { intro, sections } = splitSections(skill.prompt.replace(/^# .*\n/, ''));
 
   return <>
@@ -30,7 +51,6 @@ export default async function Skill({ params }: { params: Promise<{ slug: string
           <h2 id="toolkit">Tải bộ thực hành {code.toUpperCase()}</h2>
           <p><strong>Bản đào tạo v{skill.version} · Chưa nghiệm thu</strong></p>
           <p>Chỉ dùng dữ liệu giả lập được phép. Không tải hồ sơ thật lên AI. Kiểm tra từng dữ kiện trước khi dùng.</p>
-          {code === 'sk04' && <p><strong>Chỉ học với bản chép giả lập đã xác nhận quyền. Không nhập TSV vào Excel.</strong></p>}
           {code === 'sk05' && <p>Bản chép chỉ hỗ trợ rà nội dung. Cần xem bản trình bày thực tế để kiểm tra định dạng.</p>}
           <div className="actions">
             <a className="btn" href={'/toolkit/' + code + '-prompt.txt'} download>Tải prompt TXT</a>

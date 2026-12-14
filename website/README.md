@@ -1,6 +1,12 @@
 # AI Công Vụ — bản dạy thử
 
-Website đào tạo tĩnh dùng Next.js App Router, TypeScript và CSS responsive. Có 8 bài học, 8 bài tập, 8 bộ dữ liệu giả lập, 5 quickstart nguyên văn, phòng thực hành, thư viện nguồn văn thư và hướng dẫn an toàn. Người học tự sao chép dữ liệu và thao tác trên ChatGPT.
+Website đào tạo tĩnh dùng Next.js App Router, TypeScript và CSS responsive. Có 8 bài học, 8 bài tập, 8 bộ dữ liệu giả lập, 5 Skill với 4 quickstart công khai, phòng thực hành, thư viện nguồn văn thư và hướng dẫn an toàn. Người học tự sao chép dữ liệu và thao tác trên ChatGPT.
+
+## TASK-WEB-009G-FIX01
+
+SK04 đang hoàn thiện. Không cung cấp ZIP, TXT, quickstart hoặc sao chép prompt qua web. Biểu mẫu MD chỉ dùng với bản chép giả lập được phép. Phòng thực hành SK04 cho tự đối chiếu. Bài B04 có prompt bài học độc lập. Không dùng FIX03 thay thế.
+
+Từ gốc kho chạy python development/training.py trong môi trường có skills-ref. Chỉ tạo bốn gói và năm biểu mẫu. Không đưa thêm tệp vào toolkit. npm run build kiểm tra cả dữ liệu xuất tĩnh. Chạy node scripts/toolkit-qa.mjs và node scripts/lab-qa.mjs kèm địa chỉ máy chủ tĩnh cục bộ có HTTP 404 thật. Xem [QA](../research/TASK-WEB-009G-FIX01-qa.md).
 
 ## Kiểm tra tại máy
 
