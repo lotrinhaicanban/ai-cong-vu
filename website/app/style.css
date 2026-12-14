@@ -365,3 +365,13 @@ select,.studio-mode button,.studio-steps button,.theme { border-color:var(--cont
 .lab .checklist label { min-height:44px; }
 .lab .lab-grid > div { min-width:0; }
 .lab select { min-height:44px; text-overflow:ellipsis; }
+
+.platform-picker { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem 1rem; margin:1rem 0; color:var(--ink); }
+.platform-picker [role=group] { display:flex; padding:4px; background:var(--soft); border-radius:14px; gap:3px; max-width:100%; }
+.platform-picker button { min-height:44px; flex:1; font:inherit; font-weight:600; font-size:.9rem; color:var(--muted); padding:0 1rem; border:0; border-radius:10px; background:transparent; cursor:pointer; }
+.platform-picker button[aria-pressed=true] { background:var(--teal); color:var(--surface); }
+.platform-picker small { flex-basis:100%; }
+@media(max-width:560px) {
+  .platform-picker [role=group] { width:100%; }
+  .platform-picker button { padding:0 .25rem; font-size:.85rem; }
+}

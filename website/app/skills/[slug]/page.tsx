@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import skills from '../../../content/skills.json';
 import Content from '../../../components/markdown';
-import Copy from '../../../components/copy';
+import { PlatformPicker, SkillPrompt } from '../../../components/platform';
 import { PageHeading, skillNames } from '../../../components/catalog';
 import { Accordion, splitSections } from '../../../components/reading';
 import { Icon } from '../../../components/icon';
@@ -43,7 +43,7 @@ export default async function Skill({ params }: { params: Promise<{ slug: string
 
   return <>
     <Link className="back" href="/skills">← AI Skills</Link>
-    <PageHeading title={skillNames[index]}><p><span className="pill">SK0{index + 1}</span> {skill.title} · Bản nháp</p></PageHeading>
+    <PageHeading title={skillNames[index]}><p><span className="pill">SK0{index + 1}</span> v{skill.version} · Bản nháp</p></PageHeading>
     <div className="reading-layout">
       <aside className="reading-aside"><nav className="toc" aria-label="Quy trình Skill"><strong>Các bước thực hiện</strong><ol>{sections.map(section => <li key={section.id}><a href={'#' + section.id}>{section.title}</a></li>)}</ol></nav></aside>
       <div className="reading-main">
@@ -62,7 +62,9 @@ export default async function Skill({ params }: { params: Promise<{ slug: string
             <p>Nếu nền tảng hỗ trợ và đơn vị cho phép, xem README trong ZIP trước khi nhập Skill. Giữ thư mục chứa SKILL.md, không cấp quyền công cụ hoặc hồ sơ. Chưa kiểm tra kích hoạt trên nền tảng của bạn.</p>
           </Accordion>
         </section>
-        <section className="reading-card practice"><h2>Quickstart trên ChatGPT</h2><div className="prose"><Content value={intro} /></div><Copy value={skill.prompt} label="Sao chép quickstart nguyên văn" /><Accordion title="Xem prompt nguyên văn"><pre>{skill.prompt}</pre></Accordion></section>
+        <PlatformPicker />
+        <SkillPrompt original={skill.prompt} />
+        <Accordion title="Hướng dẫn gốc"><div className="prose"><Content value={intro} /></div></Accordion>
         {sections.map((section, i) => <section className="reading-card" id={section.id} key={section.id}><h2><span className="step">{i + 1}</span>{section.title}</h2><div className="prose"><Content value={section.body} /></div></section>)}
         <Link className="btn" href={'/lab/?skill=' + slug.split('-')[0].toUpperCase()}>Mở phòng thực hành <Icon name="arrow" size={18} /></Link>
       </div>

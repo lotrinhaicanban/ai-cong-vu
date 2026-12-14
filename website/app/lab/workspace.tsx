@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import Copy from '../../components/copy';
 import { Accordion } from '../../components/reading';
-import { Icon } from '../../components/icon';
+import { PlatformPicker, Advice, OpenPlatform, skillText, usePlatform } from '../../components/platform';
 import type { Task } from './tasks';
 
 function Review({ checks }: { checks: readonly string[] }) {
@@ -29,12 +29,14 @@ function Review({ checks }: { checks: readonly string[] }) {
 function Session({ task }: { task: Task }) {
   const [ready, setReady] = useState(false);
   const { lesson, skill } = task;
-  const prompt = skill ? skill.prompt : lesson.prompt;
+  const provider = usePlatform();
+  const prompt = skill ? (skill.prompt && skillText(skill.prompt, provider)) : lesson.prompt;
   return <>
+    <PlatformPicker />
     <section className="reading-card practice">
       <h2><span className="step">2</span>Kiểm tra nguồn và quyền sử dụng</h2>
       <p><Link href={'/learn/' + lesson.slug}>{lesson.title}</Link></p>
-      {skill && <p><Link href={'/skills/' + skill.slug}>{skill.title}</Link> · Bản nháp</p>}
+      {skill && <p><Link href={'/skills/' + skill.slug}>{skill.title.split(' — ')[0]}</Link> · Bản nháp</p>}
       <pre>{lesson.data}</pre>
       {task.query.startsWith('skill=SK02&lesson=B02') &&
         <Accordion title="Đọc bối cảnh B02"><pre>{lesson.prompt}</pre></Accordion>}
@@ -54,12 +56,13 @@ function Session({ task }: { task: Task }) {
       <Review checks={task.checks} />
     </> : ready && prompt ? <>
       <section className="reading-card">
-        <h2><span className="step">3</span>Thực hành trên ChatGPT Free</h2>
+        <h2><span className="step">3</span>Thực hành trên {provider.name}</h2>
         <p>Mở cuộc trò chuyện mới. Sao chép và dán prompt trước, rồi mới sao chép dữ liệu để tránh ghi đè.</p>
-        <a className="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Mở ChatGPT <Icon name="arrow" size={17} /></a>
+        <Advice />
+        <OpenPlatform />
         <div className="lab-grid">
           <div>
-            <Copy value={prompt} label="Sao chép prompt" />
+            <Copy key={provider.id} value={prompt} label="Sao chép prompt" />
             <Accordion title="Xem prompt nguyên văn"><pre>{prompt}</pre></Accordion>
           </div>
           <div>
@@ -67,7 +70,7 @@ function Session({ task }: { task: Task }) {
             <Accordion title="Xem dữ liệu giả lập"><pre>{lesson.data}</pre></Accordion>
           </div>
         </div>
-        {skill && <p>Prompt gồm toàn bộ quickstart. Giữ phần hướng dẫn tự chứa và phiếu nhập trong chat. Điền phiếu, xác nhận quyền ngay trong phiếu và nêu rõ thông tin thiếu.</p>}
+        {skill && <p>Giữ phần hướng dẫn tự chứa và phiếu nhập trong chat. Điền phiếu, xác nhận quyền ngay trong phiếu và nêu rõ thông tin thiếu.</p>}
         <p>Kiểm tra toàn bộ tin nhắn rồi tự gửi. Nếu AI hỏi thêm, chỉ dùng thông tin có trong nguồn.</p>
       </section>
       <Review checks={task.checks} />

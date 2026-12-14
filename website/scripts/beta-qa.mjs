@@ -46,7 +46,7 @@ try {
         assert(state.width <= width,path+' overflow '+state.width+' at '+width);
         assert.equal(state.lang,'vi');
         assert(state.reduced && state.font>0 && state.dark===(colorScheme==='dark'),path);
-        assert.equal(state.version,'V1.0 Beta');
+        assert.equal(state.version,'V1.1 Beta');
         ids.set(path,new Set(state.ids));
         state.links.forEach(url => links.add(url));
         if (width===320 && colorScheme==='light') {

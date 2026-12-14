@@ -1,3 +1,4 @@
+import { PlatformPicker } from '../../components/platform';
 import Link from 'next/link';
 import Image from 'next/image';
 import lessons from '../../content/lessons.json';
@@ -38,6 +39,7 @@ export default function Learn() {
         <ResetProgress />
       </div>
     </section>
+    <PlatformPicker />
     <section className="section" aria-labelledby="course-lessons-title">
       <h2 id="course-lessons-title" tabIndex={-1}>Lộ trình 8 bài</h2>
       <ol className="course-lessons studio-course">

@@ -1,3 +1,4 @@
+import { PlatformProvider } from '../components/platform';
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import localFont from 'next/font/local';
@@ -41,12 +42,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <ThemeToggle />
       <Navigation />
     </div></header>
-    <ProgressProvider codes={codes}>
+    <PlatformProvider><ProgressProvider codes={codes}>
       <main className="shell" id="main" tabIndex={-1}>
-        <aside className="notice"><span className="beta">V1.0 Beta</span><span>Bản thử nghiệm đào tạo. Chỉ dùng dữ liệu giả lập. Chưa duyệt chuyên môn, không dùng để ban hành.</span></aside>
+        <aside className="notice"><span className="beta">V1.1 Beta</span><span>Bản thử nghiệm đào tạo. Chỉ dùng dữ liệu giả lập. Chưa duyệt chuyên môn, không dùng để ban hành.</span></aside>
         {children}
       </main>
-    </ProgressProvider>
+    </ProgressProvider></PlatformProvider>
     <footer><div className="shell"><strong>AI Công Vụ</strong><p>Không phải cổng thông tin cơ quan nhà nước. AI hỗ trợ, con người kiểm tra.</p></div></footer>
   </body></html>;
 }

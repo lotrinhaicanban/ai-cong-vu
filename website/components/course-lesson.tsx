@@ -1,3 +1,4 @@
+import { OpenPlatform, PlatformPicker } from './platform';
 import { guides } from './lesson-guides';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -56,6 +57,7 @@ export function CourseLesson({ lesson, code, checks, previousHref, nextHref }: {
       <ProgressBar showStorageNotice />
     </aside>
     <div className="reading-main studio-reading">
+      <PlatformPicker />
       <LessonFlow>
       <LessonStep index={0}>
       <section className="reading-card" id="muc-1">
@@ -103,7 +105,7 @@ export function CourseLesson({ lesson, code, checks, previousHref, nextHref }: {
       <section className="reading-card practice" id="muc-3">
         <h2><span className="step">4</span>Tự làm</h2>
         {first && <ol className="micro-steps">
-          <li><strong>Mở chat mới.</strong> Kiểm tra đúng tên miền <a href="https://chatgpt.com/">chatgpt.com</a>; chỉ đăng nhập hoặc đăng ký nếu được phép. Không chia sẻ mật khẩu hoặc mã xác thực. Nếu chưa có tài khoản, học theo cặp với người được phép hoặc dùng bản in và ghi chưa đánh giá thao tác độc lập.</li>
+          <li><strong>Mở chat mới.</strong> Kiểm tra đúng tên miền của nền tảng đã chọn; chỉ đăng nhập hoặc đăng ký nếu được phép. Không chia sẻ mật khẩu hoặc mã xác thực. Nếu chưa có tài khoản, học theo cặp với người được phép hoặc dùng bản in và ghi chưa đánh giá thao tác độc lập.</li>
           <li><strong>Thử một yêu cầu ngắn.</strong> Gõ “Giải thích AI tạo sinh bằng 3 câu dễ hiểu cho người mới”. Đọc phản hồi rồi hỏi “Cho một ví dụ giả lập về công việc văn phòng”. Vị trí nút gửi có thể khác theo thiết bị.</li>
           <li><strong>Tạo bản nháp nhắc họp.</strong> Mở chat mới khi chuyển sang nhiệm vụ này. Dán <a href="#prompt">prompt mẫu</a> và <a href="#data">dữ liệu B01</a>. Kiểm tra toàn bộ nội dung và quyền sử dụng trước khi gửi.</li>
           <li><strong>Sửa rồi kiểm lại.</strong> Đối chiếu từng dòng với nguồn, nêu lỗi cụ thể và yêu cầu sửa trong cùng chat. Lưu bản đã kiểm trong trình soạn thảo cục bộ được phép và ghi thời gian gồm kiểm duyệt.</li>
@@ -112,6 +114,7 @@ export function CourseLesson({ lesson, code, checks, previousHref, nextHref }: {
         <p>Chỉ gửi dữ liệu giả lập đã được phép. Nếu chưa rõ quyền, dừng lại. Dán prompt trước rồi mới sao chép dữ liệu. Kiểm tra cả hai trước khi tự gửi.</p>
         <section className="micro-copy" id="prompt">
           <h3>Prompt mẫu</h3>
+          <OpenPlatform />
           <Copy value={lesson.prompt} label="Sao chép prompt mẫu" />
           <pre>{lesson.prompt}</pre>
         </section>

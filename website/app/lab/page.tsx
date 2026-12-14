@@ -5,7 +5,7 @@ import Workspace from './workspace';
 export default function Lab() {
   return <>
     <header className="page-heading"><h1>Phòng thực hành</h1>
-      <p>Chọn nhiệm vụ, kiểm tra dữ liệu, thực hành rồi tự đối chiếu. Trang không tự gửi nội dung sang ChatGPT.</p>
+      <p>Chọn nhiệm vụ, kiểm tra dữ liệu, thực hành rồi tự đối chiếu. Trang không tự gửi dữ liệu đến nền tảng AI.</p>
     </header>
     <Suspense fallback={<p>Đang mở nhiệm vụ…</p>}><Workspace practice={practice} drills={drills} unavailable={unavailable.slug} /></Suspense>
   </>;
