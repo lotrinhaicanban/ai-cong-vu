@@ -57,11 +57,10 @@ export function OpenPlatform() {
 
 export function Advice() {
   const current = usePlatform();
-  return <p>{current.tip} Trang này không tự gửi dữ liệu.</p>;
+  return <p>{current.tip} Dán thủ công. Prompt tự chứa không cần cài Skill. Chưa xác minh khả năng cài trực tiếp trên nền tảng này.</p>;
 }
 
-export function skillText(original: string, provider: Platform) {
-  if (provider.id === 'chatgpt') return original;
+export function skillText(original: string) {
   const start = original.indexOf('## Hướng dẫn tự chứa');
   const end = original.indexOf('## Sau khi nhận');
   if (start < 0 || end <= start) throw new Error('Thiếu khối hướng dẫn Skill');
@@ -70,13 +69,13 @@ export function skillText(original: string, provider: Platform) {
 
 export function SkillPrompt({ original }: { original: string }) {
   const provider = usePlatform();
-  const text = skillText(original, provider);
+  const text = skillText(original);
   return <section className="reading-card practice">
     <h2>Thực hành với {provider.name}</h2>
     <Advice />
     <p>Chỉ điền dữ liệu giả lập đã xác nhận quyền. Các hướng dẫn gốc có thể nhắc tới ChatGPT.</p>
     <div className="actions">
-      <Copy key={provider.id} value={text} label={provider.id === 'chatgpt' ? 'Sao chép quickstart nguyên văn' : 'Sao chép hướng dẫn và phiếu nhập'} />
+      <Copy key={provider.id} value={text} label="Sao chép prompt tự chứa" />
       <OpenPlatform />
     </div>
     <details><summary>Xem prompt nguyên văn</summary><pre>{text}</pre></details>

@@ -30,7 +30,7 @@ function Session({ task }: { task: Task }) {
   const [ready, setReady] = useState(false);
   const { lesson, skill } = task;
   const provider = usePlatform();
-  const prompt = skill ? (skill.prompt && skillText(skill.prompt, provider)) : lesson.prompt;
+  const prompt = skill ? (skill.prompt && skillText(skill.prompt)) : lesson.prompt;
   return <>
     <PlatformPicker />
     <section className="reading-card practice">

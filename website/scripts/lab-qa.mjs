@@ -39,7 +39,7 @@ const errors = [];
       } else {
         await copy.first().waitFor();
         assert.equal(await page.locator('.lab a[target="_blank"]').getAttribute('href'),'https://chatgpt.com/');
-        for(const [i,value] of [(s ? skills[s-1] : lessons[l-1]).prompt, lessons[l-1].data].entries()){
+        for(const [i,value] of [s ? skills[s-1].prompt.match(/## Hướng dẫn tự chứa[\s\S]*?(?=## Sau khi nhận)/)[0].trim() : lessons[l-1].prompt, lessons[l-1].data].entries()){
           await copy.nth(i).click();
           await page.locator('.copy-control .success').nth(i).waitFor();
           assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).replace(/\r\n/g,'\n'),value);
