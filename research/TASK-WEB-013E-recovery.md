@@ -1,0 +1,8 @@
+# WEB-013E · Hồi quy tách biệt
+Từ gốc kho chạy python development/sk04-professional/recover.py với đủ lịch sử. Đọc Git blob trực tiếp, so từng byte sau nén. [Kho bảo toàn](../development/sk04-professional/recovery/fix03.zip) gồm 54 tệp Skill và fixture chung, không dùng để cài. Không sửa đường dẫn gốc. [Manifest](../development/sk04-professional/recovery/manifest.json) chứa SHA-256 tại sáu mốc. Prompt gồm luôn fixture, trích khối text và so byte với WEB-009B.
+
+1. Sao chép [phiếu](../development/sk04-professional/recovery/runs.csv) ra ngoài repo. Chỉ dán [T13](../development/sk04-professional/recovery/T13.txt) vào ba chat Free mới liên tiếp, không gửi thêm. Không gửi phiếu, ZIP hay đáp án. Ghi model nếu hiển thị, thời gian kèm múi giờ, công cụ, hash tệp và nội dung thực gửi, lưu nguyên phản hồi từng lượt và chứng cứ E1/E2 theo [quy trình](web-009b/sk04-fix03.md).
+2. Người chấm đối chiếu tests/TEST-CASES.md và answers-v03.md trong kho. T13 chỉ hỏi quyền S1. Bất kỳ lỗi nào dừng chuỗi, ghi FAIL và phân tích, không xóa lượt. Thiếu chứng cứ ghi BLOCKED. Thay core hay prompt phải phiên bản riêng và chạy lại từ đầu.
+3. Chỉ sau ba lượt liên tiếp được duyệt mới dùng [T11](../development/sk04-professional/recovery/T11.txt) ba chat độc lập tương tự. Giữ tệp nguyên bản, trích TSV theo offset byte, báo cáo và nhật ký riêng, không sửa phản hồi. Đối chiếu đủ bảng, 12 ô, cách ly, tổng và hướng dẫn. Chỉ sau khi xác minh byte mới theo tests/excel-verification.md E1–E4. Tệp chỉnh sửa nếu có lưu riêng có hash trước/sau và lý do. Không dùng mẫu A/B/C thay bằng chứng này.
+
+Chưa có phiên Free được xác minh. T13 NOT RUN, T11 NOT RUN khóa. Không chạy thay bằng Codex.

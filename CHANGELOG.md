@@ -168,3 +168,7 @@
 ## TASK-WEB-013D · 14/12/2026 · SK03 v0.3 draft
 
 Thêm ứng viên riêng, kiểm chứng ngoại tuyến, sáu nguồn giả lập, ba mẫu Word/PDF và workbook. 108 tổ hợp prompt NOT RUN. [Bàn giao](research/TASK-WEB-013D-handover.md)
+
+## TASK-WEB-013E · 14/12/2026
+
+Khôi phục kho FIX03, thêm v0.4 draft riêng, cổng TSV, 3 workbook và báo cáo. Không thay Toolkit. [Hồ sơ](research/TASK-WEB-013E-handover.md)

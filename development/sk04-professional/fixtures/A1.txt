@@ -1,0 +1,4 @@
+--- Trang 1 ---
+Mã|Ngày|Nội dung|Số trang tài liệu
+001|05/12/2026|Rà soát danh mục|3
+0001234567890123456789|06/12/2026|Lưu bản nháp|2

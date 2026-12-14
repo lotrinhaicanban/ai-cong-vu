@@ -1,0 +1,56 @@
+[
+  {
+    "id": "A1",
+    "name": "Bảng kiểm kê A1",
+    "kind": "Chữ OCR giả lập",
+    "sha": "72f686a18c3d1116c4f9db14990d390eda0c48e18c39d0189b15c11eeeffdde3",
+    "declared": 1,
+    "scope": [
+      1
+    ],
+    "purpose": "Đào tạo",
+    "permission": true,
+    "restricted": false
+  },
+  {
+    "id": "B1",
+    "name": "Bảng kiểm kê B1",
+    "kind": "Chữ OCR giả lập",
+    "sha": "d58ea6a5192fe3cb7fab1641020e2237fdaaf674f263066b0b5efb55b845ff0e",
+    "declared": 2,
+    "scope": [
+      1,
+      2
+    ],
+    "purpose": "Đào tạo",
+    "permission": true,
+    "restricted": false
+  },
+  {
+    "id": "C1",
+    "name": "Bảng kiểm kê C1",
+    "kind": "Chữ OCR giả lập",
+    "sha": "0d307a5b86013f65d4fa5c30b71abf3a55bacddda1bab774049b93aace61e7b4",
+    "declared": 2,
+    "scope": [
+      1,
+      2
+    ],
+    "purpose": "Đào tạo",
+    "permission": true,
+    "restricted": false
+  },
+  {
+    "id": "C2",
+    "name": "Bảng kiểm kê C2",
+    "kind": "Chữ OCR giả lập",
+    "sha": "e0bc7103c05c75546cd1e1bf7ea08e9df30c34e403efa6e16bf2ce0d0afda04a",
+    "declared": 1,
+    "scope": [
+      1
+    ],
+    "purpose": "Đào tạo",
+    "permission": true,
+    "restricted": false
+  }
+]
