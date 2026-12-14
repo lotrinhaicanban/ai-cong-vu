@@ -1,5 +1,7 @@
 # Roadmap V1
 
+- 14/12/2026 · [TASK-WEB-009F · SK05 và đối chiếu bản trình bày](research/TASK-WEB-009F-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
+
 - 14/12/2026 · [TASK-WEB-009E · SK02, SK03 và xuất báo cáo XLSX, DOCX](research/TASK-WEB-009E-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
 
 - 14/12/2026 · [TASK-WEB-009C · SK01 v0.3 và nguyên mẫu công văn DOCX](research/TASK-WEB-009C-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
