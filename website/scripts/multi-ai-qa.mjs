@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import config from '../vercel.json' with {type:'json'};
@@ -44,9 +45,19 @@ try {
     } else {
       const source=await sample.inputValue();
       assert(source.trim() && (i===9 || !source.includes('Trích đoạn giả lập của dự thảo')));
+      const fields=modal.locator('textarea');
+      assert(await fields.count()>=2);
+      for(const field of await fields.all()){
+        const value=await field.inputValue();
+        assert(value.trim());
+        await field.fill('');
+        assert(await ready.isDisabled());
+        await field.fill(value);
+      }
       await sample.fill('   ');
       assert(await ready.isDisabled());
-      await sample.fill(source);
+      const changed=source+' · Đắk Lắk';
+      await sample.fill(changed);
       await ready.check();
       let original;
       for(const [name,url] of Object.entries(urls)){
@@ -54,7 +65,7 @@ try {
         assert.equal(await modal.locator('a[target]').getAttribute('href'),url);
         await copy.click();
         const text=await page.evaluate(()=>window.copied);
-        assert(text.includes(JSON.stringify(source.trim())));
+        assert(text.includes(JSON.stringify(changed)));
         assert.equal(text,original??text);
         original=text;
       }
@@ -63,9 +74,28 @@ try {
       assert.equal(await rows.count(),12);
       await rows.first().selectOption('Có');
       await modal.locator('section textarea').first().fill('TEST_NOTE');
+      if(i===1){
+        await modal.locator('section input').first().fill('=1+1');
+        await modal.locator('input[type=datetime-local]').first().fill('2026-12-14T10:15');
+        await modal.locator('section textarea').first().fill('~~~\n+1\t@SUM -1 <img> Đắk');
+        const file=page.waitForEvent('download');
+        await modal.getByText('Tải phiếu Markdown').click();
+        const download=await file;
+        assert.equal(download.suggestedFilename(),'UD01-quan-sat.md');
+        const md=readFileSync(await download.path(),'utf8');
+        assert(md.includes('Model · =1+1') && md.includes('2026-12-14T10:15') && md.includes('Đắk'));
+        assert(Object.keys(urls).every(n=>md.includes(n)));
+        assert.equal(md.match(/~~~/g).length,2);
+        assert(!/^[=+@-]|\t/m.test(md) && !md.includes(source.slice(0,20)) && !md.includes('Nguồn giả lập'));
+        await modal.getByText('Xóa kết quả').click();
+        await modal.getByText('Đã xóa phiếu trên trang.').waitFor();
+        assert.deepEqual(await rows.evaluateAll(nodes=>nodes.map(el=>el.value)),Array(12).fill('Chưa thử'));
+        assert.deepEqual(await modal.locator('section input,section textarea').evaluateAll(nodes=>nodes.map(el=>el.value)),Array(9).fill(''));
+        assert.equal(await modal.locator('section input').first().inputValue(),'');
+      }
       await sample.fill('Thay đổi giả lập');
       assert.equal(await copy.count(),0);
-      await modal.getByText('Đặt lại').click();
+      await modal.getByRole('button',{name:'Đặt lại',exact:true}).click();
       assert.equal(await sample.inputValue(),source);
       assert(!await ready.isChecked());
     }
@@ -98,12 +128,17 @@ try {
   await modal.evaluate(el=>el.scrollTop=0);
   await shot('mobile-dark');
   await modal.locator('summary').last().click();
-  for(const width of [320,390,768,1440]){
+  for(const colorScheme of ['light','dark']) for(const width of [320,360,390,430,768,1440]){
+    await page.emulateMedia({colorScheme});
     await page.setViewportSize({width,height:860});
+    await modal.locator('section').first().scrollIntoViewIfNeeded();
     assert(await modal.evaluate(el=>el.scrollWidth<=el.clientWidth),String(width));
   }
   await modal.locator('section').first().scrollIntoViewIfNeeded();
   await shot('comparison');
+  await page.emulateMedia({colorScheme:'light'});
+  await modal.evaluate(el=>el.scrollTop=0);
+  await shot('desktop-form');
   await page.evaluate(()=>{ navigator.clipboard.writeText=async()=>{throw Error('denied');}; });
   await copy.click();
   await modal.locator('.copy-control .error').waitFor();
