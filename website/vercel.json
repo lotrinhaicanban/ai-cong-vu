@@ -16,7 +16,8 @@
       "codex/web-005c-learning-studio": false,
       "codex/web-005b-visual-learning": false,
       "feat/web-004-ui-ux": false,
-      "codex/web-005-learning-experience": false
+      "codex/web-005-learning-experience": false,
+      "codex/web-009d-sk04-fix03-regression": false
     }
   }
 }
