@@ -1,5 +1,6 @@
 'use client';
 
+import Workbench from './workbench';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../../components/icon';
@@ -17,7 +18,7 @@ function matches(item: Application, query: string) {
   return query.split(' ').every(term => text.includes(term));
 }
 
-function WorkCard({ item }: { item: Application }) {
+function WorkCard({ item, open }: { item: Application; open: () => void }) {
   const { lesson, skill } = item;
   return <article id={lesson?.code ?? skill?.code ?? item.id} data-app={item.id} className={'card ' + styles.card}>
     <div className={styles.meta}>
@@ -43,14 +44,15 @@ function WorkCard({ item }: { item: Application }) {
       </>}
     </details>
     <div className={styles.actions}>
+      <button type="button" className="btn" onClick={open}>{item.status === 'Đang phát triển' ? 'Tự đối chiếu' : 'Tạo prompt'}<span className={styles.sr}> {item.id}</span></button>
       {lesson ? <>
-        <Link className="btn" href={'/lab/?' + lesson.query}>Thực hành {lesson.code}</Link>
+        <Link href={'/lab/?' + lesson.query}>Thực hành {lesson.code}</Link>
         <Link href={'/learn/' + lesson.slug}>Học {lesson.code}</Link>
         {skill && <Link href={'/skills/' + skill.slug}>{skill.code}</Link>}
       </> : skill ? <>
         <span>Chỉ hướng dẫn</span>
         <Link className="btn secondary" href={'/skills/' + skill.slug}>Đọc {skill.code}</Link>
-      </> : <span>Thực hành theo hướng dẫn</span>}
+      </> : null}
     </div>
   </article>;
 }
@@ -59,6 +61,7 @@ export default function Library({ items }: { items: Application[] }) {
   // The static page can be visible before React attaches filter handlers.
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
+  const [active, select] = useState<Application | null>(null);
   const [search, setSearch] = useState('');
   const [group, setGroup] = useState('');
   const [status, setStatus] = useState('');
@@ -76,6 +79,7 @@ export default function Library({ items }: { items: Application[] }) {
   }
 
   return <>
+    {active && <Workbench item={active} close={() => select(null)} />}
     <div role="search" className={'card ' + styles.filters}>
       <label>Tìm theo công việc
         <input ref={input} type="search" disabled={!ready} placeholder="Ví dụ: công văn, SK02" autoComplete="off"
@@ -99,7 +103,7 @@ export default function Library({ items }: { items: Application[] }) {
       ? results.length + ' ứng dụng' + (group ? ' · ' + group : '')
       : 'Không tìm thấy ứng dụng. Thử từ khóa ngắn hơn hoặc xóa bộ lọc.'}</p>
     <div className={styles.grid}>
-      {results.map(item => <WorkCard key={item.id} item={item} />)}
+      {results.map(item => <WorkCard key={item.id} item={item} open={() => select(item)} />)}
     </div>
   </>;
 }
