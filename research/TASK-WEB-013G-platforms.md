@@ -1,0 +1,2 @@
+# Đối chiếu 14/12/2026
+[Danh mục](../development/quality/platforms.json) có URL chính thức cho từng bề mặt. GPT tùy chỉnh dừng theo lịch chung 11/12/2026, kiểm ngoại lệ trước khi dùng. Không dùng GPT làm bằng chứng ChatGPT Skills. Không suy từ Claude Code sang Claude hoặc Gemini CLI sang Gems. Khả năng chưa xác minh để mở, đặc biệt định dạng, hạn mức, OCR, render, phiên bản và chính sách workspace. Không có phiên thực nghiệm được xác nhận. Adapter chỉ hướng dẫn vận hành.

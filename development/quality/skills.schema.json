@@ -1,0 +1,130 @@
+{
+  "type": "array",
+  "minItems": 5,
+  "maxItems": 5,
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "version",
+      "current",
+      "commit",
+      "core",
+      "archive",
+      "prompt",
+      "manifest",
+      "quickstart",
+      "scope",
+      "inputs",
+      "output",
+      "permission",
+      "tools",
+      "limit",
+      "evidence",
+      "history",
+      "assets",
+      "files",
+      "platforms",
+      "acceptance",
+      "tests",
+      "distribution"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "version": {
+        "type": "string",
+        "minLength": 1
+      },
+      "current": {
+        "type": "string",
+        "minLength": 1
+      },
+      "commit": {
+        "type": "string",
+        "minLength": 1
+      },
+      "core": {
+        "type": "string",
+        "minLength": 1
+      },
+      "archive": {
+        "type": "string",
+        "minLength": 1
+      },
+      "prompt": {
+        "type": "string",
+        "minLength": 1
+      },
+      "manifest": {
+        "type": "string",
+        "minLength": 1
+      },
+      "quickstart": {
+        "type": "string",
+        "minLength": 1
+      },
+      "scope": {
+        "type": "string",
+        "minLength": 1
+      },
+      "inputs": {
+        "type": "string",
+        "minLength": 1
+      },
+      "output": {
+        "type": "string",
+        "minLength": 1
+      },
+      "permission": {
+        "type": "string",
+        "minLength": 1
+      },
+      "tools": {
+        "type": "string",
+        "minLength": 1
+      },
+      "limit": {
+        "type": "string",
+        "minLength": 1
+      },
+      "evidence": {
+        "type": "string",
+        "minLength": 1
+      },
+      "history": {
+        "type": "string",
+        "minLength": 1
+      },
+      "assets": {
+        "type": "object"
+      },
+      "files": {
+        "type": "object"
+      },
+      "platforms": {
+        "type": "array"
+      },
+      "acceptance": {
+        "const": "draft"
+      },
+      "tests": {
+        "const": "NOT RUN"
+      },
+      "distribution": {
+        "enum": [
+          "locked",
+          "internal"
+        ]
+      }
+    },
+    "additionalProperties": false
+  }
+}
