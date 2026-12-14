@@ -19,21 +19,19 @@ for n, item in enumerate(json.loads(read(site/'content/skills.json')),1):
     assert prompt.split('## Phiếu nhập')[0].strip() in skill
     skill += '\n## Đào tạo · Chưa nghiệm thu\n[Phiếu nhập](templates/input.md) · [Khung](templates/draft.md) · [Tự kiểm](checklist.md) · [Hướng dẫn](README.md)\n'
     usage = read(Path('development/training-guide.md'))
-    if code == 'SK04':
-        caution = 'Chỉ dùng bản chép giả lập đã xác nhận quyền. Không nhập TSV vào Excel hoặc chuyển dữ liệu thật. Chưa nghiệm thu an toàn.\n'
-        skill += caution
-        usage += '\n'+caution
-        prompt = caution + '\n'+prompt
     files = {'SKILL.md':skill,'templates/input.md':form,'templates/draft.md':read(folder/'templates/draft.md'),
              'checklist.md':read(folder/'checklist.md'),'README.md':usage,'prompt.txt':prompt}
     for value in files.values():
         assert not re.search(r'(?i)answer-key|đáp án|/tests/|/pilot/|T\d\d\b|results\.md|giáo án|FIX03',value)
     prefix = code.lower()
-    pack(files,slug,dest/(prefix+'.zip'))
-    write(dest/(prefix+'-prompt.txt'),prompt)
-    write(dest/(prefix+'-form.md'),form)
-    for path in sorted(dest.glob(prefix+'*')):
-        assert path.name in (prefix+'.zip',prefix+'-prompt.txt',prefix+'-form.md')
-        hashes[path.name]=digest(path.read_bytes())
-assert len(hashes)==15
+    names = [prefix+'-form.md']
+    write(dest/names[0], form)
+    if code != 'SK04':
+        names.extend([prefix+'.zip', prefix+'-prompt.txt'])
+        pack(files, slug, dest/names[1])
+        write(dest/names[2], prompt)
+    for name in names:
+        hashes[name] = digest((dest/name).read_bytes())
+assert len(hashes) == 13
+assert set(hashes) == {p.name for p in dest.iterdir()}, 'Unexpected download, check toolkit directory'
 write(site/'scripts/toolkit-hashes.json',json.dumps(hashes,indent=2,sort_keys=True)+'\n')

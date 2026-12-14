@@ -148,7 +148,9 @@ assert.deepEqual(readdirSync(new URL('public/', website)).sort(), ['course-showc
 const toolkit = new URL('public/toolkit/', website);
 const downloads = JSON.parse(readFileSync(new URL('toolkit-hashes.json', import.meta.url), 'utf8'));
 const expectedNames = manifest.skills.flatMap(({ slug }) =>
-  ['.zip', '-prompt.txt', '-form.md'].map(suffix => slug.slice(0, 4) + suffix)).sort();
+  (slug.startsWith('sk04-') ? ['-form.md'] : ['.zip', '-prompt.txt', '-form.md'])
+    .map(suffix => slug.slice(0, 4) + suffix)).sort();
+assert.equal(expectedNames.length, 13);
 assert(lstatSync(toolkit).isDirectory(), 'Expected toolkit directory');
 assert.deepEqual(Object.keys(downloads).sort(), expectedNames);
 assert.deepEqual(readdirSync(toolkit).sort(), expectedNames);

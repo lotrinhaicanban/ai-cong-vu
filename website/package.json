@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/check-export.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "prebuild": "npm run content:check",

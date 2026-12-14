@@ -30,12 +30,20 @@ const errors = [];
       assert.equal(await page.locator('.lab pre').first().textContent(), lessons[l-1].data);
       await permission.focus();
       await page.keyboard.press('Space');
-      await copy.first().waitFor();
-      assert.equal(await page.locator('.lab a[target="_blank"]').getAttribute('href'),'https://chatgpt.com/');
-      for(const [i,value] of [(s ? skills[s-1] : lessons[l-1]).prompt, lessons[l-1].data].entries()){
-        await copy.nth(i).click();
-        await page.locator('.copy-control .success').nth(i).waitFor();
-        assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).replace(/\r\n/g,'\n'),value);
+      if (s === 4) {
+        await page.getByText('Tự đối chiếu trên biểu mẫu', { exact: false }).waitFor();
+        assert.equal(await page.locator('.lab .copy-control, .lab a[target="_blank"]').count(), 0);
+        assert.equal(await page.locator('.lab pre').count(), 1);
+        assert.equal(await page.locator('.lab a[download]').getAttribute('href'), '/toolkit/sk04-form.md');
+        assert(!(await page.locator('.lab').innerText()).includes('Hướng dẫn tự chứa'));
+      } else {
+        await copy.first().waitFor();
+        assert.equal(await page.locator('.lab a[target="_blank"]').getAttribute('href'),'https://chatgpt.com/');
+        for(const [i,value] of [(s ? skills[s-1] : lessons[l-1]).prompt, lessons[l-1].data].entries()){
+          await copy.nth(i).click();
+          await page.locator('.copy-control .success').nth(i).waitFor();
+          assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).replace(/\r\n/g,'\n'),value);
+        }
       }
       assert.equal(await checks.count(),3);
       for(const box of await checks.all()) await box.check();
@@ -69,7 +77,18 @@ const errors = [];
         assert.equal(await permission.count(),0);
       }else assert((await select.inputValue()).startsWith('skill=SK0'+(i-7)+'&'));
     }
+    await open('skill=SK04');
+    await validate(4,4);
+    await select.selectOption('lesson=B04');
+    await page.locator('.lab strong').filter({hasText:/^B04/}).waitFor();
+    await validate(0,4);
+    await select.selectOption('skill=SK04&lesson=B04');
+    await page.locator('.lab strong').filter({hasText:/^SK04/}).waitFor();
+    await validate(4,4);
+    await permission.uncheck();
+    assert.equal(await page.locator('.lab a[download]').count(),0);
     await select.selectOption('skill=SK01&lesson=B03');
+    await page.locator('.lab strong').filter({hasText:/^SK01/}).waitFor();
     await permission.check();
     await checks.first().check();
     await select.selectOption('lesson=B03');
@@ -92,6 +111,6 @@ const errors = [];
     await permission.uncheck();
     assert.equal(await copy.count(),0);
     assert.deepEqual(errors,[]);
-    console.log('40 pairs, 7 malformed, 13 links, 26 clipboard reads, reset, denial, keyboard, 12 expanded views OK',base);
+    console.log('40 pairs, 7 malformed, 13 links, SK04 form only, 26 clipboard reads including B04 switch, reset, denial, keyboard, 12 expanded views OK',base);
   } finally { await browser.close(); }
 })().catch(e=>{ console.error(e); process.exitCode=1; });

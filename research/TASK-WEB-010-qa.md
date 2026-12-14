@@ -1,5 +1,8 @@
 # TASK-WEB-010 · Beta kỹ thuật và hồ sơ nghiệm thu tổng thể
 
+> Cập nhật [WEB-009G-FIX01](TASK-WEB-009G-FIX01-qa.md) ngày 14/12/2026. SK04 đang hoàn thiện. Chặn ZIP, TXT và quickstart. Còn 13 tệp. Số 15 trong kết quả trước FIX01 chỉ có giá trị lịch sử. Các ứng viên và FIX03 chưa nghiệm thu.
+
+
 14/12/2026 · Draft, chờ duyệt. Giữ 7/44 và 5/36. ChatGPT Free, Excel thủ công và đánh giá người học tạm hoãn. Không suy ra nghiệm thu nghiệp vụ từ QA kỹ thuật.
 
 V1.0 Beta chờ duyệt. Giữ nhãn thử nghiệm, giảm tải trước ở điều hướng chính, thêm cấu hình nosniff, Referrer-Policy, Permissions-Policy, hạn chế object, base và nhúng trang, tệp toolkit tải dưới dạng đính kèm. Chưa kiểm header thực trên Vercel.
