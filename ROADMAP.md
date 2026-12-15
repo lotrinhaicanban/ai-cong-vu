@@ -1,4 +1,5 @@
 # Roadmap V1
+- 15/12/2026 · [TASK-WEB-013I](research/TASK-WEB-013I-handover.md) — Chờ 10 phiên Free riêng trên SK01 0.5, SK03 và SK05 0.4 DRAFT. SK02 giữ nguyên, SK04 khóa.
 - 15/12/2026 · [TASK-WEB-013H-FIX01](development/quality/automation/free-lite/QA-REPORT.md) — Sàng lọc ChatGPT Free trên máy, chờ duyệt. Giữ SK04 khóa và tách kiểm thử nghiệp vụ.
 - 14/12/2026 · [WEB-013C](research/TASK-WEB-013C-handover.md) — SK02 v0.3 draft chờ rà soát, 42 tổ hợp prompt NOT RUN.
 
