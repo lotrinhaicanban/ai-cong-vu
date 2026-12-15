@@ -33,7 +33,8 @@
       "codex/web-013f-sk05-professional": false,
       "codex/web-013g-multi-ai-acceptance": false,
       "codex/web-013h-auto-test-runner": false,
-      "codex/web-013h-fix01-free-test-lite": false
+      "codex/web-013h-fix01-free-test-lite": false,
+      "codex/web-013i-professional-refinement": false
     }
   },
   "headers": [
