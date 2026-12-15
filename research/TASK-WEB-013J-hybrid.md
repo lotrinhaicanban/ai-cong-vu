@@ -1,0 +1,9 @@
+# Document Inspector 1.0 và gói AICV-E1
+
+[Inspector](../development/quality/hybrid/inspector.py) dùng engine.py, visual.py, pins.json và registry.json của sk05-professional. Dùng launch.cmd tại gốc bộ bàn giao. Chỉ nhận chín lựa chọn ghim từ fixture đào tạo. F01 đối chiếu A1/A2, G01 đối chiếu A2/C, Before đối chiếu B/after. Chọn nhóm khác phải xác nhận lại. Không có bộ đọc hồ sơ tùy ý.
+
+- Trước phân tích, kiểm phạm vi, kích thước tối đa 5 triệu byte và SHA-256. DOCX giới hạn 256 mục, 16 MiB giải nén và tỷ lệ 160, chặn đường dẫn thoát, mã hóa, macro, nhúng, thực thể và quan hệ ngoài. PDF tối đa 24 trang và tổng diện tích 24 triệu pt², không nhận PDF cần mật khẩu hay đính tệp. Không mở liên kết, chạy Office hoặc OCR.
+- [Mẫu G01](../development/quality/hybrid/packet.json) lưu schema, scope, tool và phiên bản, review, sources, evidence, comparison, signals, limits. Mỗi ID trong một gói đi với nguồn, hash, phương pháp, quy tắc, vị trí, giá trị thô, đơn vị, giá trị quy đổi nếu có, trạng thái và giới hạn. OBSERVED chỉ mô tả phép đọc. Dùng hash và phạm vi cùng ID khi trích dẫn.
+- DOCX đo section, hướng, lề, giấy, style, font, run, đoạn, khoảng cách, bảng, header/footer và PAGE. Quy đổi mm bằng twip × 25,4 / 1440. Phải xem in riêng để biết trang Word. PDF ghi từng trang, khung chữ, font đọc được, ảnh và dấu hiệu trống hoặc sát mép. Ảnh PNG để kiểm bằng mắt. Không kết luận tràn chỉ từ tọa độ.
+- So tập khối chữ và cấu trúc, có thể mất khác biệt thứ tự hoặc số lần lặp. Số trang Word và chênh lệch với PDF chưa xác minh. Không chọn nguồn chuẩn. Lưu JSON, Markdown và ảnh vào thư mục mới, giữ nguyên gốc.
+- Lite chỉ so JSON nhập với toàn bộ mẫu G01 ghim sau khi parse, kể cả thứ tự khóa. Có thể từ chối bản tương đương đã sắp lại. Không nội suy dữ liệu tải vào prompt. Trích đoạn cố định kèm tệp mẫu, không kèm kết luận chấm. Nếu không có gói chỉ rà chữ đọc được. Đối chiếu mẫu không chứng minh người nhập đã đo độc lập.
