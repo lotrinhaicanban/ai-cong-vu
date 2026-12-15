@@ -1,0 +1,19 @@
+{
+  "code": "SK05",
+  "version": "0.4",
+  "base": "0.3",
+  "status": "draft",
+  "regression": "NOT RUN",
+  "source": "79cb7d3ed3bc519c03f42541211be57984a5b5dd6f699043010ed283fef0ef13",
+  "core": "d8cb92607786c830322d7a5763ca032f449f2f793ffaa8f2a56f3eabfbe4dad0",
+  "prompts": "af503d44ce1ea9b57b95207285871fb62327613f66f6851cad5654e69cf7528c",
+  "archive": "2266d2e9005c8e346dcc6ae645550e94e11298278aca83a025e34bbedd44e401",
+  "files": {
+    "SKILL.md": "022cce71f85cfc21101e5cdfa9d9c5f26f4963aa1446cac702ac74ac613df593",
+    "checklist.md": "ee9396acf6cab25eee3b93ba7e6e47015214dfd7baf502bbe0675b1d448b85b7",
+    "platforms.md": "2c66b19cbbb702510af3392d334abcf4fc032fb29bc34cd75e9d06caa35d3b51",
+    "quickstart.md": "2caea4a30dafe28a065d4b7c38b0c5312695a8765db5ea16639ab2ab32151422",
+    "templates/draft.md": "6dc3a5d51905a7a9a705128c850d148785a3794260da55130a4f788a6505b80c",
+    "templates/input.md": "36e628b423e24816bdda9b5d19e5eadfd3957612694a51622c3a11693cc0182f"
+  }
+}
