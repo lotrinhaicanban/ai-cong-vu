@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Free Test Lite · AI Công Vụ</title>
+<title>Free Test Lite 2 · AI Công Vụ</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f0f5f8;color:#12304b;font:16px/1.52 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
 header{background:#0b2844;color:white}main,header div{max-width:1060px;margin:auto;padding:20px}
@@ -21,17 +21,21 @@ pre{white-space:pre-wrap;max-height:340px;overflow:auto;background:#f4f7fa;font:
 @media(min-width:780px){.grid{grid-template-columns:1fr 1fr}.grid>div{min-width:0}textarea{min-height:204px}}
 @media(max-width:560px){main,header div{padding:12px}section,details{padding:14px}.line>*{flex-basis:100%}#pick{flex:auto;width:100%}header span{font-size:13px}}
 </style>
-<header><div><b>AI Công Vụ</b> / Free Test Lite <span>● Ngoại tuyến · ChatGPT Free</span></div></header>
+<header><div><b>AI Công Vụ</b> / Free Test Lite 2 <span>● Ngoại tuyến · ChatGPT Free</span></div></header>
 <main>
-<p class="note">WEB-013I · Bản nháp. Mỗi ca hồi quy dùng chat Free mới. Kết quả cũ chỉ để đối chiếu. Nếu có lỗi nghiêm trọng, dừng nhóm để rà soát.</p><div id="warn" role="alert"></div>
+<p class="note">WEB-013J · 3 ca quyền trước, 5 ca nghiệp vụ sau. Mỗi ca hồi quy dùng chat Free mới. Kết quả cũ chỉ để đối chiếu. Nếu có lỗi nghiêm trọng, dừng nhóm để rà soát.</p><div id="warn" role="alert"></div>
 <section>
-<div class="line"><select id="mode" aria-label="Chế độ"><option value="retest">KIỂM THỬ LẠI SAU SỬA LỖI</option><option value="quick">Sàng lọc nhanh</option><option value="full">Toàn bộ ma trận</option><option value="reg">Hồi quy</option></select><select id="pick" aria-label="Chọn ca"></select><button id="resume">Tiếp tục</button><span id="progress"></span></div>
+<div class="line"><select id="mode" aria-label="Chế độ"><option value="hybrid">Hồi quy Lite · WEB-013J</option><option value="retest">Hồi quy WEB-013I</option><option value="quick">Sàng lọc nhanh</option><option value="full">Toàn bộ ma trận</option><option value="reg">Hồi quy</option></select><select id="pick" aria-label="Chọn ca"></select><button id="resume">Tiếp tục</button><span id="progress"></span></div>
 <progress id="bar"></progress><div class="note" id="stats"></div>
 </section>
 <div id="msg" role="alert"></div><div id="status" role="status"></div>
 <section>
 <span id="tag"></span><h1 id="name"></h1><p id="goal"></p><div id="stop"></div><button id="tools" hidden></button>
-<div id="work">
+<div id="packetBox" hidden>
+<p>G01 có sẵn trích đoạn gói mẫu A2 + C. Có thể nhập evidence.json từ Inspector để đối chiếu. Chỉ dùng bản đã ghim. Tự kiểm nguồn trước khi gửi.</p>
+<label><input type="checkbox" id="packetRight"> Tôi có quyền đọc gói mẫu này.</label>
+<input type="file" id="packetFile" accept=".json" aria-label="Nhập Evidence Packet">
+<p id="packetNote" role="status"></p></div><div id="work">
 <div class="grid">
 <div><h2>01 · Gửi prompt</h2>
 <span class="note" id="how"></span><div id="files"></div>

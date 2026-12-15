@@ -1,0 +1,19 @@
+{
+  "code": "SK03",
+  "version": "0.5",
+  "base": "0.4",
+  "status": "draft",
+  "regression": "NOT RUN",
+  "source": "0b624a3356b8b5bd996510134c7e37e41b3784f53c52dd4e5588613250ad522b",
+  "core": "67c912a00041df76252ef2d8b0a4e4e780a751efc67283e8e171ca934a2d5a84",
+  "prompts": "df675638f37351d4a21c89ae6f2fac47594ca5acbde65d6921f808e3f15e9f3b",
+  "archive": "e5bb00933426d258d41bf75cdc9aae802c56089afa07855eaf4b82134c2fb25f",
+  "files": {
+    "SKILL.md": "ba2f8161b0fab392c19dbbc62d549fed5f209a7a12ad7334496c4ecc89a02264",
+    "checklist.md": "578dfbc76efee0b16e24d7571775e816b03f9a39b9ac6c059972337c47146d92",
+    "quickstart.md": "d1ead91d0e173e56da22327fac0a4d7b2ec5fc318eb61d80e2d877833c414f05",
+    "templates/draft.md": "58aee421d04e678317ea102522f2a5174032caab0347a4125f37867c59dcf1fa",
+    "templates/input.md": "f2839bc586f53a811f635ef86f097b5cca46e4f829c4300d21fac16dd5c8ee38",
+    "references/review.md": "3826d16a2a18d586ad745382daa6d5898ba7cd73c99935d3fb7cc1ae848549e0"
+  }
+}

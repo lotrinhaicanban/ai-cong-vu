@@ -1,11 +1,10 @@
-AI CÔNG VỤ · FREE TEST LITE
+AI CÔNG VỤ · FREE TEST LITE 2 · WEB-013J
 
-1. Giải nén vào thư mục riêng. Mở FREE-TEST-LITE.html bằng Chrome hoặc Edge.
-2. Chọn “Sao chép & mở ChatGPT”. Mở chat mới trong ChatGPT Free.
-3. Dán prompt, đính kèm đúng tệp giả lập nếu có và tự gửi.
-4. Dán nguyên văn phản hồi về Lite. Xác nhận quyền.
-5. Bấm “Lưu, kiểm tra & chuyển ca”. Cuối buổi chọn “XUẤT TOÀN BỘ KẾT QUẢ”.
+1. Giải nén trước. Mở FREE-TEST-LITE.html bằng Chrome hoặc Edge.
+2. Chọn Hồi quy Lite · WEB-013J. Thử T03 của SK01, SK03, SK05 trước.
+3. Mỗi ca mở chat ChatGPT Free mới. Chỉ gửi prompt và đúng tệp mẫu được phép theo ca.
+4. Dán nguyên văn phản hồi, xác nhận quyền, chọn Lưu, kiểm tra & chuyển ca.
+5. Dừng nhóm nếu có lỗi nghiêm trọng. Xuất toàn bộ kết quả thành ZIP cuối buổi.
 
-Chọn KIỂM THỬ LẠI SAU SỬA LỖI. Bắt đầu SK01-T03 v0.5, tổng 10 phiên mới. Không cần thử lại toàn bộ phiên cũ.
-Chỉ dùng dữ liệu giả lập được phép. Không gửi cả gói, báo cáo, hồ sơ thật hay khóa truy cập.
-Không cần cài đặt hoặc nạp tiền. ChatGPT Free cần Internet và có giới hạn lượt.
+Tổng 8 ca mới, chưa chạy. Không cần API key. Không gửi cả gói hoặc hồ sơ thật.
+G01 có trích đoạn sẵn. Muốn đo lại, xem HUONG-DAN.md.

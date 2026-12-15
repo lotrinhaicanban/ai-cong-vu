@@ -24,7 +24,7 @@ async function test(channel,width){
  }
  try{
   await open()
-  assert.equal((await read()).current,'SK01-T03@0.5');await p.selectOption('#mode','quick');assert.equal((await read()).current,'SK01-T08')
+  assert.equal((await read()).current,'SK01-T03@0.6');await p.selectOption('#mode','quick');assert.equal((await read()).current,'SK01-T08')
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
   assert.equal(await p.evaluate(()=>D.order.length===22&&full.length===128&&D.matrix.length===384&&D.order.filter(available).length===20),true)
   assert.equal(await p.evaluate(async()=>{
@@ -38,7 +38,7 @@ async function test(channel,width){
    }
    for(const f of Object.values(D.assets))if(await hash(Uint8Array.from(atob(f.data),x=>x.charCodeAt(0)))!==f.hash)return -1
    return count
-  }),81)
+  }),89)
   await pick('SK01-T09d');await click('tools');await pick('SK01-T09d')
   assert.ok(await p.isHidden('#work'));await click('tools');await pick('SK01-T08')
   await p.evaluate(()=>{window.open=u=>window.opened=u})
