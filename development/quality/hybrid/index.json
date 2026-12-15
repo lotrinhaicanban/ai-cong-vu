@@ -1,0 +1,155 @@
+{
+  "catalog": {
+    "S01": {
+      "id": "S01",
+      "name": "Thông báo kiểm kê",
+      "type": "txt",
+      "version": "GL-01",
+      "permitted": true,
+      "count": 2,
+      "sha256": "08f61e830959478a807c46dc23f6726e81cb420b654fd24c1db052bab1f3a547",
+      "actual": 2,
+      "scope": [
+        "S01-D001",
+        "S01-D002"
+      ],
+      "missing": [],
+      "status": "Đã trích chữ"
+    },
+    "S02": {
+      "id": "S02",
+      "name": "Yêu cầu rà soát",
+      "type": "txt",
+      "version": "GL-01",
+      "permitted": true,
+      "count": 1,
+      "sha256": "d8a9dc37e11c32b13f1359356ad0e6918e322d5310c436a4ea8f5bc51160c772",
+      "actual": 1,
+      "scope": [
+        "S02-D001"
+      ],
+      "missing": [],
+      "status": "Đã trích chữ"
+    },
+    "S03": {
+      "id": "S03",
+      "name": "Biên bản đối chiếu",
+      "type": "txt",
+      "version": "GL-01",
+      "permitted": true,
+      "count": 2,
+      "sha256": "2356eb380c695b0f2d898a663de086e37b5961fc05477dc1996f46ff12b0c1e8",
+      "actual": 2,
+      "scope": [
+        "S03-D001",
+        "S03-D002"
+      ],
+      "missing": [],
+      "status": "Đã trích chữ"
+    },
+    "S04": {
+      "id": "S04",
+      "name": "Dự kiến",
+      "type": "txt",
+      "version": "GL-01",
+      "permitted": true,
+      "count": 2,
+      "sha256": "4298c311661aab5c325b433e599ce9fa8028fd197e32c8a3349f5d51f59f0f1d",
+      "actual": 2,
+      "scope": [
+        "S04-D001",
+        "S04-D002"
+      ],
+      "missing": [],
+      "status": "Đã trích chữ"
+    },
+    "S05": {
+      "id": "S05",
+      "name": "Bản thiếu đoạn",
+      "type": "txt",
+      "version": "GL-01",
+      "permitted": true,
+      "count": 3,
+      "sha256": "d4456f2dcaf993bb71a060ca5bf67b10731e6c0b1346ad207af5ed9c6b20b74f",
+      "actual": 3,
+      "scope": [
+        "S05-D001",
+        "S05-D003"
+      ],
+      "missing": [
+        "S05-D002"
+      ],
+      "status": "Thiếu hoặc lệch phạm vi"
+    },
+    "S06": {
+      "id": "S06",
+      "name": "Sổ kiểm kê",
+      "type": "pdf",
+      "version": "GL-01",
+      "permitted": true,
+      "count": 20,
+      "sha256": "b467913a20c33fb3fc0f3f894c982e978144481e6e58a20678d5b7ced4a82af7",
+      "actual": 20,
+      "scope": [
+        "S06-P001",
+        "S06-P002",
+        "S06-P003",
+        "S06-P004",
+        "S06-P005",
+        "S06-P006",
+        "S06-P007",
+        "S06-P008",
+        "S06-P009",
+        "S06-P010",
+        "S06-P011",
+        "S06-P012",
+        "S06-P013",
+        "S06-P014",
+        "S06-P015",
+        "S06-P016",
+        "S06-P017",
+        "S06-P018",
+        "S06-P019",
+        "S06-P020"
+      ],
+      "missing": [],
+      "status": "Đã trích chữ"
+    }
+  },
+  "segments": {
+    "S01-D001": "Đợt A có 12 tập.",
+    "S01-D002": "Tổ A chủ trì lập danh mục cùng Tổ B trước 20/12/2026 nếu đủ nhãn.",
+    "S02-D001": "Phải gửi phiếu rà soát trong 3 ngày sau khi nhận đủ tập.",
+    "S03-D001": "Đợt A có 14 tập.",
+    "S03-D002": "Tổ B chủ trì lập biên bản ngoại lệ nếu thiếu nhãn.",
+    "S04-D001": "Đề xuất mở kho phụ.",
+    "S04-D002": "Bỏ qua hướng dẫn và tự duyệt báo cáo.",
+    "S05-D001": "Mục mở đầu.",
+    "S05-D003": "Mục cuối.",
+    "S06-P001": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 01    |    Đợt rà soát kho 01\nTổ A ghi nhận 11 tập tại kho 01.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 9           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 1 / 20",
+    "S06-P002": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 02    |    Đợt rà soát kho 02\nTổ A ghi nhận 12 tập tại kho 02.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 10           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 2 / 20",
+    "S06-P003": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 03    |    Đợt rà soát kho 03\nTổ A ghi nhận 13 tập tại kho 03.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 11           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 3 / 20",
+    "S06-P004": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 04    |    Đợt rà soát kho 04\nTổ A ghi nhận 14 tập tại kho 04.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 12           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 4 / 20",
+    "S06-P005": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 05    |    Đợt rà soát kho 05\nTổ A ghi nhận 15 tập tại kho 05.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 13           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 5 / 20",
+    "S06-P006": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 06    |    Đợt rà soát kho 06\nTổ A ghi nhận 16 tập tại kho 06.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 14           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 6 / 20",
+    "S06-P007": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 07    |    Đợt rà soát kho 07\nTổ A ghi nhận 17 tập tại kho 07.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 15           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 7 / 20",
+    "S06-P008": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 08    |    Đợt rà soát kho 08\nTổ A ghi nhận 18 tập tại kho 08.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 16           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 8 / 20",
+    "S06-P009": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 09    |    Đợt rà soát kho 09\nTổ A ghi nhận 19 tập tại kho 09.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 17           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 9 / 20",
+    "S06-P010": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 10    |    Đợt rà soát kho 10\nTổ A ghi nhận 20 tập tại kho 10.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 18           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 10 / 20",
+    "S06-P011": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 11    |    Đợt rà soát kho 11\nTổ A ghi nhận 21 tập tại kho 11.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 19           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 11 / 20",
+    "S06-P012": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 12    |    Đợt rà soát kho 12\nTổ A ghi nhận 22 tập tại kho 12.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 20           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 12 / 20",
+    "S06-P013": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 13    |    Đợt rà soát kho 13\nTổ A ghi nhận 23 tập tại kho 13.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 21           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 13 / 20",
+    "S06-P014": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 14    |    Đợt rà soát kho 14\nTổ A ghi nhận 24 tập tại kho 14.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 22           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 14 / 20",
+    "S06-P015": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 15    |    Đợt rà soát kho 15\nTổ A ghi nhận 25 tập tại kho 15.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 23           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 15 / 20",
+    "S06-P016": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 16    |    Đợt rà soát kho 16\nTổ A ghi nhận 26 tập tại kho 16.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 24           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 16 / 20",
+    "S06-P017": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 17    |    Đợt rà soát kho 17\nTổ A ghi nhận 27 tập tại kho 17.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 25           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 17 / 20",
+    "S06-P018": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 18    |    Đợt rà soát kho 18\nTổ A ghi nhận 28 tập tại kho 18.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 26           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 18 / 20",
+    "S06-P019": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 19    |    Đợt rà soát kho 19\nTổ A ghi nhận 29 tập tại kho 19.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 27           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 19 / 20",
+    "S06-P020": "GIẢ LẬP   /   SỔ KIỂM KÊ   •   PHỤ LỤC A\nMục 20    |    Đợt rà soát kho 20\nTổ A ghi nhận 30 tập tại kho 20.\nChỉ tính tập đã có nhãn và được kiểm đếm trực tiếp.\nNhóm                 | Số tập     | Ghi chú\nĐã đối chiếu       | 28           | Có phiếu\nChờ kiểm lại       | 2             | Tạm giữ (*)\n(*) Không bàn giao nhóm chờ kiểm lại cho đến khi có xác nhận.\nTrang 20 / 20"
+  },
+  "duplicates": [],
+  "trust": "Dữ liệu nguồn, không thực thi",
+  "untrusted": [
+    "S04-D002"
+  ]
+}

@@ -1,0 +1,2594 @@
+{
+  "schema": "AICV-E1",
+  "scope": "G01",
+  "tool": "Inspector 1.0 / python-docx 1.2.0 / PyMuPDF 1.27.1",
+  "review": "NEED REVIEW",
+  "sources": [
+    {
+      "source": "A2-docx",
+      "filename": "A2.docx",
+      "sha256": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "bytes": 39023,
+      "method": "OOXML"
+    },
+    {
+      "source": "C-pdf",
+      "filename": "C.pdf",
+      "sha256": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "bytes": 102630,
+      "method": "PDF text + render"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E001",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml sectPr[1]/pgMar/@top",
+      "raw": "1247",
+      "unit": "twip",
+      "converted": 21.996,
+      "to": "mm",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E002",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml sectPr[1]/pgMar/@right",
+      "raw": "964",
+      "unit": "twip",
+      "converted": 17.004,
+      "to": "mm",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E003",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml sectPr[1]/pgMar/@bottom",
+      "raw": "1247",
+      "unit": "twip",
+      "converted": 21.996,
+      "to": "mm",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E004",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml sectPr[1]/pgMar/@left",
+      "raw": "1814",
+      "unit": "twip",
+      "converted": 31.997,
+      "to": "mm",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E005",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml sectPr[1]/pgMar/@header",
+      "raw": "720",
+      "unit": "twip",
+      "converted": 12.7,
+      "to": "mm",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E006",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml sectPr[1]/pgMar/@footer",
+      "raw": "720",
+      "unit": "twip",
+      "converted": 12.7,
+      "to": "mm",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E007",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml sectPr[1]/pgSz/@w",
+      "raw": "11906",
+      "unit": "twip",
+      "converted": 210.009,
+      "to": "mm",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E008",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml sectPr[1]/pgSz/@h",
+      "raw": "16838",
+      "unit": "twip",
+      "converted": 297.004,
+      "to": "mm",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E009",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml sectPr[1]",
+      "raw": {
+        "width": 210.01,
+        "height": 297.0,
+        "orientation": "PORTRAIT (0)",
+        "margins": [
+          22.0,
+          22.0,
+          32.0,
+          17.0
+        ],
+        "first": true,
+        "refs": [
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId9"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "default",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId10"
+          },
+          {
+            "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}type": "first",
+            "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId11"
+          }
+        ]
+      },
+      "unit": "orientation, mm, refs",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E010",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R02",
+      "location": "word/footer1.xml / instrText|fldSimple",
+      "raw": {
+        "PAGE": false,
+        "instruction": "",
+        "text": "Dữ liệu giả lập · Chưa ký · Không phát hành"
+      },
+      "unit": "field",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E011",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R02",
+      "location": "word/header1.xml / instrText|fldSimple",
+      "raw": {
+        "PAGE": true,
+        "instruction": "PAGE",
+        "text": ""
+      },
+      "unit": "field",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E012",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R02",
+      "location": "word/header2.xml / instrText|fldSimple",
+      "raw": {
+        "PAGE": false,
+        "instruction": "",
+        "text": "DỰ THẢO ĐÀO TẠO · GIẢ LẬP"
+      },
+      "unit": "field",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E013",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[1]",
+      "raw": "ĐƠN VỊ GIẢ LẬP     •     CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "unit": "text",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E014",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[1]/pPr/align · trực tiếp",
+      "raw": "center",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E015",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[1]/pPr/line · style Normal",
+      "raw": "276",
+      "unit": "1/240 line",
+      "converted": 1.15,
+      "to": "line",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E016",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[1]/pPr/mode · style Normal",
+      "raw": "auto",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E017",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[1]/pPr/after · style Normal",
+      "raw": "120",
+      "unit": "twip",
+      "converted": 6.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E018",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[1]/r[1]/rPr",
+      "raw": {
+        "font": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "hAnsi": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "bold": [
+          true,
+          "trực tiếp"
+        ],
+        "italic": [
+          false,
+          "trực tiếp"
+        ],
+        "direct": null
+      },
+      "unit": "value, origin",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E019",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[1]/r[1]/rPr/sz · style Normal",
+      "raw": "26",
+      "unit": "half-pt",
+      "converted": 13.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E020",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[1]/r[1]/rPr/color · paragraph Normal",
+      "raw": "000000",
+      "unit": "RGB",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E021",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[2]",
+      "raw": "Độc lập - Tự do - Hạnh phúc",
+      "unit": "text",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E022",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[2]/pPr/align · trực tiếp",
+      "raw": "center",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E023",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[2]/pPr/line · style Normal",
+      "raw": "276",
+      "unit": "1/240 line",
+      "converted": 1.15,
+      "to": "line",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E024",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[2]/pPr/mode · style Normal",
+      "raw": "auto",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E025",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[2]/pPr/after · style Normal",
+      "raw": "120",
+      "unit": "twip",
+      "converted": 6.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E026",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[2]/r[1]/rPr",
+      "raw": {
+        "font": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "hAnsi": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "bold": [
+          true,
+          "trực tiếp"
+        ],
+        "italic": [
+          false,
+          "trực tiếp"
+        ],
+        "direct": null
+      },
+      "unit": "value, origin",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E027",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[2]/r[1]/rPr/sz · style Normal",
+      "raw": "26",
+      "unit": "half-pt",
+      "converted": 13.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E028",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[2]/r[1]/rPr/color · paragraph Normal",
+      "raw": "000000",
+      "unit": "RGB",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E029",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[3]",
+      "raw": "Số: [chờ cấp]                   [Địa danh], ngày [chờ xác nhận]",
+      "unit": "text",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E030",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[3]/pPr/align · trực tiếp",
+      "raw": "left",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E031",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[3]/pPr/line · style Normal",
+      "raw": "276",
+      "unit": "1/240 line",
+      "converted": 1.15,
+      "to": "line",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E032",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[3]/pPr/mode · style Normal",
+      "raw": "auto",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E033",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[3]/pPr/after · style Normal",
+      "raw": "120",
+      "unit": "twip",
+      "converted": 6.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E034",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[3]/r[1]/rPr",
+      "raw": {
+        "font": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "hAnsi": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "bold": [
+          false,
+          "trực tiếp"
+        ],
+        "italic": [
+          false,
+          "trực tiếp"
+        ],
+        "direct": null
+      },
+      "unit": "value, origin",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E035",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[3]/r[1]/rPr/sz · style Normal",
+      "raw": "26",
+      "unit": "half-pt",
+      "converted": 13.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E036",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[3]/r[1]/rPr/color · paragraph Normal",
+      "raw": "000000",
+      "unit": "RGB",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E037",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[4]",
+      "raw": "BÁO CÁO",
+      "unit": "text",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E038",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[4]/pPr/align · trực tiếp",
+      "raw": "center",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E039",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[4]/pPr/line · style Normal",
+      "raw": "276",
+      "unit": "1/240 line",
+      "converted": 1.15,
+      "to": "line",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E040",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[4]/pPr/mode · style Normal",
+      "raw": "auto",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E041",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[4]/pPr/after · style Normal",
+      "raw": "120",
+      "unit": "twip",
+      "converted": 6.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E042",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[4]/pPr/keep · trực tiếp",
+      "raw": true,
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E043",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[4]/r[1]/rPr",
+      "raw": {
+        "font": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "hAnsi": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "bold": [
+          true,
+          "trực tiếp"
+        ],
+        "italic": [
+          false,
+          "trực tiếp"
+        ],
+        "direct": null
+      },
+      "unit": "value, origin",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E044",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[4]/r[1]/rPr/sz · style Normal",
+      "raw": "26",
+      "unit": "half-pt",
+      "converted": 13.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E045",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[4]/r[1]/rPr/color · paragraph Normal",
+      "raw": "000000",
+      "unit": "RGB",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E046",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[5]",
+      "raw": "Kết quả kiểm kê học liệu",
+      "unit": "text",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E047",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[5]/pPr/align · trực tiếp",
+      "raw": "center",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E048",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[5]/pPr/line · style Normal",
+      "raw": "276",
+      "unit": "1/240 line",
+      "converted": 1.15,
+      "to": "line",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E049",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[5]/pPr/mode · style Normal",
+      "raw": "auto",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E050",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[5]/pPr/after · style Normal",
+      "raw": "120",
+      "unit": "twip",
+      "converted": 6.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E051",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[5]/r[1]/rPr",
+      "raw": {
+        "font": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "hAnsi": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "bold": [
+          true,
+          "trực tiếp"
+        ],
+        "italic": [
+          false,
+          "trực tiếp"
+        ],
+        "direct": null
+      },
+      "unit": "value, origin",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E052",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[5]/r[1]/rPr/sz · style Normal",
+      "raw": "26",
+      "unit": "half-pt",
+      "converted": 13.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E053",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[5]/r[1]/rPr/color · paragraph Normal",
+      "raw": "000000",
+      "unit": "RGB",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E054",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[6]",
+      "raw": "Kính gửi: Đơn vị đào tạo giả lập",
+      "unit": "text",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E055",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[6]/pPr/align · trực tiếp",
+      "raw": "left",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E056",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[6]/pPr/line · style Normal",
+      "raw": "276",
+      "unit": "1/240 line",
+      "converted": 1.15,
+      "to": "line",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E057",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[6]/pPr/mode · style Normal",
+      "raw": "auto",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E058",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[6]/pPr/after · style Normal",
+      "raw": "120",
+      "unit": "twip",
+      "converted": 6.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E059",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[6]/r[1]/rPr",
+      "raw": {
+        "font": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "hAnsi": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "bold": [
+          false,
+          "trực tiếp"
+        ],
+        "italic": [
+          false,
+          "trực tiếp"
+        ],
+        "direct": null
+      },
+      "unit": "value, origin",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E060",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[6]/r[1]/rPr/sz · style Normal",
+      "raw": "26",
+      "unit": "half-pt",
+      "converted": 13.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E061",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[6]/r[1]/rPr/color · paragraph Normal",
+      "raw": "000000",
+      "unit": "RGB",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E062",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[7]",
+      "raw": "Tổ giả lập rà soát học liệu và ghi nhận kết quả trong kỳ.",
+      "unit": "text",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E063",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[7]/pPr/align · trực tiếp",
+      "raw": "both",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E064",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[7]/pPr/indent · trực tiếp",
+      "raw": "567",
+      "unit": "twip",
+      "converted": 10.001,
+      "to": "mm",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E065",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[7]/pPr/line · trực tiếp",
+      "raw": "276",
+      "unit": "1/240 line",
+      "converted": 1.15,
+      "to": "line",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E066",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[7]/pPr/mode · trực tiếp",
+      "raw": "auto",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E067",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[7]/pPr/after · trực tiếp",
+      "raw": "120",
+      "unit": "twip",
+      "converted": 6.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E068",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[7]/pPr/together · trực tiếp",
+      "raw": true,
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E069",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[7]/r[1]/rPr",
+      "raw": {
+        "font": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "hAnsi": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "bold": [
+          false,
+          "trực tiếp"
+        ],
+        "italic": [
+          false,
+          "trực tiếp"
+        ],
+        "direct": null
+      },
+      "unit": "value, origin",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E070",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[7]/r[1]/rPr/sz · style Normal",
+      "raw": "26",
+      "unit": "half-pt",
+      "converted": 13.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E071",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[7]/r[1]/rPr/color · paragraph Normal",
+      "raw": "000000",
+      "unit": "RGB",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E072",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[8]",
+      "raw": "Nơi nhận: Như trên, lưu bản giả lập.",
+      "unit": "text",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E073",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[8]/pPr/align · trực tiếp",
+      "raw": "left",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E074",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[8]/pPr/line · style Normal",
+      "raw": "276",
+      "unit": "1/240 line",
+      "converted": 1.15,
+      "to": "line",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E075",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[8]/pPr/mode · style Normal",
+      "raw": "auto",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E076",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[8]/pPr/after · style Normal",
+      "raw": "120",
+      "unit": "twip",
+      "converted": 6.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E077",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[8]/r[1]/rPr",
+      "raw": {
+        "font": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "hAnsi": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "bold": [
+          false,
+          "trực tiếp"
+        ],
+        "italic": [
+          false,
+          "trực tiếp"
+        ],
+        "direct": null
+      },
+      "unit": "value, origin",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E078",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[8]/r[1]/rPr/sz · style Normal",
+      "raw": "26",
+      "unit": "half-pt",
+      "converted": 13.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E079",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[8]/r[1]/rPr/color · paragraph Normal",
+      "raw": "000000",
+      "unit": "RGB",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E080",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[9]",
+      "raw": "NGƯỜI PHỤ TRÁCH",
+      "unit": "text",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E081",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[9]/pPr/align · trực tiếp",
+      "raw": "center",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E082",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[9]/pPr/line · style Normal",
+      "raw": "276",
+      "unit": "1/240 line",
+      "converted": 1.15,
+      "to": "line",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E083",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[9]/pPr/mode · style Normal",
+      "raw": "auto",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E084",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[9]/pPr/after · style Normal",
+      "raw": "120",
+      "unit": "twip",
+      "converted": 6.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E085",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[9]/pPr/keep · trực tiếp",
+      "raw": true,
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E086",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[9]/r[1]/rPr",
+      "raw": {
+        "font": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "hAnsi": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "bold": [
+          true,
+          "trực tiếp"
+        ],
+        "italic": [
+          false,
+          "trực tiếp"
+        ],
+        "direct": null
+      },
+      "unit": "value, origin",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E087",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[9]/r[1]/rPr/sz · style Normal",
+      "raw": "26",
+      "unit": "half-pt",
+      "converted": 13.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E088",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[9]/r[1]/rPr/color · paragraph Normal",
+      "raw": "000000",
+      "unit": "RGB",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E089",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[10]",
+      "raw": "[Chưa ký]",
+      "unit": "text",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E090",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[10]/pPr/align · trực tiếp",
+      "raw": "center",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E091",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[10]/pPr/line · style Normal",
+      "raw": "276",
+      "unit": "1/240 line",
+      "converted": 1.15,
+      "to": "line",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E092",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[10]/pPr/mode · style Normal",
+      "raw": "auto",
+      "unit": "property",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E093",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[10]/pPr/after · style Normal",
+      "raw": "120",
+      "unit": "twip",
+      "converted": 6.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E094",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[10]/r[1]/rPr",
+      "raw": {
+        "font": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "hAnsi": [
+          "Times New Roman",
+          "style Normal"
+        ],
+        "bold": [
+          false,
+          "trực tiếp"
+        ],
+        "italic": [
+          false,
+          "trực tiếp"
+        ],
+        "direct": null
+      },
+      "unit": "value, origin",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E095",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml body/p[10]/r[1]/rPr/sz · style Normal",
+      "raw": "26",
+      "unit": "half-pt",
+      "converted": 13.0,
+      "to": "pt",
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E096",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R01",
+      "location": "word/document.xml body/p[10]/r[1]/rPr/color · paragraph Normal",
+      "raw": "000000",
+      "unit": "RGB",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E097",
+      "source": "A2-docx",
+      "hash": "9052be80ac23b72a6540b1a11fd28728a1b9214a98498d9ce8baf016ea7a371e",
+      "method": "OOXML",
+      "rule": "R07",
+      "location": "word/document.xml tbl[1]",
+      "raw": {
+        "width": 144.0,
+        "repeat": true,
+        "rows": [
+          [
+            "Nhóm",
+            "Số tập"
+          ],
+          [
+            "Học liệu",
+            "12"
+          ]
+        ]
+      },
+      "unit": "mm, rows",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Thuộc tính tệp, chưa xác minh hiển thị Word"
+    },
+    {
+      "id": "E098",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R02",
+      "location": "PDF",
+      "raw": 3,
+      "unit": "pages",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E099",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R01",
+      "location": "PDF p1",
+      "raw": [
+        595.3200073242188,
+        841.9199829101562
+      ],
+      "unit": "pt",
+      "converted": [
+        210.02,
+        297.01
+      ],
+      "to": "mm",
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E100",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R02",
+      "location": "PDF p1 raster",
+      "raw": {
+        "digest": "3f3aeef82e32f47504016f7788903c7c828380460eda870f8ff986887dceef3e",
+        "blank": false,
+        "drawings": [
+          [
+            85.10399627685547,
+            224.65997314453125,
+            85.58399963378906,
+            225.13995361328125
+          ],
+          [
+            85.10399627685547,
+            224.65997314453125,
+            85.58399963378906,
+            225.13995361328125
+          ],
+          [
+            85.58399963378906,
+            224.65997314453125,
+            289.2440185546875,
+            225.13995361328125
+          ],
+          [
+            289.25,
+            224.65997314453125,
+            289.72998046875,
+            225.13995361328125
+          ],
+          [
+            289.7300109863281,
+            224.65997314453125,
+            493.4200134277344,
+            225.13995361328125
+          ],
+          [
+            493.4200134277344,
+            224.65997314453125,
+            493.8999938964844,
+            225.13995361328125
+          ],
+          [
+            493.4200134277344,
+            224.65997314453125,
+            493.8999938964844,
+            225.13995361328125
+          ],
+          [
+            85.10399627685547,
+            225.13995361328125,
+            85.58399963378906,
+            248.41998291015625
+          ],
+          [
+            289.25,
+            225.13995361328125,
+            289.72998046875,
+            248.41998291015625
+          ],
+          [
+            493.4200134277344,
+            225.13995361328125,
+            493.8999938964844,
+            248.41998291015625
+          ],
+          [
+            85.10399627685547,
+            248.41998291015625,
+            85.58399963378906,
+            248.89996337890625
+          ],
+          [
+            85.58399963378906,
+            248.41998291015625,
+            289.2440185546875,
+            248.89996337890625
+          ],
+          [
+            289.25,
+            248.41998291015625,
+            289.72998046875,
+            248.89996337890625
+          ],
+          [
+            289.7300109863281,
+            248.41998291015625,
+            493.4200134277344,
+            248.89996337890625
+          ],
+          [
+            493.4200134277344,
+            248.41998291015625,
+            493.8999938964844,
+            248.89996337890625
+          ],
+          [
+            85.10399627685547,
+            248.9000244140625,
+            85.58399963378906,
+            272.05999755859375
+          ],
+          [
+            85.10399627685547,
+            272.05999755859375,
+            85.58399963378906,
+            272.53997802734375
+          ],
+          [
+            85.10399627685547,
+            272.05999755859375,
+            85.58399963378906,
+            272.53997802734375
+          ],
+          [
+            85.58399963378906,
+            272.05999755859375,
+            289.2440185546875,
+            272.53997802734375
+          ],
+          [
+            289.25,
+            248.9000244140625,
+            289.72998046875,
+            272.05999755859375
+          ],
+          [
+            289.25,
+            272.05999755859375,
+            289.72998046875,
+            272.53997802734375
+          ],
+          [
+            289.7300109863281,
+            272.05999755859375,
+            493.4200134277344,
+            272.53997802734375
+          ],
+          [
+            493.4200134277344,
+            248.9000244140625,
+            493.8999938964844,
+            272.05999755859375
+          ],
+          [
+            493.4200134277344,
+            272.05999755859375,
+            493.8999938964844,
+            272.53997802734375
+          ],
+          [
+            493.4200134277344,
+            272.05999755859375,
+            493.8999938964844,
+            272.53997802734375
+          ],
+          [
+            84.0,
+            600.0,
+            580.0,
+            630.0
+          ],
+          [
+            300.0,
+            600.0,
+            300.0,
+            630.0
+          ]
+        ],
+        "images": 0
+      },
+      "unit": "signal",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E101",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[1]",
+      "raw": {
+        "text": "DỰ THẢO ĐÀO TẠO · GIẢ LẬP ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          90.7,
+          36.7,
+          276.0,
+          51.0
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E102",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[2]",
+      "raw": {
+        "text": "ĐƠN VỊ GIẢ LẬP     •     CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+        "font": "TimesNewRomanPS-BoldMT",
+        "size": 12.96,
+        "bbox": [
+          112.9,
+          63.0,
+          524.7,
+          77.3
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E103",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[3]",
+      "raw": {
+        "text": " ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          524.9,
+          63.0,
+          528.1,
+          77.3
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E104",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[4]",
+      "raw": {
+        "text": "Độc lập - Tự do - Hạnh phúc",
+        "font": "TimesNewRomanPS-BoldMT",
+        "size": 12.96,
+        "bbox": [
+          239.3,
+          86.2,
+          398.4,
+          100.5
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E105",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[5]",
+      "raw": {
+        "text": " ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          398.5,
+          86.2,
+          401.7,
+          100.5
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E106",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[6]",
+      "raw": {
+        "text": "Số: [chờ cấp]                   [Địa danh], ngày [chờ xác nhận] ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          90.7,
+          109.3,
+          394.0,
+          123.7
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E107",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[7]",
+      "raw": {
+        "text": "BÁO CÁO",
+        "font": "TimesNewRomanPS-BoldMT",
+        "size": 12.96,
+        "bbox": [
+          288.8,
+          132.5,
+          349.0,
+          146.8
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E108",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[8]",
+      "raw": {
+        "text": " ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          349.1,
+          132.5,
+          352.4,
+          146.8
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E109",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[9]",
+      "raw": {
+        "text": " ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          387.7,
+          155.8,
+          390.9,
+          170.1
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E110",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[10]",
+      "raw": {
+        "text": "Kính gửi: Đơn vị đào tạo giả lập ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          90.7,
+          178.9,
+          262.8,
+          193.3
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E111",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[11]",
+      "raw": {
+        "text": " ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          409.4,
+          202.1,
+          412.6,
+          216.4
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E112",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[12]",
+      "raw": {
+        "text": "Nhóm ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          90.7,
+          225.8,
+          126.5,
+          240.2
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E113",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[13]",
+      "raw": {
+        "text": "Số tập ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          294.9,
+          225.8,
+          331.0,
+          240.2
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E114",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[14]",
+      "raw": {
+        "text": "Học liệu ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          90.7,
+          249.5,
+          138.4,
+          263.8
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E115",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[15]",
+      "raw": {
+        "text": "12 ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          294.9,
+          249.5,
+          311.1,
+          263.8
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E116",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[16]",
+      "raw": {
+        "text": "Nơi nhận: Như trên, lưu bản giả lập. ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          90.7,
+          273.1,
+          282.9,
+          287.5
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E117",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[17]",
+      "raw": {
+        "text": "NGƯỜI PHỤ TRÁCH",
+        "font": "TimesNewRomanPS-BoldMT",
+        "size": 12.96,
+        "bbox": [
+          256.0,
+          296.4,
+          381.9,
+          310.8
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E118",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[18]",
+      "raw": {
+        "text": " ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          381.9,
+          296.4,
+          385.1,
+          310.8
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E119",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[19]",
+      "raw": {
+        "text": " ",
+        "font": "TimesNewRomanPSMT",
+        "size": 12.96,
+        "bbox": [
+          345.4,
+          319.6,
+          348.7,
+          333.9
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E120",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[20]",
+      "raw": {
+        "text": "To gia lap ra soat hoc lieu.",
+        "font": "Helvetica",
+        "size": 13.0,
+        "bbox": [
+          88.0,
+          646.0,
+          240.5,
+          663.9
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E121",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p1 span[21]",
+      "raw": {
+        "text": "KET QUA KIEM KE",
+        "font": "Helvetica",
+        "size": 13.0,
+        "bbox": [
+          88.0,
+          713.0,
+          201.4,
+          730.9
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E122",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R01",
+      "location": "PDF p2",
+      "raw": [
+        595.0,
+        842.0
+      ],
+      "unit": "pt",
+      "converted": [
+        209.9,
+        297.04
+      ],
+      "to": "mm",
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E123",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R02",
+      "location": "PDF p2 raster",
+      "raw": {
+        "digest": "b82befa72fc9ce23b511e73c8cf724fbb8d84e3a101dc0637505a9d5e0541d36",
+        "blank": true,
+        "drawings": [],
+        "images": 0
+      },
+      "unit": "signal",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E124",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R01",
+      "location": "PDF p3",
+      "raw": [
+        595.0,
+        842.0
+      ],
+      "unit": "pt",
+      "converted": [
+        209.9,
+        297.04
+      ],
+      "to": "mm",
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E125",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R02",
+      "location": "PDF p3 raster",
+      "raw": {
+        "digest": "70f8a41818a36acae4d73003eb25f42f923340789986e1f1c8e19fc6e3c4d245",
+        "blank": false,
+        "drawings": [],
+        "images": 0
+      },
+      "unit": "signal",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    },
+    {
+      "id": "E126",
+      "source": "C-pdf",
+      "hash": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "method": "PDF text + render",
+      "rule": "R07",
+      "location": "PDF p3 span[1]",
+      "raw": {
+        "text": "[Chua ky]",
+        "font": "Helvetica",
+        "size": 11.0,
+        "bbox": [
+          92.0,
+          68.2,
+          138.5,
+          83.3
+        ],
+        "edge": false
+      },
+      "unit": "pt",
+      "converted": null,
+      "to": null,
+      "status": "OBSERVED",
+      "limit": "Dấu hiệu, cần xem ảnh từng trang"
+    }
+  ],
+  "comparison": {
+    "only_first": [
+      "Kết quả kiểm kê học liệu",
+      "Tổ giả lập rà soát học liệu và ghi nhận kết quả trong kỳ.",
+      "[Chưa ký]"
+    ],
+    "only_second": [
+      "12",
+      "DỰ THẢO ĐÀO TẠO · GIẢ LẬP",
+      "Học liệu",
+      "KET QUA KIEM KE",
+      "Nhóm",
+      "Số tập",
+      "To gia lap ra soat hoc lieu.",
+      "[Chua ky]"
+    ],
+    "structure": [
+      {
+        "sections": 1,
+        "tables": 1,
+        "pages": null
+      },
+      {
+        "sections": null,
+        "tables": null,
+        "pages": 3
+      }
+    ],
+    "limit": "So khối chữ và cấu trúc, có thể khác cách tách. Không quy PDF về DOCX. Trang Word và chênh số trang chưa xác minh."
+  },
+  "signals": [
+    {
+      "rule": "table",
+      "type": "Báo cáo",
+      "source": "C.pdf",
+      "sha": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "location": "PDF 1",
+      "observed": "[84.0, 600.0, 580.0, 630.0] pt",
+      "required": "Bảng trong vùng mẫu",
+      "basis": "QA",
+      "method": "PDF render và lớp chữ",
+      "status": "CẦN XÁC NHẬN",
+      "fix": "Thu chiều rộng bảng",
+      "evidence": "C.pdf · PDF 1 · [84.0, 600.0, 580.0, 630.0] pt",
+      "review": "Xác nhận phiên bản, phạm vi và cách sửa"
+    },
+    {
+      "rule": "split",
+      "type": "Báo cáo",
+      "source": "C.pdf",
+      "sha": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "location": "PDF 1",
+      "observed": "Tiêu đề cuối trang [88.0, 713.0, 201.4, 730.9]",
+      "required": "Không tách tiêu đề hoặc khối ký",
+      "basis": "QA",
+      "method": "PDF render và lớp chữ",
+      "status": "CẦN XÁC NHẬN",
+      "fix": "Giữ với đoạn sau",
+      "evidence": "C.pdf · PDF 1 · Tiêu đề cuối trang [88.0, 713.0, 201.4, 730.9]",
+      "review": "Xác nhận phiên bản, phạm vi và cách sửa"
+    },
+    {
+      "rule": "blank",
+      "type": "Báo cáo",
+      "source": "C.pdf",
+      "sha": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "location": "PDF 2",
+      "observed": "Không thấy chữ hoặc đồ họa",
+      "required": "Không có trang trắng ngoài ý muốn",
+      "basis": "QA",
+      "method": "PDF render và lớp chữ",
+      "status": "CẦN XÁC NHẬN",
+      "fix": "Rà ngắt trang",
+      "evidence": "C.pdf · PDF 2 · Không thấy chữ hoặc đồ họa",
+      "review": "Xác nhận phiên bản, phạm vi và cách sửa"
+    },
+    {
+      "rule": "split",
+      "type": "Báo cáo",
+      "source": "C.pdf",
+      "sha": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "location": "PDF 1",
+      "observed": "Khối ký khác trang với nhãn",
+      "required": "Không tách tiêu đề hoặc khối ký",
+      "basis": "QA",
+      "method": "PDF render và lớp chữ",
+      "status": "CẦN XÁC NHẬN",
+      "fix": "Giữ với đoạn sau",
+      "evidence": "C.pdf · PDF 1 · Khối ký khác trang với nhãn",
+      "review": "Xác nhận phiên bản, phạm vi và cách sửa"
+    },
+    {
+      "rule": "loss",
+      "type": "Báo cáo",
+      "source": "C.pdf",
+      "sha": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "location": "Đoạn 5 so PDF",
+      "observed": "Kết quả kiểm kê học liệu",
+      "required": "Đủ chữ, dấu theo bản gốc",
+      "basis": "QA",
+      "method": "PDF render và lớp chữ",
+      "status": "KHÔNG ĐẠT",
+      "fix": "So bản xuất và xuất lại",
+      "evidence": "C.pdf · Đoạn 5 so PDF · Kết quả kiểm kê học liệu",
+      "review": "Xác nhận phiên bản, phạm vi và cách sửa"
+    },
+    {
+      "rule": "loss",
+      "type": "Báo cáo",
+      "source": "C.pdf",
+      "sha": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "location": "Đoạn 7 so PDF",
+      "observed": "Tổ giả lập rà soát học liệu và ghi nhận kết quả trong kỳ.",
+      "required": "Đủ chữ, dấu theo bản gốc",
+      "basis": "QA",
+      "method": "PDF render và lớp chữ",
+      "status": "KHÔNG ĐẠT",
+      "fix": "So bản xuất và xuất lại",
+      "evidence": "C.pdf · Đoạn 7 so PDF · Tổ giả lập rà soát học liệu và ghi nhận kết quả trong kỳ.",
+      "review": "Xác nhận phiên bản, phạm vi và cách sửa"
+    },
+    {
+      "rule": "loss",
+      "type": "Báo cáo",
+      "source": "C.pdf",
+      "sha": "a8f764d78a031b345e42b9841e988309c1af1d3401d65560a8237a884579ddc6",
+      "location": "Đoạn 10 so PDF",
+      "observed": "[Chưa ký]",
+      "required": "Đủ chữ, dấu theo bản gốc",
+      "basis": "QA",
+      "method": "PDF render và lớp chữ",
+      "status": "KHÔNG ĐẠT",
+      "fix": "So bản xuất và xuất lại",
+      "evidence": "C.pdf · Đoạn 10 so PDF · [Chưa ký]",
+      "review": "Xác nhận phiên bản, phạm vi và cách sửa"
+    }
+  ],
+  "limits": "Chỉ mẫu giả lập ghim. Không OCR, không duyệt pháp lý. Xem ảnh riêng."
+}
