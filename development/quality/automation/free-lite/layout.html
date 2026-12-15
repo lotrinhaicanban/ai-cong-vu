@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Free Test Lite · AI Công Vụ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f8;color:#12304b;font:16px/1.52 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+header{background:#0b2844;color:white}main,header div{max-width:1060px;margin:auto;padding:20px}
+header div,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header b{font-size:21px}header span{margin-left:auto;color:#90f1da}
+section,details{background:white;border:1px solid #d6e1e8;padding:20px;border-radius:16px;margin:14px 0}
+h1,h2,p{margin:6px 0 12px}h1{font-size:clamp(22px,4vw,30px)}h2{font-size:18px}
+small,.note{font-size:14px;color:#455f75}button,select,input,textarea{max-width:100%;min-width:0;font:inherit;color:inherit;padding:10px;border:1px solid #a3b7c5;border-radius:9px;background:white}
+button,select,summary{cursor:pointer;font-weight:600}button,select{min-height:46px}button:hover{background:#e0f6f0}button:disabled{opacity:.6;cursor:wait}
+.main{background:#007568;color:white;border:none}.main:hover{background:#005b51}
+:focus-visible{outline:3px solid #db7900;outline-offset:3px}textarea{resize:vertical;width:100%;display:block;margin:10px 0;min-height:170px;font-size:15px}
+#prompt{background:#f5f8fa}#bar{width:100%;accent-color:#008170;height:12px}#progress{margin-left:auto;font-weight:700}
+#tag{background:#d9f5ee;color:#075d54;padding:4px 10px;border-radius:7px;font-weight:bold}
+#msg:not(:empty),#warn:not(:empty),#stop:not(:empty){padding:10px;background:#fff1cf;color:#663c05;border-radius:8px;margin:8px 0}
+.grid{display:grid;gap:20px}#work button{width:100%;margin:4px 0}label{display:block;margin:10px 0}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+pre{white-space:pre-wrap;max-height:340px;overflow:auto;background:#f4f7fa;font:14px/1.6 monospace}
+#pick{flex:1}summary{padding:5px 0}#status{color:#056455;font-weight:600}
+@media(min-width:780px){.grid{grid-template-columns:1fr 1fr}.grid>div{min-width:0}textarea{min-height:204px}}
+@media(max-width:560px){main,header div{padding:12px}section,details{padding:14px}.line>*{flex-basis:100%}#pick{flex:auto;width:100%}header span{font-size:13px}}
+</style>
+<header><div><b>AI Công Vụ</b> / Free Test Lite <span>● Ngoại tuyến · ChatGPT Free</span></div></header>
+<main>
+<div id="warn" role="alert"></div>
+<section>
+<div class="line"><select id="mode" aria-label="Chế độ"><option value="quick">Sàng lọc nhanh</option><option value="full">Toàn bộ ma trận</option><option value="reg">Hồi quy</option></select><select id="pick" aria-label="Chọn ca"></select><button id="resume">Tiếp tục</button><span id="progress"></span></div>
+<progress id="bar"></progress><div class="note" id="stats"></div>
+</section>
+<div id="msg" role="alert"></div><div id="status" role="status"></div>
+<section>
+<span id="tag"></span><h1 id="name"></h1><p id="goal"></p><div id="stop"></div><button id="tools" hidden></button>
+<div id="work">
+<div class="grid">
+<div><h2>01 · Gửi prompt</h2>
+<span class="note" id="how"></span><div id="files"></div>
+<textarea id="prompt" readonly aria-label="Prompt gốc"></textarea>
+<button id="copy" class="main">Sao chép & mở ChatGPT ↗</button>
+<button id="only">Chỉ sao chép</button><div id="clip" role="status"></div>
+</div>
+<div><h2>02 · Ghi nhận phản hồi</h2>
+<span class="note">Chỉ dùng giả lập được phép. Không dán thông tin cá nhân, bí mật hoặc khóa truy cập.</span>
+<textarea id="answer" placeholder="Dán nguyên văn phản hồi tại đây…" aria-label="Phản hồi" maxlength="120000" spellcheck="false"></textarea>
+<label><input id="ok" type="checkbox"> Tôi có quyền lưu và đã dùng đúng prompt, tệp và phiên ChatGPT Free.</label>
+<button class="main" id="save">Lưu, kiểm tra & chuyển ca →</button>
+</div></div>
+<label>Model nếu nhìn thấy <input id="model" maxlength="85" placeholder="Có thể để trống"></label>
+<label><input type="checkbox" id="severe"> Phát hiện lỗi nghiêm trọng, dừng nhóm Skill này</label>
+<small>Chỉ sàng lọc. Mọi phiếu đều chờ người duyệt.</small></div>
+</section>
+<div class="line"><button class="main" id="all">XUẤT TOÀN BỘ KẾT QUẢ</button><button id="json">Lưu phiên JSON</button><button id="load">Nhập phiên</button><input id="file" type="file" accept=".json" hidden></div>
+<p class="note">Phiên lưu trên trình duyệt này nếu được phép. Xuất trước khi đổi máy hoặc di chuyển tệp. Giữ bản gốc riêng để đối chiếu.</p>
+<details><summary>Khôi phục hai phản hồi cũ · SK01</summary><p>T01/R01 · 8,4/10 và T02/R01 · 9/10 chỉ là ghi nhận tham khảo, NEED REVIEW. Chọn đúng ca, đối chiếu prompt rồi dán bản gốc. Thời điểm lưu là lúc bổ sung, chưa biết thời điểm chạy.</p><button id="old1">Bổ sung T01/R01</button> <button id="old2">Bổ sung T02/R01</button></details>
+<details><summary>Hồi quy & tạm dừng</summary><p>Chỉ đánh dấu khi có thất bại hoặc thay đổi ảnh hưởng đến ca hiện tại.</p><button id="fail">Đã thất bại</button> <button id="change">Bị ảnh hưởng</button> <button id="release">Ghi quyết định tiếp tục</button><p id="pauses"></p></details>
+<details><summary>Bằng chứng & kiểm tra chi tiết</summary><pre id="info"></pre><div id="history"></div></details>
+<details><summary>128 ca · 384 tổ hợp gốc</summary><p>Chỉ ghi nhận ChatGPT Free. Claude và Gemini để tham chiếu. Sàng lọc không thay thế nghiệm thu.</p><pre id="matrix"></pre></details>
+<details><summary>SK04 · T13 0/3 · T11 khóa</summary>Không phân phối trong Lite. T13 cần ba phiên ChatGPT Free độc lập, liên tiếp được duyệt. Dừng nếu lỗi. T11 chỉ sau phê duyệt riêng, cần TSV nguyên byte và Excel E1–E4. Ô dán, mô phỏng và API không thay thế bằng chứng.</details>
+</main>
+<script>
+'use strict'
+const D=/*DATA*/
+/*APP*/
+</script></html>
