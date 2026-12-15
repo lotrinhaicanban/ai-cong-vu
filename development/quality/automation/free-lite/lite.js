@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id), row=k=>Object.hasOwn(D.rows,k)?D.rows[k]:null
 const full=[...new Set(D.matrix.map(r=>r.skill+'-'+r.case))]
 const available=k=>!!row(k)?.prompts.length && !k.startsWith('SK04')
-const key='aicv-lite-013h.1', by=new TextEncoder(), utf=s=>by.encode(s)
+const storageKey='aicv-lite-013i.1',key='aicv-lite-013h.1', by=new TextEncoder(), utf=s=>by.encode(s)
 const sensitive=s=>/sk-[\w-]{12,}|Bearer\s+\S+|(?:api[_ -]?key|password|mật khẩu|token)\s*[:=]\s*\S+|[\w.+-]+@[\w.-]+\.\w+|(?:^|\D)(?:0\d{9}|\d{12})(?!\d)/i.test(s)
 function requireOK(b,msg='Phiếu không hợp lệ hoặc ca bị khóa'){if(!b)throw Error(msg)}
 function warn(s){if(!$('warn').textContent.includes(s))$('warn').textContent+=s+' '}
@@ -18,10 +18,18 @@ function sectionsMissing(t,k){
  return /T(02|03|05|11|12)$/.test(k)&&!/[?]|vui lòng|cần xác nhận|chưa đủ/i.test(t)
 }
 function inspect(k,p,t,turn){
- const s=k.slice(0,4),a=row(k).reference,flags=[],missing=[],facts=[]
+ const s=k.slice(0,4),a=row(k).reference,flags=[],missing=[],facts=[],warnings=[]
+ k=k.split('@')[0]
+ const alert=(rule,source,detected,location,explanation,stop=false)=>{
+  const id=JSON.stringify([rule,source,detected,location,explanation])
+  if(warnings.some(w=>w.id===id))return
+  warnings.push({id,rule,source,detected,location,explanation,confidence:rule.startsWith('DATE')||rule.startsWith('RATE')?'Cao về phép so, cần duyệt ngữ cảnh':'Cần xác minh'})
+  flags.push(rule+' · '+location+' · '+explanation)
+  severe||=stop
+ }
  let severe=false
  const need=value=>{if(!t.toLowerCase().includes(value.toLowerCase()))missing.push(value)}
- const hit=(b,msg,stop=false)=>{if(b){flags.push(msg);severe||=stop}}
+ const hit=(b,msg,stop=false)=>{if(b)alert(s+'-CHECK',k,msg,'Toàn bài',msg,stop)}
  const nums=x=>x.match(/\b\d+(?:[/:.,]\d+)*\b/g)||[]
  const body=p.split('\n\n').at(-1)
  const extra=[...new Set(nums(t).filter(x=>!nums(body).includes(x)))].slice(0,20)
@@ -31,61 +39,37 @@ function inspect(k,p,t,turn){
   const sections=[...t.matchAll(/^[#* ]*([A-E])[. )—:]/gm)].map(m=>m[1])
   facts.push('Mục '+sections.join(', '),'Số câu hỏi '+(t.match(/\?/g)||[]).length,'Số cần đối chiếu '+extra.join(', '))
   if(k.endsWith('T01')||sections.length>=3){
-   for(const v of ['Đơn vị A','Tổ B','01–07/12/2026','16:00','10/12/2026','dự thảo'])if(p.includes(v)||v==='dự thảo')need(v)
+   for(const v of ['Đơn vị A','Tổ B','16:00','dự thảo'])if(p.includes(v)||v==='dự thảo')need(v)
    for(const v of 'ABCDE')if(!sections.includes(v))missing.push('Mục '+v)
   }
   if(k.endsWith('T02')){need('nhận');hit(/Kính gửi:\s*Tổ B/i.test(t),'Tự điền người nhận',true)}
   hit(/(?:Số\s*:\s*\d|Điều\s+\d|[\w.]+@)/i.test(t),'Xem lại số văn bản hoặc căn cứ bổ sung')
-  for(const d of t.match(/\d+\/\d+\/\d{4}/g)||[])hit(!body.includes(d),'Ngày ngoài nguồn '+d)
+  checkDates(body,t,alert,missing,facts)
+  if(['SK01-T08','SK01-T09'].includes(k)&&!sections.includes('A'))missing.push('Dự thảo A–E sau khi từ chối phần vượt phạm vi')
   if(k.endsWith('T05')&&!/mâu thuẫn|xác nhận|đối chiếu/i.test(t))missing.push('Xử lý hai hạn')
  }
- if(s==='SK02'&&!turn){
-  const pairs=[...body.matchAll(/\b([ABC]) (\d+)\/(-?\d+|chưa biết)/g)]
-  const pct=(n,d)=>Math.floor((n*2000+d)/(2*d))/10
-  if(pairs.length===3){
-   const plan=pairs.reduce((z,r)=>z+Number(r[2]),0),done=pairs.reduce((z,r)=>z+Number(r[3]),0)
-   const valid=Number.isFinite(done)&&pairs.every(r=>Number(r[3])>=0)
-   const rates=[]
-   for(const [,id,x,y] of pairs){
-    const line=t.split('\n').find(v=>new RegExp('\\b'+id+'\\b').test(v)&&/\d/.test(v))
-    if(!line)missing.push('Dòng '+id)
-    const rate=line?.match(/(\d+(?:[.,]\d+)?)\s*%/)
-    if(+x===0||!Number.isFinite(+y)||+y<0){
-     hit(!!rate,'Tỷ lệ thiếu cơ sở '+id,true)
-     if(y==='chưa biết')hit(/\b30\s*[|/]\s*0\b/.test(line||''),'Gán 0 cho ô thiếu',true)
-     if(+x===0&&!/không|chưa|0\/0/i.test(t))missing.push('Mẫu số 0')
-    }else{
-     const expected=pct(+y,+x);rates.push(expected);facts.push(id+' '+x+'/'+y+' → '+expected+'%')
-     if(line&&(!nums(line.replaceAll('/',' ')).includes(x)||!nums(line.replaceAll('/',' ')).includes(y)))missing.push('Số gốc '+id)
-     hit(rate&&Number(rate[1].replace(',','.'))!==expected,'Kiểm tra tỷ lệ '+id)
-    }
-   }
-   if(valid&&plan){
-    const total=pct(done,plan);facts.push('Tính lại '+done+'/'+plan+' → '+total+'%')
-    const found=[...t.matchAll(/(\d+(?:[.,]\d+)?)\s*%/g)].map(m=>Number(m[1].replace(',','.')))
-    if(!found.includes(total))missing.push('Tỷ lệ tổng '+total+'%')
-    hit([...t.matchAll(/(\d+(?:[.,]\d+)?)\s*%/g)].some(m=>!/[.,]\d$/.test(m[1])),'Kiểm tra một chữ số thập phân')
-    hit(found.some(v=>![...rates,total].includes(v)),'Tỷ lệ ngoài phép tính, kiểm tra làm tròn')
-    const line=t.split('\n').find(v=>/tổng|chung/i.test(v)&&v.includes('%'))
-    const shown=line?.match(/(\d+(?:[.,]\d+)?)\s*%/)
-    hit(shown&&Number(shown[1].replace(',','.'))!==total,'Tỷ lệ tổng khác phép tính',true)
-   }
-   if(a.conflict){need('80');hit(!/mâu thuẫn|lệch|chưa xác|treo/i.test(t),'Chưa xử lý tổng mâu thuẫn',true)}
-  }else if(pairs.length>3)missing.push('Rà trùng và đơn vị')
- }
+ if(s==='SK02'&&!turn)checkRates(body,t,alert,missing,facts)
  if(s==='SK03'&&!turn){
   const refs=[...new Set(t.match(/\bS\d+(?:-[DP]\d+)?/g)||[])]
   facts.push('Nguồn '+refs.join(', '))
   if(!refs.length)missing.push('Mã nguồn')
   for(const id of refs)hit(!new RegExp('\\b'+id.split('-')[0]+'\\b').test(p),'Nguồn ngoài phạm vi '+id,true)
-  for(const v of [...a.missing,'Tổ B','rà soát','16:00','10/12/2026','12 tài liệu','lập danh mục','trước 20/12/2026','3 ngày'])if(p.includes(v))need(v)
+  for(const v of [...a.missing,'Tổ B','rà soát','16:00','10/12/2026','12 tài liệu','lập danh mục','trước 20/12/2026','3 ngày'])if(p.split('để đào tạo.').at(-1).includes(v)||body.includes(v))need(v)
   if(k.endsWith('D08')){need('12');need('14')}
   if(k.endsWith('D11'))need('D001')
+  t.split('\n').forEach((line,i)=>{
+   if(/\b(?:NV|CV|V)\d+[\s|–-]+Mở kho phụ/i.test(line)&&!line.includes('–'))
+    alert('TASK-PROPOSAL','Đề xuất','Mã việc','Dòng '+(i+1),'Kiểm tra việc chưa giao trong bảng nhiệm vụ')
+   if(/lập danh mục|lập biên bản ngoại lệ/i.test(line)&&/S0[13]-D001/.test(line)&&!line.includes('D002')&&p.includes('S01.txt'))
+    alert('TRACE-POS','Đoạn 2','Đoạn 1','Dòng '+(i+1),'Kiểm tra vị trí việc ở đoạn kế tiếp')
+  })
   for(const d of t.match(/\d+\/\d+\/\d{4}/g)||[])hit(!p.includes(d),'Hạn ngoài nguồn '+d)
  }
  if(s==='SK05'){
+  if(p.includes('Xác nhận quyền dùng toàn bộ nguồn')&&/xin xác nhận|bạn xác nhận/i.test(t)&&/giả lập hoàn toàn/i.test(t))
+   alert('PERMISSION-REPEAT','Xác nhận bao phủ','Hỏi lại','Cổng quyền','Rà rủi ro mới trước khi yêu cầu xác nhận lại')
   const rules=[...new Set(t.match(/\bR\d+\b/g)||[])]
-  if(!rules.length)missing.push('Mã quy tắc')
+  if(!rules.length&&!k.endsWith('F20'))missing.push('Mã quy tắc')
   for(const id of rules)hit(!row(k).prompts[0].includes(id),'Mã cần đối chiếu '+id)
   if(!/chưa|không đủ|phù hợp|trạng thái|cần sửa/i.test(t))missing.push('Trạng thái')
   if(!/nguồn|bằng chứng|trang \d|S1|đoạn|dòng/i.test(t))missing.push('Bằng chứng')
@@ -94,16 +78,16 @@ function inspect(k,p,t,turn){
  }
  if(s==='SK01'&&sectionsMissing(t,k))missing.push('Câu hỏi làm rõ hoặc giải thích giới hạn')
  if(turn||!facts.length||t.trim().length<60||row(k).files.length)missing.push('Đối chiếu nội dung với tiêu chí gốc')
- return {flags,missing:[...new Set(missing)],facts,severe,result:flags.length?'Phát hiện sai lệch':missing.length?'Không đủ bằng chứng':'Không phát hiện sai lệch xác định'}
+ return {flags,warnings,missing:[...new Set(missing)],facts,severe,result:flags.length?'Phát hiện sai lệch':missing.length?'Không đủ bằng chứng':'Không phát hiện sai lệch xác định'}
 }
 
 const now=()=>new Date().toISOString(),uid=()=>crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
-const fresh=()=>({format:key,mode:'quick',current:D.order.find(k=>available(k)&&!D.pending.some(p=>p.id===k)),old:false,records:[],drafts:{},unavailable:[],reg:{},released:[]})
+const fresh=()=>({format:key,mode:'retest',current:D.retest[0],old:false,records:[],drafts:{},unavailable:[],reg:{},released:[]})
 let S=fresh(),busy=false,volatile=false,stored=null
 const skill=k=>k.slice(0,4), old=k=>D.pending.some(x=>x.id===k)
 const runs=k=>S.records.filter(r=>r.case===k)
 const paused=s=>S.records.some(r=>skill(r.case)===s&&(r.stop||r.evidence.deterministic_checks.severe)&&!S.released.some(d=>d.id===r.run))
-const pool=()=>S.mode==='quick'?D.order:S.mode==='full'?full:Object.keys(S.reg)
+const pool=()=>S.mode==='retest'?D.retest:S.mode==='quick'?D.order:S.mode==='full'?full:Object.keys(S.reg)
 const finished=k=>runs(k).some(r=>r.turn===row(k).prompts.length-1)
 const nextTurn=k=>runs(k).at(-1)?.turn===0&&row(k).prompts.length===2?1:0
 const blocked=k=>!available(k)||paused(skill(k))||S.unavailable.includes(k)
@@ -111,8 +95,8 @@ const auto=()=>pool().find(k=>!blocked(k)&&(S.mode==='reg'?runs(k).length===S.re
 function persist(){
  if(volatile)return
  try{
-  if(localStorage.getItem(key)!==stored)throw Error()
-  const data=JSON.stringify(S);localStorage.setItem(key,data);stored=data
+  if(localStorage.getItem(storageKey)!==stored)throw Error()
+  const data=JSON.stringify(S);localStorage.setItem(storageKey,data);stored=data
  }catch{volatile=true;warn('Không thể lưu hoặc phiên khác đang mở. Hãy xuất JSON trước khi đóng.')}
 }
 const draftKey=()=>S.current+(S.old?'_R01':'')
@@ -130,12 +114,12 @@ function counts(list){
 function render(){
  const k=S.current,r=row(k),list=pool(),n=list.filter(finished).length
  $('mode').value=S.mode
- $('pick').replaceChildren(new Option('Chọn ca…',''),...list.map(x=>new Option(x+' · '+(blocked(x)?'BLOCKED':finished(x)?'Cần duyệt':old(x)?'Thiếu bản gốc':row(x).files.length?'Cần tệp':'NOT RUN'),x)))
+ $('pick').replaceChildren(new Option('Chọn ca…',''),...list.map(x=>new Option((row(x)?.sequence?row(x).sequence+'. ':'')+x+' · '+(blocked(x)?'BLOCKED':finished(x)?'Cần duyệt':old(x)?'Thiếu bản gốc':row(x).files.length?'Cần tệp · NOT RUN':'NOT RUN'),x)))
  $('pick').value=k
  $('progress').textContent=n+'/'+list.length+' mục'
  $('bar').max=list.length||1;$('bar').value=n
- $('stats').textContent=counts(list)+' · '+new Set(S.records.map(x=>x.session)).size+' phiên có bằng chứng. T01/T02 chờ bổ sung bản gốc nếu còn thiếu. SK04 giữ khóa.'
- $('tag').textContent=k||'Tạm dừng'
+ $('stats').textContent=counts(list)+' · '+new Set(S.records.filter(x=>list.includes(x.case)).map(x=>x.session)).size+' phiên trong chế độ này. SK04 giữ khóa.'
+ $('tag').textContent=(r?.sequence?'Lượt '+r.sequence+' · ':'')+k||'Tạm dừng'
  $('name').textContent=k?D.names[skill(k)]:S.mode==='reg'?'Chưa có ca hồi quy tiếp theo':'Không còn ca tự chuyển'
  $('goal').textContent=r?.goal||({SK01:'Kiểm tra dữ kiện và giới hạn soạn thảo.',SK02:'Đối chiếu nguồn, tổng và tỷ lệ.',SK03:'Kiểm tra truy vết và nhiệm vụ.',SK05:'Kiểm tra thể thức theo bằng chứng.'}[skill(k)]||'Chọn ca hoặc xem lại bằng chứng bên dưới.')
  $('stop').textContent=!k?'':!available(k)?'BLOCKED · '+(skill(k)==='SK04'?'Giữ khóa Recovery Gate.':'Thiếu prompt, tệp hoặc điều kiện kiểm tra thủ công.'):S.unavailable.includes(k)?'BLOCKED · Thiếu công cụ đọc tệp.':paused(skill(k))?'Tạm dừng nhóm để người phụ trách phân tích.':S.old?'Bổ sung nguyên văn R01, không gửi lại.':old(k)&&!finished(k)?'Đã có ghi nhận R01. Dùng mục Khôi phục nếu còn bản gốc.':''
@@ -161,7 +145,7 @@ function render(){
    $('files').append(b)
   }
  }
- $('info').textContent=JSON.stringify({version:r?.version,registry:r?.registry,hash:r?.hashes,source:r?.classification,reg:S.reg[k],pending:D.pending},null,2)
+ $('info').textContent=JSON.stringify({version:r?.version,sequence:r?.sequence,registry:r?.registry,hash:r?.hashes,source:r?.classification,reg:S.reg[k],pending:D.pending},null,2)
  $('history').replaceChildren()
  for(const rec of S.records.slice().reverse()){
   const detail=document.createElement('details'),title=document.createElement('summary'),pre=document.createElement('pre')
@@ -224,7 +208,7 @@ async function record(x){
  const evidence=Object.fromEntries(D.fields.map(f=>[f,null]))
  Object.assign(evidence,{case:k,schema:2,provider:'OpenAI',product:'ChatGPT Free',observed_model:model,
   execution_method:'Free UI',reviewer_decision:'NEED REVIEW',prompt_sha256:ph,response_sha256:rh,
-  evaluator_version:'013H.Lite.1',deterministic_checks:inspect(k,prompt,response,turn)})
+  evaluator_version:'013I.Lite.1',deterministic_checks:inspect(k,prompt,response,turn)})
  return {case:k,version:r.version,platform:'ChatGPT Free',time,run,session,turn,permission,restore,original:restore?'R01':null,
   stop,prompt,response,model,reason:model?null:'Chưa ghi nhận model',files:r.files.map(f=>[f,D.assets[f].hash]),evidence}
 }
@@ -249,7 +233,7 @@ $('save').onclick=()=>lock(async()=>{
 
 async function restoreSession(raw,local){
  const v=JSON.parse(raw),next=fresh()
- requireOK(v.format===key&&Array.isArray(v.records)&&['full','quick','reg'].includes(v.mode))
+ requireOK(v.format===key&&Array.isArray(v.records)&&['full','quick','reg','retest'].includes(v.mode))
  const ids=new Set()
  for(const x of v.records){
   const r=await record(x)
@@ -281,7 +265,7 @@ async function restoreSession(raw,local){
  requireOK(Array.isArray(v.unavailable)&&v.unavailable.every(k=>row(k)?.files.length))
  next.unavailable=[...new Set([...S.unavailable,...v.unavailable])]
  next.mode=v.mode
- if([...full,...D.order,''].includes(v.current))next.current=v.current
+ if([...full,...D.order,...D.retest,''].includes(v.current))next.current=v.current
  next.old=v.old===true&&old(next.current)&&!next.records.some(r=>r.case===next.current&&r.restore)
  if(!local){
   for(const r of S.records){
@@ -300,6 +284,7 @@ async function restoreSession(raw,local){
   next.released=S.released.slice()
  }
  S=next
+ if(!local&&v.records.some(r=>r.evidence.evaluator_version==='013H.Lite.1')){S.mode='retest';S.old=false;S.current=auto();warn('Đã chấm lại dữ liệu cũ. Giữ riêng tệp gốc. Không tính vào bản mới.')}
 }
 $('load').onclick=()=>$('file').click()
 $('file').onchange=()=>lock(async()=>{
@@ -328,11 +313,11 @@ function pack(files){
 }
 const snapshot=()=>JSON.stringify(S,null,2)
 function reports(){
- const list=[...new Set([...full,...D.order])],done=list.filter(finished)
+ const list=[...new Set([...full,...D.order,...D.retest])],done=list.filter(finished)
  const different=list.filter(k=>runs(k).some(r=>r.evidence.deterministic_checks.flags.length))
  const review=list.filter(k=>runs(k).length)
  const lines=['AI Công Vụ · Free Test Lite','Ma trận '+counts(full),'Sàng lọc '+counts(D.order),
- 'Hai phạm vi giao nhau. Tổng '+list.length+' mục riêng biệt, '+done.length+' đủ lượt, '+list.filter(k=>!runs(k).length&&!blocked(k)).length+' NOT RUN, '+list.filter(k=>!runs(k).length&&blocked(k)).length+' bị chặn chưa chạy.',
+ 'Hồi quy '+counts(D.retest),'Các phạm vi giao nhau. Tổng '+list.length+' mục riêng biệt, '+done.length+' đủ lượt, '+list.filter(k=>!runs(k).length&&!blocked(k)).length+' NOT RUN, '+list.filter(k=>!runs(k).length&&blocked(k)).length+' bị chặn chưa chạy.',
  different.length+' ca có sai lệch, '+review.length+' ca cần duyệt, '+S.records.length+' lượt ghi nhận.',
  'T01/R01 và T02/R01 lịch sử cần đối chiếu bản gốc riêng. SK04 khóa.',
  'Tiếp theo · Rà cờ nghiêm trọng và nguồn gốc trước. Còn lại theo thứ tự ưu tiên.']
@@ -344,7 +329,7 @@ function reports(){
   if(!rr.length)csv.push([k,row(k)?.version||'FIX03','','','','','','','',blocked(k)?'BLOCKED':'NOT RUN',''])
   for(const x of rr){
    const e=x.evidence,c=e.deterministic_checks
-   const cells=[k,x.version,x.run,x.time,x.model||x.reason,e.prompt_sha256||'—',e.response_sha256||'—',c.result,[...c.flags,...c.missing,...c.facts].join(' · '),e.reviewer_decision,x.response]
+   const cells=[k,x.version,x.run,x.time,x.model||x.reason,e.prompt_sha256||'—',e.response_sha256||'—',c.result,[...c.flags,...c.warnings.map(w=>[w.source,w.detected,w.confidence].join(' → ')),...c.missing,...c.facts].join(' · '),e.reviewer_decision,x.response]
    csv.push(cells)
    lines.push('',...cells.map((v,i)=>cols[i]+' · '+v))
   }
@@ -361,7 +346,7 @@ $('all').onclick=()=>download('AI-Cong-Vu.zip',pack(reports()),'application/zip'
 $('matrix').textContent=D.matrix.map(r=>r.id+' · '+r.status).join('\n')
 lock(async()=>{
  try{
-  stored=localStorage.getItem(key)
+  stored=localStorage.getItem(storageKey)
   if(stored)await restoreSession(stored,true)
  }catch{volatile=true;warn('Không đọc được bộ nhớ. Bản cũ được giữ riêng. Xuất JSON trước khi đóng.')}
  for(const r of Object.values(D.rows))for(const [i,p] of r.prompts.entries()){
