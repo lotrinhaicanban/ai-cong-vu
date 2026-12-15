@@ -1,3 +1,7 @@
+# WEB-013I · QA bổ sung ngày 15/12/2026
+
+Xem [báo cáo hiện tại](../../../../research/TASK-WEB-013I-qa.md). Chế độ mới có 10 ca DRAFT, NOT RUN. Số liệu bên dưới chỉ áp dụng FIX01.
+
 # TASK-WEB-013H-FIX01 · QA ngày 15/12/2026
 
 Nền WEB-013H 47737585ceb510699d0b6602475d1b9449abd315, tree ff5a72afb0b8f7b8e79996c48203ee15b68c8323. Bản nội bộ chờ duyệt. API Runner giữ nguyên trong thư mục cha, tách khỏi giao diện Lite.
