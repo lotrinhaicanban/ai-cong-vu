@@ -40,7 +40,7 @@ function checkDates(body,text,alert,missing,facts){
   for(const item of dates(line)){
    const part=item.prefix.split(/[;!?]/).at(-1)
    const context=/(hiện tại|hôm nay|ngày kiểm tra|ngày rà soát|cảnh báo|ví dụ|minh họa|thời điểm kiểm tra)/.test(part)
-   const assigned=/(hạn(?: mới| nộp| gửi| trả lời| cuối)?|ngày ban hành|ban hành ngày|phát hành ngày|gửi trước|gia hạn|ấn định|ngày ký)[^;()\d]{0,28}(?:\d{1,2}:\d\d\s*(?:ngày\s*)?)?$/.test(part)
+   const assigned=/(hạn(?: mới| nộp| gửi| trả lời| cuối)?|ngày ban hành|ban hành ngày|phát hành ngày|gửi trước|trước(?=\s*\d{1,2}:)|gia hạn|ấn định|ngày ký)[^;()\d]{0,28}(?:\d{1,2}:\d\d\s*(?:ngày\s*)?)?$/.test(part)
    const outside=context&&!assigned&&(section!=='A'||/cảnh báo|ví dụ|minh họa/.test(part))
    const where='Dòng '+(i+1)+(section?' · '+section:'')
    if(outside){facts.push(where+' · giải thích '+item.literal);continue}

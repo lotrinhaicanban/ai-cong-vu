@@ -24,8 +24,8 @@ for(const line of ['A. Dự thảo\nHạn mới 15/12/2026','Cảnh báo: hạn 
 }
 const test=(k,t)=>inspect(k,D.rows[k].prompts[0],t,0)
 const dup=test('SK01-T01','15/12/2026 và 15/12/2026')
-assert.equal(dup.warnings.length,1)
-assert.equal(test('SK01-T01','15/12/2026\n15/12/2026').warnings.length,2)
+assert.equal(dup.warnings.filter(w=>w.rule.startsWith("DATE")).length,1)
+assert.equal(test('SK01-T01','15/12/2026\n15/12/2026').warnings.filter(w=>w.rule.startsWith('DATE')).length,2)
 for(const txt of ['Tổng 66 / 90 × 100% = 73,3%', 'Tổng 73.3 %','Trung bình cộng 71,7%\nTổng 73,3%']){
  assert.equal(test('SK02-T12',txt).flags.length,0)
 }
@@ -54,5 +54,5 @@ for(const k of D.retest){
   if(c.flags.length)flagged.push(x.case)
   console.log(x.case,x.evidence.deterministic_checks.flags.length,'->',c.flags.length,c.missing.length,c.warnings.map(w=>w.rule))
  }
- assert.deepEqual(flagged,['SK03-D03','SK03-D08','SK05-F01'])
+ assert.deepEqual(flagged,['SK01-T08','SK01-T09','SK03-D03','SK03-D08','SK05-F01'])
 })().catch(e=>{console.error(e.name);process.exitCode=1})

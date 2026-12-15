@@ -43,7 +43,11 @@ assert len(order)==len(set(order))==22
 from regression import add
 data=dict(retest=add(rows),rows=rows,order=order,assets=assets,matrix=matrix,pending=PENDING,
           fields=read(H/'record.schema.json')['required'],names={k:v['name'] for k,v in SK.items()})
-html=(root/'layout.html').read_text('utf8').replace('/*APP*/',(root/'rules.js').read_text('utf8')+'\n'+(root/'lite.js').read_text('utf8'))
+import sys
+sys.path.insert(0,str(Q/'hybrid'))
+from lite_pack import add_hybrid
+add_hybrid(data)
+html=(root/'layout.html').read_text('utf8').replace('/*APP*/',(Q/'hybrid/contracts.js').read_text('utf8')+'\n'+(root/'rules.js').read_text('utf8')+'\n'+(root/'lite.js').read_text('utf8'))
 html=html.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
 (root/'FREE-TEST-LITE.html').write_bytes(html.encode())
 for pool in [order,list(plans)]:

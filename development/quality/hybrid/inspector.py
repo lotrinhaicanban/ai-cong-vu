@@ -17,7 +17,7 @@ PINS=json.loads((SK/'pins.json').read_bytes())
 OPTIONS={'G01':('A2.docx','C.pdf'),'F01':('A1.docx','A2.docx'),
          'A2':('A2.docx','A2.pdf'),'A1':('A1.docx','A1.pdf'),
          'B':('B.docx','B.pdf'),'B2':('B2.docx','B2.pdf'),
-         'D':('D.pdf',),'T09d':('de-nghi.pdf',),'Before':('A2.docx','after.docx')}
+         'D':('D.pdf',),'T09d':('de-nghi.pdf',),'Before':('B.docx','after.docx')}
 def check(ok):
     if not ok:raise ValueError('Nguồn ngoài phạm vi hoặc chưa đủ bằng chứng')
 

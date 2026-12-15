@@ -1,4 +1,8 @@
-# WEB-013I · QA bổ sung ngày 15/12/2026
+# WEB-013J · Free Test Lite 2
+
+Xem [QA WEB-013J](../../../../research/TASK-WEB-013J-qa.md). Ba ca quyền và năm ca nghiệp vụ đang NOT RUN.
+
+## WEB-013I · QA bổ sung ngày 15/12/2026
 
 Xem [báo cáo hiện tại](../../../../research/TASK-WEB-013I-qa.md). Chế độ mới có 10 ca DRAFT, NOT RUN. Số liệu bên dưới chỉ áp dụng FIX01.
 

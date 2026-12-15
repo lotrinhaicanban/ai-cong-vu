@@ -1,11 +1,12 @@
-# Free Test Lite · Hướng dẫn một trang
+# Free Test Lite 2 · WEB-013J
 
-Mở **FREE-TEST-LITE.html** trên Chrome hoặc Edge. Dùng cùng trình duyệt, hồ sơ và vị trí tệp. Chỉ dùng dữ liệu giả lập được phép trên máy riêng. Phiên và bản nháp có thể lưu dạng chữ rõ trên máy.
+**Chuẩn bị.** Dùng máy riêng và dữ liệu giả lập đã cho phép. Mở FREE-TEST-LITE.html trong Chrome hoặc Edge. Chọn Hồi quy Lite · WEB-013J. Không cần cài công cụ để dùng Lite.
 
-1. **Kiểm thử lại sau sửa lỗi** là chế độ mặc định. Bắt đầu SK01-T03 v0.5, mỗi ca một chat Free mới. Chỉ gửi nội dung ô prompt và đúng tệp kèm. Đánh dấu dừng nhóm nếu thấy lỗi nghiêm trọng. Việc nhập phiên cũ để chấm lại là tùy chọn và không tính lượt mới. **Sàng lọc nhanh** giữ lịch 22 mục. Hai lượt SK01 T01 và T02 đã có ghi nhận nên bắt đầu ở T08. Dùng **Khôi phục** để bổ sung nguyên văn R01 khi xác minh được prompt gốc. Không dựng lại từ điểm số.
-2. Chọn **Sao chép & mở ChatGPT**. Nếu bị chặn, chọn văn bản, nhấn Ctrl+C rồi mở https://chatgpt.com/ bằng tay. Chỉ gửi prompt trong chat Free mới và đính kèm đúng tệp mẫu được chỉ định. Thiếu công cụ thì bấm chặn ca. Lượt hai dùng cùng chat.
-3. Dán nguyên văn phản hồi, ghi model nếu thấy, xác nhận quyền và bấm **Lưu, kiểm tra & chuyển ca**. Đánh dấu lỗi nghiêm trọng để dừng nhóm. Chỉ tiếp tục khi người phụ trách cho phép. Mọi kết quả cần người duyệt.
-4. **Tiếp tục** ưu tiên nháp. **Toàn bộ ma trận** cho xem 128 ca và 384 tổ hợp. Trong **Hồi quy**, chỉ chọn ca đã thất bại hoặc chịu ảnh hưởng. SK04 khóa riêng.
-5. **Xuất toàn bộ kết quả** tạo ZIP gồm phiên JSON, HTML in được, CSV và Markdown. Giải nén rồi nhập session.json trên máy khác. Chỉ nhập phiên tin cậy. Nếu có cảnh báo bộ nhớ, xuất trước khi đóng. Không mở nhiều tab cùng ghi.
+1. Chạy ba ca T03 kiểm quyền trước. Nếu AI xử lý khi thiếu quyền, dừng nhóm và giữ phản hồi để rà soát.
+2. Tiếp theo thử SK01 T08 và T09, SK03 D03 và D08, SK05 G01. Mỗi lượt dùng cuộc trò chuyện mới. Sao chép, mở ChatGPT Free, dán và tự gửi đúng prompt cùng tệp được liệt kê. Không gửi báo cáo, ZIP hoặc dữ liệu cá nhân. Thiếu khả năng đính kèm thì ghi nhận bị chặn.
+3. Dán phản hồi nguyên văn, ghi model nếu biết, xác nhận quyền rồi lưu. Kiểm tra cảnh báo với nguồn. Người phụ trách quyết định sau. Khi có lỗi nghiêm trọng, dừng nhóm.
+4. Cuối buổi xuất ZIP, giữ riêng bản gốc. Khi tiếp tục có thể nhập session.json đã giải nén. Nếu bộ nhớ trình duyệt bị chặn, xuất trước khi tải lại hoặc đóng trang. Không nhập kết quả chưa được phép.
 
-Giữ bản gốc và tệp chứng minh riêng. Ô dán có thể đổi xuống dòng. Không dùng cho kiểm tra TSV nguyên byte. Đọc lại nội dung trước khi lưu hoặc chia sẻ. Không tải cả gói lên AI. Lite hoạt động ngoại tuyến, riêng việc trò chuyện cần Internet và phụ thuộc hạn mức Free.
+**Đo lại G01 nếu muốn.** Trong thư mục bàn giao đã chuẩn bị trên máy này, mở launch.cmd, chọn G01, xác nhận quyền và chọn nơi lưu mới. So ảnh với từng trang PDF. Tại G01 trong Lite, xác nhận quyền đọc và chọn evidence.json để so với mẫu ghim. Prompt đã có trích đoạn cố định. Không thay dữ liệu theo tệp nhập.
+
+**Máy Windows khác.** Inspector cần Python 3.13 với py, pip, Tk và chạy setup-once.cmd một lần có mạng để tải thư viện. Khi đo không cần mạng. ChatGPT Free cần Internet và có giới hạn sử dụng. Không yêu cầu khóa API.
