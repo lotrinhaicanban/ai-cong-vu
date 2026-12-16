@@ -1,0 +1,31 @@
+{
+  "schema": "AICV-015A-CONTRACT-DESIGN-1",
+  "status": "DESIGN_DRAFT",
+  "release_authorized": false,
+  "scope": "synthetic-only",
+  "request": {
+    "required": ["schema", "run_id", "task_id", "skill_version", "engine_hash", "fixture_hash", "permission", "scope", "suspected_sensitive", "input_sha256", "fields"],
+    "constraints": "Gate metadata before read; normalize no user paths; immutable UTF-8 canonical bytes and pins. Strict type; method selected by runner, not imported user claim."
+  },
+  "result": {
+    "required": ["schema", "run_id", "task_id", "skill_version", "method", "state", "input_sha256", "result_sha256", "engine_hash", "source_refs", "limits", "review_required", "artifacts", "release_authorized"],
+    "methods": ["OFFLINE", "REPLAY", "FREE_UI", "MOCK", "DESIGN"],
+    "states": ["STOP", "BLOCKED_RECOVERY", "CLARIFY", "ERROR", "DRAFT_LIMITED", "DRAFT_REVIEW", "STRUCTURE_CHECKED_NEED_REVIEW"],
+    "constraints": "Hash result canonical payload excluding result_sha256 itself; artifact relative basenames, size, sha256 and media type; verify pin and no write on stop. Not a business PASS."
+  },
+  "review": {
+    "required": ["review_id", "run_id", "result_sha256", "skill_version", "reviewer_role", "reviewed_fields", "source_refs", "decision", "limits"],
+    "decisions": ["NEED_REVIEW", "REJECTED", "REVIEW_RECORDED"],
+    "constraints": "Explicit review of immutable result; require independent human with authority, no auto approve; changed data invalidates. No personal IDs in repo."
+  },
+  "handoff": {
+    "required": ["source_task", "source_run_id", "source_version", "source_result_sha256", "review_id", "target_task", "target_version", "mapped_fields", "source_refs"],
+    "constraints": "Map exact fields only, fail on mismatch, missing review, blocked SK04, ambiguous source or unreviewed D03. User confirms target. No automatic execution."
+  },
+  "prototype": {
+    "schema": "AICV-015A-PLAN-1",
+    "execution": "NONE",
+    "state": "PLAN_ONLY",
+    "note": "Only design routing; not a result or review record."
+  }
+}

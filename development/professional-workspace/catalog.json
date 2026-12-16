@@ -1,0 +1,646 @@
+{
+  "schema": "AICV-015A-CATALOG-1",
+  "state": "DESIGN_DRAFT",
+  "release_authorized": false,
+  "skills": [
+    {
+      "id": "SK01",
+      "title": "Soạn công văn",
+      "candidate": "0.6",
+      "route_mode": "FIXTURE_ONLY",
+      "limit": "Mẫu Word đã có, generator phiên bản cũ; draft cần người kiểm tra."
+    },
+    {
+      "id": "SK02",
+      "title": "Báo cáo và số liệu",
+      "candidate": "0.3",
+      "route_mode": "FIXTURE_ONLY",
+      "limit": "Tính xác định Decimal, tổng/kỳ; adapter chưa kiểm đầu vào mở rộng."
+    },
+    {
+      "id": "SK03",
+      "title": "Tóm tắt và trích nhiệm vụ",
+      "candidate": "0.5",
+      "route_mode": "FIXTURE_ONLY",
+      "limit": "Nguồn ghim, quote/ref; DEBT-SK03-001 D03 không được coi đạt."
+    },
+    {
+      "id": "SK04",
+      "title": "Số hóa và trích xuất",
+      "candidate": "0.4",
+      "route_mode": "BLOCKED_RECOVERY",
+      "limit": "T13 0/3; T11 0/3 khóa; chỉ hiển thị trạng thái, không runner/prompt/tải."
+    },
+    {
+      "id": "SK05",
+      "title": "Kiểm tra thể thức",
+      "candidate": "0.5",
+      "route_mode": "FIXTURE_ONLY",
+      "limit": "Chỉ mẫu ghim G01 và nhóm Inspector, Word/PDF thực chưa nghiệm thu."
+    },
+    {
+      "id": "SK06",
+      "title": "Họp và giao ban",
+      "candidate": "0.1",
+      "route_mode": "OFFLINE_CANDIDATE",
+      "limit": "Ghi chú giả lập, không transcript/OCR; quyết định khác đề xuất."
+    },
+    {
+      "id": "SK07",
+      "title": "Kế hoạch và theo dõi",
+      "candidate": "0.1",
+      "route_mode": "OFFLINE_CANDIDATE",
+      "limit": "Người duyệt bàn giao SK06; không tự phân nhiệm hay hủy lịch."
+    },
+    {
+      "id": "SK08",
+      "title": "Rà soát nguồn và quy định",
+      "candidate": "0.1",
+      "route_mode": "OFFLINE_CANDIDATE",
+      "limit": "Mô phỏng literal/locator/ngày; không xác minh pháp luật thật."
+    },
+    {
+      "id": "SK09",
+      "title": "Quản lý hồ sơ",
+      "candidate": "0.1",
+      "route_mode": "OFFLINE_CANDIDATE",
+      "limit": "Metadata khai báo; không đọc tệp, không OCR, không chấp nhận bàn giao."
+    },
+    {
+      "id": "SK10",
+      "title": "Giao tiếp và hướng dẫn",
+      "candidate": "0.1",
+      "route_mode": "OFFLINE_CANDIDATE",
+      "limit": "Giữ người nhận/lịch/số; không gửi, không phê duyệt."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "SK01:letter",
+      "skill": "SK01",
+      "task": "letter",
+      "title": "Soạn công văn đề nghị / phối hợp",
+      "outputs": "DOCX mẫu, phiếu dữ kiện",
+      "applications": [
+        "UD02"
+      ],
+      "mode": "FIXTURE_ONLY",
+      "version": "0.6",
+      "limit": "Mẫu Word đã có, generator phiên bản cũ; draft cần người kiểm tra.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK02:report",
+      "skill": "SK02",
+      "task": "report",
+      "title": "Lập báo cáo tiến độ",
+      "outputs": "JSON số liệu đối chiếu, DOCX/XLSX mẫu",
+      "applications": [
+        "UD03",
+        "UD05"
+      ],
+      "mode": "FIXTURE_ONLY",
+      "version": "0.3",
+      "limit": "Tính xác định Decimal, tổng/kỳ; adapter chưa kiểm đầu vào mở rộng.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK02:period-compare",
+      "skill": "SK02",
+      "task": "period-compare",
+      "title": "So sánh hai kỳ và tổng",
+      "outputs": "JSON kiểm số, chờ adapter",
+      "applications": [
+        "UD15",
+        "UD16",
+        "UD17"
+      ],
+      "mode": "FIXTURE_ONLY",
+      "version": "0.3",
+      "limit": "Tính xác định Decimal, tổng/kỳ; adapter chưa kiểm đầu vào mở rộng.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK03:summary",
+      "skill": "SK03",
+      "task": "summary",
+      "title": "Tóm tắt nguồn đã ghim",
+      "outputs": "Danh mục nguồn, dự thảo",
+      "applications": [
+        "UD06"
+      ],
+      "mode": "FIXTURE_ONLY",
+      "version": "0.5",
+      "limit": "Nguồn ghim, quote/ref; DEBT-SK03-001 D03 không được coi đạt.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK03:tasks",
+      "skill": "SK03",
+      "task": "tasks",
+      "title": "Trích nhiệm vụ từ nguồn",
+      "outputs": "Bảng việc, dẫn đoạn; nợ D03",
+      "applications": [
+        "UD06"
+      ],
+      "mode": "FIXTURE_ONLY",
+      "version": "0.5",
+      "limit": "Nguồn ghim, quote/ref; DEBT-SK03-001 D03 không được coi đạt.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK05:inspect",
+      "skill": "SK05",
+      "task": "inspect",
+      "title": "Kiểm tra Word/PDF mẫu đã ghim",
+      "outputs": "Phiếu bằng chứng, giới hạn hiển thị",
+      "applications": [
+        "UD09"
+      ],
+      "mode": "FIXTURE_ONLY",
+      "version": "0.5",
+      "limit": "Chỉ mẫu ghim G01 và nhóm Inspector, Word/PDF thực chưa nghiệm thu.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK06:agenda",
+      "skill": "SK06",
+      "task": "agenda",
+      "title": "Lập chương trình họp",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD26"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Ghi chú giả lập, không transcript/OCR; quyết định khác đề xuất.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK06:questions",
+      "skill": "SK06",
+      "task": "questions",
+      "title": "Chuẩn bị câu hỏi giao ban",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD30"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Ghi chú giả lập, không transcript/OCR; quyết định khác đề xuất.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK06:minutes",
+      "skill": "SK06",
+      "task": "minutes",
+      "title": "Biên bản họp dự thảo",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD27"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Ghi chú giả lập, không transcript/OCR; quyết định khác đề xuất.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK06:decision-log",
+      "skill": "SK06",
+      "task": "decision-log",
+      "title": "Theo dõi kết luận và đề xuất",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD27"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Ghi chú giả lập, không transcript/OCR; quyết định khác đề xuất.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK06:action-handoff",
+      "skill": "SK06",
+      "task": "action-handoff",
+      "title": "Danh sách việc được giao",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD28"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Ghi chú giả lập, không transcript/OCR; quyết định khác đề xuất.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK06:follow-up",
+      "skill": "SK06",
+      "task": "follow-up",
+      "title": "Nhắc việc sau họp",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD28"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Ghi chú giả lập, không transcript/OCR; quyết định khác đề xuất.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK07:week-plan",
+      "skill": "SK07",
+      "task": "week-plan",
+      "title": "Kế hoạch tuần",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD22"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Người duyệt bàn giao SK06; không tự phân nhiệm hay hủy lịch.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK07:tracker",
+      "skill": "SK07",
+      "task": "tracker",
+      "title": "Theo dõi công việc",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD28"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Người duyệt bàn giao SK06; không tự phân nhiệm hay hủy lịch.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK07:deadline-check",
+      "skill": "SK07",
+      "task": "deadline-check",
+      "title": "Rà hạn công việc",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD22"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Người duyệt bàn giao SK06; không tự phân nhiệm hay hủy lịch.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK07:overlap",
+      "skill": "SK07",
+      "task": "overlap",
+      "title": "Phát hiện lịch trùng",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD29"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Người duyệt bàn giao SK06; không tự phân nhiệm hay hủy lịch.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK07:dependency",
+      "skill": "SK07",
+      "task": "dependency",
+      "title": "Kiểm tra phụ thuộc",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD28"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Người duyệt bàn giao SK06; không tự phân nhiệm hay hủy lịch.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK07:handoff-report",
+      "skill": "SK07",
+      "task": "handoff-report",
+      "title": "Tổng hợp tiến độ bàn giao",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD28"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Người duyệt bàn giao SK06; không tự phân nhiệm hay hủy lịch.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK08:source-list",
+      "skill": "SK08",
+      "task": "source-list",
+      "title": "Danh mục nguồn tham khảo",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD07"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Mô phỏng literal/locator/ngày; không xác minh pháp luật thật.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK08:scope-check",
+      "skill": "SK08",
+      "task": "scope-check",
+      "title": "Đối chiếu phạm vi khai báo",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD24",
+        "UD25"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Mô phỏng literal/locator/ngày; không xác minh pháp luật thật.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK08:effectiveness",
+      "skill": "SK08",
+      "task": "effectiveness",
+      "title": "Kiểm khoảng ngày mô phỏng",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD25"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Mô phỏng literal/locator/ngày; không xác minh pháp luật thật.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK08:claim-check",
+      "skill": "SK08",
+      "task": "claim-check",
+      "title": "Đối chiếu trích dẫn mô phỏng",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD24"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Mô phỏng literal/locator/ngày; không xác minh pháp luật thật.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK08:conflict",
+      "skill": "SK08",
+      "task": "conflict",
+      "title": "Nhóm nội dung khác biệt",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD07"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Mô phỏng literal/locator/ngày; không xác minh pháp luật thật.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK08:questions",
+      "skill": "SK08",
+      "task": "questions",
+      "title": "Câu hỏi cần xác minh",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD25"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Mô phỏng literal/locator/ngày; không xác minh pháp luật thật.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK09:inventory",
+      "skill": "SK09",
+      "task": "inventory",
+      "title": "Lập danh mục hồ sơ",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD21"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Metadata khai báo; không đọc tệp, không OCR, không chấp nhận bàn giao.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK09:compare",
+      "skill": "SK09",
+      "task": "compare",
+      "title": "Đối chiếu dự kiến và nhận",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD23"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Metadata khai báo; không đọc tệp, không OCR, không chấp nhận bàn giao.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK09:versions",
+      "skill": "SK09",
+      "task": "versions",
+      "title": "Đối chiếu phiên bản",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD19"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Metadata khai báo; không đọc tệp, không OCR, không chấp nhận bàn giao.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK09:toc",
+      "skill": "SK09",
+      "task": "toc",
+      "title": "Lập mục lục tài liệu",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD18"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Metadata khai báo; không đọc tệp, không OCR, không chấp nhận bàn giao.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK09:duplicate",
+      "skill": "SK09",
+      "task": "duplicate",
+      "title": "Cảnh báo dấu hiệu trùng",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD21"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Metadata khai báo; không đọc tệp, không OCR, không chấp nhận bàn giao.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK09:handover",
+      "skill": "SK09",
+      "task": "handover",
+      "title": "Dự thảo bàn giao",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD23"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Metadata khai báo; không đọc tệp, không OCR, không chấp nhận bàn giao.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK10:invite",
+      "skill": "SK10",
+      "task": "invite",
+      "title": "Thư mời nội bộ",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD01",
+        "UD10"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Giữ người nhận/lịch/số; không gửi, không phê duyệt.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK10:reschedule",
+      "skill": "SK10",
+      "task": "reschedule",
+      "title": "Thông báo đổi lịch",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD11"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Giữ người nhận/lịch/số; không gửi, không phê duyệt.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK10:acknowledge",
+      "skill": "SK10",
+      "task": "acknowledge",
+      "title": "Xác nhận tiếp nhận",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD12"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Giữ người nhận/lịch/số; không gửi, không phê duyệt.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK10:clarify",
+      "skill": "SK10",
+      "task": "clarify",
+      "title": "Yêu cầu bổ sung thông tin",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD14"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Giữ người nhận/lịch/số; không gửi, không phê duyệt.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK10:rewrite",
+      "skill": "SK10",
+      "task": "rewrite",
+      "title": "Biên tập nội bộ",
+      "outputs": "JSON, MD, CSV",
+      "applications": [
+        "UD13"
+      ],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Giữ người nhận/lịch/số; không gửi, không phê duyệt.",
+      "stage": "PROPOSED_ADAPTER"
+    },
+    {
+      "id": "SK10:faq",
+      "skill": "SK10",
+      "task": "faq",
+      "title": "FAQ hướng dẫn từ nguồn",
+      "outputs": "JSON, MD, CSV",
+      "applications": [],
+      "mode": "OFFLINE_CANDIDATE",
+      "version": "0.1",
+      "limit": "Giữ người nhận/lịch/số; không gửi, không phê duyệt.",
+      "stage": "PROPOSED_ADAPTER"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "meeting",
+      "title": "Giao ban → theo dõi việc",
+      "description": "Ghi biên bản, chọn việc đã giao, đưa vào tracker và hỏi bổ sung.",
+      "steps": [
+        "SK06:minutes",
+        "SK06:action-handoff",
+        "SK07:tracker",
+        "SK10:clarify"
+      ],
+      "edges": [
+        "REVIEW_AND_MAP",
+        "EXISTING_PINNED_ADAPTER",
+        "REVIEW_AND_MAP"
+      ]
+    },
+    {
+      "id": "report",
+      "title": "Số liệu → báo cáo → công văn",
+      "description": "Chốt số liệu mẫu, soạn văn bản dự thảo, kiểm thể thức mẫu.",
+      "steps": [
+        "SK02:report",
+        "SK01:letter",
+        "SK05:inspect"
+      ],
+      "edges": [
+        "REVIEW_AND_MAP",
+        "FIXTURE_ONLY_NO_DYNAMIC_EXPORT"
+      ]
+    },
+    {
+      "id": "dossier",
+      "title": "Nhận hồ sơ → đối chiếu → xác nhận",
+      "description": "Đối chiếu danh mục khai báo, lập bàn giao nháp, soạn xác nhận nhận.",
+      "steps": [
+        "SK09:compare",
+        "SK09:handover",
+        "SK10:acknowledge"
+      ],
+      "edges": [
+        "REVIEW_AND_MAP",
+        "REVIEW_AND_MAP"
+      ]
+    },
+    {
+      "id": "source",
+      "title": "Đối chiếu nguồn → tóm tắt → hỏi lại",
+      "description": "Giữ đúng đoạn, không chuyển nhiệm vụ D03 chưa duyệt.",
+      "steps": [
+        "SK08:claim-check",
+        "SK03:summary",
+        "SK10:clarify"
+      ],
+      "edges": [
+        "REVIEW_AND_MAP",
+        "REVIEW_AND_MAP"
+      ]
+    }
+  ]
+}
