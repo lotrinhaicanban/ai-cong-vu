@@ -1,0 +1,14 @@
+{
+  "schema": "AICV-SK06-1",
+  "permitted": false,
+  "scope": "synthetic-only",
+  "suspected_sensitive": null,
+  "data": {
+    "meeting_id": "",
+    "context": "",
+    "purpose": "",
+    "source_packet": [],
+    "participant_labels": [],
+    "annotations": []
+  }
+}

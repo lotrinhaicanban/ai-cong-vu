@@ -128,3 +128,7 @@ Chờ đúng một lượt SK03-D03@0.5-FIX02 và duyệt rubric trước khi đ
 Chủ dự án cho phép kết thúc vòng tối ưu WEB-013 và nghiên cứu thiết kế 5 Skill mở rộng. 39 phản hồi NEED REVIEW, D03-FIX02 đã chạy, còn DEBT-SK03-001; không yêu cầu thử thêm. Xem [hồ sơ chuyển bước](research/TASK-WEB-014-readiness.md), [audit](research/TASK-WEB-014A-audit.md). Chỉ design review, không phát hành; SK04 khóa.
 
 Thiết kế: [nghiên cứu](research/TASK-WEB-014A-research.md), [lựa chọn](research/TASK-WEB-014A-skill-selection.md), [Hybrid](research/TASK-WEB-014A-hybrid-architecture.md), [bàn giao](research/TASK-WEB-014A-handover.md). 60 ca logic/180 AI NOT RUN; 64 test kỹ thuật fixture đạt. Chờ duyệt riêng WEB-014B.
+
+## TASK-WEB-014B · 16/12/2026
+
+Đã được chủ dự án duyệt danh mục WEB-014A và triển khai SK06 v0.1 draft. [Bàn giao](research/TASK-WEB-014B-handover.md), [QA](research/TASK-WEB-014B-qa.md). 6 tác vụ, 24 logic/72 tổ hợp AI dự kiến NOT RUN, 42 test offline thành công. Không merge/deploy, SK04 khóa. Chờ duyệt WEB-014C.

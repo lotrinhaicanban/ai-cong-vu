@@ -1,0 +1,24 @@
+{
+  "schema": "AICV-SK-REG-014B-1",
+  "base": "19ef27f0177b13b223e32bf2b0b28e332f16bcc0",
+  "id": "SK06",
+  "version": "0.1",
+  "status": "DRAFT",
+  "design_approved": "2026-12-16",
+  "technical_qa": "PASS_OFFLINE_FIXTURES",
+  "ai": "NOT RUN",
+  "native": "NOT RUN",
+  "professional": "NOT REVIEWED",
+  "legal": "NOT REVIEWED",
+  "release": false,
+  "SK04": "BLOCKED_RECOVERY",
+  "T13": "0/3",
+  "T11": "0/3 LOCKED",
+  "legacy": {
+    "SK01": "7/44",
+    "priority": "5/36",
+    "fix03": "NOT RUN",
+    "response_records": "39 NEED REVIEW",
+    "debt": "DEBT-SK03-001 OPEN"
+  }
+}
