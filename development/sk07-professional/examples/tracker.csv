@@ -1,0 +1,7 @@
+﻿id,title,owner,coordinator,due_date,due_time,condition_text,status,ref
+NV-A,rà soát danh mục,Tổ A,Tổ B,2026-12-15,,,in_progress,S03-D001
+NV-B,kiểm tra nhãn,Tổ B,,2026-12-18,,,done,S03-D002
+NV-C,Cập nhật biểu mẫu,,Tổ C,,,,unknown,S03-D003
+NV-D,nộp bảng tổng hợp,Tổ D,,2026-12-23,,,unknown,S03-D004
+NV-E,đối chiếu bảng,Tổ A,,2026-12-18,,,blocked,S03-D005
+NV-H,Nhiệm vụ đã giao: Tổ A lập danh mục trước 16:00 ngày 20/12/2026 nếu đủ nhãn.,Tổ A,,2026-12-20,16:00,nếu đủ nhãn,unknown,S02-D001
