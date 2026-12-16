@@ -1,0 +1,7 @@
+# WEB-015C — Bàn giao Office Professional
+MVP 0.2 DRAFT, base PR #43 (5688775d16075b72877f530580dca76279a255ae). Nhánh codex/web-015c-office-professional; production a8b2b54dfeb39a66ffab5e3d60492f1ac6f84ad2. Chặn triển khai trong website/vercel.json.
+- [Hướng dẫn](../development/professional-workspace/mvp/README.md) · [UI](../development/professional-workspace/mvp/WORKSPACE.html) · [Kiến trúc](TASK-WEB-015C-architecture.md) · [An toàn](TASK-WEB-015C-security.md) · [QA](TASK-WEB-015C-qa.md).
+- Gói nội bộ ZIP giải nén đầy đủ. START-WORKSPACE.cmd → chọn việc → xác nhận quyền → tạo request → RUN-REQUEST.cmd → lưu JSON → chọn xuất Office. Nếu có JSON trước đó, EXPORT-OFFICE.cmd. Cần Python và dependencies đã cài local, Word hoặc LibreOffice. Phương án CLI rõ trong README; đưa tài liệu thật ngoài phạm vi. Không cần AI key hoặc prompt thủ công.
+- Mỗi gói tạo du-thao.docx, so-lieu.xlsx, du-thao.pdf, report.json, manifest.json. Định dạng chỉ dự thảo, không tự ban hành. Không Office mới cho các alias hoặc SK04. Sample ZIP riêng chứa năm gói thực từ fixture ghim.
+- Không nghiệm thu nghiệp vụ/pháp lý, không bắt buộc nhập prompt test thủ công mới ở C. Word COM/Windows launcher/Excel native và browser thật chưa được kiểm chứng ở máy này. Không thay production, không merge, không deploy.
+- Đề xuất bước sau khi chủ dự án duyệt: WEB-015D Orchestration, ưu tiên chuyển giao liên Skill theo contract/pin/plan/chờ duyệt, tránh nhập lại dữ kiện; giữ khóa SK04. WEB-015E nghiệm thu, kiểm native Office/visual/công vụ theo quyền đã xác nhận.
