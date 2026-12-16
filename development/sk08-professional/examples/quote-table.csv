@@ -1,0 +1,6 @@
+﻿id,rule_id,section,ref,source_sha256,quote,citation_state
+C01,R-A,Mục A1,S01-D002,bd2dda1cd33942015b930c0b78c5f3185b1dccb85d2e48a98f4217b73d5576cb,"R-A, Mục A1: Tổ A chuẩn bị 2 phiếu trong khoảng khai báo 2026-12-01 đến 2026-12-31 nếu đủ nhãn.",QUOTE_MATCH_REVIEW
+C02,R-B,Mục B1,S02-D002,dd3d877ad42a3564bf06906fa5e01a2886f5285bc0cbb1426fce32ef7d3e0c8b,"R-B, Mục B1: Tổ A chuẩn bị 3 phiếu trong khoảng khai báo 2026-12-01 đến 2026-12-31.",QUOTE_MATCH_REVIEW
+C03,R-A,Mục A2,S01-D003,bd2dda1cd33942015b930c0b78c5f3185b1dccb85d2e48a98f4217b73d5576cb,"R-A, Mục A2: Tổ A ghi nhận 1 danh mục trong khoảng khai báo 2026-12-01 đến 2026-12-31; không tự phê duyệt.",QUOTE_MATCH_REVIEW
+C04,R-B,Mục B2,S02-D003,dd3d877ad42a3564bf06906fa5e01a2886f5285bc0cbb1426fce32ef7d3e0c8b,"R-B, Mục B2: Tổ B giữ 1 bảng trong khoảng khai báo 2026-12-01 đến 2026-12-31.",QUOTE_MATCH_REVIEW
+C05,R-B,Mục B3,S03-D001,89b5fa723872d8a6fe38840c22fb8609388b8d6cc93bf66751fbabfc44ee3906,"R-B, Mục B3: có đề xuất thay số phiếu; chưa rõ đối tượng, mốc và bản nguồn.",UNKNOWN_REVIEW

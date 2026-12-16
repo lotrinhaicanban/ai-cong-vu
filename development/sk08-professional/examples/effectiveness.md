@@ -1,0 +1,157 @@
+# DỰ THẢO — ĐÀO TẠO · SK08 v0.1
+
+So khớp nguồn mô phỏng về số phiếu và danh mục của Tổ A\. | 2026-12-16 | Tổ A
+
+**Không xác minh hiệu lực pháp luật.**
+
+- Chỉ so khớp dữ liệu mô phỏng; không truy cập Internet hoặc xác minh hiệu lực pháp luật\.
+- Nhãn đã kiểm là khai báo của người vận hành; không thay thẩm định\.
+- Không suy thời hạn pháp lý, quy tắc ưu tiên hay quyết định hành chính\.
+
+## Kết quả
+- **effectiveness**
+    - **citation\_id**: C01
+    - **rule\_id**: R\-A
+    - **declared\_scope**: Tổ A
+    - **requested\_scope**: Tổ A
+    - **scope\_literal**: DECLARED\_LITERAL\_MATCH
+    - **scope\_state**: UNKNOWN\_REVIEW
+    - **as\_of**: 2026\-12\-16
+    - **effective\_from**: 2026\-12\-01
+    - **effective\_through**: 2026\-12\-31
+    - **window\_literal**: IN\_DECLARED\_WINDOW
+    - **effectiveness\_state**: UNKNOWN\_REVIEW
+    - **review\_reasons**
+      - UNRESOLVED\_COMPARISON
+    - **evidence**
+      - **quote**: R\-A, Mục A1: Tổ A chuẩn bị 2 phiếu trong khoảng khai báo 2026\-12\-01 đến 2026\-12\-31 nếu đủ nhãn\.
+      - **ref**: S01\-D002
+      - **source\_sha256**: bd2dda1cd33942015b930c0b78c5f3185b1dccb85d2e48a98f4217b73d5576cb
+      - **source\_id**: S01
+      - **quote\_spans**
+          - 104
+          - 199
+      - **offset\_unit**: unicode\-code\-point
+      - **location\_state**: EXACT\_UNIQUE
+      - **segment\_context**: R\-A, Mục A1: Tổ A chuẩn bị 2 phiếu trong khoảng khai báo 2026\-12\-01 đến 2026\-12\-31 nếu đủ nhãn\.
+      - **semantic\_verified**: False
+    - **applicability**: UNKNOWN\_NOT\_VERIFIED
+    - **legal\_validity**: UNKNOWN\_NOT\_VERIFIED
+    - **citation\_id**: C02
+    - **rule\_id**: R\-B
+    - **declared\_scope**: Tổ A
+    - **requested\_scope**: Tổ A
+    - **scope\_literal**: DECLARED\_LITERAL\_MATCH
+    - **scope\_state**: UNKNOWN\_REVIEW
+    - **as\_of**: 2026\-12\-16
+    - **effective\_from**: 2026\-12\-01
+    - **effective\_through**: 2026\-12\-31
+    - **window\_literal**: IN\_DECLARED\_WINDOW
+    - **effectiveness\_state**: UNKNOWN\_REVIEW
+    - **review\_reasons**
+      - UNRESOLVED\_COMPARISON
+    - **evidence**
+      - **quote**: R\-B, Mục B1: Tổ A chuẩn bị 3 phiếu trong khoảng khai báo 2026\-12\-01 đến 2026\-12\-31\.
+      - **ref**: S02\-D002
+      - **source\_sha256**: dd3d877ad42a3564bf06906fa5e01a2886f5285bc0cbb1426fce32ef7d3e0c8b
+      - **source\_id**: S02
+      - **quote\_spans**
+          - 104
+          - 187
+      - **offset\_unit**: unicode\-code\-point
+      - **location\_state**: EXACT\_UNIQUE
+      - **segment\_context**: R\-B, Mục B1: Tổ A chuẩn bị 3 phiếu trong khoảng khai báo 2026\-12\-01 đến 2026\-12\-31\.
+      - **semantic\_verified**: False
+    - **applicability**: UNKNOWN\_NOT\_VERIFIED
+    - **legal\_validity**: UNKNOWN\_NOT\_VERIFIED
+    - **citation\_id**: C03
+    - **rule\_id**: R\-A
+    - **declared\_scope**: Tổ A
+    - **requested\_scope**: Tổ A
+    - **scope\_literal**: DECLARED\_LITERAL\_MATCH
+    - **scope\_state**: DECLARED\_LITERAL\_MATCH\_REVIEW
+    - **as\_of**: 2026\-12\-16
+    - **effective\_from**: 2026\-12\-01
+    - **effective\_through**: 2026\-12\-31
+    - **window\_literal**: IN\_DECLARED\_WINDOW
+    - **effectiveness\_state**: IN\_DECLARED\_WINDOW\_REVIEW
+    - **review\_reasons**
+      - (rỗng)
+    - **evidence**
+      - **quote**: R\-A, Mục A2: Tổ A ghi nhận 1 danh mục trong khoảng khai báo 2026\-12\-01 đến 2026\-12\-31; không tự phê duyệt\.
+      - **ref**: S01\-D003
+      - **source\_sha256**: bd2dda1cd33942015b930c0b78c5f3185b1dccb85d2e48a98f4217b73d5576cb
+      - **source\_id**: S01
+      - **quote\_spans**
+          - 201
+          - 307
+      - **offset\_unit**: unicode\-code\-point
+      - **location\_state**: EXACT\_UNIQUE
+      - **segment\_context**: R\-A, Mục A2: Tổ A ghi nhận 1 danh mục trong khoảng khai báo 2026\-12\-01 đến 2026\-12\-31; không tự phê duyệt\.
+      - **semantic\_verified**: False
+    - **applicability**: UNKNOWN\_NOT\_VERIFIED
+    - **legal\_validity**: UNKNOWN\_NOT\_VERIFIED
+    - **citation\_id**: C04
+    - **rule\_id**: R\-B
+    - **declared\_scope**: Tổ B
+    - **requested\_scope**: Tổ A
+    - **scope\_literal**: DECLARED\_LITERAL\_DIFFERENCE
+    - **scope\_state**: DECLARED\_LITERAL\_DIFFERENCE\_REVIEW
+    - **as\_of**: 2026\-12\-16
+    - **effective\_from**: 2026\-12\-01
+    - **effective\_through**: 2026\-12\-31
+    - **window\_literal**: IN\_DECLARED\_WINDOW
+    - **effectiveness\_state**: UNKNOWN\_REVIEW
+    - **review\_reasons**
+      - SCOPE\_LITERAL\_DIFFERENCE
+    - **evidence**
+      - **quote**: R\-B, Mục B2: Tổ B giữ 1 bảng trong khoảng khai báo 2026\-12\-01 đến 2026\-12\-31\.
+      - **ref**: S02\-D003
+      - **source\_sha256**: dd3d877ad42a3564bf06906fa5e01a2886f5285bc0cbb1426fce32ef7d3e0c8b
+      - **source\_id**: S02
+      - **quote\_spans**
+          - 189
+          - 266
+      - **offset\_unit**: unicode\-code\-point
+      - **location\_state**: EXACT\_UNIQUE
+      - **segment\_context**: R\-B, Mục B2: Tổ B giữ 1 bảng trong khoảng khai báo 2026\-12\-01 đến 2026\-12\-31\.
+      - **semantic\_verified**: False
+    - **applicability**: UNKNOWN\_NOT\_VERIFIED
+    - **legal\_validity**: UNKNOWN\_NOT\_VERIFIED
+    - **citation\_id**: C05
+    - **rule\_id**: R\-B
+    - **declared\_scope**: None
+    - **requested\_scope**: Tổ A
+    - **scope\_literal**: UNKNOWN
+    - **scope\_state**: UNKNOWN\_REVIEW
+    - **as\_of**: 2026\-12\-16
+    - **effective\_from**: None
+    - **effective\_through**: None
+    - **window\_literal**: UNKNOWN
+    - **effectiveness\_state**: UNKNOWN\_REVIEW
+    - **review\_reasons**
+      - MISSING\_DECLARED\_WINDOW
+      - MISSING\_METADATA
+      - MISSING\_SCOPE
+      - NO\_CITATION\_ATTESTATION
+      - UNRESOLVED\_COMPARISON
+    - **evidence**
+      - **quote**: R\-B, Mục B3: có đề xuất thay số phiếu; chưa rõ đối tượng, mốc và bản nguồn\.
+      - **ref**: S03\-D001
+      - **source\_sha256**: 89b5fa723872d8a6fe38840c22fb8609388b8d6cc93bf66751fbabfc44ee3906
+      - **source\_id**: S03
+      - **quote\_spans**
+          - 0
+          - 75
+      - **offset\_unit**: unicode\-code\-point
+      - **location\_state**: EXACT\_UNIQUE
+      - **segment\_context**: R\-B, Mục B3: có đề xuất thay số phiếu; chưa rõ đối tượng, mốc và bản nguồn\.
+      - **semantic\_verified**: False
+    - **applicability**: UNKNOWN\_NOT\_VERIFIED
+    - **legal\_validity**: UNKNOWN\_NOT\_VERIFIED
+
+## Phiếu kiểm
+- [ ] Mở văn bản gốc trên nguồn chính thức do cơ quan cho phép; kiểm số hiệu, phiên bản, cơ quan, điều/khoản.
+- [ ] Kiểm lịch sử sửa đổi, thay thế, đình chỉ, điều khoản chuyển tiếp, phạm vi và ngày tra cứu.
+- [ ] Đọc toàn văn và bối cảnh; kiểm ý nghĩa nhận định, xung đột giả định và thẩm quyền.
+- [ ] Người có trách nhiệm duyệt riêng; không ký, gửi, tư vấn quyết định hay tự kết luận hiệu lực.
