@@ -24,7 +24,20 @@ async function test(channel,width){
  }
  try{
   await open()
-  assert.equal((await read()).current,'SK01-T03@0.6');await p.selectOption('#mode','quick');assert.equal((await read()).current,'SK01-T08')
+  assert.equal((await read()).current,'SK03-D03@0.5-FIX01');assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+  assert.ok(await p.evaluate(()=>$('prompt').value===D.rows[D.fix01[0]].prompts[0]&&row(S.current).files.length===0))
+  await answer('Mẫu QA giao diện, không phải kết quả AI.')
+  const testRun=await read()
+  assert.equal(testRun.current,'')
+  assert.equal(testRun.records[0].case,'SK03-D03@0.5-FIX01')
+  assert.equal(testRun.records[0].evidence.reviewer_decision,'NEED REVIEW')
+  const event=p.waitForEvent('download')
+  await click('all')
+  await (await event).saveAs(path.join(os.tmpdir(),'fix01-'+channel+width+'.zip'))
+  await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForFunction(()=>!busy)
+  await upload(testRun);assert.deepEqual(await read(),testRun)
+  await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForFunction(()=>!busy)
+  await p.selectOption('#mode','quick');assert.equal((await read()).current,'SK01-T08')
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
   assert.equal(await p.evaluate(()=>D.order.length===22&&full.length===128&&D.matrix.length===384&&D.order.filter(available).length===20),true)
   assert.equal(await p.evaluate(async()=>{
@@ -38,7 +51,7 @@ async function test(channel,width){
    }
    for(const f of Object.values(D.assets))if(await hash(Uint8Array.from(atob(f.data),x=>x.charCodeAt(0)))!==f.hash)return -1
    return count
-  }),89)
+  }),90)
   await pick('SK01-T09d');await click('tools');await pick('SK01-T09d')
   assert.ok(await p.isHidden('#work'));await click('tools');await pick('SK01-T08')
   await p.evaluate(()=>{window.open=u=>window.opened=u})

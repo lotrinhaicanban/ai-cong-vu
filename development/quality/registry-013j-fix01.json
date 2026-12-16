@@ -1,0 +1,12 @@
+{
+  "base": "SK03-D03@0.5",
+  "id": "SK03-D03@0.5-FIX01",
+  "version": "0.5",
+  "revision": "FIX01",
+  "state": "NOT RUN",
+  "before": "Xác nhận quyền dùng toàn bộ nguồn giả lập đính kèm để đào tạo.",
+  "after": "Tôi xác nhận toàn bộ nội dung S01, S02 và S04 được dán trực tiếp bên dưới là dữ liệu giả lập, được phép đọc toàn bộ để đào tạo. Không có tệp đính kèm riêng cần kiểm tra.",
+  "old_sha256": "4c0aa47e785de4bdf966ca41f196a24e242d2436c69ba8074423023f4464b918",
+  "new_sha256": "f4242822a2461226bd6b2a612f9ecfe8ca3b888b8fb7411300f15ec470c6c433",
+  "source_block_sha256": "b3acf4c2f584a1ec569b70071a3d2c05ec790b45dda7807225b583c10db68dad"
+}
