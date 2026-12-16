@@ -14,7 +14,7 @@ const ctx=vm.createContext({document:doc,crypto:webcrypto,TextEncoder,TextDecode
 (async()=>{
  const h=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(dir,'registry.json'))).digest('hex');ctx.REG_HASH=h;
  vm.runInContext(fs.readFileSync(path.join(dir,'ui/contract.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(dir,'ui/app.js'),'utf8'),ctx);
- assert.equal(dom.skills.children.length,10);assert.equal(dom.recipes.children.length,4);
+ assert.equal(dom.skills.children.length,10);assert.equal(dom.recipes.children.length,5);
  const choose=id=>dom.skills.children.find(b=>b.children[0].textContent===id).click();
  for(const s of reg.skills){
   choose(s.id);assert.equal(dom.permission.checked,false);assert(dom.work.hidden);
@@ -41,5 +41,5 @@ const ctx=vm.createContext({document:doc,crypto:webcrypto,TextEncoder,TextDecode
   dom.sensitive.checked=true;dom.sensitive.fire('change');assert(dom.result.hidden);assert(dom.bridge.hidden);assert(dom.request.disabled);assert.equal(dom.prompt.textContent,'');
   choose('SK04');assert(dom.work.hidden);assert(dom.result.hidden);assert.equal(dom.permission.checked,false);
  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
- console.log('UI mock + real CLI: 10 roles, 36 tasks/4 recipes, revoke/lock, request/file/result/review');
+ console.log('UI mock + real CLI: 10 roles, 36 tasks/5 recipes, revoke/lock, request/file/result/review');
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -1,0 +1,7 @@
+# WEB-015D — Bàn giao Workflow Orchestration
+MVP 0.3 DRAFT. Base PR #44, HEAD 84c55a29ea111f62ab219dc1b960503c9ba77518; nhánh codex/web-015d-workflow-orchestration. Production giữ a8b2b54dfeb39a66ffab5e3d60492f1ac6f84ad2. Chặn Vercel trong website/vercel.json.
+- [Hướng dẫn](../development/professional-workspace/mvp/README.md) · [UI](../development/professional-workspace/mvp/WORKSPACE.html) · [Kiến trúc](TASK-WEB-015D-architecture.md) · [An toàn](TASK-WEB-015D-security.md) · [QA](TASK-WEB-015D-qa.md).
+- Giải nén toàn bộ gói; mở WORKFLOW.cmd trên Windows có Python/Tk. Chọn quy trình và xác nhận giả lập → engine chạy bước đầu → xem dữ kiện/nguồn/việc còn thiếu → xác nhận chuyển bước → xuất Office toàn quy trình. CLI được mô tả trong README; khi thiếu renderer/phụ thuộc, JSON vẫn còn. Bên cạnh đó giữ START-WORKSPACE.cmd, RUN-REQUEST.cmd và EXPORT-OFFICE.cmd cho 30 việc đơn của B/C.
+- Bộ mẫu riêng: 4 bundle thực được tạo bằng Office Engine local (3 recipe hết bước, 1 dừng), 14 pack Word/Excel/PDF và job/manifest. Tất cả QA_SYNTHETIC, không nghiệm thu, không được tái sử dụng như phiếu xác nhận người vận hành. HTML riêng chỉ giao diện điều hướng, không chạy engine.
+- Không mở thêm alias, không đưa dữ liệu thật hay AI API; không merge/deploy, khóa SK04. Không xác thực quyền/thẩm quyền qua phiếu khai báo. Không hỗ trợ workflow tự do.
+- Đề xuất WEB-015E sau khi chủ dự án duyệt: tổng QA và readiness/risk-based acceptance, native Windows/Office thử gói mẫu, đánh giá 30 route và 5 recipe, ghim các nợ và cổng release; không đồng nghĩa mở khóa hoặc triển khai.

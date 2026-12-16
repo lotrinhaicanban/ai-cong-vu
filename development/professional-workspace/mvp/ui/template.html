@@ -10,13 +10,13 @@
 @media(max-width:400px){.recipes,.tasks,.fields{grid-template-columns:1fr}.navlist{grid-template-columns:1fr}.actions button{width:100%}.steps{gap:3px}}
 </style></head>
 <body>
-<header><div class="brand"><div class="logo" aria-hidden="true">CV</div><div><h1>AI Công Vụ</h1><small>Professional Workspace · Office MVP 0.2</small></div></div><div class="flag">Ngoại tuyến · Đào tạo · Chưa phát hành</div></header>
+<header><div class="brand"><div class="logo" aria-hidden="true">CV</div><div><h1>AI Công Vụ</h1><small>Professional Workspace · Hybrid MVP 0.3</small></div></div><div class="flag">Ngoại tuyến · Đào tạo · Chưa phát hành</div></header>
 <main class="wrap">
 <section class="hero"><div><h1>Không gian làm việc</h1><p class="muted">Chọn việc, dùng mẫu giả lập, tạo dự thảo và đối chiếu nguồn.</p></div><div class="stats"><div class="stat"><b>30</b><small>Tác vụ chạy local</small></div><div class="stat"><b>0 USD</b><small>Phí API</small></div><div class="stat"><b>SK04</b><small>Đang khóa</small></div></div></section>
 <div class="layout">
 <aside class="panel navigation"><h2>Nhóm nghiệp vụ</h2><nav id="skills" class="navlist" aria-label="Nhóm Skill"></nav><small>SK01–SK03 và SK05: chưa nối engine ở MVP. SK04 T13 0/3, T11 0/3 khóa.</small></aside>
 <div class="content">
-<section class="panel"><div class="sectionhead"><h2>Quy trình thường dùng</h2><small>Chỉ điều hướng, chưa tự chuyển giao</small></div><div id="recipes" class="recipes"></div><p id="recipe-note" class="help" aria-live="polite"></p></section>
+<section class="panel"><div class="sectionhead"><h2>Quy trình thường dùng</h2><small>Chuyển giao có người rà soát</small></div><p class="help">Mở <strong>WORKFLOW.cmd</strong> trong gói đã giải nén để chạy quy trình liên Skill, lưu từng bước và xuất Office tổng hợp. Các thẻ bên dưới chỉ điều hướng tác vụ riêng trên HTML.</p><div id="recipes" class="recipes"></div><p id="recipe-note" class="help" aria-live="polite"></p></section>
 <section class="panel"><div class="sectionhead"><h2 id="skill-title">Chọn công việc</h2><input id="search" class="search" type="search" aria-label="Tìm tác vụ" placeholder="Tìm công việc..."></div><p id="skill-limit" class="help"></p><div id="tasks" class="tasks"></div></section>
 <section id="work" class="panel" hidden><div class="sectionhead"><h2 id="task-title" tabindex="-1"></h2><span class="badge amber">DỰ THẢO</span></div>
 <div class="steps"><div class="step current" id="step1">1 · Chuẩn bị</div><div class="step" id="step2">2 · Chạy local</div><div class="step" id="step3">3 · Đối chiếu</div></div>
@@ -32,7 +32,7 @@
 <div class="result-box"><h3>Đối chiếu & phiếu rà soát</h3><p id="hash" class="hash"></p><details open><summary>Thay đổi từ mẫu ghim</summary><pre id="diff" class="preview"></pre></details><details><summary>Định vị nguồn & artifact</summary><pre id="refs" class="preview"></pre></details><details><summary>Input JSON thực tế</summary><pre id="input" class="preview"></pre></details></div></div>
 <div class="result-box" style="margin-top:12px"><h3>Ghi phiếu rà soát (không phê duyệt)</h3><p class="help">Người vận hành tự đối chiếu. Phiếu ghim theo run ID và SHA kết quả, không xác thực danh tính hoặc quyền ban hành.</p><div class="review-check"><label><input id="rev-source" type="checkbox">Đã đối chiếu nguồn, đoạn và bằng chứng.</label><label><input id="rev-facts" type="checkbox">Đã kiểm dữ kiện, vai trò, thời gian và số liệu.</label><label><input id="rev-scope" type="checkbox">Đã kiểm phạm vi, giới hạn và nội dung chưa xác nhận.</label><label><input id="rev-draft" type="checkbox">Đầu ra vẫn là dự thảo chưa ký, chưa gửi.</label></div><label for="role" class="muted">Vai trò khai báo</label><select id="role" class="role"><option value="operator">Người vận hành</option><option value="reviewer">Người rà soát</option><option value="trainer">Người hướng dẫn</option></select><div class="actions"><button id="review-need">Lưu NEED REVIEW</button><button id="review-reject">Lưu REJECTED</button><button id="review-record" class="primary" disabled>Lưu phiếu đã rà soát</button></div></div>
 </section>
-</div></div><footer class="foot">AI Công Vụ · WEB-015C · Chỉ xử lý giả lập, không cung cấp căn cứ pháp lý, không ký hoặc phát hành.</footer>
+</div></div><footer class="foot">AI Công Vụ · WEB-015D · Chỉ xử lý giả lập, không cung cấp căn cứ pháp lý, không ký hoặc phát hành.</footer>
 </main>
 <script>__SCRIPT__</script>
 </body></html>

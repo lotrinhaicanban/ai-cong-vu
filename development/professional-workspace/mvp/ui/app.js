@@ -117,9 +117,10 @@ async function review(decision){
   catch(e){msg('Không lưu phiếu: kiểm tra các xác nhận và quyền.',true)}
 }
 $('review-need').addEventListener('click',()=>review('NEED_REVIEW'));$('review-reject').addEventListener('click',()=>review('REJECTED'));$('review-record').addEventListener('click',()=>review('REVIEW_RECORDED'));
-for(const r of REG.recipes){
-  const b=el('button',r.title,'recipe');b.append(el('small',r.steps.length+' bước · kế hoạch'));b.addEventListener('click',()=>{
-    $('recipe-note').textContent=r.description+' Bước dự kiến: '+r.steps.join(' → ')+'. Không chuyển dữ liệu tự động.';
+const workflowRecipes=[...REG.recipes,{id:"source-dossier",title:"Danh mục nguồn → hồ sơ tham khảo",description:"Chỉ chuyển tên nguồn và trích dẫn thành danh mục dự kiến, không tạo hồ sơ đã nhận.",steps:["SK08:source-list","SK09:inventory"]}];
+for(const r of workflowRecipes){
+  const b=el('button',r.title,'recipe');b.append(el('small',r.steps.length+' bước · '+(r.id==='report'?'chưa nối':r.id==='source'?'chặn trước SK03':'chạy qua WORKFLOW.cmd')));b.addEventListener('click',()=>{
+    $('recipe-note').textContent=r.description+' Bước dự kiến: '+r.steps.join(' → ')+'. Mở WORKFLOW.cmd để chuyển có xác nhận; HTML chỉ chọn tác vụ riêng.';
     chooseSkill(r.steps[0].split(':')[0]);const t=REG.tasks.find(x=>x.id===r.steps[0]);if(t.mode==='OFFLINE_CANDIDATE')selectTask(t);
   });$('recipes').append(b)
 }

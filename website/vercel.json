@@ -46,7 +46,8 @@
       "codex/web-014f-sk10-professional": false,
       "codex/web-015a-workspace-design": false,
       "codex/web-015b-workspace-mvp": false,
-      "codex/web-015c-office-professional": false
+      "codex/web-015c-office-professional": false,
+      "codex/web-015d-workflow-orchestration": false
     }
   },
   "headers": [
