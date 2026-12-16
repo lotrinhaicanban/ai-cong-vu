@@ -1,0 +1,7 @@
+# WEB-014F — SK10 Professional
+v0.1 DRAFT · 16/12/2026
+## Kiến trúc
+Ghim Source Tools SK09 nguyên byte (kiểm với tree E), chạy thư viện chuẩn Python; không tool network hoặc dispatch. 6 tác vụ từ thiết kế A: invite, reschedule, acknowledge, clarify, rewrite, faq. Cổng CLI trước read và envelope gate; official_document=true chuyển SK01/SK05. Dữ liệu giả lập được phép, cổng không phát hiện PII tự động. STOP không lặp nguồn; CLARIFY không xuất bản nháp; thiếu bổ sung -> DRAFT_LIMITED.
+## Đầu ra
+Protected fields kiểu/giá trị nguyên vẹn, input_ref, field diff, exact date/time, số lượng integer (bool bị từ chối), lịch cũ/mới (flat hoặc alias cấu trúc không mâu thuẫn), trạng thái nhận/duyệt, mức độ inform/request/reminder. Không tự xác nhận đã gửi/đã duyệt. Lịch không thay đổi không gọi đổi lịch. FAQ từ quote/ref/hash ghim, trạng thái draft hoặc training_reference; rewrite giữ nguyên literal có chứng cứ, AI tùy chọn diễn đạt. Purpose/audience do người dùng khai, không xác nhận quyền.
+JSON canonical, MD escaped, CSV JSON scalar/nested + csv_safe; chỉ chọn quote cần thiết cho prompt, không gửi toàn bộ packet; 6 prompts 1315–1988 byte UTF-8 (không suy thành token). Candidate chỉ kiểm packet_id, task, protected fields, evidence shape và equality; không kiểm semantic, không thay bản offline, luôn need review. Trình diễn tĩnh HTML 6 mục có copy; Python CLI sinh mẫu mới. DOCX và việc duyệt/tích hợp website ngoài scope.
