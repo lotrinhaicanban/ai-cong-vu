@@ -35,7 +35,8 @@
       "codex/web-013h-auto-test-runner": false,
       "codex/web-013h-fix01-free-test-lite": false,
       "codex/web-013i-professional-refinement": false,
-      "codex/web-013j-hybrid-processing": false
+      "codex/web-013j-hybrid-processing": false,
+      "codex/web-013j-fix01-final-stabilization": false
     }
   },
   "headers": [
