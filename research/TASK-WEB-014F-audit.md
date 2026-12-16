@@ -1,0 +1,5 @@
+# WEB-014F · Audit
+16/12/2026 — Chủ dự án duyệt WEB-014E và cho phép SK10. Branch base codex/web-014e-sk09-professional, Draft PR #40, HEAD 18a50762e4ee85edcbf8d2946ec17303381feab7, tree 33bb812a726756bfa601805fd00f80b4588d10b1 (929 blobs). Main f64fff29e58fcf7233789881864afa50258d50bd; production a8b2b54dfeb39a66ffab5e3d60492f1ac6f84ad2, Vercel READY trước làm. Nhánh F chưa tồn tại tại lúc kiểm.
+Đọc AGENTS, README, ROADMAP, CHANGELOG, standards/VERSIONING, TASK-001, TASK-002 (nghiên cứu cũ không tái xác minh pháp lý), thiết kế WEB-014A SK10 contract/cases/input và readiness. 160 tệp development từ A–E có Git blob SHA khớp tree E, gồm helper và các bộ test fixture. Không ghi đè các candidate trước. SK10 thiết kế 12 logic giữ nguyên; triển khai mới ánh xạ 12 kiểm thử D01–D12 và 12 tình huống nghiệp vụ bổ sung; không biến PASS offline thành AI.
+## Cổng không đổi
+DEBT-SK03-001 (D03), 39 phản hồi NEED REVIEW, 7/44, 5/36, FIX03 NOT RUN; T13 0/3, T11 0/3 khóa, SK04 không phân phối. Không đưa SK10 lên website, không merge/deploy, không mở WEB-015, không thay dữ liệu công vụ thực. Cấu hình branch F deploymentEnabled=false trước khi tạo ref. Không gọi API AI.
