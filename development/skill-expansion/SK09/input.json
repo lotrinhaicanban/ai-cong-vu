@@ -1,0 +1,25 @@
+{
+  "scope": "synthetic-only",
+  "permitted": true,
+  "suspected_sensitive": false,
+  "skill": "SK09",
+  "data": {
+    "dossier_id": "HS-A",
+    "scope": "danh mục giả lập",
+    "expected_manifest": [
+      "A.txt",
+      "B.txt",
+      "C.txt"
+    ],
+    "received_manifest": [
+      {
+        "name": "A.txt",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "name": "C.txt",
+        "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    ]
+  }
+}

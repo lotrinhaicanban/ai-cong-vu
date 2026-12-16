@@ -1,0 +1,20 @@
+{
+  "scope": "synthetic-only",
+  "permitted": true,
+  "suspected_sensitive": false,
+  "skill": "SK10",
+  "data": {
+    "task_type": "reschedule",
+    "audience": "Tổ B",
+    "purpose": "nhắc lịch giả lập",
+    "confirmed_fields": {
+      "sender": "Tổ A",
+      "recipient": "Tổ B",
+      "old_time": "08:00",
+      "new_time": "10:00",
+      "room": "P3",
+      "date": "2026-12-18",
+      "approval": "not_reviewed"
+    }
+  }
+}

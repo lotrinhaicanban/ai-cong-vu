@@ -1,0 +1,163 @@
+{
+  "schema": "AICV-014A-REG-1",
+  "status": "DESIGN_DRAFT",
+  "skills": [
+    {
+      "id": "SK06",
+      "slug": "meeting-minutes",
+      "title": "Họp, giao ban và biên bản",
+      "design_version": "0.1-design",
+      "status": "DESIGN_DRAFT",
+      "release": false,
+      "ai_state": "NOT RUN",
+      "depends_on": [
+        "shared-contract"
+      ],
+      "apps": [
+        "UD26",
+        "UD27",
+        "UD30"
+      ],
+      "lessons": [
+        "B01",
+        "B02",
+        "B08"
+      ],
+      "task_ids": [
+        "agenda",
+        "questions",
+        "minutes",
+        "decision-log",
+        "action-handoff",
+        "follow-up"
+      ]
+    },
+    {
+      "id": "SK07",
+      "slug": "work-planning",
+      "title": "Kế hoạch và theo dõi công việc",
+      "design_version": "0.1-design",
+      "status": "DESIGN_DRAFT",
+      "release": false,
+      "ai_state": "NOT RUN",
+      "depends_on": [
+        "shared-contract"
+      ],
+      "apps": [
+        "UD22",
+        "UD28",
+        "UD29"
+      ],
+      "lessons": [
+        "B02",
+        "B05",
+        "B08"
+      ],
+      "task_ids": [
+        "week-plan",
+        "tracker",
+        "deadline-check",
+        "overlap",
+        "dependency",
+        "handoff-report"
+      ]
+    },
+    {
+      "id": "SK08",
+      "slug": "source-based-rules",
+      "title": "Tra cứu và đối chiếu quy định",
+      "design_version": "0.1-design",
+      "status": "DESIGN_DRAFT",
+      "release": false,
+      "ai_state": "NOT RUN",
+      "depends_on": [
+        "shared-contract"
+      ],
+      "apps": [
+        "UD07",
+        "UD24",
+        "UD25"
+      ],
+      "lessons": [
+        "B02",
+        "B06",
+        "B08"
+      ],
+      "task_ids": [
+        "source-list",
+        "scope-check",
+        "effectiveness",
+        "claim-check",
+        "conflict",
+        "questions"
+      ]
+    },
+    {
+      "id": "SK09",
+      "slug": "dossier-inventory",
+      "title": "Quản lý hồ sơ và bàn giao tài liệu",
+      "design_version": "0.1-design",
+      "status": "DESIGN_DRAFT",
+      "release": false,
+      "ai_state": "NOT RUN",
+      "depends_on": [
+        "shared-contract"
+      ],
+      "apps": [
+        "UD18",
+        "UD19",
+        "UD21",
+        "UD23"
+      ],
+      "lessons": [
+        "B04",
+        "B08"
+      ],
+      "task_ids": [
+        "inventory",
+        "compare",
+        "versions",
+        "toc",
+        "duplicate",
+        "handover"
+      ]
+    },
+    {
+      "id": "SK10",
+      "slug": "internal-communication",
+      "title": "Giao tiếp và hướng dẫn nội bộ",
+      "design_version": "0.1-design",
+      "status": "DESIGN_DRAFT",
+      "release": false,
+      "ai_state": "NOT RUN",
+      "depends_on": [
+        "shared-contract"
+      ],
+      "apps": [
+        "UD01",
+        "UD10",
+        "UD11",
+        "UD12",
+        "UD13",
+        "UD14"
+      ],
+      "lessons": [
+        "B01",
+        "B02",
+        "B03",
+        "B08"
+      ],
+      "task_ids": [
+        "invite",
+        "reschedule",
+        "acknowledge",
+        "clarify",
+        "rewrite",
+        "faq"
+      ]
+    }
+  ],
+  "existing_core_preserved": true,
+  "SK04": "BLOCKED_RECOVERY",
+  "release_allowed": false
+}

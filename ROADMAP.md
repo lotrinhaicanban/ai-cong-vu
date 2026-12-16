@@ -122,3 +122,9 @@ Chờ một phiên ChatGPT Free SK03-D03@0.5-FIX01 và duyệt rubric. WEB-014 c
 ## TASK-WEB-013J-FIX02 · 16/12/2026
 
 Chờ đúng một lượt SK03-D03@0.5-FIX02 và duyệt rubric trước khi đề xuất WEB-014. Nếu vẫn thiếu đầu ra, dừng và đánh giá nợ SK03 cùng mức độc lập của SK06–SK10.
+
+## TASK-WEB-014A · 16/12/2026
+
+Chủ dự án cho phép kết thúc vòng tối ưu WEB-013 và nghiên cứu thiết kế 5 Skill mở rộng. 39 phản hồi NEED REVIEW, D03-FIX02 đã chạy, còn DEBT-SK03-001; không yêu cầu thử thêm. Xem [hồ sơ chuyển bước](research/TASK-WEB-014-readiness.md), [audit](research/TASK-WEB-014A-audit.md). Chỉ design review, không phát hành; SK04 khóa.
+
+Thiết kế: [nghiên cứu](research/TASK-WEB-014A-research.md), [lựa chọn](research/TASK-WEB-014A-skill-selection.md), [Hybrid](research/TASK-WEB-014A-hybrid-architecture.md), [bàn giao](research/TASK-WEB-014A-handover.md). 60 ca logic/180 AI NOT RUN; 64 test kỹ thuật fixture đạt. Chờ duyệt riêng WEB-014B.

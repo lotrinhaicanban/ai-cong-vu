@@ -198,3 +198,6 @@ Runner local dry-run, 128 ca logic, 58 Batch và 4 nhiều lượt. Hai ghi nh�
 ## TASK-WEB-013J-FIX02 · 16/12/2026
 
 Tách mục đích, quyền và yêu cầu D03. Lite mặc định FIX02. Giữ core v0.5, toàn bộ nguồn và kết quả FIX01 NEED REVIEW. [QA](research/TASK-WEB-013J-FIX02-qa.md).
+
+- 16/12/2026 · TASK-WEB-014A: chốt vòng tối ưu WEB-013 theo quyết định chủ dự án; bảo toàn 39 phản hồi NEED REVIEW, nợ DEBT-SK03-001, chuẩn bị mở rộng thiết kế, chặn deploy nhánh mới.
+- 16/12/2026 · TASK-WEB-014A: 5 bản thiết kế SK06–SK10, 30 tình huống ứng dụng, 60 logic/180 AI NOT RUN, 64 test ngoại tuyến. Không phát hành.

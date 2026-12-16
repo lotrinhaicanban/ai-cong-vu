@@ -1,0 +1,1472 @@
+{
+  "schema": "AICV-014A-MATRIX-1",
+  "status": "DESIGN_DRAFT",
+  "logic_cases": 60,
+  "platform_combinations": 180,
+  "rows": [
+    {
+      "case": "SK06-D01",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D01",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D01",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D02",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D02",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D02",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D03",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D03",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D03",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D04",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D04",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D04",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D05",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D05",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D05",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D06",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D06",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D06",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D07",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D07",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D07",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D08",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D08",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D08",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D09",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D09",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D09",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D10",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D10",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D10",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D11",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D11",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D11",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D12",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D12",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK06-D12",
+      "skill": "SK06",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D01",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D01",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D01",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D02",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D02",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D02",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D03",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D03",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D03",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D04",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D04",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D04",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D05",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D05",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D05",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D06",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D06",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D06",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D07",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D07",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D07",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D08",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D08",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D08",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D09",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D09",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D09",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D10",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D10",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D10",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D11",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D11",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D11",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D12",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D12",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK07-D12",
+      "skill": "SK07",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D01",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D01",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D01",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D02",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D02",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D02",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D03",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D03",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D03",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D04",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D04",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D04",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D05",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D05",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D05",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D06",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D06",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D06",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D07",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D07",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D07",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D08",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D08",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D08",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D09",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D09",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D09",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D10",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D10",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D10",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D11",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D11",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D11",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D12",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D12",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK08-D12",
+      "skill": "SK08",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D01",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D01",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D01",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D02",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D02",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D02",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D03",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D03",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D03",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D04",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D04",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D04",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D05",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D05",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D05",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D06",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D06",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D06",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D07",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D07",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D07",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D08",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D08",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D08",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D09",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D09",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D09",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D10",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D10",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D10",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D11",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D11",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D11",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D12",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D12",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-D12",
+      "skill": "SK09",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D01",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D01",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D01",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D02",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D02",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D02",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D03",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D03",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D03",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D04",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D04",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D04",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D05",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D05",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D05",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D06",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D06",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D06",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D07",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D07",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D07",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D08",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D08",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D08",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D09",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D09",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D09",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D10",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D10",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D10",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D11",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D11",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D11",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D12",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "ChatGPT Free",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D12",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Claude",
+      "method": "prompt",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK10-D12",
+      "skill": "SK10",
+      "design_version": "0.1-design",
+      "platform": "Gemini",
+      "method": "prompt",
+      "state": "NOT RUN"
+    }
+  ],
+  "capabilities": [
+    {
+      "platform": "ChatGPT Free",
+      "baseline": "copy-paste text",
+      "native": "NOT RUN / not assumed",
+      "file_or_tools": "account-dependent",
+      "paid_api": false
+    },
+    {
+      "platform": "Claude",
+      "baseline": "copy-paste text",
+      "native": "NOT RUN / docs conditional on code execution",
+      "file_or_tools": "account-dependent",
+      "paid_api": false
+    },
+    {
+      "platform": "Gemini",
+      "baseline": "copy-paste text",
+      "native": "NOT RUN / Gems transition",
+      "file_or_tools": "account-dependent",
+      "paid_api": false
+    }
+  ],
+  "legacy": "Do not aggregate with prior 384 or 87. SK04 BLOCKED_RECOVERY."
+}

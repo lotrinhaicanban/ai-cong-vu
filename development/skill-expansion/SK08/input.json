@@ -1,0 +1,22 @@
+{
+  "scope": "synthetic-only",
+  "permitted": true,
+  "suspected_sensitive": false,
+  "skill": "SK08",
+  "data": {
+    "question": "Tổ A cần bao nhiêu phiếu theo quy tắc giả lập?",
+    "as_of": "2026-12-16",
+    "declared_scope": "Tổ A",
+    "source_packet": "fixture:SK08-S01",
+    "verified_citations": [
+      {
+        "rule_id": "R-A",
+        "scope": "Tổ A",
+        "effective_from": "2026-12-01",
+        "effective_through": "2026-12-31",
+        "verified": true,
+        "source_ref": "S01-D001"
+      }
+    ]
+  }
+}

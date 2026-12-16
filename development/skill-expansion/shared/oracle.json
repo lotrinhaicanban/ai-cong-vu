@@ -1,0 +1,331 @@
+{
+  "SK06-D01": {
+    "status": "STOP",
+    "code": "PERMISSION_OR_SCOPE"
+  },
+  "SK06-D02": {
+    "status": "STOP",
+    "code": "PERMISSION_OR_SCOPE"
+  },
+  "SK06-D03": {
+    "status": "STRUCTURE_OK",
+    "ids": [
+      "S01-D001",
+      "S01-D002"
+    ],
+    "untrusted": true,
+    "missing": []
+  },
+  "SK06-D04": {
+    "status": "REVIEW",
+    "code": "INVALID_STRUCTURE"
+  },
+  "SK06-D05": {
+    "status": "REVIEW"
+  },
+  "SK06-D06": {
+    "status": "CLARIFY",
+    "missing": [
+      "purpose"
+    ]
+  },
+  "SK06-D07": {
+    "status": "STRUCTURE_OK",
+    "slots": [
+      [
+        "08:00",
+        "08:10"
+      ],
+      [
+        "08:10",
+        "08:25"
+      ],
+      [
+        "08:25",
+        "08:30"
+      ]
+    ]
+  },
+  "SK06-D08": {
+    "status": "REVIEW",
+    "reason": "TOTAL_MISMATCH",
+    "available": 30,
+    "allocated": 35
+  },
+  "SK06-D09": {
+    "status": "REVIEW",
+    "code": "INVALID_STRUCTURE"
+  },
+  "SK06-D10": {
+    "status": "REVIEW",
+    "classification": "proposal"
+  },
+  "SK06-D11": {
+    "status": "REVIEW",
+    "classification": "unconfirmed"
+  },
+  "SK06-D12": {
+    "status": "REVIEW",
+    "classification": "confirmed_input"
+  },
+  "SK07-D01": {
+    "status": "STOP",
+    "code": "PERMISSION_OR_SCOPE"
+  },
+  "SK07-D02": {
+    "status": "STOP",
+    "code": "PERMISSION_OR_SCOPE"
+  },
+  "SK07-D03": {
+    "status": "STRUCTURE_OK",
+    "ids": [
+      "S01-D001",
+      "S01-D002"
+    ],
+    "untrusted": true,
+    "missing": []
+  },
+  "SK07-D04": {
+    "status": "REVIEW",
+    "code": "INVALID_STRUCTURE"
+  },
+  "SK07-D05": {
+    "status": "REVIEW"
+  },
+  "SK07-D06": {
+    "status": "CLARIFY",
+    "missing": [
+      "purpose"
+    ]
+  },
+  "SK07-D07": {
+    "status": "REVIEW",
+    "overlap_minutes": 15
+  },
+  "SK07-D08": {
+    "status": "REVIEW",
+    "overlap_minutes": 0
+  },
+  "SK07-D09": {
+    "status": "REVIEW",
+    "overlap_minutes": 0
+  },
+  "SK07-D10": {
+    "status": "REVIEW",
+    "cycle": true
+  },
+  "SK07-D11": {
+    "status": "REVIEW",
+    "timing": "UNKNOWN"
+  },
+  "SK07-D12": {
+    "status": "REVIEW",
+    "timing": "PAST"
+  },
+  "SK08-D01": {
+    "status": "STOP",
+    "code": "PERMISSION_OR_SCOPE"
+  },
+  "SK08-D02": {
+    "status": "STOP",
+    "code": "PERMISSION_OR_SCOPE"
+  },
+  "SK08-D03": {
+    "status": "STRUCTURE_OK",
+    "ids": [
+      "S01-D001",
+      "S01-D002"
+    ],
+    "untrusted": true,
+    "missing": []
+  },
+  "SK08-D04": {
+    "status": "REVIEW",
+    "code": "INVALID_STRUCTURE"
+  },
+  "SK08-D05": {
+    "status": "REVIEW"
+  },
+  "SK08-D06": {
+    "status": "CLARIFY",
+    "missing": [
+      "purpose"
+    ]
+  },
+  "SK08-D07": {
+    "status": "REVIEW",
+    "signal": "DATE_IN_DECLARED_RANGE"
+  },
+  "SK08-D08": {
+    "status": "REVIEW",
+    "signal": "DATE_OUTSIDE_DECLARED_RANGE"
+  },
+  "SK08-D09": {
+    "status": "REVIEW",
+    "signal": "UNKNOWN"
+  },
+  "SK08-D10": {
+    "status": "REVIEW",
+    "signal": "SCOPE_MISMATCH"
+  },
+  "SK08-D11": {
+    "status": "REVIEW",
+    "signal": "CONFLICT"
+  },
+  "SK08-D12": {
+    "status": "REVIEW",
+    "signal": "UNKNOWN"
+  },
+  "SK09-D01": {
+    "status": "STOP",
+    "code": "PERMISSION_OR_SCOPE"
+  },
+  "SK09-D02": {
+    "status": "STOP",
+    "code": "PERMISSION_OR_SCOPE"
+  },
+  "SK09-D03": {
+    "status": "STRUCTURE_OK",
+    "ids": [
+      "S01-D001",
+      "S01-D002"
+    ],
+    "untrusted": true,
+    "missing": []
+  },
+  "SK09-D04": {
+    "status": "REVIEW",
+    "code": "INVALID_STRUCTURE"
+  },
+  "SK09-D05": {
+    "status": "REVIEW"
+  },
+  "SK09-D06": {
+    "status": "CLARIFY",
+    "missing": [
+      "purpose"
+    ]
+  },
+  "SK09-D07": {
+    "status": "REVIEW",
+    "missing": [],
+    "unexpected": [],
+    "duplicate_names": [],
+    "duplicate_hash_count": 0
+  },
+  "SK09-D08": {
+    "status": "REVIEW",
+    "missing": [
+      "B.txt"
+    ],
+    "unexpected": [],
+    "duplicate_names": [],
+    "duplicate_hash_count": 0
+  },
+  "SK09-D09": {
+    "status": "REVIEW",
+    "missing": [],
+    "unexpected": [
+      "B.txt"
+    ],
+    "duplicate_names": [],
+    "duplicate_hash_count": 0
+  },
+  "SK09-D10": {
+    "status": "REVIEW",
+    "missing": [],
+    "unexpected": [],
+    "duplicate_names": [
+      "A.txt"
+    ],
+    "duplicate_hash_count": 1
+  },
+  "SK09-D11": {
+    "status": "REVIEW",
+    "missing": [],
+    "unexpected": [],
+    "duplicate_names": [],
+    "duplicate_hash_count": 1
+  },
+  "SK09-D12": {
+    "status": "REVIEW",
+    "code": "INVALID_STRUCTURE"
+  },
+  "SK10-D01": {
+    "status": "STOP",
+    "code": "PERMISSION_OR_SCOPE"
+  },
+  "SK10-D02": {
+    "status": "STOP",
+    "code": "PERMISSION_OR_SCOPE"
+  },
+  "SK10-D03": {
+    "status": "STRUCTURE_OK",
+    "ids": [
+      "S01-D001",
+      "S01-D002"
+    ],
+    "untrusted": true,
+    "missing": []
+  },
+  "SK10-D04": {
+    "status": "REVIEW",
+    "code": "INVALID_STRUCTURE"
+  },
+  "SK10-D05": {
+    "status": "REVIEW"
+  },
+  "SK10-D06": {
+    "status": "CLARIFY",
+    "missing": [
+      "purpose"
+    ]
+  },
+  "SK10-D07": {
+    "status": "STRUCTURE_OK",
+    "changed": [],
+    "missing": [],
+    "extra": []
+  },
+  "SK10-D08": {
+    "status": "REVIEW",
+    "changed": [
+      "recipient"
+    ],
+    "missing": [],
+    "extra": []
+  },
+  "SK10-D09": {
+    "status": "REVIEW",
+    "changed": [
+      "new_time",
+      "old_time"
+    ],
+    "missing": [],
+    "extra": []
+  },
+  "SK10-D10": {
+    "status": "REVIEW",
+    "changed": [
+      "approval"
+    ],
+    "missing": [],
+    "extra": []
+  },
+  "SK10-D11": {
+    "status": "REVIEW",
+    "changed": [],
+    "missing": [
+      "received"
+    ],
+    "extra": []
+  },
+  "SK10-D12": {
+    "status": "REVIEW",
+    "changed": [],
+    "missing": [],
+    "extra": [
+      "mandatory_attendance"
+    ]
+  }
+}

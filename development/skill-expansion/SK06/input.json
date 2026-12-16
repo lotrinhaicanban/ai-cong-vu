@@ -1,0 +1,31 @@
+{
+  "scope": "synthetic-only",
+  "permitted": true,
+  "suspected_sensitive": false,
+  "skill": "SK06",
+  "data": {
+    "meeting_id": "GB-A",
+    "context": "Tình huống đào tạo",
+    "purpose": "giao ban giả lập",
+    "source_packet": "fixture:SK06-S01",
+    "time_window": {
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "08:30"
+    },
+    "agenda_items": [
+      {
+        "label": "Cập nhật",
+        "minutes": 10
+      },
+      {
+        "label": "Thảo luận",
+        "minutes": 15
+      },
+      {
+        "label": "Chốt việc",
+        "minutes": 5
+      }
+    ]
+  }
+}
