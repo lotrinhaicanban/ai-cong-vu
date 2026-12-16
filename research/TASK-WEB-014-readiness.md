@@ -39,3 +39,6 @@ Chủ dự án duyệt thiết kế WEB-014A và danh mục SK06–SK10; cho ph�
 
 ## Quyết định 16/12/2026 — WEB-014C
 Chủ dự án duyệt kết quả WEB-014B và cho phép riêng SK07 Professional. Không cấp quyền merge/deploy, phát hành, mở SK04 hoặc tự chạy WEB-014D–F. Không kế thừa kết quả AI. D03 giữ nợ; SK06 chỉ nhận việc sau review riêng, không coi review mẫu là xác nhận thật.
+
+## Quyết định 16/12/2026 — WEB-014D
+Chủ dự án duyệt kết quả WEB-014C và cho phép riêng SK08 Professional. Không cấp quyền phát hành/merge/deploy, mở SK04, xác minh pháp lý thật hoặc bắt đầu WEB-014E–F. Giữ nợ D03, bằng chứng lịch sử và các ma trận NOT RUN riêng.
