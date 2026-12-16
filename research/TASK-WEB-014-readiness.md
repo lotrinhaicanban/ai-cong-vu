@@ -33,3 +33,6 @@ Nếu người chấm xác nhận đủ rubric, đề xuất chủ dự án cho 
 ## Phạm vi WEB-014A
 
 Xem [audit](TASK-WEB-014A-audit.md) và [thiết kế](TASK-WEB-014A-hybrid-architecture.md). Không thay đổi core, fixture hoặc lịch sử đã ghim. Nợ SK03-D03 không được truyền sang Skill mới dưới dạng kết quả đạt. G01 chưa kiểm chứng phân trang Word.
+
+## Quyết định 16/12/2026 — WEB-014B
+Chủ dự án duyệt thiết kế WEB-014A và danh mục SK06–SK10; cho phép phát triển riêng SK06 Professional. Không cấp quyền phát hành, không bắt đầu WEB-014C–F, không thay đổi SK04 hoặc cổng T13/T11. Không coi nợ D03, 39 phản hồi NEED REVIEW hay 180 tổ hợp thiết kế là đạt.
