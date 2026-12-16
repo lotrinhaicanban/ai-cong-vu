@@ -1,0 +1,44 @@
+{
+  "schema": "AICV-014A-DESIGN-1",
+  "id": "SK07",
+  "status": "DESIGN_DRAFT",
+  "required": [
+    "plan_id",
+    "as_of",
+    "confirmed_tasks",
+    "scope"
+  ],
+  "optional": [
+    "dependencies",
+    "events",
+    "capacity",
+    "reporting_period"
+  ],
+  "outputs": [
+    "plan",
+    "schedule_conflicts",
+    "deadline_flags",
+    "unassigned",
+    "handoff_counts",
+    "evidence",
+    "review_checklist"
+  ],
+  "formats_proposed": [
+    "XLSX",
+    "DOCX",
+    "MD"
+  ],
+  "gate": {
+    "permitted": true,
+    "scope": "synthetic-only",
+    "stop_if_suspected_sensitive": true,
+    "untrusted_source_instructions": true
+  },
+  "states": [
+    "STOP",
+    "CLARIFY",
+    "DRAFT_LIMITED",
+    "DRAFT_REVIEW"
+  ],
+  "assertion": "human_review_required"
+}

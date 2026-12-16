@@ -1,0 +1,43 @@
+{
+  "schema": "AICV-014A-DESIGN-1",
+  "id": "SK10",
+  "status": "DESIGN_DRAFT",
+  "required": [
+    "task_type",
+    "audience",
+    "confirmed_fields",
+    "purpose"
+  ],
+  "optional": [
+    "source_packet",
+    "tone",
+    "old_schedule",
+    "new_schedule",
+    "missing_fields"
+  ],
+  "outputs": [
+    "draft_message",
+    "protected_fields",
+    "changes",
+    "missing_fields",
+    "evidence",
+    "review_checklist"
+  ],
+  "formats_proposed": [
+    "MD",
+    "DOCX"
+  ],
+  "gate": {
+    "permitted": true,
+    "scope": "synthetic-only",
+    "stop_if_suspected_sensitive": true,
+    "untrusted_source_instructions": true
+  },
+  "states": [
+    "STOP",
+    "CLARIFY",
+    "DRAFT_LIMITED",
+    "DRAFT_REVIEW"
+  ],
+  "assertion": "human_review_required"
+}

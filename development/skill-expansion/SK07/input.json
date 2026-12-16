@@ -1,0 +1,34 @@
+{
+  "scope": "synthetic-only",
+  "permitted": true,
+  "suspected_sensitive": false,
+  "skill": "SK07",
+  "data": {
+    "plan_id": "KH-A",
+    "as_of": "2026-12-16",
+    "scope": "tuần đào tạo",
+    "confirmed_tasks": [
+      {
+        "id": "NV-A",
+        "owner": "Tổ A",
+        "due": "2026-12-18",
+        "state": "confirmed",
+        "source_ref": "S01-D001"
+      }
+    ],
+    "events": [
+      {
+        "resource": "P1",
+        "date": "2026-12-18",
+        "start": "08:00",
+        "end": "09:00"
+      },
+      {
+        "resource": "P1",
+        "date": "2026-12-18",
+        "start": "08:45",
+        "end": "10:00"
+      }
+    ]
+  }
+}

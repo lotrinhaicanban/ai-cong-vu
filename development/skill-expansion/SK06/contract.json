@@ -1,0 +1,44 @@
+{
+  "schema": "AICV-014A-DESIGN-1",
+  "id": "SK06",
+  "status": "DESIGN_DRAFT",
+  "required": [
+    "meeting_id",
+    "context",
+    "source_packet",
+    "purpose"
+  ],
+  "optional": [
+    "time_window",
+    "agenda_items",
+    "participant_labels",
+    "confirmed_decisions"
+  ],
+  "outputs": [
+    "agenda",
+    "draft_minutes",
+    "proposals",
+    "confirmed_decisions",
+    "unresolved",
+    "evidence",
+    "review_checklist"
+  ],
+  "formats_proposed": [
+    "DOCX",
+    "MD",
+    "XLSX"
+  ],
+  "gate": {
+    "permitted": true,
+    "scope": "synthetic-only",
+    "stop_if_suspected_sensitive": true,
+    "untrusted_source_instructions": true
+  },
+  "states": [
+    "STOP",
+    "CLARIFY",
+    "DRAFT_LIMITED",
+    "DRAFT_REVIEW"
+  ],
+  "assertion": "human_review_required"
+}
