@@ -1,0 +1,5 @@
+﻿field,confirmed,draft,state,basis,ref
+sender,"""Tổ A""","""Tổ A""",UNCHANGED,DECLARED_ONLY,
+recipient,"""Tổ B""","""Tổ B""",UNCHANGED,DECLARED_ONLY,
+original_text,"""Đề nghị Tổ B cập nhật bảng tổng hợp giả lập.""","""Đề nghị Tổ B cập nhật bảng tổng hợp giả lập.""",UNCHANGED,QUOTE_MATCH_REVIEW,S01-D001
+request_level,"""request""","""request""",UNCHANGED,DECLARED_ONLY,

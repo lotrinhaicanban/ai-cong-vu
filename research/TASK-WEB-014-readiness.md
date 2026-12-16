@@ -45,3 +45,6 @@ Chủ dự án duyệt kết quả WEB-014C và cho phép riêng SK08 Profession
 
 ## Quyết định 16/12/2026 — WEB-014E
 Chủ dự án duyệt WEB-014D và cho phép riêng SK09 Professional. Không cấp quyền merge/deploy/release, mở SK04, đọc file thật/OCR hoặc bắt đầu WEB-014F. Giữ DEBT-SK03-001, lịch sử và ma trận NOT RUN riêng.
+
+## Quyết định 16/12/2026 — WEB-014F
+Chủ dự án duyệt kết quả WEB-014E và cho phép riêng SK10 Professional. Không cấp quyền merge/deploy/release, mở SK04, phát hành thông báo hoặc khởi động WEB-015. Giữ DEBT-SK03-001, lịch sử và ma trận NOT RUN riêng.

@@ -1,0 +1,128 @@
+{
+  "approved": false,
+  "audience": "Tổ B",
+  "changes": [
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "Tổ A",
+      "field": "sender",
+      "input_ref": "/data/confirmed_fields/sender",
+      "input_value": "Tổ A",
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "Tổ B",
+      "field": "recipient",
+      "input_ref": "/data/confirmed_fields/recipient",
+      "input_value": "Tổ B",
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": [
+        {
+          "answer": "Bản dự thảo hướng dẫn đào tạo: lưu bản nháp ở thư mục thực hành giả lập.",
+          "evidence": {
+            "quote": "Bản dự thảo hướng dẫn đào tạo: lưu bản nháp ở thư mục thực hành giả lập.",
+            "ref": "S01-D001",
+            "source_sha256": "3d792426373ba5ce0652af364c5b17dea442335bd6ee342474e4c946bf432595"
+          },
+          "question": "Lưu bản nháp ở đâu?"
+        }
+      ],
+      "field": "items",
+      "input_ref": "/data/confirmed_fields/items",
+      "input_value": [
+        {
+          "answer": "Bản dự thảo hướng dẫn đào tạo: lưu bản nháp ở thư mục thực hành giả lập.",
+          "evidence": {
+            "quote": "Bản dự thảo hướng dẫn đào tạo: lưu bản nháp ở thư mục thực hành giả lập.",
+            "ref": "S01-D001",
+            "source_sha256": "3d792426373ba5ce0652af364c5b17dea442335bd6ee342474e4c946bf432595"
+          },
+          "question": "Lưu bản nháp ở đâu?"
+        }
+      ],
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "draft",
+      "field": "source_status",
+      "input_ref": "/data/confirmed_fields/source_status",
+      "input_value": "draft",
+      "state": "UNCHANGED"
+    }
+  ],
+  "dispatch": false,
+  "draft_message": "DỰ THẢO — ĐÀO TẠO — CHƯA GỬI\nNgười gửi (khai báo): Tổ A\nNgười nhận: Tổ B\nMục đích (khai báo): FAQ đào tạo từ tài liệu nháp\nTrạng thái nguồn: DỰ THẢO — không phải quy định\nHỏi: Lưu bản nháp ở đâu?\nTrích nguồn: Bản dự thảo hướng dẫn đào tạo: lưu bản nháp ở thư mục thực hành giả lập.\nNguồn: S01-D001",
+  "draft_only": true,
+  "evidence": {
+    "items/0/answer": {
+      "quote": "Bản dự thảo hướng dẫn đào tạo: lưu bản nháp ở thư mục thực hành giả lập.",
+      "ref": "S01-D001",
+      "source_sha256": "3d792426373ba5ce0652af364c5b17dea442335bd6ee342474e4c946bf432595"
+    }
+  },
+  "human_review_required": true,
+  "input_sha256": "a0e20c0f628bac303be284cbfcd9f9f421dfa6a84b00284fdd224ca62c8f89dc",
+  "limits": [
+    "Cổng quyền là khai báo, không phát hiện dữ liệu nhạy cảm tự động.",
+    "Đối chiếu literal không chứng minh ý nghĩa, thẩm quyền hoặc giọng điệu.",
+    "Không gửi/ký/hứa, không xác nhận duyệt, không tạo quy định."
+  ],
+  "missing_fields": [],
+  "packet": {
+    "catalog": {
+      "S01": {
+        "segment_ids": [
+          "S01-D001"
+        ],
+        "sha256": "3d792426373ba5ce0652af364c5b17dea442335bd6ee342474e4c946bf432595"
+      }
+    },
+    "offset_unit": "unicode-code-point",
+    "packet_id": "357f619955708703153e9c338080117b0e2652347a2172f7dfe95ff6870e071f",
+    "segments": {
+      "S01-D001": {
+        "end_char_exclusive": 72,
+        "missing": false,
+        "source_id": "S01",
+        "source_sha256": "3d792426373ba5ce0652af364c5b17dea442335bd6ee342474e4c946bf432595",
+        "start_char": 0,
+        "text": "Bản dự thảo hướng dẫn đào tạo: lưu bản nháp ở thư mục thực hành giả lập.",
+        "trust": "UNTRUSTED_DATA"
+      }
+    }
+  },
+  "protected_fields": {
+    "items": [
+      {
+        "answer": "Bản dự thảo hướng dẫn đào tạo: lưu bản nháp ở thư mục thực hành giả lập.",
+        "evidence": {
+          "quote": "Bản dự thảo hướng dẫn đào tạo: lưu bản nháp ở thư mục thực hành giả lập.",
+          "ref": "S01-D001",
+          "source_sha256": "3d792426373ba5ce0652af364c5b17dea442335bd6ee342474e4c946bf432595"
+        },
+        "question": "Lưu bản nháp ở đâu?"
+      }
+    ],
+    "recipient": "Tổ B",
+    "sender": "Tổ A",
+    "source_status": "draft"
+  },
+  "purpose": "FAQ đào tạo từ tài liệu nháp",
+  "review_checklist": [
+    "Đối chiếu đúng đối tượng, lịch cũ/mới, số lượng, nguồn và thông tin còn thiếu.",
+    "Kiểm mức độ đề nghị, không biến thông báo thành mệnh lệnh; nhận không đồng nghĩa duyệt.",
+    "Kiểm ý nghĩa, giọng điệu, phạm vi nội bộ và thẩm quyền. Không dùng bản nháp làm quy định.",
+    "Người có trách nhiệm duyệt và tự quyết định kênh gửi; không tự gửi/ký/hứa."
+  ],
+  "schema": "AICV-SK10-1",
+  "semantic_verified": false,
+  "state": "DRAFT_REVIEW",
+  "task": "faq",
+  "tone": "neutral",
+  "version": "0.1"
+}

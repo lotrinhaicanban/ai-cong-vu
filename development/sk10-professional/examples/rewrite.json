@@ -1,0 +1,98 @@
+{
+  "approved": false,
+  "audience": "Tổ B",
+  "changes": [
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "Tổ A",
+      "field": "sender",
+      "input_ref": "/data/confirmed_fields/sender",
+      "input_value": "Tổ A",
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "Tổ B",
+      "field": "recipient",
+      "input_ref": "/data/confirmed_fields/recipient",
+      "input_value": "Tổ B",
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "QUOTE_MATCH_REVIEW",
+      "draft_value": "Đề nghị Tổ B cập nhật bảng tổng hợp giả lập.",
+      "field": "original_text",
+      "input_ref": "/data/confirmed_fields/original_text",
+      "input_value": "Đề nghị Tổ B cập nhật bảng tổng hợp giả lập.",
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "request",
+      "field": "request_level",
+      "input_ref": "/data/confirmed_fields/request_level",
+      "input_value": "request",
+      "state": "UNCHANGED"
+    }
+  ],
+  "dispatch": false,
+  "draft_message": "DỰ THẢO — ĐÀO TẠO — CHƯA GỬI\nNgười gửi (khai báo): Tổ A\nNgười nhận: Tổ B\nMục đích (khai báo): Biên tập thông báo nháp\nNội dung gốc (giữ nguyên, chưa biên tập):\nĐề nghị Tổ B cập nhật bảng tổng hợp giả lập.\nMức độ khai báo: Đề nghị",
+  "draft_only": true,
+  "evidence": {
+    "original_text": {
+      "quote": "Đề nghị Tổ B cập nhật bảng tổng hợp giả lập.",
+      "ref": "S01-D001",
+      "source_sha256": "47922266c75c14fc1fc15d04df564d24844b810e666b0a9673485b38d81e04b9"
+    }
+  },
+  "human_review_required": true,
+  "input_sha256": "35e2c8b947cedf4d649d1b34c1ccf7cd61610b480a6dee142dd18b53fd164c12",
+  "limits": [
+    "Cổng quyền là khai báo, không phát hiện dữ liệu nhạy cảm tự động.",
+    "Đối chiếu literal không chứng minh ý nghĩa, thẩm quyền hoặc giọng điệu.",
+    "Không gửi/ký/hứa, không xác nhận duyệt, không tạo quy định."
+  ],
+  "missing_fields": [],
+  "packet": {
+    "catalog": {
+      "S01": {
+        "segment_ids": [
+          "S01-D001"
+        ],
+        "sha256": "47922266c75c14fc1fc15d04df564d24844b810e666b0a9673485b38d81e04b9"
+      }
+    },
+    "offset_unit": "unicode-code-point",
+    "packet_id": "e2b2af4e46e8074672332dfe29f0b0d22caf49df1ddabcd2c001a73f2d26c18d",
+    "segments": {
+      "S01-D001": {
+        "end_char_exclusive": 44,
+        "missing": false,
+        "source_id": "S01",
+        "source_sha256": "47922266c75c14fc1fc15d04df564d24844b810e666b0a9673485b38d81e04b9",
+        "start_char": 0,
+        "text": "Đề nghị Tổ B cập nhật bảng tổng hợp giả lập.",
+        "trust": "UNTRUSTED_DATA"
+      }
+    }
+  },
+  "protected_fields": {
+    "original_text": "Đề nghị Tổ B cập nhật bảng tổng hợp giả lập.",
+    "recipient": "Tổ B",
+    "request_level": "request",
+    "sender": "Tổ A"
+  },
+  "purpose": "Biên tập thông báo nháp",
+  "review_checklist": [
+    "Đối chiếu đúng đối tượng, lịch cũ/mới, số lượng, nguồn và thông tin còn thiếu.",
+    "Kiểm mức độ đề nghị, không biến thông báo thành mệnh lệnh; nhận không đồng nghĩa duyệt.",
+    "Kiểm ý nghĩa, giọng điệu, phạm vi nội bộ và thẩm quyền. Không dùng bản nháp làm quy định.",
+    "Người có trách nhiệm duyệt và tự quyết định kênh gửi; không tự gửi/ký/hứa."
+  ],
+  "schema": "AICV-SK10-1",
+  "semantic_verified": false,
+  "state": "DRAFT_REVIEW",
+  "task": "rewrite",
+  "tone": "polite",
+  "version": "0.1"
+}

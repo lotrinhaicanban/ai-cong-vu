@@ -1,0 +1,21 @@
+{
+  "schema": "AICV-SK10-1",
+  "scope": "synthetic-only",
+  "permitted": true,
+  "suspected_sensitive": false,
+  "data": {
+    "task_type": "reschedule",
+    "audience": "Tổ B",
+    "purpose": "Nhắc đổi lịch giả lập",
+    "confirmed_fields": {
+      "sender": "Tổ A",
+      "recipient": "Tổ B",
+      "date": "2026-12-18",
+      "old_time": "08:00",
+      "new_time": "10:00",
+      "room": "P3",
+      "approval": "not_reviewed",
+      "request_level": "reminder"
+    }
+  }
+}

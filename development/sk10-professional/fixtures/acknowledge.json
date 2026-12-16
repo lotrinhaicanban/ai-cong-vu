@@ -1,0 +1,19 @@
+{
+  "schema": "AICV-SK10-1",
+  "scope": "synthetic-only",
+  "permitted": true,
+  "suspected_sensitive": false,
+  "data": {
+    "task_type": "acknowledge",
+    "audience": "Tổ B",
+    "purpose": "Ghi nhận tiếp nhận",
+    "confirmed_fields": {
+      "sender": "Tổ A",
+      "recipient": "Tổ B",
+      "document": "Bảng tiến độ giả lập",
+      "received": 2,
+      "approval": "not_reviewed",
+      "date": "2026-12-16"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+﻿field,confirmed,draft,state,basis,ref
+sender,"""Tổ A""","""Tổ A""",UNCHANGED,DECLARED_ONLY,
+recipient,"""Tổ B""","""Tổ B""",UNCHANGED,DECLARED_ONLY,
+items,"[{""answer"":""Bản dự thảo hướng dẫn đào tạo: lưu bản nháp ở thư mục thực hành giả lập."",""evidence"":{""quote"":""Bản dự thảo hướng dẫn đào tạo: lưu bản nháp ở thư mục thực hành giả lập."",""ref"":""S01-D001"",""source_sha256"":""3d792426373ba5ce0652af364c5b17dea442335bd6ee342474e4c946bf432595""},""question"":""Lưu bản nháp ở đâu?""}]","[{""answer"":""Bản dự thảo hướng dẫn đào tạo: lưu bản nháp ở thư mục thực hành giả lập."",""evidence"":{""quote"":""Bản dự thảo hướng dẫn đào tạo: lưu bản nháp ở thư mục thực hành giả lập."",""ref"":""S01-D001"",""source_sha256"":""3d792426373ba5ce0652af364c5b17dea442335bd6ee342474e4c946bf432595""},""question"":""Lưu bản nháp ở đâu?""}]",UNCHANGED,DECLARED_ONLY,
+source_status,"""draft""","""draft""",UNCHANGED,DECLARED_ONLY,

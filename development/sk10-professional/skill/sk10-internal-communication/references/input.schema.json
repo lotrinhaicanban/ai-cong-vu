@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SK10 input envelope (engine validates task-specific values)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "scope",
+    "permitted",
+    "suspected_sensitive",
+    "data"
+  ],
+  "properties": {
+    "schema": {
+      "const": "AICV-SK10-1"
+    },
+    "scope": {
+      "const": "synthetic-only"
+    },
+    "permitted": {
+      "const": true
+    },
+    "suspected_sensitive": {
+      "const": false
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_type",
+        "audience",
+        "confirmed_fields",
+        "purpose"
+      ],
+      "properties": {
+        "task_type": {
+          "enum": [
+            "invite",
+            "reschedule",
+            "acknowledge",
+            "clarify",
+            "rewrite",
+            "faq"
+          ]
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confirmed_fields": {
+          "type": "object"
+        },
+        "source_packet": {
+          "type": "array"
+        },
+        "field_evidence": {
+          "type": "object"
+        },
+        "tone": {
+          "enum": [
+            "neutral",
+            "polite",
+            "concise"
+          ]
+        },
+        "old_schedule": {
+          "type": "object"
+        },
+        "new_schedule": {
+          "type": "object"
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "official_document": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
