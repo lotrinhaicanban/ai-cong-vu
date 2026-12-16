@@ -1,6 +1,10 @@
-# WEB-013J · Free Test Lite 2
+# WEB-013J-FIX01 · 16/12/2026
 
-Xem [QA WEB-013J](../../../../research/TASK-WEB-013J-qa.md). Ba ca quyền và năm ca nghiệp vụ đang NOT RUN.
+[QA FIX01](../../../../research/TASK-WEB-013J-FIX01-qa.md). 37 phản hồi NEED REVIEW. Chỉ revision D03 mới đang chờ chạy trong gói này.
+
+## WEB-013J · Free Test Lite 2
+
+Xem [QA WEB-013J](../../../../research/TASK-WEB-013J-qa.md). Ba ca quyền và năm ca nghiệp vụ đã có phản hồi, xem đối soát FIX01.
 
 ## WEB-013I · QA bổ sung ngày 15/12/2026
 

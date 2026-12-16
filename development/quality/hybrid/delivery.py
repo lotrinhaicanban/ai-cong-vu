@@ -13,27 +13,26 @@ items={}
 def add(name,b):
     assert name not in items and Path(name).name and not Path(name).is_absolute() and '..' not in Path(name).parts
     items[name]=b
-def source(p):add(p.relative_to(R).as_posix(),p.read_bytes())
 def digest(b):return hashlib.sha256(b).hexdigest()
 
 for f in ['FREE-TEST-LITE.html','BAT-DAU.txt','HUONG-DAN.md']:add(f,(L/f).read_bytes())
-for f in ['launch.cmd','setup-once.cmd']:add(f,(J/f).read_bytes().replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'))
-add('QA-REPORT.md',(R/'research/TASK-WEB-013J-qa.md').read_bytes())
-source(J/'inspector.py')
-for name in ['engine.py','visual.py','registry.json','pins.json']:source(i.SK/name)
-for name in sorted(set(sum(i.OPTIONS.values(),()))):
-    p=i.location(name)
-    add(p.relative_to(R).as_posix(),i.authorized(p,True))
+if (out/'AI-Cong-Vu-WEB-013J.zip').exists():raise ValueError('Keep the J delivery separate')
+add('QA-REPORT.md',(R/'research/TASK-WEB-013J-FIX01-qa.md').read_bytes())
+add('WEB-014-READINESS.md',(R/'research/TASK-WEB-014-readiness.md').read_bytes())
+add('regression-pack/registry-013j-fix01.json',(J.parent/'registry-013j-fix01.json').read_bytes())
+add('evidence-sample/packet.json',(J/'packet.json').read_bytes())
+for name in i.OPTIONS['G01']:
+    add('evidence-sample/'+name,i.authorized(i.location(name),True))
 with i.tempfile.TemporaryDirectory() as td:
     example=i.export('G01',True,Path(td))
     assert json.loads((example/'evidence.json').read_bytes())==json.loads((J/'packet.json').read_bytes())
     for p in example.iterdir():
         assert p.suffix in ('.png','.json','.md')
-        add('evidence-sample/'+p.name,p.read_bytes())
+        if p.suffix=='.png':add('evidence-sample/'+p.name,p.read_bytes())
 
 data=json.JSONDecoder().raw_decode(items['FREE-TEST-LITE.html'].decode().split('const D=',1)[1])[0]
-assert len(set(data['hybrid']))==8
-for n,k in enumerate(data['hybrid'],1):
+assert data['fix01']==['SK03-D03@0.5-FIX01']
+for n,k in enumerate(data['fix01'],1):
     r=data['rows'][k]
     assert r['state']=='NOT RUN' and not k.startswith('SK04')
     prefix=f'regression-pack/{n:02}-{k}/'
@@ -47,7 +46,7 @@ for n,k in enumerate(data['hybrid'],1):
         assert Path(name).name==name and digest(b)==a['hash']
         add(prefix+name,b)
 add('sha256.txt',''.join(f'{digest(b)}  {name}\n' for name,b in sorted(items.items())).encode())
-archive=out/'AI-Cong-Vu-WEB-013J.zip'
+archive=out/'AI-Cong-Vu-WEB-013J-FIX01.zip'
 with zipfile.ZipFile(archive,'w') as z:
     for name,b in sorted(items.items()):
         path=out/name

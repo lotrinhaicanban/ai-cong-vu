@@ -6,14 +6,17 @@ sys.path.insert(0,str(HERE.parent/'automation'))
 from evidence import R, sha, validate_record
 BASE='410f1fc4871e325f6060e0f5f90c37e77d7b668d'
 L=HERE.parent/'automation/free-lite'
-def verify():
+J='b047c5f60e76d29f5276c1007e1f45279ba6e458'
+def verify(fix=False):
     if not __debug__:raise RuntimeError('enable assertions')
-    source=subprocess.check_output(['git','show',BASE+':'+(L/'FREE-TEST-LITE.html').relative_to(R).as_posix()],cwd=R)
+    source=subprocess.check_output(['git','show',(J if fix else BASE)+':'+(L/'FREE-TEST-LITE.html').relative_to(R).as_posix()],cwd=R)
     data=json.JSONDecoder().raw_decode(source.decode().split('const D=',1)[1])[0]
     runs=set()
     results=[]
-    for n,name,digest in [(19,'AI-Cong-Vu.zip','25b3104d995b51ad19ccbbd433fabc756c411bf05b6a68e72e7548dfa4fdad95'),
-                       (10,'AI-Cong-Vu (1).zip','dca8153481f376c6004e59300925496da711877369a4279297653e95c8d04cb2')]:
+    sources=[(19,'AI-Cong-Vu.zip','25b3104d995b51ad19ccbbd433fabc756c411bf05b6a68e72e7548dfa4fdad95'),
+                       (10,'AI-Cong-Vu (1).zip','dca8153481f376c6004e59300925496da711877369a4279297653e95c8d04cb2')]
+    if fix:sources.append((8,'AI-Cong-Vu (2).zip','9c963e6e495642bcbe0d5ddee716d89e655bde6421ee09fa2de06096854436d1'))
+    for n,name,digest in sources:
         p=Path.home()/'Downloads'/name
         raw=p.read_bytes()
         assert sha(raw)==digest
@@ -22,7 +25,7 @@ def verify():
             f={k:z.read(k) for k in z.namelist()}
         print(name,{k:sha(v) for k,v in f.items()})
         session=json.loads(f['session.json'])
-        assert session['format']=='aicv-lite-013h.1' and session['mode'] in ('retest','quick','full','reg')
+        assert session['format']=='aicv-lite-013h.1' and session['mode'] in ('retest','quick','full','reg','hybrid')
         assert all(isinstance(session[k],t) for k,t in [('records',list),('old',bool),('drafts',dict),('current',str),('reg',dict),('released',list),('unavailable',list)])
         rows=session['records']
         assert len(rows)==len(set(x['case'] for x in rows))==n
@@ -31,7 +34,7 @@ def verify():
         assert '\n'.join('    '+s for s in page.split('\n')) in f['report.md'].decode()
         for r in rows:
             k=r['case']
-            assert k in data['retest' if n==10 else 'order'] and not k.startswith('SK04')
+            assert k in data['hybrid' if n==8 else 'retest' if n==10 else 'order'] and not k.startswith('SK04')
             pin=data['rows'][k]
             e=validate_record(r['evidence'])
             assert e['case']==k and r['version']==pin['version'] and r['permission'] is True
@@ -52,6 +55,7 @@ def verify():
     return results
 
 if __name__=='__main__':
-    rows=verify()
+    fix='--fix01' in sys.argv
+    rows=verify(fix)
     if '--replay' in sys.argv:
-        subprocess.run(['node',str(HERE/'mutations.cjs')],input=json.dumps(rows).encode(),check=True)
+        subprocess.run(['node',str(HERE/('fix01.cjs' if fix else 'mutations.cjs'))],input=json.dumps(rows).encode(),check=True)
