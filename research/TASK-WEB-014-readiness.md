@@ -36,3 +36,6 @@ Xem [audit](TASK-WEB-014A-audit.md) và [thiết kế](TASK-WEB-014A-hybrid-arch
 
 ## Quyết định 16/12/2026 — WEB-014B
 Chủ dự án duyệt thiết kế WEB-014A và danh mục SK06–SK10; cho phép phát triển riêng SK06 Professional. Không cấp quyền phát hành, không bắt đầu WEB-014C–F, không thay đổi SK04 hoặc cổng T13/T11. Không coi nợ D03, 39 phản hồi NEED REVIEW hay 180 tổ hợp thiết kế là đạt.
+
+## Quyết định 16/12/2026 — WEB-014C
+Chủ dự án duyệt kết quả WEB-014B và cho phép riêng SK07 Professional. Không cấp quyền merge/deploy, phát hành, mở SK04 hoặc tự chạy WEB-014D–F. Không kế thừa kết quả AI. D03 giữ nợ; SK06 chỉ nhận việc sau review riêng, không coi review mẫu là xác nhận thật.
