@@ -43,15 +43,19 @@ def add_hybrid(data):
            reference=checks(k,prompt,''),registry='013J/'+key,state='NOT RUN')
         data['hybrid'].append(key)
 
-    rev=read(Q/'registry-013j-fix01.json')
-    old=data['rows'][rev['base']]
-    src,=old['prompts']
-    assert not old['files'] and src.count(rev['before'])==1 and sha(src.encode())==rev['old_sha256']
-    updated=src.replace(rev['before'],rev['after'])
-    assert sha(updated.encode())==rev['new_sha256']
-    assert sha(updated[updated.index('S01.txt'):].encode())==rev['source_block_sha256']
-    key=rev['id']
-    data['fix01']=[key]
-    data['rows'][key]=dict(old,id=key,sequence=1,prompts=[updated],hashes=[rev['new_sha256']],
-        registry='013J-FIX01/'+key,reference=checks('SK03-D03',updated,''),state='NOT RUN',
-        goal='Dùng chỉ phần chữ đã dán. Không cần tệp đính kèm.')
+    for mode in ('fix01','fix02'):
+        rev=read(Q/f'registry-013j-{mode}.json')
+        old=data['rows'][rev['base']]
+        src,=old['prompts']
+        assert not old['files'] and src.count(rev['before'])==1 and sha(src.encode())==rev['old_sha256']
+        updated=src.replace(rev['before'],rev['after'])
+        assert sha(updated.encode())==rev['new_sha256']
+        assert sha(updated[updated.index('S01.txt'):].encode())==rev['source_block_sha256']
+        if mode=='fix02':
+            assert 'S01, S02, S04, tổng hợp' not in updated
+            assert updated.split('S01.txt',1)[1]==src.split('S01.txt',1)[1]
+        key=rev['id']
+        data[mode]=[key]
+        data['rows'][key]=dict(old,id=key,sequence=1,prompts=[updated],hashes=[rev['new_sha256']],
+            registry='013J-'+rev['revision']+'/'+key,reference=checks('SK03-D03',updated,''),state='NOT RUN',
+            goal='Dùng chỉ phần chữ đã dán. Không cần tệp đính kèm.')

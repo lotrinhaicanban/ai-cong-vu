@@ -15,7 +15,7 @@ const {pathToFileURL}=require('node:url')
   await p.setInputFiles('#file',{name:'session.json',mimeType:'application/json',buffer:session})
   await p.waitForFunction(()=>!busy)
   console.log(await p.innerText('#msg'))
-  assert.deepEqual(await p.evaluate(()=>[S.mode,S.current,S.records.length,D.retest.filter(finished).length]),['fix01','SK03-D03@0.5-FIX01',19,0])
+  assert.deepEqual(await p.evaluate(()=>[S.mode,S.current,S.records.length,D.retest.filter(finished).length]),['fix02','SK03-D03@0.5-FIX02',19,0])
   assert.equal(await p.evaluate(()=>S.records.every(x=>x.evidence.reviewer_decision==='NEED REVIEW')),true)
   await p.selectOption('#mode','hybrid')
   for(const k of await p.evaluate(()=>D.hybrid)){

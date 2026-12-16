@@ -194,3 +194,7 @@ Runner local dry-run, 128 ca logic, 58 Batch và 4 nhiều lượt. Hai ghi nh�
 ## TASK-WEB-013J-FIX01 · 16/12/2026
 
 Đối soát và replay 37 phản hồi NEED REVIEW. Tách revision D03, sửa nhận diện ngày, bảng việc, PAGE, thông báo giao diện và trạng thái Lite. Đối chiếu G01 trên gói ghim và ảnh. Giữ core, 7/44, 5/36 và FIX03 NOT RUN. [Bàn giao](research/TASK-WEB-013J-FIX01-handover.md).
+
+## TASK-WEB-013J-FIX02 · 16/12/2026
+
+Tách mục đích, quyền và yêu cầu D03. Lite mặc định FIX02. Giữ core v0.5, toàn bộ nguồn và kết quả FIX01 NEED REVIEW. [QA](research/TASK-WEB-013J-FIX02-qa.md).

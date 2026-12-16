@@ -1,3 +1,7 @@
+# WEB-013J-FIX02 · D03
+
+[QA và hash FIX02](../../../../research/TASK-WEB-013J-FIX02-qa.md). Một lượt mới NOT RUN. Giữ kết quả FIX01 riêng.
+
 # WEB-013J-FIX01 · 16/12/2026
 
 [QA FIX01](../../../../research/TASK-WEB-013J-FIX01-qa.md). 37 phản hồi NEED REVIEW. Chỉ revision D03 mới đang chờ chạy trong gói này.

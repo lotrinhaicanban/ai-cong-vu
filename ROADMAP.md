@@ -118,3 +118,7 @@ Chờ quyết định ngân sách và chứng cứ Free. Không mở SK04. [Bàn
 ## TASK-WEB-013J-FIX01 · 16/12/2026
 
 Chờ một phiên ChatGPT Free SK03-D03@0.5-FIX01 và duyệt rubric. WEB-014 chưa khởi động, chờ phê duyệt riêng. SK04 tiếp tục khóa T11, T13 0/3. Xem [điều kiện chuyển bước](research/TASK-WEB-014-readiness.md).
+
+## TASK-WEB-013J-FIX02 · 16/12/2026
+
+Chờ đúng một lượt SK03-D03@0.5-FIX02 và duyệt rubric trước khi đề xuất WEB-014. Nếu vẫn thiếu đầu ra, dừng và đánh giá nợ SK03 cùng mức độc lập của SK06–SK10.

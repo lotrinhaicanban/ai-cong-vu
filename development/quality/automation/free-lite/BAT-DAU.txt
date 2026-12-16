@@ -1,7 +1,7 @@
-AI CÔNG VỤ · FIX01 · Chỉ 1 lượt ChatGPT Free
+AI CÔNG VỤ · FIX02 · Chỉ 1 lượt ChatGPT Free
 
 1. Giải nén, mở FREE-TEST-LITE.html bằng Chrome hoặc Edge.
-2. Giữ chế độ FIX01, SK03-D03@0.5-FIX01. Chọn Sao chép & mở ChatGPT.
+2. Giữ chế độ FIX02, SK03-D03@0.5-FIX02. Chọn Sao chép & mở ChatGPT.
 3. Mở chat mới, dán prompt và gửi. Không đính kèm tệp.
 4. Dán nguyên văn phản hồi vào Lite, xác nhận quyền rồi lưu.
 5. Chọn XUẤT TOÀN BỘ KẾT QUẢ. Giữ ZIP gốc để người phụ trách duyệt.
