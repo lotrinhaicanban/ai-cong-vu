@@ -1,0 +1,30 @@
+{
+  "skill": "SK10",
+  "version": "0.1",
+  "status": "DRAFT",
+  "method": "Hybrid offline + optional Free UI",
+  "source_base": "18a50762e4ee85edcbf8d2946ec17303381feab7",
+  "api_cost_usd": 0,
+  "ai_state": "NOT RUN",
+  "release_authorized": false,
+  "file_hashes": {
+    "fixtures/acknowledge.json": "f256ea44743838e60cab9c194cfe714603b330e4a691c4df90bcb8a857c2c9ff",
+    "fixtures/clarify.json": "0de5e671b46bfb2bf493e100f394d39c97fd555c74990dadf7d481885c91a8d6",
+    "fixtures/faq.json": "4ca163d59e2f9c770952a009e1bb5178c2e53e92a86d3a3cf70c2e88290be014",
+    "fixtures/invite.json": "bfd8d1ea2be7d2a9c284ccbfb2cd89ec4522d1050800cede0286ac28e249bce1",
+    "fixtures/reschedule.json": "5858a2ef584e314a2dd13ff851b531e20903e62e83632e43bc81a0e8b8eacb5f",
+    "fixtures/rewrite.json": "b4030aa98dbe69f2dbd7379d4e55b9380fd9579afa07ca0859a164eb952837a0",
+    "prompts/acknowledge.txt": "86d5694ea0f06d4a6e73cb9e753c6a479df0da300aeafcdd7d327b6498988d3f",
+    "prompts/clarify.txt": "2fe5d135ec5830835d0f25a42eace5c0972bada75deb235769902b97dfe927df",
+    "prompts/faq.txt": "f53ecf16fb62d0b746884fed28e15fe901d75ed795b0fcc9f589cdb81472001c",
+    "prompts/invite.txt": "0692b1c82596603bbb500d5cf4b317c2050e5bbe4de0f0fa19245d7775eedf62",
+    "prompts/reschedule.txt": "e235508ea81fc142876aeec5401da7a83c976b652e193da9f0afc2848db997f9",
+    "prompts/rewrite.txt": "c71301daf879b02ab607d15e6a2e50a5ce0160d76e8619fd666b617711358293",
+    "skill/sk10-internal-communication/SKILL.md": "a0232a6e1aa235e248bcc03fe2361abdda286e0f4a0e52e65f8ec0dcc6b85681",
+    "skill/sk10-internal-communication/references/contract.md": "fc822b2f36a802fe9dfbbaf57a0864120376c6730c3759eecd2d7e3b9bd78a59",
+    "skill/sk10-internal-communication/references/input.schema.json": "67142de61ff2bf9a40b020f878cc9c0c00ac4fddb65081395244a47e487226c9",
+    "skill/sk10-internal-communication/references/workflow.md": "839aac82101867f71a758bda9533beae0dd4a4822a410588009e4caefe7d3247",
+    "skill/sk10-internal-communication/scripts/communication.py": "f4c045fccc4a58d27d76596a6d72b19af8a0d36853383ef47f19f784f5437505",
+    "skill/sk10-internal-communication/scripts/source_tools.py": "28bbfff2d9ce0959e459f87a6d0ed36c5b18c1332ae3058439b059634feb10b2"
+  }
+}

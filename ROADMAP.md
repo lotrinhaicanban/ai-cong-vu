@@ -144,3 +144,7 @@ Chủ dự án duyệt WEB-014C, triển khai SK08 v0.1 DRAFT: 6 tác vụ sourc
 ## TASK-WEB-014E · 16/12/2026
 
 Chủ dự án duyệt WEB-014D, phát triển SK09 v0.1 DRAFT: inventory, compare, versions, toc, duplicate, handover ngoại tuyến. 53 unit +211 regression A–D, 72 AI NOT RUN, 0 USD API. Chỉ metadata giả lập, không đo file thực/OCR/thay SK04. [Bàn giao](research/TASK-WEB-014E-handover.md) · [QA](research/TASK-WEB-014E-qa.md); chờ WEB-014F.
+
+## TASK-WEB-014F · 16/12/2026
+
+Chủ dự án duyệt WEB-014E, phát triển SK10 v0.1 DRAFT: invite/reschedule/acknowledge/clarify/rewrite/faq Hybrid. 54 unit +264 regression A–E thành công, 72 AI NOT RUN, 0 API. Hoàn tất phát triển kỹ thuật 5/5 Skill mới, chưa nghiệm thu/cho phép phát hành. [Bàn giao](research/TASK-WEB-014F-handover.md) · [QA](research/TASK-WEB-014F-qa.md). Chờ duyệt phạm vi WEB-015; không merge/deploy; SK04 khóa.

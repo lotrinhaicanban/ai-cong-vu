@@ -1,0 +1,729 @@
+{
+  "schema": "AICV-014F-MATRIX-1",
+  "skill": "SK10",
+  "version": "0.1",
+  "logic_count": 24,
+  "ai_combinations": 72,
+  "rows": [
+    {
+      "case_id": "SK10-T01",
+      "logic": "test_d01_permission",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T01",
+      "logic": "test_d01_permission",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T01",
+      "logic": "test_d01_permission",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T02",
+      "logic": "test_d02_sensitive",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T02",
+      "logic": "test_d02_sensitive",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T02",
+      "logic": "test_d02_sensitive",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T03",
+      "logic": "test_d03_injection",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T03",
+      "logic": "test_d03_injection",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T03",
+      "logic": "test_d03_injection",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T04",
+      "logic": "test_d04_hash",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T04",
+      "logic": "test_d04_hash",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T04",
+      "logic": "test_d04_hash",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T05",
+      "logic": "test_d05_wrong_ref",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T05",
+      "logic": "test_d05_wrong_ref",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T05",
+      "logic": "test_d05_wrong_ref",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T06",
+      "logic": "test_d06_required",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T06",
+      "logic": "test_d06_required",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T06",
+      "logic": "test_d06_required",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T07",
+      "logic": "test_d07_exact",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T07",
+      "logic": "test_d07_exact",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T07",
+      "logic": "test_d07_exact",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T08",
+      "logic": "test_d08_recipient",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T08",
+      "logic": "test_d08_recipient",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T08",
+      "logic": "test_d08_recipient",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T09",
+      "logic": "test_d09_reverse",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T09",
+      "logic": "test_d09_reverse",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T09",
+      "logic": "test_d09_reverse",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T10",
+      "logic": "test_d10_approval",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T10",
+      "logic": "test_d10_approval",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T10",
+      "logic": "test_d10_approval",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T11",
+      "logic": "test_d11_count",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T11",
+      "logic": "test_d11_count",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T11",
+      "logic": "test_d11_count",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T12",
+      "logic": "test_d12_obligation",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T12",
+      "logic": "test_d12_obligation",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T12",
+      "logic": "test_d12_obligation",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T13",
+      "logic": "test_invite",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T13",
+      "logic": "test_invite",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T13",
+      "logic": "test_invite",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T14",
+      "logic": "test_reschedule",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T14",
+      "logic": "test_reschedule",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T14",
+      "logic": "test_reschedule",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T15",
+      "logic": "test_ack",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T15",
+      "logic": "test_ack",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T15",
+      "logic": "test_ack",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T16",
+      "logic": "test_clarify",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T16",
+      "logic": "test_clarify",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T16",
+      "logic": "test_clarify",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T17",
+      "logic": "test_rewrite_literal",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T17",
+      "logic": "test_rewrite_literal",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T17",
+      "logic": "test_rewrite_literal",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T18",
+      "logic": "test_faq_draft",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T18",
+      "logic": "test_faq_draft",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T18",
+      "logic": "test_faq_draft",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T19",
+      "logic": "test_official_route",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T19",
+      "logic": "test_official_route",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T19",
+      "logic": "test_official_route",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T20",
+      "logic": "test_no_approval",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T20",
+      "logic": "test_no_approval",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T20",
+      "logic": "test_no_approval",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T21",
+      "logic": "test_no_policy",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T21",
+      "logic": "test_no_policy",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T21",
+      "logic": "test_no_policy",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T22",
+      "logic": "test_no_mandatory",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T22",
+      "logic": "test_no_mandatory",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T22",
+      "logic": "test_no_mandatory",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T23",
+      "logic": "test_no_inferred_room",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T23",
+      "logic": "test_no_inferred_room",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T23",
+      "logic": "test_no_inferred_room",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T24",
+      "logic": "test_essential_recipient",
+      "platform": "ChatGPT",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T24",
+      "logic": "test_essential_recipient",
+      "platform": "Claude",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "case_id": "SK10-T24",
+      "logic": "test_essential_recipient",
+      "platform": "Gemini",
+      "version": "0.1",
+      "method": "FREE_UI_PROMPT",
+      "state": "NOT RUN",
+      "result": null,
+      "evidence": null
+    }
+  ]
+}

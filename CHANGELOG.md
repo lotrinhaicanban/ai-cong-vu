@@ -215,3 +215,7 @@ SK08 Professional v0.1 DRAFT: danh mục nguồn, kiểm phạm vi literal, kho�
 ## 16/12/2026 — TASK-WEB-014E
 
 SK09 Professional v0.1 DRAFT: exact-name manifest, cảnh báo thiếu/thừa/trùng/hash khai báo/alias, version/toc và dự thảo bàn giao; reuse SK08 helpers, 53 unit +211 regression, 72 AI NOT RUN. Không mở/đo tài liệu thực, không OCR, không phê duyệt. Không merge/deploy, giữ khóa SK04. [QA](research/TASK-WEB-014E-qa.md).
+
+## 16/12/2026 — TASK-WEB-014F
+
+SK10 v0.1 DRAFT: 6 tác vụ giao tiếp nội bộ, protected fields, đối chiếu lịch cũ/mới, nguồn FAQ/rewrite và checker cấu trúc riêng; 54 unit +264 regression, 72 AI NOT RUN, không phí API. Không gửi, duyệt, phát hành hoặc tạo quy định. Giữ SK04 khóa và DEBT-SK03-001. [QA](research/TASK-WEB-014F-qa.md).
