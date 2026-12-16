@@ -1,0 +1,617 @@
+{
+  "ai_api_requests": 0,
+  "attestations": "QA_ONLY_NOT_USER_REVIEW",
+  "method": "OFFLINE",
+  "release_authorized": false,
+  "rows": [
+    {
+      "bundle_tamper_rejected": true,
+      "edges": 3,
+      "job_sha256": "d46ccd4f78f62e71343b605d490f1a6d695e6bf065d1ade155ca7b7485584c06",
+      "office": {
+        "completed_steps": 4,
+        "job_file_sha256": "99dae4cf046a2bbfa0d9c8d3b331563745c27c7b592825468dab3ca100847343",
+        "job_id": "a04d072fd5f6b4b30a65019901a5ad44",
+        "job_sha256": "d46ccd4f78f62e71343b605d490f1a6d695e6bf065d1ade155ca7b7485584c06",
+        "method": "OFFLINE",
+        "packs": {
+          "buoc-01": {
+            "checks": {
+              "docx_cells": 113,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 3,
+                "visible_values_checked": 87
+              },
+              "xlsx_cells": 422
+            },
+            "files": {
+              "du-thao.docx": "0729062781fc733279f4bd8a9cf656894eaa241b5b6c6bf2ac6d7eb8972cd641",
+              "du-thao.pdf": "e41fee86919f02d272de33e4229a78ec67363059cc5bf2c739974b8d9a48038c",
+              "report.json": "12fb6ddd1eccc126e22382a4d2f13171fe4c4d184f937edb90dfe772769aa54e",
+              "so-lieu.xlsx": "a24b11ac0ab95e5af2a34410470e7997b36355e9f8443193142e49b67cc9c550"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "20532780e7f7fa74402cd0d0e46b5a09",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "565a76fb4ae183d95c2a3e070cb9f2546003c9ea25d9feb40b4b98850da25b14",
+            "source_result_sha256": "5c8b1717c53119db6d8de87eb7d13f9a968e06ea00315e10d2451a89abd0eff7",
+            "task_id": "SK06:minutes"
+          },
+          "buoc-02": {
+            "checks": {
+              "docx_cells": 64,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 2,
+                "visible_values_checked": 51
+              },
+              "xlsx_cells": 263
+            },
+            "files": {
+              "du-thao.docx": "5da71ee4a59d61bfcc5896d3a8f6f00f1141c37590db84e917dd4e9a3aeeb4c2",
+              "du-thao.pdf": "76ea0bb012eb2c1915e7eb70c2c4984d6726698da349f648c66f7a875eb175de",
+              "report.json": "9a8fc3898c0764e150725823b51b6f1f18d238c3343d1589fa17c57ea8809047",
+              "so-lieu.xlsx": "68971147d9814ddf2b200daea219f4b4f58112410cca426882ea9b2483b4253e"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "110b24bdc0518ab15bd6cf165f482eb9",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "565a76fb4ae183d95c2a3e070cb9f2546003c9ea25d9feb40b4b98850da25b14",
+            "source_result_sha256": "a4b87eb973fbf82bee5c564bcfc75dceffc668913906e595bb2b9c74260663c5",
+            "task_id": "SK06:action-handoff"
+          },
+          "buoc-03": {
+            "checks": {
+              "docx_cells": 122,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 3,
+                "visible_values_checked": 105
+              },
+              "xlsx_cells": 738
+            },
+            "files": {
+              "du-thao.docx": "7295880405e3745d2f4ccba62c6d15c0c47b29c06110422b654e1d523fb7db89",
+              "du-thao.pdf": "65034b2462e23b6c53a111b249521369a113c7e986fa70f46336976f0ccd7ff6",
+              "report.json": "7c5d43ece4c191a9f27999ff78cc21227113ffce4f5786b510540e62392b8c85",
+              "so-lieu.xlsx": "1bc8c9ad32494ff03bb83a4b4a826b386fc246a00573eb71021d65a3d0c47dec"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "c6d353a9ead541b83ad090638ac6aa0b",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "aef90f4fbb6d8b1bee91b5cb2cee57c24fa7201b3b791522af48cc057dabb30d",
+            "source_result_sha256": "2937570353d544e8a132e4b71d174d2166a76170c9356b5a6e1c76e5bc379486",
+            "task_id": "SK07:tracker"
+          },
+          "buoc-04": {
+            "checks": {
+              "docx_cells": 64,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 2,
+                "visible_values_checked": 58
+              },
+              "xlsx_cells": 387
+            },
+            "files": {
+              "du-thao.docx": "21bb38b78f47d769112de8f17350a1d828866e9514274b85dbdc6a0526731f2b",
+              "du-thao.pdf": "3f4d3e6ac860d640299d808ca0781b631dc7bc02bcce4302ee15815c630d89d4",
+              "report.json": "b757395c3aacff77b94c2e9e3defe9936ba681e3f9d5488682119e7a84228621",
+              "so-lieu.xlsx": "eaac46a72f97415f7cc81e709cbcf0914664ba84291d77f4c494f95e9d06211a"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "61830e3720381b1b83be0cee752ad517",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "4d520ad3a1ab17b99cede97cd82f072839c56cc410f25a5aee90aeb16f9a1ce8",
+            "source_result_sha256": "b5f858f6db75978515a2cd5ab744bf35513b55bf490833eb964534ed3ffbdde7",
+            "task_id": "SK10:clarify"
+          },
+          "tong-hop": {
+            "checks": {
+              "docx_cells": 133,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 3,
+                "visible_values_checked": 114
+              },
+              "xlsx_cells": 1282
+            },
+            "files": {
+              "du-thao.docx": "61abce0c628343ba99ea04824a2991498e3c8c831bad7d7c666bbdbf834994c5",
+              "du-thao.pdf": "5692bf400fa1bb410c123e9b62f6c34374d4c32ee6e5eff85416b6e834192180",
+              "report.json": "473ae80b816807907cf4be0d294837e52591af2bc98ae26f136527adcd3ea103",
+              "so-lieu.xlsx": "ff9ad51f0b1a23b5e2c85f06a0f1b074e62557cef9cd6c799aa51e74998f76f2"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "a04d072fd5f6b4b30a65019901a5ad44",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "565a76fb4ae183d95c2a3e070cb9f2546003c9ea25d9feb40b4b98850da25b14",
+            "source_result_sha256": "d46ccd4f78f62e71343b605d490f1a6d695e6bf065d1ade155ca7b7485584c06",
+            "task_id": "WORKFLOW:meeting"
+          }
+        },
+        "release_authorized": false,
+        "review_mode": "QA_SYNTHETIC",
+        "review_required": true,
+        "schema": "AICV-015D-OFFICE-1",
+        "state": "DRAFT_COMPLETE"
+      },
+      "queue": 9,
+      "recipe": "meeting",
+      "replay_verified": true,
+      "state": "DRAFT_COMPLETE",
+      "steps": 4
+    },
+    {
+      "edges": 0,
+      "reason": "NOT_CONNECTED",
+      "recipe": "report",
+      "state": "BLOCKED_ROUTE",
+      "steps": 0
+    },
+    {
+      "bundle_tamper_rejected": true,
+      "edges": 2,
+      "job_sha256": "2a657532f25510b8eec1eb584716f14190b16e72ee895630b7fafd22ef2c06e2",
+      "office": {
+        "completed_steps": 3,
+        "job_file_sha256": "e670f3f28390a285be8e2336731ddd8dec154bf46f4335ea7307483c105fb42c",
+        "job_id": "ae47891e81b34ecd11d736057839e7f1",
+        "job_sha256": "2a657532f25510b8eec1eb584716f14190b16e72ee895630b7fafd22ef2c06e2",
+        "method": "OFFLINE",
+        "packs": {
+          "buoc-01": {
+            "checks": {
+              "docx_cells": 105,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 3,
+                "visible_values_checked": 87
+              },
+              "xlsx_cells": 599
+            },
+            "files": {
+              "du-thao.docx": "a19960e86cc0f55d1e02485519f3ac2b230d2671e19ea9cc82aaf0f6ed3f36a7",
+              "du-thao.pdf": "fa048452aee8da8be72ddfa9445ac38235eab1db871b3eda6316d9fd302c8dea",
+              "report.json": "0135e6d54a59b5ac0558cc670bf653eecee56f1bcecdeff764eab20372c8957f",
+              "so-lieu.xlsx": "8076217896facdee32b5a209f69b4052308a4c7a02b0724b1562b30c75dd98ba"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "a807b32a69c944eda35509f83e02b020",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "72077a476e8a9272b46db7e3db66e0a727eb5fc96032fbaf3f4ed21a487b6d3e",
+            "source_result_sha256": "3f8aaada8b0bea994866b589e3e6baa5ded617cdc334af6bd41fb0113a7aaac9",
+            "task_id": "SK09:compare"
+          },
+          "buoc-02": {
+            "checks": {
+              "docx_cells": 124,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 3,
+                "visible_values_checked": 108
+              },
+              "xlsx_cells": 944
+            },
+            "files": {
+              "du-thao.docx": "533f86835fb699e3c52e5bb7951cd4e6e061655a910d9b84fe2ec610dacd852c",
+              "du-thao.pdf": "943c21b8082baea48b1417ccde8400e3dc27a0ae5779134be420ed69c8960180",
+              "report.json": "f7adeb008b802f856f0327750f1f2d474f93e79f4e264ba89e53f8af6b6df51e",
+              "so-lieu.xlsx": "99339c6037b5f4efbf3bee2c5393e371b69c7ad40df2e7d58ba1f1dd3752c4cf"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "870b1faf704636303e35558759c8b20f",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "72077a476e8a9272b46db7e3db66e0a727eb5fc96032fbaf3f4ed21a487b6d3e",
+            "source_result_sha256": "ed8ea2cb078a265704b29c201d182a6896288db38a2b57be80ef98aee2d16a10",
+            "task_id": "SK09:handover"
+          },
+          "buoc-03": {
+            "checks": {
+              "docx_cells": 66,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 2,
+                "visible_values_checked": 60
+              },
+              "xlsx_cells": 464
+            },
+            "files": {
+              "du-thao.docx": "b8a84d318b6a4e5f5f952eee36fa7763ad854919bd04d579945c7b246b8ff397",
+              "du-thao.pdf": "85a9788e6939f10402f1a0b00e1de366ae5d9e44e56046630e3ff94579164503",
+              "report.json": "e037e8e1e8cb1e4fab16a58171bd17f99c19efbd0b1fa6aed7f7e80607f54425",
+              "so-lieu.xlsx": "f74114cd08b81af06c39ba3517b839cc432c198fb67c3d26c527e3b618081466"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "7aa8c9cf9273acbaa95a68ec53f8f5b1",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "3d4b702e23a0955f2d1759dafff3a072ac1ecd59582644b9231595d25ec025fc",
+            "source_result_sha256": "88137f416e41ee7c4d09f31793b5f58aa908d831f74c6f18777144a4e7ac08b4",
+            "task_id": "SK10:acknowledge"
+          },
+          "tong-hop": {
+            "checks": {
+              "docx_cells": 177,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 4,
+                "visible_values_checked": 158
+              },
+              "xlsx_cells": 1414
+            },
+            "files": {
+              "du-thao.docx": "283b9fa60380c8f6da64d5d5a069a4a3d5eb874866cf2c47119a28fa0d473ea9",
+              "du-thao.pdf": "8297041153fa0d06a33fc0ae6a27b36d393420c4ff4211cbc9a5cb3e2b778cb7",
+              "report.json": "c7a99e7562aaca659d785eea2174ae390285a9b27609cdea34edc991b150310d",
+              "so-lieu.xlsx": "d4e144e5d96a173b2e67580a0d9c97521e69a483f7159019aa2d41810e3f2e68"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "ae47891e81b34ecd11d736057839e7f1",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "72077a476e8a9272b46db7e3db66e0a727eb5fc96032fbaf3f4ed21a487b6d3e",
+            "source_result_sha256": "2a657532f25510b8eec1eb584716f14190b16e72ee895630b7fafd22ef2c06e2",
+            "task_id": "WORKFLOW:dossier"
+          }
+        },
+        "release_authorized": false,
+        "review_mode": "QA_SYNTHETIC",
+        "review_required": true,
+        "schema": "AICV-015D-OFFICE-1",
+        "state": "DRAFT_COMPLETE"
+      },
+      "queue": 21,
+      "recipe": "dossier",
+      "replay_verified": true,
+      "state": "DRAFT_COMPLETE",
+      "steps": 3
+    },
+    {
+      "bundle_tamper_rejected": true,
+      "edges": 0,
+      "job_sha256": "9b8fb0a3babbc9eec9e0c76c72a90ea8bfc9a510eaa7bf945f8d65a2f0610814",
+      "office": {
+        "completed_steps": 1,
+        "job_file_sha256": "b5a4d96cf6ccc1ac756e1343bbd6510dd22e7c72601096f6cbf09f60603ded42",
+        "job_id": "d37549dd226984b876b73d69ff91e856",
+        "job_sha256": "9b8fb0a3babbc9eec9e0c76c72a90ea8bfc9a510eaa7bf945f8d65a2f0610814",
+        "method": "OFFLINE",
+        "packs": {
+          "buoc-01": {
+            "checks": {
+              "docx_cells": 93,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 2,
+                "visible_values_checked": 80
+              },
+              "xlsx_cells": 822
+            },
+            "files": {
+              "du-thao.docx": "63029959f4d18e6cd029ca7e908258686cb9508b62755d38fcbe77026bfa72e9",
+              "du-thao.pdf": "62ec39e234a68c6a1dd011a26658e161808876b1c1cab8c46b594002f4d02418",
+              "report.json": "283d00c87b368c2ce50ac9556cdc9d710bca6f755a55f72e3e8c44e71c94cc1b",
+              "so-lieu.xlsx": "fa98d26040b12c872aa2bb1f04900a6e868ad2908760a8f808b0b7a73f9a46f1"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "4f000d7381819250a463687c9ea9f9f4",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "d57bd42a241968cf98915ede7c3a73dea3331dee8de9ab16b7f5a9e142bce01d",
+            "source_result_sha256": "a94d4cca657738a81aaa873dd1dfe2ea2571e770fbdf5901e03633f658a41686",
+            "task_id": "SK08:claim-check"
+          },
+          "tong-hop": {
+            "checks": {
+              "docx_cells": 63,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 2,
+                "visible_values_checked": 51
+              },
+              "xlsx_cells": 223
+            },
+            "files": {
+              "du-thao.docx": "407f91c05de1c74b32a8e0429ac865462add38f2df64830ff4cfb56f9feead68",
+              "du-thao.pdf": "34c63b5274e2dd28d4e6585cc7091bd4c688f21f779339feb769eaec76350c38",
+              "report.json": "eadaf563f983696ac13c70fe09abac1891924a09c5b7a2936e884d26a01a3495",
+              "so-lieu.xlsx": "022dd7ded73bef42bee0240a6a42d159d44256d7a1a6a1af823a553c7b1f7ef6"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "d37549dd226984b876b73d69ff91e856",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "d57bd42a241968cf98915ede7c3a73dea3331dee8de9ab16b7f5a9e142bce01d",
+            "source_result_sha256": "9b8fb0a3babbc9eec9e0c76c72a90ea8bfc9a510eaa7bf945f8d65a2f0610814",
+            "task_id": "WORKFLOW:source"
+          }
+        },
+        "release_authorized": false,
+        "review_mode": "QA_SYNTHETIC",
+        "review_required": true,
+        "schema": "AICV-015D-OFFICE-1",
+        "state": "BLOCKED_ROUTE"
+      },
+      "queue": 3,
+      "recipe": "source",
+      "replay_verified": true,
+      "state": "BLOCKED_ROUTE",
+      "steps": 1
+    },
+    {
+      "bundle_tamper_rejected": true,
+      "edges": 1,
+      "job_sha256": "844a94f3f484b8f9fec9a18d226f3dbbd1cf055ad5f95432a1fe12bced79d58a",
+      "office": {
+        "completed_steps": 2,
+        "job_file_sha256": "1ce6daec047b0c04202fbd34a8092c73b18733b328bbc427d1c21459f07339c6",
+        "job_id": "d1cfe20bfed1dcc379d77c2030310f83",
+        "job_sha256": "844a94f3f484b8f9fec9a18d226f3dbbd1cf055ad5f95432a1fe12bced79d58a",
+        "method": "OFFLINE",
+        "packs": {
+          "buoc-01": {
+            "checks": {
+              "docx_cells": 69,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 2,
+                "visible_values_checked": 59
+              },
+              "xlsx_cells": 264
+            },
+            "files": {
+              "du-thao.docx": "e863cda4178ad15aeaf875ad1a841cf2fde16a81fa669b7259f100e6cae77919",
+              "du-thao.pdf": "994d4cb69da2bd6540f35e5788da7db36a9b71a9ade5a9552d1cc6ef52147b8a",
+              "report.json": "c604607d2255c7a73e0af27a16728437305e9b07bbb447d1cf8ab14e5366e41b",
+              "so-lieu.xlsx": "ef35dd5fde831dd17f249aed28a5220dd46a20934f4ab7c3f86f19cf4d7eafda"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "80992ae04313c6f5c2e175352af5fd02",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "d57bd42a241968cf98915ede7c3a73dea3331dee8de9ab16b7f5a9e142bce01d",
+            "source_result_sha256": "4ef4f046ee95f38fc0d4cddf00f85fc032c6cbcb895bb9258954f14164c6fcc3",
+            "task_id": "SK08:source-list"
+          },
+          "buoc-02": {
+            "checks": {
+              "docx_cells": 61,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 2,
+                "visible_values_checked": 53
+              },
+              "xlsx_cells": 299
+            },
+            "files": {
+              "du-thao.docx": "5e66900013cdef523307941103eace9e7118214ce481dfbe16a89792b0e7d2f1",
+              "du-thao.pdf": "471c5c1dfa9a4d737a1e81fa950679742f39fcb45491f98dcf5bd33a69d7ee02",
+              "report.json": "fc0ef1280787501aa1761025e7df912e398bdaecc095e05e3ef059ca415e3d60",
+              "so-lieu.xlsx": "10c032ac75d13821207ed53b4c12c5e370d16ab70cc510704b0ea02d62a977fc"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "680c2e8ca4d50039f6fdfe95b2cc02e2",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "2f8339d6c9816749bd0ad7b99fec7e4863dd2c8f7606ced63980a464319d48b7",
+            "source_result_sha256": "3af5ce599a31039f5970d234a1a44354b121c6c8c0fb5ce36b620d279d6490e0",
+            "task_id": "SK09:inventory"
+          },
+          "tong-hop": {
+            "checks": {
+              "docx_cells": 94,
+              "pdf": {
+                "fonts": [
+                  "BAAAAA+LiberationSerif",
+                  "CAAAAA+LiberationSerif",
+                  "DAAAAA+LiberationSerif-Bold",
+                  "EAAAAA+LiberationSerif-Bold",
+                  "FAAAAA+LiberationSerif"
+                ],
+                "pages": 3,
+                "visible_values_checked": 75
+              },
+              "xlsx_cells": 529
+            },
+            "files": {
+              "du-thao.docx": "603392415b36fedc97d5b21ccda1ff2cf217958567bbffd30cdc4fc93d431672",
+              "du-thao.pdf": "36713caad96242fff9f3e1c83b5cafca6b51d58aea621da661ba9a08cd33c77c",
+              "report.json": "d9d91a902c41aad63ad879dab2425fcde64f9014401b8986f071f4afbb121bdf",
+              "so-lieu.xlsx": "54f80cd2023428392e8093a84c5718386cb8aca2814cfb36926cc50f66d7b585"
+            },
+            "method": "OFFLINE",
+            "release_authorized": false,
+            "renderer": "libreoffice",
+            "review_required": true,
+            "run_id": "d1cfe20bfed1dcc379d77c2030310f83",
+            "schema": "AICV-015D-OFFICE-PACK-1",
+            "source_input_sha256": "d57bd42a241968cf98915ede7c3a73dea3331dee8de9ab16b7f5a9e142bce01d",
+            "source_result_sha256": "844a94f3f484b8f9fec9a18d226f3dbbd1cf055ad5f95432a1fe12bced79d58a",
+            "task_id": "WORKFLOW:source-dossier"
+          }
+        },
+        "release_authorized": false,
+        "review_mode": "QA_SYNTHETIC",
+        "review_required": true,
+        "schema": "AICV-015D-OFFICE-1",
+        "state": "DRAFT_COMPLETE"
+      },
+      "queue": 5,
+      "recipe": "source-dossier",
+      "replay_verified": true,
+      "state": "DRAFT_COMPLETE",
+      "steps": 2
+    }
+  ],
+  "schema": "AICV-015D-QA-1",
+  "calc_roundtrip": [
+    {
+      "cells": 464,
+      "pack": "buoc-03",
+      "recipe": "dossier",
+      "state": "TECHNICAL_OK"
+    },
+    {
+      "cells": 1414,
+      "pack": "tong-hop",
+      "recipe": "dossier",
+      "state": "TECHNICAL_OK"
+    },
+    {
+      "cells": 387,
+      "pack": "buoc-04",
+      "recipe": "meeting",
+      "state": "TECHNICAL_OK"
+    },
+    {
+      "cells": 1282,
+      "pack": "tong-hop",
+      "recipe": "meeting",
+      "state": "TECHNICAL_OK"
+    },
+    {
+      "cells": 299,
+      "pack": "buoc-02",
+      "recipe": "source-dossier",
+      "state": "TECHNICAL_OK"
+    },
+    {
+      "cells": 529,
+      "pack": "tong-hop",
+      "recipe": "source-dossier",
+      "state": "TECHNICAL_OK"
+    }
+  ],
+  "regression": {
+    "python_mvp_unit": 53,
+    "python_web014_unit": 318,
+    "python_web015a_unit": 13,
+    "js_web015a_unit": 20,
+    "js_web015a_ui_mock": 1,
+    "js_b_contract_real": 30,
+    "js_b_negative_review": 14,
+    "js_d_ui_groups_mock": 10,
+    "web015c_office_tasks": 30,
+    "web015c_office_files": 90,
+    "web015c_pdf_pages": 65
+  },
+  "visual": {
+    "pdf_montage_pages": 36,
+    "native_microsoft_office": "NOT_RUN",
+    "native_tk": "NOT_RUN_GUI_NOT_AVAILABLE",
+    "browser_visual": "NOT_RUN_NO_CHROMIUM"
+  }
+}

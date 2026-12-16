@@ -232,3 +232,7 @@ MVP 0.1 DRAFT: UI và runner local 30 route, 6 alias chưa nối, 4 recipe đi�
 ## 16/12/2026 — TASK-WEB-015C
 
 Office MVP 0.2 DRAFT: xuất Word/Excel/PDF từ result replay-verified của 30 route, source ledger, manifest, launcher xuất cả ba định dạng. Không phí AI API, không merge/deploy, giữ SK04 khóa. [QA](research/TASK-WEB-015C-qa.md).
+
+## 16/12/2026 — TASK-WEB-015D
+
+Workflow Orchestration: job replay, phiếu chuyển giao, adapter ghim, hàng đợi rà soát, UI/CLI local, xuất Office theo bước và tổng hợp, 5 recipe (có 1 recipe danh mục nguồn bổ sung). 0 AI API; SK04 khóa, không merge/deploy. [QA](research/TASK-WEB-015D-qa.md).
