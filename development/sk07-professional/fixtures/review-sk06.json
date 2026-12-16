@@ -1,0 +1,17 @@
+{
+  "handoff_sha256": "43a8f8a2be0deb371055a8d889e037d8cbefd7567825277364356d5fb87d3c95",
+  "meeting_sha256": "565a76fb4ae183d95c2a3e070cb9f2546003c9ea25d9feb40b4b98850da25b14",
+  "permitted": true,
+  "rows": [
+    {
+      "annotation_id": "M04",
+      "due_date": "2026-12-20",
+      "due_time": "16:00",
+      "review_confirmed": true,
+      "task_id": "NV-H"
+    }
+  ],
+  "schema": "AICV-SK06-SK07-REVIEW-1",
+  "scope": "synthetic-only",
+  "suspected_sensitive": false
+}

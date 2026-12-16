@@ -1,0 +1,31 @@
+{
+  "skill": "SK07",
+  "version": "0.1",
+  "status": "DRAFT",
+  "task": "WEB-014C",
+  "tasks": [
+    "week-plan",
+    "tracker",
+    "deadline-check",
+    "overlap",
+    "dependency",
+    "handoff-report"
+  ],
+  "logic_tests": 24,
+  "technical_tests": 19,
+  "sk06_integration_tests": 10,
+  "ai_planned": 72,
+  "ai_run": 0,
+  "api_requests": 0,
+  "api_cost_usd": 0,
+  "professional_review": "NOT RUN",
+  "native": "NOT RUN",
+  "release": "BLOCKED",
+  "sk04": {
+    "fix03": "NOT RUN",
+    "T13": "0/3",
+    "T11": "0/3 BLOCKED"
+  },
+  "sk03_debt": "DEBT-SK03-001",
+  "sk06_dependency_head": "2a55f9c8f0f56100103f210c97fd2da8fb477d8d"
+}

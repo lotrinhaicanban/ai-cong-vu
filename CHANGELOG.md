@@ -203,3 +203,7 @@ Tách mục đích, quyền và yêu cầu D03. Lite mặc định FIX02. Giữ 
 - 16/12/2026 · TASK-WEB-014A: 5 bản thiết kế SK06–SK10, 30 tình huống ứng dụng, 60 logic/180 AI NOT RUN, 64 test ngoại tuyến. Không phát hành.
 
 - 16/12/2026 · TASK-WEB-014B: SK06 Meeting Assistant v0.1 draft, 6 tác vụ Hybrid, source index, handoff gate, prompt/HTML/MD/JSON/CSV giả lập. 42 test offline; 72 AI dự kiến NOT RUN. Không phát hành.
+
+## 16/12/2026 — TASK-WEB-014C
+
+SK07 Professional v0.1 DRAFT: kế hoạch, tracker, cảnh báo hạn, lịch trùng, phụ thuộc, tổng hợp số liệu. Tái sử dụng helper SK06, adapter ghim engine và gói review riêng; giữ nợ SK03. 53 unit SK07 (10 integration) và 106 regression A/B thành công. 72 tổ hợp AI NOT RUN; chưa duyệt nghiệp vụ, Office/native; không merge/deploy. [QA](research/TASK-WEB-014C-qa.md).
