@@ -1,0 +1,2 @@
+﻿id,source_ref,source_sha256,quote,owner,due_text,condition_text,status
+M04,S02-D001,b2f8b5b8dabbd557cc53d8d6b856baa7c8f897e0ea56c4d8b5b6cae565f3e25e,Nhiệm vụ đã giao: Tổ A lập danh mục trước 16:00 ngày 20/12/2026 nếu đủ nhãn.,Tổ A,16:00 ngày 20/12/2026,nếu đủ nhãn,REVIEW_READY_INPUT_NOT_DISPATCHED
