@@ -1,0 +1,11 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","title":"SK08 v0.1 structural input; runtime checks additional","type":"object","additionalProperties":false,
+ "required":["schema","scope","permitted","suspected_sensitive","data"],
+ "properties":{"schema":{"const":"AICV-SK08-1"},"scope":{"const":"synthetic-only"},"permitted":{"type":"boolean"},"suspected_sensitive":{"type":"boolean"},"data":{"type":"object","additionalProperties":false,
+  "required":["question","as_of","declared_scope","source_packet"],"properties":{"question":{"type":"string","minLength":1},"as_of":{"type":"string","format":"date"},"declared_scope":{"type":"string","minLength":1},
+   "source_packet":{"type":"array","minItems":1,"maxItems":10,"items":{"type":"object","additionalProperties":false,"required":["id","text","sha256"],"properties":{"id":{"type":"string","pattern":"^S[0-9]{2,4}$"},"text":{"type":"string"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}}},
+   "source_metadata":{"type":"array","maxItems":10,"items":{"type":"object","required":["source_id","rule_id","review_confirmed","evidence"],"properties":{"source_id":{"type":"string"},"rule_id":{"$ref":"#/$defs/rule"},"review_confirmed":{"type":"boolean"},"checked_at":{"type":["string","null"],"format":"date"},"evidence":{"$ref":"#/$defs/evidence"}}}},
+   "verified_citations":{"type":"array","maxItems":100,"items":{"type":"object","required":["id","rule_id","review_confirmed","evidence"],"properties":{"id":{"type":"string"},"rule_id":{"$ref":"#/$defs/rule"},"review_confirmed":{"type":"boolean"},"effective_from":{"type":["string","null"],"format":"date"},"effective_through":{"type":["string","null"],"format":"date"},"evidence":{"$ref":"#/$defs/evidence"}}}},
+   "claimed_rule":{"type":"array","maxItems":100},"conflicts":{"type":"array","maxItems":50}}}},
+ "$defs":{"rule":{"type":"string","pattern":"^R-[A-Z][A-Z0-9-]{0,30}$"},"evidence":{"type":"object","additionalProperties":false,"required":["ref","quote","source_sha256"],"properties":{"ref":{"type":"string"},"quote":{"type":"string"},"source_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}}}
+}
