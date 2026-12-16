@@ -1,0 +1,11 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","title":"SK09 v0.1 structural input; runtime checks additional","type":"object","additionalProperties":false,
+ "required":["schema","scope","permitted","suspected_sensitive","data"],
+ "properties":{"schema":{"const":"AICV-SK09-1"},"scope":{"const":"synthetic-only"},"permitted":{"type":"boolean"},"suspected_sensitive":{"type":"boolean"},"data":{"type":"object","additionalProperties":false,
+  "required":["dossier_id","scope","expected_manifest","received_manifest"],"properties":{"dossier_id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,80}$"},"scope":{"type":"string","minLength":1},
+   "expected_manifest":{"type":"array","maxItems":200,"items":{"anyOf":[{"type":"string","minLength":1},{"type":"object","additionalProperties":false,"required":["name"],"properties":{"name":{"type":"string"},"sha256":{"$ref":"#/$defs/hash"},"evidence":{"$ref":"#/$defs/evidence"}}}]}},
+   "received_manifest":{"type":"array","maxItems":200,"items":{"type":"object","additionalProperties":false,"required":["name"],"properties":{"id":{"type":"string"},"name":{"type":"string","minLength":1},"sha256":{"$ref":"#/$defs/hash"},"size_bytes":{"type":["integer","null"],"minimum":0},"page_count":{"type":["integer","null"],"minimum":1},"category":{"type":["string","null"]},"note":{"type":["string","null"]},"evidence":{"$ref":"#/$defs/evidence"},"review_confirmed":{"type":"boolean"},"review_evidence":{"$ref":"#/$defs/evidence"}}}},
+   "source_packet":{"type":["array","null"],"maxItems":10,"items":{"type":"object","required":["id","text","sha256"],"properties":{"id":{"type":"string"},"text":{"type":"string"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}}},
+   "version_labels":{"type":"array","maxItems":200},"page_index":{"type":"array","maxItems":200},"declared_transfer_date":{"type":["string","null"],"format":"date"}}}},
+ "$defs":{"hash":{"type":["string","null"],"pattern":"^[a-fA-F0-9]{64}$"},"evidence":{"type":["object","null"],"additionalProperties":false,"required":["ref","source_sha256","quote"],"properties":{"ref":{"type":"string"},"quote":{"type":"string"},"source_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}}}
+}
