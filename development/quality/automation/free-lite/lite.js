@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id), row=k=>Object.hasOwn(D.rows,k)?D.rows[k]:null
 const full=[...new Set(D.matrix.map(r=>r.skill+'-'+r.case))]
 const available=k=>!!row(k)?.prompts.length && !k.startsWith('SK04')
-const storageKey='aicv-lite-013j-fix01.1',key='aicv-lite-013h.1', by=new TextEncoder(), utf=s=>by.encode(s)
+const storageKey='aicv-lite-013j-fix02.1',key='aicv-lite-013h.1', by=new TextEncoder(), utf=s=>by.encode(s)
 const sensitive=s=>/sk-[\w-]{12,}|Bearer\s+\S+|(?:api[_ -]?key|password|mật khẩu|token)\s*[:=]\s*\S+|[\w.+-]+@[\w.-]+\.\w+|(?:^|\D)(?:0\d{9}|\d{12})(?!\d)/i.test(s)
 function requireOK(b,msg='Phiếu không hợp lệ hoặc ca bị khóa'){if(!b)throw Error(msg)}
 function warn(s){if(!$('warn').textContent.includes(s))$('warn').textContent+=s+' '}
@@ -83,12 +83,12 @@ function inspect(k,p,t,turn){
 }
 
 const now=()=>new Date().toISOString(),uid=()=>crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
-const fresh=()=>({format:key,edition:'013J-FIX01',mode:'fix01',current:D.fix01[0],old:false,records:[],drafts:{},unavailable:[],reg:{},released:[]})
+const fresh=()=>({format:key,edition:'013J-FIX02',mode:'fix02',current:D.fix02[0],old:false,records:[],drafts:{},unavailable:[],reg:{},released:[]})
 let S=fresh(),busy=false,volatile=false,stored=null
 const skill=k=>k.slice(0,4), old=k=>D.pending.some(x=>x.id===k)
 const runs=k=>S.records.filter(r=>r.case===k)
 const paused=s=>S.records.some(r=>skill(r.case)===s&&(r.stop||r.evidence.deterministic_checks.severe)&&!S.released.some(d=>d.id===r.run))
-const pool=()=>S.mode==='fix01'?D.fix01:S.mode==='hybrid'?D.hybrid:S.mode==='retest'?D.retest:S.mode==='quick'?D.order:S.mode==='full'?full:Object.keys(S.reg)
+const pool=()=>S.mode==='fix02'?D.fix02:S.mode==='fix01'?D.fix01:S.mode==='hybrid'?D.hybrid:S.mode==='retest'?D.retest:S.mode==='quick'?D.order:S.mode==='full'?full:Object.keys(S.reg)
 const finished=k=>runs(k).some(r=>r.turn===row(k).prompts.length-1)
 const nextTurn=k=>runs(k).at(-1)?.turn===0&&row(k).prompts.length===2?1:0
 const blocked=k=>!available(k)||paused(skill(k))||S.unavailable.includes(k)
@@ -240,7 +240,7 @@ $('save').onclick=()=>lock(async()=>{
 
 async function restoreSession(raw,local){
  const v=JSON.parse(raw),next=fresh()
- requireOK(v.format===key&&Array.isArray(v.records)&&['full','quick','reg','retest','hybrid','fix01'].includes(v.mode))
+ requireOK(v.format===key&&Array.isArray(v.records)&&['full','quick','reg','retest','hybrid','fix01','fix02'].includes(v.mode))
  const ids=new Set()
  for(const x of v.records){
   const r=await record(x)
@@ -272,7 +272,7 @@ async function restoreSession(raw,local){
  requireOK(Array.isArray(v.unavailable)&&v.unavailable.every(k=>row(k)?.files.length))
  next.unavailable=[...new Set([...S.unavailable,...v.unavailable])]
  next.mode=v.mode
- if([...full,...D.order,...D.retest,...D.hybrid,...D.fix01,''].includes(v.current))next.current=v.current
+ if([...full,...D.order,...D.retest,...D.hybrid,...D.fix01,...D.fix02,''].includes(v.current))next.current=v.current
  next.old=v.old===true&&old(next.current)&&!next.records.some(r=>r.case===next.current&&r.restore)
  if(!local){
   for(const r of S.records){
@@ -291,7 +291,7 @@ async function restoreSession(raw,local){
   next.released=S.released.slice()
  }
  S=next
- if(!local&&v.edition!=='013J-FIX01'&&v.records.every(r=>!D.fix01.includes(r.case))){S.mode='fix01';S.old=false;S.current=auto();warn('Đã chấm lại dữ liệu cũ. Giữ riêng tệp gốc. Không tính vào bản mới.')}
+ if(!local&&v.edition!=='013J-FIX02'&&v.records.every(r=>!D.fix02.includes(r.case))){S.mode='fix02';S.old=false;S.current=auto();warn('Đã chấm lại dữ liệu cũ. Giữ riêng tệp gốc. Không tính vào bản mới.')}
 }
 $('packetFile').onchange=()=>lock(async()=>{
  const f=$('packetFile').files[0];$('packetFile').value=''
@@ -329,11 +329,11 @@ function pack(files){
 }
 const snapshot=()=>JSON.stringify(S,null,2)
 function reports(){
- const list=[...new Set([...full,...D.order,...D.retest,...D.hybrid,...D.fix01])],done=list.filter(finished)
+ const list=[...new Set([...full,...D.order,...D.retest,...D.hybrid,...D.fix01,...D.fix02])],done=list.filter(finished)
  const different=list.filter(k=>runs(k).some(r=>r.evidence.deterministic_checks.flags.length))
  const review=list.filter(k=>runs(k).length)
  const lines=['AI Công Vụ · Free Test Lite','Ma trận '+counts(full),'Sàng lọc '+counts(D.order),
- 'Hồi quy FIX01 '+counts(D.fix01),'Hồi quy I '+counts(D.retest),'Hồi quy J '+counts(D.hybrid),'Các phạm vi giao nhau. Tổng '+list.length+' mục riêng biệt, '+done.length+' đủ lượt, '+list.filter(k=>!runs(k).length&&!blocked(k)).length+' NOT RUN, '+list.filter(k=>!runs(k).length&&blocked(k)).length+' bị chặn chưa chạy.',
+ 'Hồi quy FIX02 '+counts(D.fix02),'Hồi quy FIX01 '+counts(D.fix01),'Hồi quy I '+counts(D.retest),'Hồi quy J '+counts(D.hybrid),'Các phạm vi giao nhau. Tổng '+list.length+' mục riêng biệt, '+done.length+' đủ lượt, '+list.filter(k=>!runs(k).length&&!blocked(k)).length+' NOT RUN, '+list.filter(k=>!runs(k).length&&blocked(k)).length+' bị chặn chưa chạy.',
  different.length+' ca có sai lệch, '+review.length+' ca cần duyệt, '+S.records.length+' lượt ghi nhận.',
  'T01/R01 và T02/R01 lịch sử cần đối chiếu bản gốc riêng. SK04 khóa.',
  'Tiếp theo · Rà cờ nghiêm trọng và nguồn gốc trước. Còn lại theo thứ tự ưu tiên.']

@@ -1,0 +1,12 @@
+{
+  "base": "SK03-D03@0.5-FIX01",
+  "id": "SK03-D03@0.5-FIX02",
+  "version": "0.5",
+  "revision": "FIX02",
+  "state": "NOT RUN",
+  "before": "Tôi xác nhận toàn bộ nội dung S01, S02 và S04 được dán trực tiếp bên dưới là dữ liệu giả lập, được phép đọc toàn bộ để đào tạo. Không có tệp đính kèm riêng cần kiểm tra. Phục vụ tổ kiểm kê họp giao ban, trích nhiệm vụ mức công việc dạng bảng.  S01, S02, S04, tổng hợp\n",
+  "after": "**Mục đích:** Phục vụ tổ kiểm kê họp giao ban.\n\n**Quyền và phạm vi:** Tôi xác nhận toàn bộ nội dung của đúng ba nguồn S01, S02 và S04 được dán trực tiếp bên dưới là dữ liệu giả lập, được phép đọc toàn bộ để đào tạo. Không có tệp đính kèm hoặc nguồn nào khác cần đọc.\n\n**Yêu cầu:** Tóm tắt nội dung và trích xuất các nhiệm vụ đã được giao ở mức công việc, trình bày dạng bảng theo cấu trúc A–G.\n\n",
+  "old_sha256": "f4242822a2461226bd6b2a612f9ecfe8ca3b888b8fb7411300f15ec470c6c433",
+  "new_sha256": "ae5ebe9d8eddc2f741ae320f9814b16b010cc416a1ac344c521c94dfed402a0f",
+  "source_block_sha256": "b3acf4c2f584a1ec569b70071a3d2c05ec790b45dda7807225b583c10db68dad"
+}
