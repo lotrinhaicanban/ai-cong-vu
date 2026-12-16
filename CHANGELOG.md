@@ -219,3 +219,7 @@ SK09 Professional v0.1 DRAFT: exact-name manifest, cảnh báo thiếu/thừa/tr
 ## 16/12/2026 — TASK-WEB-014F
 
 SK10 v0.1 DRAFT: 6 tác vụ giao tiếp nội bộ, protected fields, đối chiếu lịch cũ/mới, nguồn FAQ/rewrite và checker cấu trúc riêng; 54 unit +264 regression, 72 AI NOT RUN, không phí API. Không gửi, duyệt, phát hành hoặc tạo quy định. Giữ SK04 khóa và DEBT-SK03-001. [QA](research/TASK-WEB-014F-qa.md).
+
+## 16/12/2026 — TASK-WEB-015A
+
+Chốt WEB-014 kỹ thuật. Tổng kiểm kê SK01–SK10 và thiết kế Professional Workspace local-first Hybrid; 36 route đề xuất, 4 recipe, prototype metadata plan-only; 318 hồi quy, 33 unit design, 1 UI mock; không đổi core, không tích hợp website, chưa nghiệm thu, không API/merge/deploy, SK04 khóa. [QA](research/TASK-WEB-015A-qa.md).

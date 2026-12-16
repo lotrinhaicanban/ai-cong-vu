@@ -1,0 +1,28 @@
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const cat=JSON.parse(fs.readFileSync(path.join(__dirname,"../catalog.json"),"utf8"));
+const {plan,handoffDesign}=require("../prototype/planner.js");
+const ok={permission:true,scope:"synthetic-only",suspected_sensitive:false,kind:"recipe",target:"meeting"};
+let n=0;function test(name,fn){fn();n++;console.log("OK",name)}
+test("no permission",()=>assert.equal(plan(cat,{...ok,permission:false}).state,"STOP"));
+test("permission strict boolean",()=>assert.equal(plan(cat,{...ok,permission:1}).state,"STOP"));
+test("sensitive gate no echo",()=>{let r=plan(cat,{...ok,suspected_sensitive:true,target:"DO_NOT_ECHO"});assert.equal(r.state,"STOP");assert(!JSON.stringify(r).includes("DO_NOT_ECHO"));});
+test("wrong scope",()=>assert.equal(plan(cat,{...ok,scope:"real"}).state,"STOP"));
+test("missing envelope",()=>assert.equal(plan(cat,null).state,"STOP"));
+test("locked direct",()=>assert.equal(plan(cat,{...ok,kind:"task",target:"SK04:extract"}).state,"BLOCKED_RECOVERY"));
+test("locked indirect",()=>{let c=structuredClone(cat);c.recipes[0].steps.push("SK04:extract");assert.equal(plan(c,ok).state,"BLOCKED_RECOVERY")});
+test("locked via alias",()=>{let c=structuredClone(cat);c.tasks[0].skill="SK04";assert.equal(plan(c,{...ok,kind:"task",target:c.tasks[0].id}).state,"BLOCKED_RECOVERY")});
+test("unknown task",()=>assert.equal(plan(cat,{...ok,kind:"task",target:"../../abc"}).state,"CLARIFY"));
+test("unknown kind",()=>assert.equal(plan(cat,{...ok,kind:"file"}).state,"CLARIFY"));
+test("unknown recipe",()=>assert.equal(plan(cat,{...ok,target:"unknown"}).state,"CLARIFY"));
+test("all task plans",()=>{for(let t of cat.tasks){let r=plan(cat,{...ok,kind:"task",target:t.id});assert.equal(r.state,"PLAN_ONLY");assert.equal(r.steps[0].version,t.version);assert.equal(r.execution,"NONE");assert.equal(r.ai_requests,0);assert.equal(r.release_authorized,false)}});
+test("all recipes",()=>{for(let recipe of cat.recipes){let r=plan(cat,{...ok,target:recipe.id});assert.equal(r.steps.length,recipe.steps.length);assert(r.steps.every(s=>s.review_before_next));assert.deepEqual(r.steps.map(s=>s.task_id),recipe.steps)}});
+test("existing adapter is marked only",()=>{let r=plan(cat,ok);assert.equal(r.steps[2].handoff_from,"EXISTING_PINNED_ADAPTER");assert.equal(r.execution,"NONE")});
+test("mode constraint",()=>{let c=structuredClone(cat);c.tasks[0].mode="API_READY";assert.equal(plan(c,{...ok,kind:"task",target:c.tasks[0].id}).state,"CLARIFY")});
+test("unverified handoff blocked",()=>{let s=plan(cat,ok).steps;assert.equal(handoffDesign(s[0],s[1],null).state,"NEED_REVIEW")});
+test("attestation mismatch",()=>{let s=plan(cat,ok).steps;let a={reviewed:true,source_task:s[0].task_id,target_task:s[1].task_id,version:"2.0",result_sha256:"a".repeat(64)};assert.equal(handoffDesign(s[0],s[1],a).state,"NEED_REVIEW")});
+test("attestation not approval",()=>{let s=plan(cat,ok).steps;let a={reviewed:true,source_task:s[0].task_id,target_task:s[1].task_id,version:s[0].version,result_sha256:"a".repeat(64)};let r=handoffDesign(s[0],s[1],a);assert.equal(r.state,"DESIGN_CHECK_ONLY");assert.equal(r.hash_verified,false);assert.equal(r.forwarded,false)});
+test("no handoff to SK04",()=>assert.equal(handoffDesign({skill:"SK06"},{skill:"SK04"},{}).state,"BLOCKED_RECOVERY"));
+test("no execution capabilities",()=>{let r=JSON.stringify(plan(cat,ok));for(let k of ["api_key","command","artifact_path","prompt.txt"])assert(!r.includes(k));});
+console.log(n+" design checks passed");

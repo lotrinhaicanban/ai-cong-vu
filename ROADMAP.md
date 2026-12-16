@@ -148,3 +148,7 @@ Chủ dự án duyệt WEB-014D, phát triển SK09 v0.1 DRAFT: inventory, compa
 ## TASK-WEB-014F · 16/12/2026
 
 Chủ dự án duyệt WEB-014E, phát triển SK10 v0.1 DRAFT: invite/reschedule/acknowledge/clarify/rewrite/faq Hybrid. 54 unit +264 regression A–E thành công, 72 AI NOT RUN, 0 API. Hoàn tất phát triển kỹ thuật 5/5 Skill mới, chưa nghiệm thu/cho phép phát hành. [Bàn giao](research/TASK-WEB-014F-handover.md) · [QA](research/TASK-WEB-014F-qa.md). Chờ duyệt phạm vi WEB-015; không merge/deploy; SK04 khóa.
+
+## TASK-WEB-015A · 16/12/2026
+
+Chủ dự án duyệt WEB-014F, chốt phát triển kỹ thuật 5/5 Skill mới; không nghiệm thu. WEB-015A kiểm kê 10 draft, 36 route thiết kế (30 task engine +6 alias), 4 recipe, prototype plan-only local, 318 regression +33 unit design +1 UI mock. [Bàn giao](research/TASK-WEB-015A-handover.md), [Lộ trình B–E](research/TASK-WEB-015A-plan.md). Không API, không merge/deploy/production; SK04 khóa. Chờ duyệt riêng WEB-015B.
