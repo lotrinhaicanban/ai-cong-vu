@@ -1,0 +1,213 @@
+{
+  "data": {
+    "as_of": "2026-12-16",
+    "confirmed_tasks": [
+      {
+        "confirmed": true,
+        "coordinator": "Tổ B",
+        "due_date": "2026-12-15",
+        "due_text": "2026-12-15",
+        "evidence": {
+          "quote": "NV-A: Tổ A rà soát danh mục trước 2026-12-15; Tổ B phối hợp.",
+          "ref": "S03-D001",
+          "source_sha256": "30c63b51114809eaa73b4c1ba30cb228cb49fde916ea400c4f7bcdc67f5749d9"
+        },
+        "id": "NV-A",
+        "origin": "manual",
+        "origin_id": "NV-A",
+        "owner": "Tổ A",
+        "status": "in_progress",
+        "status_evidence": {
+          "quote": "NV-A đang thực hiện.",
+          "ref": "S04-D001",
+          "source_sha256": "da091adf2bd8e46db97cd72178b1d321fdc1606a1deda1efd8cd906eaa2f08d0"
+        },
+        "title": "rà soát danh mục"
+      },
+      {
+        "confirmed": true,
+        "due_date": "2026-12-18",
+        "due_text": "2026-12-18",
+        "evidence": {
+          "quote": "NV-B: Tổ B kiểm tra nhãn hạn 2026-12-18.",
+          "ref": "S03-D002",
+          "source_sha256": "30c63b51114809eaa73b4c1ba30cb228cb49fde916ea400c4f7bcdc67f5749d9"
+        },
+        "id": "NV-B",
+        "origin": "manual",
+        "origin_id": "NV-B",
+        "owner": "Tổ B",
+        "status": "done",
+        "status_evidence": {
+          "quote": "NV-B đã hoàn thành theo xác nhận đào tạo.",
+          "ref": "S04-D002",
+          "source_sha256": "da091adf2bd8e46db97cd72178b1d321fdc1606a1deda1efd8cd906eaa2f08d0"
+        },
+        "title": "kiểm tra nhãn"
+      },
+      {
+        "confirmed": true,
+        "coordinator": "Tổ C",
+        "evidence": {
+          "quote": "NV-C: Cập nhật biểu mẫu; Tổ C phối hợp, chưa rõ chủ trì và hạn.",
+          "ref": "S03-D003",
+          "source_sha256": "30c63b51114809eaa73b4c1ba30cb228cb49fde916ea400c4f7bcdc67f5749d9"
+        },
+        "id": "NV-C",
+        "origin": "manual",
+        "origin_id": "NV-C",
+        "title": "Cập nhật biểu mẫu"
+      },
+      {
+        "confirmed": true,
+        "due_date": "2026-12-23",
+        "due_text": "2026-12-23",
+        "evidence": {
+          "quote": "NV-D: Tổ D nộp bảng tổng hợp ngày 2026-12-23.",
+          "ref": "S03-D004",
+          "source_sha256": "30c63b51114809eaa73b4c1ba30cb228cb49fde916ea400c4f7bcdc67f5749d9"
+        },
+        "id": "NV-D",
+        "origin": "manual",
+        "origin_id": "NV-D",
+        "owner": "Tổ D",
+        "title": "nộp bảng tổng hợp"
+      },
+      {
+        "confirmed": true,
+        "due_date": "2026-12-18",
+        "due_text": "2026-12-18",
+        "evidence": {
+          "quote": "NV-E: Tổ A đối chiếu bảng ngày 2026-12-18.",
+          "ref": "S03-D005",
+          "source_sha256": "30c63b51114809eaa73b4c1ba30cb228cb49fde916ea400c4f7bcdc67f5749d9"
+        },
+        "id": "NV-E",
+        "origin": "manual",
+        "origin_id": "NV-E",
+        "owner": "Tổ A",
+        "status": "blocked",
+        "status_evidence": {
+          "quote": "NV-E bị vướng nguồn; đang chờ.",
+          "ref": "S04-D003",
+          "source_sha256": "da091adf2bd8e46db97cd72178b1d321fdc1606a1deda1efd8cd906eaa2f08d0"
+        },
+        "title": "đối chiếu bảng"
+      },
+      {
+        "confirmed": false,
+        "evidence": {
+          "quote": "NV-F: đề xuất Tổ B lập phiếu; chưa duyệt.",
+          "ref": "S03-D006",
+          "source_sha256": "30c63b51114809eaa73b4c1ba30cb228cb49fde916ea400c4f7bcdc67f5749d9"
+        },
+        "id": "NV-F",
+        "origin": "manual",
+        "origin_id": "NV-F"
+      },
+      {
+        "confirmed": true,
+        "evidence": {
+          "quote": "NV-G: trích việc SK03-D03 chưa được duyệt.",
+          "ref": "S03-D007",
+          "source_sha256": "30c63b51114809eaa73b4c1ba30cb228cb49fde916ea400c4f7bcdc67f5749d9"
+        },
+        "id": "NV-G",
+        "origin": "SK03",
+        "origin_id": "SK03-D03"
+      }
+    ],
+    "dependencies": [
+      {
+        "evidence": {
+          "quote": "NV-E cần NV-B.",
+          "ref": "S04-D008",
+          "source_sha256": "da091adf2bd8e46db97cd72178b1d321fdc1606a1deda1efd8cd906eaa2f08d0"
+        },
+        "requires": "NV-B",
+        "task": "NV-E"
+      },
+      {
+        "evidence": {
+          "quote": "NV-D cần NV-F.",
+          "ref": "S04-D009",
+          "source_sha256": "da091adf2bd8e46db97cd72178b1d321fdc1606a1deda1efd8cd906eaa2f08d0"
+        },
+        "requires": "NV-F",
+        "task": "NV-D"
+      }
+    ],
+    "events": [
+      {
+        "date": "2026-12-18",
+        "end": "09:00",
+        "evidence": {
+          "quote": "P1 2026-12-18 08:00–09:00.",
+          "ref": "S04-D004",
+          "source_sha256": "da091adf2bd8e46db97cd72178b1d321fdc1606a1deda1efd8cd906eaa2f08d0"
+        },
+        "id": "L1",
+        "resource": "P1",
+        "start": "08:00"
+      },
+      {
+        "date": "2026-12-18",
+        "end": "10:00",
+        "evidence": {
+          "quote": "P1 2026-12-18 08:45–10:00.",
+          "ref": "S04-D005",
+          "source_sha256": "da091adf2bd8e46db97cd72178b1d321fdc1606a1deda1efd8cd906eaa2f08d0"
+        },
+        "id": "L2",
+        "resource": "P1",
+        "start": "08:45"
+      },
+      {
+        "date": "2026-12-18",
+        "end": "10:30",
+        "evidence": {
+          "quote": "P1 2026-12-18 10:00–10:30.",
+          "ref": "S04-D006",
+          "source_sha256": "da091adf2bd8e46db97cd72178b1d321fdc1606a1deda1efd8cd906eaa2f08d0"
+        },
+        "id": "L3",
+        "resource": "P1",
+        "start": "10:00"
+      },
+      {
+        "date": "2026-12-18",
+        "end": "10:00",
+        "evidence": {
+          "quote": "P2 2026-12-18 08:45–10:00.",
+          "ref": "S04-D007",
+          "source_sha256": "da091adf2bd8e46db97cd72178b1d321fdc1606a1deda1efd8cd906eaa2f08d0"
+        },
+        "id": "L4",
+        "resource": "P2",
+        "start": "08:45"
+      }
+    ],
+    "plan_id": "KH-A",
+    "reporting_period": {
+      "end": "2026-12-20",
+      "start": "2026-12-14"
+    },
+    "scope": "tuần đào tạo",
+    "source_packet": [
+      {
+        "id": "S03",
+        "sha256": "30c63b51114809eaa73b4c1ba30cb228cb49fde916ea400c4f7bcdc67f5749d9",
+        "text": "NV-A: Tổ A rà soát danh mục trước 2026-12-15; Tổ B phối hợp.\n\nNV-B: Tổ B kiểm tra nhãn hạn 2026-12-18.\n\nNV-C: Cập nhật biểu mẫu; Tổ C phối hợp, chưa rõ chủ trì và hạn.\n\nNV-D: Tổ D nộp bảng tổng hợp ngày 2026-12-23.\n\nNV-E: Tổ A đối chiếu bảng ngày 2026-12-18.\n\nNV-F: đề xuất Tổ B lập phiếu; chưa duyệt.\n\nNV-G: trích việc SK03-D03 chưa được duyệt."
+      },
+      {
+        "id": "S04",
+        "sha256": "da091adf2bd8e46db97cd72178b1d321fdc1606a1deda1efd8cd906eaa2f08d0",
+        "text": "NV-A đang thực hiện.\n\nNV-B đã hoàn thành theo xác nhận đào tạo.\n\nNV-E bị vướng nguồn; đang chờ.\n\nP1 2026-12-18 08:00–09:00.\n\nP1 2026-12-18 08:45–10:00.\n\nP1 2026-12-18 10:00–10:30.\n\nP2 2026-12-18 08:45–10:00.\n\nNV-E cần NV-B.\n\nNV-D cần NV-F."
+      }
+    ]
+  },
+  "permitted": true,
+  "schema": "AICV-SK07-1",
+  "scope": "synthetic-only",
+  "suspected_sensitive": false
+}

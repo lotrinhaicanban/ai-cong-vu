@@ -1,0 +1,14 @@
+{
+  "dispatch": false,
+  "draft_only": true,
+  "handoff_sha256": "43a8f8a2be0deb371055a8d889e037d8cbefd7567825277364356d5fb87d3c95",
+  "human_review_required": true,
+  "imported_ids": [
+    "NV-H"
+  ],
+  "review_attestation_sha256": "cc4d3d5cd13a082735e441ff96aba7234e7ccbd8d94c4560ebe9bd432bcf4d9e",
+  "state": "DRAFT_REVIEW",
+  "wait_review": [
+    "M05"
+  ]
+}
