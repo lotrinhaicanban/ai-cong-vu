@@ -1,4 +1,5 @@
 # Changelog
+- 16/12/2026 · [WEB-015B](research/TASK-WEB-015B-handover.md) — Thêm registry ghim, runner CLI/launcher, UI HTML, JSON request/result/review và kiểm thử local. Không sửa engine, không merge/deploy.
 - 15/12/2026 · [TASK-WEB-013I](research/TASK-WEB-013I-handover.md) — Đối soát 19 lượt cũ, sửa bộ chấm ngày và tỷ lệ, bổ sung chế độ kiểm thử lại theo phiên bản.
 - 15/12/2026 · [TASK-WEB-013H-FIX01](development/quality/automation/free-lite/QA-REPORT.md) — Thêm Free Test Lite ngoại tuyến, phiên JSON, báo cáo ZIP và kiểm tra xác định. Giữ nguyên API Runner.
 - 14/12/2026 · [WEB-013C](research/TASK-WEB-013C-handover.md) — Bổ sung bộ kiểm Decimal, ba mẫu Excel và Word/PDF giả lập, không phát hành.

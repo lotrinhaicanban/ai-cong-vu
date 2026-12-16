@@ -1,0 +1,8 @@
+# TASK-WEB-015B — Professional Workspace MVP
+MVP nội bộ phát triển theo WEB-015A đã duyệt; trạng thái DRAFT. Base PR #42, nhánh codex/web-015a-workspace-design, HEAD 49faa082d8753195894c27e0b7821bfea5fd1ee4. Nhánh mới codex/web-015b-workspace-mvp; chặn deployment mới trong website/vercel.json trước tạo branch. Production mục tiêu bảo toàn a8b2b54dfeb39a66ffab5e3d60492f1ac6f84ad2. Không merge/deploy.
+- [Hướng dẫn Workspace](../development/professional-workspace/mvp/README.md) | [Giao diện](../development/professional-workspace/mvp/WORKSPACE.html) | [Registry](../development/professional-workspace/mvp/registry.json)
+- [Kiến trúc](TASK-WEB-015B-architecture.md) | [An toàn](TASK-WEB-015B-security.md) | [QA](TASK-WEB-015B-qa.md)
+- 30/30 task real offline trên 5 Skill, 127 artifact đã hash; 25 hạn chế và 5 chờ rà soát. 6 alias chưa nối và SK04 lock. 0 API request/0 USD. Không suy từ QA kỹ thuật ra nghiệm thu.
+- Gói ZIP local có START-WORKSPACE.cmd / RUN-REQUEST.cmd, hướng dẫn, SHA manifest và 5 engine/fixture; không API key hoặc tải gói khi sử dụng. Cần Python 3.10+ (Tk cho launcher), browser cục bộ. Windows launcher, browser thật chưa kiểm; CLI được thực thi thật. Phiên RAM, JSON xuất/import nối bridge; không tự xử lý dữ liệu thật.
+- Chưa nối tự động, chưa Word/Excel/PDF mới, không mở SK04, không thay trạng thái 7/44, 5/36, 39 NEED REVIEW, 384/180/360 NOT RUN, DEBT-SK03-001 D03, DEBT-SK05-001 G01. 
+- Sau khi chủ dự án duyệt riêng: WEB-015C ưu tiên Office Professional từ result schema, cross-field/manifest/render; D orchestration; E nghiệm thu. Không bắt buộc kiểm thử AI thủ công ở B.
