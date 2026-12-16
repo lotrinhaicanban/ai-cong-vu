@@ -132,3 +132,7 @@ Thiết kế: [nghiên cứu](research/TASK-WEB-014A-research.md), [lựa chọn
 ## TASK-WEB-014B · 16/12/2026
 
 Đã được chủ dự án duyệt danh mục WEB-014A và triển khai SK06 v0.1 draft. [Bàn giao](research/TASK-WEB-014B-handover.md), [QA](research/TASK-WEB-014B-qa.md). 6 tác vụ, 24 logic/72 tổ hợp AI dự kiến NOT RUN, 42 test offline thành công. Không merge/deploy, SK04 khóa. Chờ duyệt WEB-014C.
+
+## TASK-WEB-014C · 16/12/2026
+
+Chủ dự án duyệt WEB-014B, triển khai SK07 v0.1 draft. 6 tác vụ, 24 logic + 19 kỹ thuật + 10 integration SK06 thành công, 72 AI NOT RUN. Adapter riêng ghim nguồn và review; không chuyển SK02 tự động; không phí API, SK04 khóa. [Bàn giao](research/TASK-WEB-014C-handover.md) · [QA](research/TASK-WEB-014C-qa.md). Chờ duyệt WEB-014D.
