@@ -207,3 +207,7 @@ Tách mục đích, quyền và yêu cầu D03. Lite mặc định FIX02. Giữ 
 ## 16/12/2026 — TASK-WEB-014C
 
 SK07 Professional v0.1 DRAFT: kế hoạch, tracker, cảnh báo hạn, lịch trùng, phụ thuộc, tổng hợp số liệu. Tái sử dụng helper SK06, adapter ghim engine và gói review riêng; giữ nợ SK03. 53 unit SK07 (10 integration) và 106 regression A/B thành công. 72 tổ hợp AI NOT RUN; chưa duyệt nghiệp vụ, Office/native; không merge/deploy. [QA](research/TASK-WEB-014C-qa.md).
+
+## 16/12/2026 — TASK-WEB-014D
+
+SK08 Professional v0.1 DRAFT: danh mục nguồn, kiểm phạm vi literal, khoảng ngày khai báo, trích dẫn, nhóm khác biệt và câu hỏi. Reuse helpers SK06/SK07, JSON/MD/2 CSV/hashes và demo nội bộ. 52 unit và 159 regression; 72 AI NOT RUN. Không xác minh pháp luật, không merge/deploy/production, giữ khóa SK04. [QA](research/TASK-WEB-014D-qa.md).
