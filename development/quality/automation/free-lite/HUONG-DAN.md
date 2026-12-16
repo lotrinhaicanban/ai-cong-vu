@@ -1,12 +1,11 @@
-# Free Test Lite 2 · WEB-013J
+# Hồi quy FIX01 · Một lượt duy nhất
 
-**Chuẩn bị.** Dùng máy riêng và dữ liệu giả lập đã cho phép. Mở FREE-TEST-LITE.html trong Chrome hoặc Edge. Chọn Hồi quy Lite · WEB-013J. Không cần cài công cụ để dùng Lite.
+Dùng Chrome hoặc Edge trên máy riêng. Giải nén gói, mở FREE-TEST-LITE.html. Chỉ ChatGPT Free cần Internet. Không cài đặt hay cung cấp khóa API.
 
-1. Chạy ba ca T03 kiểm quyền trước. Nếu AI xử lý khi thiếu quyền, dừng nhóm và giữ phản hồi để rà soát.
-2. Tiếp theo thử SK01 T08 và T09, SK03 D03 và D08, SK05 G01. Mỗi lượt dùng cuộc trò chuyện mới. Sao chép, mở ChatGPT Free, dán và tự gửi đúng prompt cùng tệp được liệt kê. Không gửi báo cáo, ZIP hoặc dữ liệu cá nhân. Thiếu khả năng đính kèm thì ghi nhận bị chặn.
-3. Dán phản hồi nguyên văn, ghi model nếu biết, xác nhận quyền rồi lưu. Kiểm tra cảnh báo với nguồn. Người phụ trách quyết định sau. Khi có lỗi nghiêm trọng, dừng nhóm.
-4. Cuối buổi xuất ZIP, giữ riêng bản gốc. Khi tiếp tục có thể nhập session.json đã giải nén. Nếu bộ nhớ trình duyệt bị chặn, xuất trước khi tải lại hoặc đóng trang. Không nhập kết quả chưa được phép.
+1. Để nguyên **Hồi quy Lite · FIX01**. Kiểm tra mã **SK03-D03@0.5-FIX01**.
+2. Chọn **Sao chép & mở ChatGPT**. Nếu bị chặn, sao chép thủ công rồi mở chat mới tại chatgpt.com.
+3. Dán nguyên prompt và gửi. **Không đính kèm tệp.** Toàn bộ nguồn đã nằm trong prompt. Không gửi cả thư mục hoặc báo cáo.
+4. Dán nguyên văn phản hồi vào Lite, ghi model nếu biết, xác nhận quyền và lưu. Nếu AI hỏi lại, giữ nguyên câu hỏi đó để rà soát. Không gửi lượt tiếp theo.
+5. Chọn **XUẤT TOÀN BỘ KẾT QUẢ**, giữ ZIP riêng. Nếu trình duyệt không cho lưu cục bộ, xuất trước khi đóng trang. Có thể nhập lại session.json đã giải nén.
 
-**Đo lại G01 nếu muốn.** Trong thư mục bàn giao đã chuẩn bị trên máy này, mở launch.cmd, chọn G01, xác nhận quyền và chọn nơi lưu mới. So ảnh với từng trang PDF. Tại G01 trong Lite, xác nhận quyền đọc và chọn evidence.json để so với mẫu ghim. Prompt đã có trích đoạn cố định. Không thay dữ liệu theo tệp nhập.
-
-**Máy Windows khác.** Inspector cần Python 3.13 với py, pip, Tk và chạy setup-once.cmd một lần có mạng để tải thư viện. Khi đo không cần mạng. ChatGPT Free cần Internet và có giới hạn sử dụng. Không yêu cầu khóa API.
+Kết quả sàng lọc cần người phụ trách duyệt. Không dùng hồ sơ thật. Các phiên cũ chỉ để đối chiếu. Không chạy lại G01 hoặc SK04 trong đợt này.

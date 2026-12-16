@@ -190,3 +190,7 @@ Runner local dry-run, 128 ca logic, 58 Batch và 4 nhiều lượt. Hai ghi nh�
 ## TASK-WEB-013J · 15/12/2026
 
 Đối soát 29 lượt NEED REVIEW. Tạo SK01 v0.6, SK03 v0.5, SK05 v0.5 Hybrid DRAFT, Inspector 1.0 và Free Test Lite 2. Bổ sung kiểm tra đầu ra, gói G01 và bộ hồi quy 3 + 5. Bảo toàn 7/44, 5/36 và FIX03 NOT RUN. Không phát hành. [Bàn giao](research/TASK-WEB-013J-handover.md) · [QA](research/TASK-WEB-013J-qa.md).
+
+## TASK-WEB-013J-FIX01 · 16/12/2026
+
+Đối soát và replay 37 phản hồi NEED REVIEW. Tách revision D03, sửa nhận diện ngày, bảng việc, PAGE, thông báo giao diện và trạng thái Lite. Đối chiếu G01 trên gói ghim và ảnh. Giữ core, 7/44, 5/36 và FIX03 NOT RUN. [Bàn giao](research/TASK-WEB-013J-FIX01-handover.md).

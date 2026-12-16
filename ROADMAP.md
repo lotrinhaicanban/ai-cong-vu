@@ -114,3 +114,7 @@ Chờ quyết định ngân sách và chứng cứ Free. Không mở SK04. [Bàn
 ## TASK-WEB-013J · 15/12/2026
 
 Ưu tiên đánh giá ba cổng quyền trước năm ca trọng tâm SK01, SK03 và SK05. Cả tám NOT RUN. Chưa tích hợp website. Giữ SK02, khóa SK04, T13 và T11 cùng 0/3. Chỉ xem xét bước tiếp theo sau khi người phụ trách đối chiếu phản hồi thật. [Bàn giao](research/TASK-WEB-013J-handover.md) · [QA](research/TASK-WEB-013J-qa.md).
+
+## TASK-WEB-013J-FIX01 · 16/12/2026
+
+Chờ một phiên ChatGPT Free SK03-D03@0.5-FIX01 và duyệt rubric. WEB-014 chưa khởi động, chờ phê duyệt riêng. SK04 tiếp tục khóa T11, T13 0/3. Xem [điều kiện chuyển bước](research/TASK-WEB-014-readiness.md).
