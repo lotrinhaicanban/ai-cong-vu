@@ -150,12 +150,14 @@ def make_xlsx(m,path):
             elif len(heads)==1:w=105
             else:w=min(65,max(15,len(h)+3,min(max([0]+[len(s) for s in v])+2,60)))
             widths.append(w);ws.column_dimensions[get_column_letter(i+2)].width=w
-        # Title stays unmerged. Draft label remains on every tab.
+        # Merge only decorative title/status rows; never merge data cells.
         for coord,v in [("B2",title),("B3",name),("B4",DRAFT)]:
             literal(ws[coord],v,False);ws[coord].font=Font(name="Arial",size=14 if coord=="B2" else 10,bold=coord!="B3",color=NAVY)
-        ws.row_dimensions[2].height=max(27,19*math.ceil(len(title)/max(8,widths[0]*.7))+5)
+        if len(heads)>1:
+            for rw in (2,4):ws.merge_cells(start_row=rw,start_column=2,end_row=rw,end_column=len(heads)+1)
+        ws.row_dimensions[2].height=max(27,19*math.ceil(len(title)/max(8,sum(widths)*.7))+5)
         ws.row_dimensions[3].height=18
-        ws.row_dimensions[4].height=max(22,14*math.ceil(len(DRAFT)/max(8,widths[0]*.82))+5)
+        ws.row_dimensions[4].height=max(22,14*math.ceil(len(DRAFT)/max(8,sum(widths)*.82))+5)
         for c in range(2,len(heads)+2):ws.cell(2,c).border=Border(bottom=Side(style="thin",color=NAVY))
         for j,h in enumerate(heads,2):
             c=ws.cell(6,j);literal(c,h,False);c.font=Font(name="Arial",size=10,bold=True,color="FFFFFF")
