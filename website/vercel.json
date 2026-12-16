@@ -44,7 +44,8 @@
       "codex/web-014d-sk08-professional": false,
       "codex/web-014e-sk09-professional": false,
       "codex/web-014f-sk10-professional": false,
-      "codex/web-015a-workspace-design": false
+      "codex/web-015a-workspace-design": false,
+      "codex/web-015b-workspace-mvp": false
     }
   },
   "headers": [
