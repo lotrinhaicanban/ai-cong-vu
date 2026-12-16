@@ -1,0 +1,198 @@
+# DỰ THẢO — ĐÀO TẠO · SK09 v0.1
+
+HS\-A | danh mục hồ sơ đào tạo giả lập
+
+**Chỉ metadata khai báo; không xác minh file thực.**
+
+- Chỉ so metadata và hash khai báo; chưa đọc hoặc đo byte tệp thực\.
+- Tên nguyên bản chỉ dùng so khớp, không dùng làm đường dẫn\. Không OCR/scan, không xóa/đổi tên/copy/di chuyển\.
+- Không xác nhận đủ điều kiện lưu trữ/pháp lý hay bàn giao; mọi cờ review là lời khai\.
+- Có thiếu/thừa/trùng hoặc tên gần giống cần rà\.
+- Có khai báo hash chưa khớp, thiếu hoặc tên chưa phân biệt\.
+- Có việc nhận khai báo chưa kiểm\.
+- Còn phiên bản cần đối chiếu\.
+- Còn trang/mục lục chưa rõ; không suy trang cuối\.
+
+## Kết quả
+- **expected**
+    - **id**: E001
+    - **name**: A\.txt
+    - **sha256**: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    - **evidence**
+      - **quote**: Dự kiến A\.txt; SHA khai báo aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\.
+      - **ref**: S01\-D001
+      - **source\_sha256**: e332a971618a823b25ec5393747e933e5fc1ffdd6821cc85ad9b4ff218ae7159
+    - **input\_ref**: /data/expected\_manifest/0
+    - **evidence\_state**: QUOTE\_MATCH\_REVIEW
+    - **id**: E002
+    - **name**: B\.txt
+    - **sha256**: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    - **evidence**
+      - **quote**: Dự kiến B\.txt; SHA khai báo bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\.
+      - **ref**: S01\-D002
+      - **source\_sha256**: e332a971618a823b25ec5393747e933e5fc1ffdd6821cc85ad9b4ff218ae7159
+    - **input\_ref**: /data/expected\_manifest/1
+    - **evidence\_state**: QUOTE\_MATCH\_REVIEW
+    - **id**: E003
+    - **name**: C\.txt
+    - **sha256**: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+    - **evidence**
+      - **quote**: Dự kiến C\.txt; SHA khai báo cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\.
+      - **ref**: S01\-D003
+      - **source\_sha256**: e332a971618a823b25ec5393747e933e5fc1ffdd6821cc85ad9b4ff218ae7159
+    - **input\_ref**: /data/expected\_manifest/2
+    - **evidence\_state**: QUOTE\_MATCH\_REVIEW
+    - **id**: E004
+    - **name**: D\.txt
+    - **sha256**: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+    - **evidence**
+      - **quote**: Dự kiến D\.txt; SHA khai báo dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\.
+      - **ref**: S01\-D004
+      - **source\_sha256**: e332a971618a823b25ec5393747e933e5fc1ffdd6821cc85ad9b4ff218ae7159
+    - **input\_ref**: /data/expected\_manifest/3
+    - **evidence\_state**: QUOTE\_MATCH\_REVIEW
+    - **id**: E005
+    - **name**: E\.txt
+    - **sha256**: eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+    - **evidence**
+      - **quote**: Dự kiến E\.txt; SHA khai báo eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\.
+      - **ref**: S01\-D005
+      - **source\_sha256**: e332a971618a823b25ec5393747e933e5fc1ffdd6821cc85ad9b4ff218ae7159
+    - **input\_ref**: /data/expected\_manifest/4
+    - **evidence\_state**: QUOTE\_MATCH\_REVIEW
+- **inventory**
+    - **id**: D001
+    - **name**: A\.txt
+    - **sha256**: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    - **size\_bytes**: None
+    - **page\_count**: 3
+    - **category**: Phiếu
+    - **note**: None
+    - **evidence**
+      - **quote**: D001 nhận khai báo A\.txt; SHA aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; trang 3; nhóm Phiếu\.
+      - **ref**: S02\-D001
+      - **source\_sha256**: b2d4b13e66f062596b8114266e2f85e2a94d05c5a7ae46b434766a326e443531
+    - **input\_ref**: /data/received\_manifest/0
+    - **evidence\_state**: QUOTE\_MATCH\_REVIEW
+    - **receipt\_state**: RECEIVED\_DECLARED
+    - **review\_state**: REVIEW\_DECLARED\_NEED\_APPROVAL
+    - **review\_evidence**
+      - **quote**: D001 được người vận hành khai báo đã kiểm trong mô phỏng; chưa phê duyệt\.
+      - **ref**: S03\-D009
+      - **source\_sha256**: 5d3936f12b5563641b7ed373009a31e10a12b85cdcace56d4bef58d5ce2bae89
+    - **actual\_file\_verified**: False
+    - **approved**: False
+    - **id**: D002
+    - **name**: C\.txt
+    - **sha256**: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+    - **size\_bytes**: None
+    - **page\_count**: 2
+    - **category**: Danh mục
+    - **note**: None
+    - **evidence**
+      - **quote**: D002 nhận khai báo C\.txt; SHA cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc; trang 2; nhóm Danh mục\.
+      - **ref**: S02\-D002
+      - **source\_sha256**: b2d4b13e66f062596b8114266e2f85e2a94d05c5a7ae46b434766a326e443531
+    - **input\_ref**: /data/received\_manifest/1
+    - **evidence\_state**: QUOTE\_MATCH\_REVIEW
+    - **receipt\_state**: RECEIVED\_DECLARED
+    - **review\_state**: RECEIVED\_UNCHECKED
+    - **review\_evidence**: None
+    - **actual\_file\_verified**: False
+    - **approved**: False
+    - **id**: D003
+    - **name**: C\.txt
+    - **sha256**: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+    - **size\_bytes**: None
+    - **page\_count**: 2
+    - **category**: Danh mục
+    - **note**: None
+    - **evidence**
+      - **quote**: D003 nhận khai báo C\.txt; SHA ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff; trang 2; nhóm Danh mục\.
+      - **ref**: S02\-D003
+      - **source\_sha256**: b2d4b13e66f062596b8114266e2f85e2a94d05c5a7ae46b434766a326e443531
+    - **input\_ref**: /data/received\_manifest/2
+    - **evidence\_state**: QUOTE\_MATCH\_REVIEW
+    - **receipt\_state**: RECEIVED\_DECLARED
+    - **review\_state**: RECEIVED\_UNCHECKED
+    - **review\_evidence**: None
+    - **actual\_file\_verified**: False
+    - **approved**: False
+    - **id**: D004
+    - **name**: D\.txt
+    - **sha256**: 0000000000000000000000000000000000000000000000000000000000000000
+    - **size\_bytes**: None
+    - **page\_count**: 4
+    - **category**: Bảng
+    - **note**: None
+    - **evidence**
+      - **quote**: D004 nhận khai báo D\.txt; SHA 0000000000000000000000000000000000000000000000000000000000000000; trang 4; nhóm Bảng\.
+      - **ref**: S02\-D004
+      - **source\_sha256**: b2d4b13e66f062596b8114266e2f85e2a94d05c5a7ae46b434766a326e443531
+    - **input\_ref**: /data/received\_manifest/3
+    - **evidence\_state**: QUOTE\_MATCH\_REVIEW
+    - **receipt\_state**: RECEIVED\_DECLARED
+    - **review\_state**: RECEIVED\_UNCHECKED
+    - **review\_evidence**: None
+    - **actual\_file\_verified**: False
+    - **approved**: False
+    - **id**: D005
+    - **name**: E\.txt
+    - **sha256**: None
+    - **size\_bytes**: None
+    - **page\_count**: None
+    - **category**: Phiếu
+    - **note**: None
+    - **evidence**
+      - **quote**: D005 nhận khai báo E\.txt; SHA chưa rõ; trang chưa rõ; nhóm Phiếu\.
+      - **ref**: S02\-D005
+      - **source\_sha256**: b2d4b13e66f062596b8114266e2f85e2a94d05c5a7ae46b434766a326e443531
+    - **input\_ref**: /data/received\_manifest/4
+    - **evidence\_state**: QUOTE\_MATCH\_REVIEW
+    - **receipt\_state**: RECEIVED\_DECLARED
+    - **review\_state**: RECEIVED\_UNCHECKED
+    - **review\_evidence**: None
+    - **actual\_file\_verified**: False
+    - **approved**: False
+    - **id**: D006
+    - **name**: X\.txt
+    - **sha256**: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    - **size\_bytes**: None
+    - **page\_count**: 3
+    - **category**: Phiếu
+    - **note**: None
+    - **evidence**
+      - **quote**: D006 nhận khai báo X\.txt; SHA aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; trang 3; nhóm Phiếu\.
+      - **ref**: S02\-D006
+      - **source\_sha256**: b2d4b13e66f062596b8114266e2f85e2a94d05c5a7ae46b434766a326e443531
+    - **input\_ref**: /data/received\_manifest/5
+    - **evidence\_state**: QUOTE\_MATCH\_REVIEW
+    - **receipt\_state**: RECEIVED\_DECLARED
+    - **review\_state**: RECEIVED\_UNCHECKED
+    - **review\_evidence**: None
+    - **actual\_file\_verified**: False
+    - **approved**: False
+    - **id**: D007
+    - **name**: a\.txt
+    - **sha256**: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    - **size\_bytes**: None
+    - **page\_count**: 1
+    - **category**: Phiếu
+    - **note**: None
+    - **evidence**
+      - **quote**: D007 nhận khai báo a\.txt; SHA bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; trang 1; nhóm Phiếu\.
+      - **ref**: S02\-D007
+      - **source\_sha256**: b2d4b13e66f062596b8114266e2f85e2a94d05c5a7ae46b434766a326e443531
+    - **input\_ref**: /data/received\_manifest/6
+    - **evidence\_state**: QUOTE\_MATCH\_REVIEW
+    - **receipt\_state**: RECEIVED\_DECLARED
+    - **review\_state**: RECEIVED\_UNCHECKED
+    - **review\_evidence**: None
+    - **actual\_file\_verified**: False
+    - **approved**: False
+
+## Phiếu kiểm
+- [ ] Đối chiếu danh mục với bản gốc và người phụ trách; dữ liệu hiện chỉ là khai báo.
+- [ ] Kiểm byte/hash thực tế bằng công cụ được phép và rà từng thành phần, phiên bản, trang.
+- [ ] Xác nhận riêng tình trạng nhận, kiểm, duyệt, quyền, thẩm quyền bàn giao; không suy đã đủ hồ sơ.
+- [ ] Không xóa, đổi tên, di chuyển, đánh độ mật, tính thời hạn lưu, OCR, ký hoặc gửi tự động.

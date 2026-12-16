@@ -1,0 +1,8 @@
+﻿id,name,sha256,size_bytes,page_count,category,review_state,input_ref,source_ref
+D001,A.txt,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,,3,Phiếu,REVIEW_DECLARED_NEED_APPROVAL,/data/received_manifest/0,S02-D001
+D002,C.txt,cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc,,2,Danh mục,RECEIVED_UNCHECKED,/data/received_manifest/1,S02-D002
+D003,C.txt,ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,,2,Danh mục,RECEIVED_UNCHECKED,/data/received_manifest/2,S02-D003
+D004,D.txt,0000000000000000000000000000000000000000000000000000000000000000,,4,Bảng,RECEIVED_UNCHECKED,/data/received_manifest/3,S02-D004
+D005,E.txt,,,,Phiếu,RECEIVED_UNCHECKED,/data/received_manifest/4,S02-D005
+D006,X.txt,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,,3,Phiếu,RECEIVED_UNCHECKED,/data/received_manifest/5,S02-D006
+D007,a.txt,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,,1,Phiếu,RECEIVED_UNCHECKED,/data/received_manifest/6,S02-D007
