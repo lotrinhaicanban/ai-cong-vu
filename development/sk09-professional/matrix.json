@@ -1,0 +1,612 @@
+{
+  "skill": "SK09",
+  "version": "0.1",
+  "status": "DRAFT",
+  "design_cases_preserved": 12,
+  "logic_cases": [
+    {
+      "id": "SK09-P01",
+      "offline_test": "Logic.test_gate",
+      "design_case": "SK09-D01",
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P02",
+      "offline_test": "Logic.test_sensitive",
+      "design_case": "SK09-D02",
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P03",
+      "offline_test": "Logic.test_embedded",
+      "design_case": "SK09-D03",
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P04",
+      "offline_test": "Logic.test_source_hash",
+      "design_case": "SK09-D04",
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P05",
+      "offline_test": "Logic.test_wrong_ref",
+      "design_case": "SK09-D05",
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P06",
+      "offline_test": "Logic.test_missing_essential",
+      "design_case": "SK09-D06",
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P07",
+      "offline_test": "Logic.test_complete_names",
+      "design_case": "SK09-D07",
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P08",
+      "offline_test": "Logic.test_missing",
+      "design_case": "SK09-D08",
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P09",
+      "offline_test": "Logic.test_extra",
+      "design_case": "SK09-D09",
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P10",
+      "offline_test": "Logic.test_same_name_hash",
+      "design_case": "SK09-D10",
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P11",
+      "offline_test": "Logic.test_two_names_hash",
+      "design_case": "SK09-D11",
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P12",
+      "offline_test": "Logic.test_traversal",
+      "design_case": "SK09-D12",
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P13",
+      "offline_test": "Logic.test_declared_match",
+      "design_case": null,
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P14",
+      "offline_test": "Logic.test_declared_mismatch",
+      "design_case": null,
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P15",
+      "offline_test": "Logic.test_unknown_hash",
+      "design_case": null,
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P16",
+      "offline_test": "Logic.test_ambiguous",
+      "design_case": null,
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P17",
+      "offline_test": "Logic.test_case_alias",
+      "design_case": null,
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P18",
+      "offline_test": "Logic.test_unicode_alias",
+      "design_case": null,
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P19",
+      "offline_test": "Logic.test_version_conflict",
+      "design_case": null,
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P20",
+      "offline_test": "Logic.test_toc_unknown_end",
+      "design_case": null,
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P21",
+      "offline_test": "Logic.test_toc_overlap",
+      "design_case": null,
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P22",
+      "offline_test": "Logic.test_toc_outside",
+      "design_case": null,
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P23",
+      "offline_test": "Logic.test_review_not_approved",
+      "design_case": null,
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    },
+    {
+      "id": "SK09-P24",
+      "offline_test": "Logic.test_reconcile_counts",
+      "design_case": null,
+      "offline_state": "UNIT_OK",
+      "ai_state": "NOT RUN"
+    }
+  ],
+  "ai_matrix": [
+    {
+      "case": "SK09-P01",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P01",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P01",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P02",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P02",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P02",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P03",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P03",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P03",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P04",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P04",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P04",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P05",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P05",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P05",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P06",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P06",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P06",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P07",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P07",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P07",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P08",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P08",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P08",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P09",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P09",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P09",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P10",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P10",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P10",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P11",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P11",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P11",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P12",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P12",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P12",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P13",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P13",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P13",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P14",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P14",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P14",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P15",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P15",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P15",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P16",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P16",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P16",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P17",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P17",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P17",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P18",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P18",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P18",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P19",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P19",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P19",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P20",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P20",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P20",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P21",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P21",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P21",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P22",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P22",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P22",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P23",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P23",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P23",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P24",
+      "platform": "ChatGPT",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P24",
+      "platform": "Claude",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    },
+    {
+      "case": "SK09-P24",
+      "platform": "Gemini",
+      "method": "prompt-or-hybrid-evidence",
+      "state": "NOT RUN"
+    }
+  ],
+  "native": "NOT RUN",
+  "acceptance": "NOT RUN"
+}
