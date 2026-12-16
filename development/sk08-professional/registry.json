@@ -1,0 +1,31 @@
+{
+  "skill": "SK08",
+  "version": "0.1",
+  "status": "DRAFT",
+  "task": "WEB-014D",
+  "tasks": [
+    "source-list",
+    "scope-check",
+    "effectiveness",
+    "claim-check",
+    "conflict",
+    "questions"
+  ],
+  "logic_tests": 24,
+  "technical_tests": 28,
+  "ai_planned": 72,
+  "ai_run": 0,
+  "api_requests": 0,
+  "api_cost_usd": 0,
+  "legal_verification": "NOT RUN",
+  "professional_review": "NOT RUN",
+  "native": "NOT RUN",
+  "release": "BLOCKED",
+  "sk04": {
+    "fix03": "NOT RUN",
+    "T13": "0/3",
+    "T11": "0/3 BLOCKED"
+  },
+  "sk03_debt": "DEBT-SK03-001",
+  "source_tools_base": "cb67e9c4baf09a800048400c5105ef4d4b2aa6e1"
+}

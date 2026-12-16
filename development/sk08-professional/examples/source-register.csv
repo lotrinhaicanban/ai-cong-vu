@@ -1,0 +1,4 @@
+﻿source_id,rule_id,title,version,issuer,locator,checked_at,source_state,source_sha256
+S01,R-A,Quy tắc mô phỏng A,bản 1.0,Nhóm đào tạo A,fixture:SK08/R-A/v1,2026-12-16,DECLARED_METADATA_REVIEW,bd2dda1cd33942015b930c0b78c5f3185b1dccb85d2e48a98f4217b73d5576cb
+S02,R-B,Quy tắc mô phỏng B,bản 1.0,Nhóm đào tạo B,fixture:SK08/R-B/v1,2026-12-16,DECLARED_METADATA_REVIEW,dd3d877ad42a3564bf06906fa5e01a2886f5285bc0cbb1426fce32ef7d3e0c8b
+S03,,,,,,,UNKNOWN_REVIEW,89b5fa723872d8a6fe38840c22fb8609388b8d6cc93bf66751fbabfc44ee3906
