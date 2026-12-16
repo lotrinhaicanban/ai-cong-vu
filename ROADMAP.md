@@ -140,3 +140,7 @@ Chủ dự án duyệt WEB-014B, triển khai SK07 v0.1 draft. 6 tác vụ, 24 l
 ## TASK-WEB-014D · 16/12/2026
 
 Chủ dự án duyệt WEB-014C, triển khai SK08 v0.1 DRAFT: 6 tác vụ source/quote/scope/window/conflict/questions, 52 unit và 159 regression A–C thành công. 72 AI NOT RUN, 0 phí API. Chỉ nguồn mô phỏng, không xác minh hiệu lực pháp luật. [Bàn giao](research/TASK-WEB-014D-handover.md) · [QA](research/TASK-WEB-014D-qa.md). SK04 khóa, chờ duyệt WEB-014E.
+
+## TASK-WEB-014E · 16/12/2026
+
+Chủ dự án duyệt WEB-014D, phát triển SK09 v0.1 DRAFT: inventory, compare, versions, toc, duplicate, handover ngoại tuyến. 53 unit +211 regression A–D, 72 AI NOT RUN, 0 USD API. Chỉ metadata giả lập, không đo file thực/OCR/thay SK04. [Bàn giao](research/TASK-WEB-014E-handover.md) · [QA](research/TASK-WEB-014E-qa.md); chờ WEB-014F.

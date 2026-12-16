@@ -211,3 +211,7 @@ SK07 Professional v0.1 DRAFT: kế hoạch, tracker, cảnh báo hạn, lịch t
 ## 16/12/2026 — TASK-WEB-014D
 
 SK08 Professional v0.1 DRAFT: danh mục nguồn, kiểm phạm vi literal, khoảng ngày khai báo, trích dẫn, nhóm khác biệt và câu hỏi. Reuse helpers SK06/SK07, JSON/MD/2 CSV/hashes và demo nội bộ. 52 unit và 159 regression; 72 AI NOT RUN. Không xác minh pháp luật, không merge/deploy/production, giữ khóa SK04. [QA](research/TASK-WEB-014D-qa.md).
+
+## 16/12/2026 — TASK-WEB-014E
+
+SK09 Professional v0.1 DRAFT: exact-name manifest, cảnh báo thiếu/thừa/trùng/hash khai báo/alias, version/toc và dự thảo bàn giao; reuse SK08 helpers, 53 unit +211 regression, 72 AI NOT RUN. Không mở/đo tài liệu thực, không OCR, không phê duyệt. Không merge/deploy, giữ khóa SK04. [QA](research/TASK-WEB-014E-qa.md).
