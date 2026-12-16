@@ -35,7 +35,7 @@ const ctx=vm.createContext({document:doc,crypto:webcrypto,TextEncoder,TextDecode
   fs.writeFileSync(path.join(tmp,'q.json'),JSON.stringify(request));
   cp.execFileSync(process.env.PYTHON||'python',['-B',path.join(dir,'runner.py'),'--confirm-synthetic','--request',path.join(tmp,'q.json'),'--out',path.join(tmp,'z.json')]);
   const b=fs.readFileSync(path.join(tmp,'z.json'));dom.file.files=[{size:b.length,arrayBuffer:async()=>b}];await dom.file.fire('change');assert(!dom.result.hidden);
-  assert.match(dom.draft.textContent,/DỰ THẢO/);assert(dom['review-record'].disabled);assert.equal(dom.downloads.children.length,4);
+  assert.match(dom.draft.textContent,/DỰ THẢO/);assert(dom['review-record'].disabled);assert.equal(dom.downloads.children.length,4);dom['office-result'].click();assert.deepEqual(JSON.parse(output),JSON.parse(b));
   for(const k of ['source','facts','scope','draft']){dom['rev-'+k].checked=true;dom['rev-'+k].fire('change')}
   assert(!dom['review-record'].disabled);await dom['review-record'].click();const review=JSON.parse(output);assert.equal(review.decision,'REVIEW_RECORDED');assert.equal(review.release_authorized,false);
   dom.sensitive.checked=true;dom.sensitive.fire('change');assert(dom.result.hidden);assert(dom.bridge.hidden);assert(dom.request.disabled);assert.equal(dom.prompt.textContent,'');

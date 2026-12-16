@@ -23,7 +23,10 @@ def main():
             defaultextension=".json",filetypes=[("JSON","*.json")],parent=root)
         if not dest:return 0
         runner.save_new(result,Path(dest))
-        messagebox.showinfo("Đã chạy ngoại tuyến","Đã tạo dự thảo chưa duyệt. Trở lại Workspace và chọn Nhập kết quả JSON.",parent=root)
+        if messagebox.askyesno("Xuất Office", "Tạo cùng lúc Word, Excel và PDF từ kết quả vừa lưu? (Dự thảo, không phí API.)",parent=root,default="yes"):
+            from office_launcher import export_dialog
+            export_dialog(root,dest)
+        messagebox.showinfo("Đã chạy ngoại tuyến","Đã tạo JSON dự thảo chưa duyệt. Trở lại Workspace và chọn Nhập kết quả JSON.",parent=root)
         return 0
     except runner.Block as e:
         messagebox.showerror("Dừng xử lý","Không tạo kết quả: "+str(e),parent=root);return 2

@@ -153,3 +153,11 @@ Chủ dự án duyệt WEB-014E, phát triển SK10 v0.1 DRAFT: invite/reschedul
 ## TASK-WEB-015A · 16/12/2026
 
 Chủ dự án duyệt WEB-014F, chốt phát triển kỹ thuật 5/5 Skill mới; không nghiệm thu. WEB-015A kiểm kê 10 draft, 36 route thiết kế (30 task engine +6 alias), 4 recipe, prototype plan-only local, 318 regression +33 unit design +1 UI mock. [Bàn giao](research/TASK-WEB-015A-handover.md), [Lộ trình B–E](research/TASK-WEB-015A-plan.md). Không API, không merge/deploy/production; SK04 khóa. Chờ duyệt riêng WEB-015B.
+
+## TASK-WEB-015B · 16/12/2026
+
+MVP 0.1 DRAFT: 30 route SK06–10, Local B runner + UI, 6 alias chưa nối, 4 recipe điều hướng, 0 API; [bàn giao](research/TASK-WEB-015B-handover.md). Chủ dự án duyệt kết quả kỹ thuật, chuyển WEB-015C.
+
+## TASK-WEB-015C · 16/12/2026
+
+Office Professional MVP 0.2 DRAFT: tích hợp 3 định dạng Word/Excel/PDF, 30 route SK06–SK10, đầy đủ replay, projection/ledger, kiểm hash và file an toàn. 0 AI API. Giữ SK04 khóa, các cổng nghiệm thu mở và production nguyên trạng. [Bàn giao](research/TASK-WEB-015C-handover.md). Chờ duyệt WEB-015D.
