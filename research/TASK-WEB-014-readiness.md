@@ -1,6 +1,6 @@
 # WEB-014 · Điều kiện chuyển giai đoạn
 
-**READY FOR WEB-014 DEVELOPMENT — CHƯA ĐỦ ĐIỀU KIỆN.** Đã chuẩn bị kỹ thuật. Cần một phản hồi D03-FIX02, chấm độc lập theo rubric và chủ dự án cho phép bắt đầu. Không tự xác định nghiệp vụ SK06–SK10.
+**READY FOR WEB-014A RESEARCH & DESIGN — ĐÃ ĐƯỢC CHỦ DỰ ÁN CHO PHÉP (16/12/2026).** Kết thúc vòng tối ưu WEB-013, chấp nhận theo dõi nợ DEBT-SK03-001, không yêu cầu FIX03 hay lượt Free mới. Chỉ nghiên cứu/thiết kế và nguyên mẫu QA cô lập; chưa duyệt nghiệp vụ SK06–SK10, chưa cho phép triển khai WEB-014B–F. Đây là quyết định chuyển phạm vi, không phải PASS rubric D03.
 
 **READY FOR PRODUCTION RELEASE — CHƯA ĐỦ ĐIỀU KIỆN.** Chấp thuận phát triển không cấp quyền phát hành. Các Skill chưa nghiệm thu, SK04 giữ khóa. Cần xác minh nghiệp vụ, an toàn, căn cứ, khả năng từng nền tảng, tài sản công khai và duyệt phát hành riêng.
 
@@ -14,7 +14,7 @@
 | Output Contract Checker | Kiểm thành phần theo trạng thái, số liệu, truy vết, cảnh báo quyền. Bảng tự do, phủ định và ý nghĩa vẫn cần người chấm. |
 | Generator và registry | Dùng generator và pack hiện có, manifest, hash core, prompt, fixture và ZIP riêng. Thay core tạo DRAFT mới, thay fixture tạo revision. Không kế thừa kết quả. |
 
-## Trình tự khi được duyệt
+## Trình tự lịch sử (điều kiện D03 đã được chủ dự án cho phép hoãn riêng cho WEB-014A)
 
 1. Xác nhận nghiệp vụ, đối tượng, phạm vi, hợp đồng vào và ra, nhánh dừng và người duyệt. Không bắt đầu bằng prompt dài.
 2. Xây dữ liệu giả lập chuẩn, đáp án độc lập, cổng quyền, tình huống thiếu quyền, lệnh nhúng và vượt thẩm quyền. Chọn công cụ xác định cho phép tính, cấu trúc và truy vết. AI tập trung diễn giải.
@@ -24,8 +24,12 @@
 
 ## Nợ cần theo dõi
 
-38 phản hồi NEED REVIEW. D03-FIX01 đã xác nhận quyền và phạm vi nhưng dừng vì hiểu “tổng hợp” là một nguồn khác. D03-FIX02 NOT RUN. G01 còn thiếu bằng chứng hiển thị Word, việc AI thực mở tệp và xác nhận chuyên môn. Quyền truy cập tệp, hạn mức và hành vi trình duyệt có thể thay đổi. T13 0/3, T11 0/3 BLOCKED. Không dùng replay thay phiên Free. Giữ 7/44, 5/36 và FIX03 NOT RUN.
+39 phản hồi NEED REVIEW (19+10+8+1+1; 39 Run ID khác nhau, 78 hash prompt/phản hồi khớp, không phải 39 ca độc lập đã đạt). D03-FIX01 đã xác nhận quyền và phạm vi nhưng dừng vì hiểu “tổng hợp” là một nguồn khác. D03-FIX02 đã chạy Free UI, NEED REVIEW, đủ A–G và hai nhiệm vụ nhưng sai định vị đoạn. Giữ registry lịch sử được ghim; trạng thái mới là ghi nhận nối tiếp ở TASK-WEB-014A-audit.md. G01 còn thiếu bằng chứng hiển thị Word, việc AI thực mở tệp và xác nhận chuyên môn. Quyền truy cập tệp, hạn mức và hành vi trình duyệt có thể thay đổi. T13 0/3, T11 0/3 BLOCKED. Không dùng replay thay phiên Free. Giữ 7/44, 5/36 và FIX03 NOT RUN.
 
-## Quyết định sau một lượt FIX02
+## Quyết định sau một lượt FIX02 (điều kiện lịch sử, thay thế bằng quyết định ở đầu tài liệu)
 
 Nếu người chấm xác nhận đủ rubric, đề xuất chủ dự án cho phép chuyển WEB-014. Nếu vẫn thiếu đầu ra, ghi nợ SK03-D03 và phân tích điều kiện dừng của core khi nguồn đã đủ. Không tự tạo revision hoặc yêu cầu thử tiếp. Có thể xem xét riêng những phần SK06–SK10 không phụ thuộc trích nhiệm vụ hay quy tắc dừng của SK03 sau khi xác định phạm vi và được duyệt. Giữ các phần phụ thuộc ở trạng thái chờ. Không suy ra SK03 đã nghiệm thu.
+
+## Phạm vi WEB-014A
+
+Xem [audit](TASK-WEB-014A-audit.md) và [thiết kế](TASK-WEB-014A-hybrid-architecture.md). Không thay đổi core, fixture hoặc lịch sử đã ghim. Nợ SK03-D03 không được truyền sang Skill mới dưới dạng kết quả đạt. G01 chưa kiểm chứng phân trang Word.
