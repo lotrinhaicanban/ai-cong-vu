@@ -1,4 +1,4 @@
-# AI Công Vụ Professional Workspace Office MVP 0.2 — DRAFT
+# AI Công Vụ Professional Workspace Hybrid MVP 0.3 — DRAFT
 ## Bắt đầu (Windows)
 1. Giải nén **toàn bộ** gói bàn giao vào thư mục local. Không chạy trực tiếp trong ZIP. Cần Python 3.10+ (khuyến nghị bản có Tk; Python cục bộ đã cài). Không cần API key, npm, pip hoặc tài khoản AI. Không tự cài từ mạng.
 2. Mở `START-WORKSPACE.cmd` hoặc mở `WORKSPACE.html` bằng Chrome/Edge hiện đại, có Web Crypto. Chọn SK06–10 và công việc, xác nhận dữ liệu giả lập, sửa các trường có sẵn hoặc dùng mẫu ghim.
@@ -8,7 +8,7 @@
 6. Trở lại tab, bấm **Nhập kết quả JSON** và chọn đúng JSON kết quả. Giao diện kiểm SHA, ID, phiên bản, trạng thái, artifact, giá trị trường và diff, rồi hiển thị dự thảo, nguồn, phiếu rà soát. Xuất JSON/MD và CSV theo tác vụ; prompt là tùy chọn, không bắt buộc. Không tự gửi AI.
 7. Nếu muốn ghi nhận rà soát, đọc nguồn, xác nhận bốn mục và lưu phiếu. Không phải phê duyệt nghiệp vụ/pháp lý, không tự chuyển workflow. Xóa phiên hoặc đóng tab xóa trạng thái RAM, không xóa các file đã lưu.
 
-**Giới hạn MVP:** 30 tác vụ SK06–SK10 chạy trên mẫu ghim; các trường cho phép là ngày, giờ, phút, phòng giả lập lựa chọn cố định và số lượng nhận. Không nhập tài liệu tự do. SK01–03 và SK05 chỉ hiện sáu route chưa nối; SK04 chỉ metadata khóa. 4 recipe chỉ điều hướng tới bước đầu. Đã nối Office cho 30 tác vụ; không OCR, cross-skill tự chạy, đánh giá AI thật hoặc công vụ thật. Đầu ra ở trạng thái dự thảo; phiếu rà soát là khai báo, không xác thực danh tính/thẩm quyền.
+**Giới hạn MVP:** 30 tác vụ SK06–SK10 chạy trên mẫu ghim; các trường cho phép là ngày, giờ, phút, phòng giả lập lựa chọn cố định và số lượng nhận. Không nhập tài liệu tự do. SK01–03 và SK05 chỉ hiện sáu route chưa nối; SK04 chỉ metadata khóa. HTML có 5 thẻ recipe điều hướng; WORKFLOW.cmd nối 3 quy trình đầy đủ và một quy trình một phần, 1 quy trình plan-only. Đã nối Office cho 30 tác vụ; không OCR, chuyển liên Skill không cần xác nhận, đánh giá AI thật hoặc công vụ thật. Đầu ra ở trạng thái dự thảo; phiếu rà soát là khai báo, không xác thực danh tính/thẩm quyền.
 
 ## CLI nếu không có Tk/Windows
 Từ thư mục chứa runner, chọn tệp local do chính Workspace sinh. Tệp đích phải chưa tồn tại:
@@ -38,3 +38,26 @@ python -B office_export.py --confirm-synthetic --result "/path/aicv-result-ID.js
 python -B tests/qa_office.py --out "/path/NEW-qa" --renderer libreoffice
 ```
 Xem `research/TASK-WEB-015C-handover.md`. Việc tải HTML riêng chỉ là UI; cần ZIP đầy đủ để chạy local.
+
+
+## Quy trình liên Skill — WEB-015D
+1. Giải nén ZIP toàn bộ. Mở **WORKFLOW.cmd** (Windows, Python có Tk). Không cần mở trình duyệt hoặc nhập prompt AI.
+2. Xác nhận phạm vi giả lập; chọn một trong 5 quy trình. Bấm **Bắt đầu từ mẫu ghim**, chọn thư mục local; engine chạy bước đầu và tự lưu job JSON mới.
+3. Xem **Dự thảo**, **Nguồn & dữ kiện**, **Chuyển giao**, **Việc cần rà soát**. Bấm **Rà soát & sang bước tiếp**, kiểm 4 nội dung, chọn vai trò khai báo rồi xác nhận. Mỗi bước tạo snapshot mới; không ghi đè. Job ID và SHA ghim cả chuỗi; không tự chuyển khi chưa xác nhận.
+4. Bấm **Xuất bộ Office cả quy trình**: một thư mục tổng hợp và một bộ DOCX/XLSX/PDF cho mỗi bước đã chạy, kèm job, report, manifest. Nếu không có renderer/dep local thì dừng Office, giữ JSON. Thư mục đích phải mới; không tự gửi hoặc ký.
+5. **Mở phiên đã lưu** để tiếp tục; snapshot được chạy lại từ mẫu ghim trước khi tin. Job QA_SYNTHETIC chỉ đọc/xuất để xem mẫu, không tiếp tục bằng phiếu người vận hành. Bỏ checkbox quyền sẽ xóa phiên RAM.
+   
+- Giao ban: SK06 minutes → action-handoff → SK07 tracker → SK10 clarify. Đúng M04→NV-H, còn M05 giữ lại; NV-G (SK03-D03) không vào thông tin chuyển.
+- Hồ sơ: SK09 compare → handover → SK10 acknowledge; đếm lượt nhận khai báo (kể cả tên trùng), không suy chấp nhận hồ sơ, không biến ngày bàn giao thành ngày nhận.
+- Danh mục tham khảo: SK08 source-list → SK09 inventory; tên nguồn/trích dẫn duy nhất chỉ là danh mục dự kiến, hash tệp để trống, 0 lượt nhận thực; không tự xác minh căn cứ.
+- Đối chiếu nguồn cũ: SK08 claim-check chạy bước 1, dừng SK03; không chuyển tiếp SK10. Số liệu → công văn → SK05 chỉ kế hoạch (chưa nối các alias). SK04 luôn khóa.
+- GUI dùng preset cố định, không nhận nguồn tự do; CLI cũng khởi tạo preset. API Python nội bộ chỉ cho scalar allowlist ở bước đầu. Các quyết định không được nhập thêm ngoài contract.
+- CLI dùng khi thiếu Tk (Python, không API). Mọi lệnh cần xác nhận giả lập rõ; review yêu cầu đọc và gõ XAC NHAN, không tự động duyệt.
+```shell
+python -B workflow.py --confirm-synthetic start meeting --out job-01.json
+python -B workflow.py --confirm-synthetic inspect job-01.json
+python -B workflow.py --confirm-synthetic review job-01.json --out job-02.json
+python -B workflow.py --confirm-synthetic office job-02.json --out-dir office-02 --renderer libreoffice
+python -B tests/qa_workflow.py --out qa-new --renderer libreoffice
+```
+Job là bản snapshot bất biến trong ứng dụng, không chữ ký số; không xác thực danh tính hoặc thẩm quyền. DRAFT_COMPLETE là hết các bước kỹ thuật, không phê duyệt nghiệp vụ. B/C runner và Office riêng không nhận schema D. Không dùng QA_SYNTHETIC làm kết quả nghiệm thu.
