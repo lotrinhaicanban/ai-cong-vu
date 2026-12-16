@@ -103,6 +103,7 @@ function renderResult(){
   for(const a of z.artifacts.filter(x=>x.name!=='prompt.txt'))add(a.name,()=>download(z.request.run_id+'-'+a.name,a.text,a.name.endsWith('.csv')?'text/csv':a.name.endsWith('.md')?'text/markdown':'application/json'));
   flags();
 }
+$('office-result').addEventListener('click',()=>{if(outputAllowed())download('aicv-result-'+state.result.request.run_id+'.json',canonical(state.result))});
 $('prompt-copy').addEventListener('click',async()=>{
   if(!outputAllowed())return;
   try{await navigator.clipboard.writeText(artifact('prompt.txt').text);msg('Đã sao chép prompt tùy chọn, chưa gửi AI.')}

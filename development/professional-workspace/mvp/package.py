@@ -9,7 +9,8 @@ def build(root,out):
     reg=json.loads((m/'registry.json').read_text(encoding='utf8'));names={}
     allow={'build_registry.py','registry.json','runner.py','launcher.py','generate.py','README.md','WORKSPACE.html',
            'RUN-REQUEST.cmd','START-WORKSPACE.cmd','package.py','ui/contract.js','ui/app.js','ui/template.html',
-           'tests/test_runner.py','tests/make_cases.py','tests/test_contract.cjs','tests/test_ui.cjs'}
+           'tests/test_runner.py','tests/make_cases.py','tests/test_contract.cjs','tests/test_ui.cjs',
+           'office_export.py','office_launcher.py','EXPORT-OFFICE.cmd','requirements-office.txt','office/model.py','office/render.py','office/render-word.ps1','tests/test_office.py','tests/qa_office.py'}
     for x in allow:names[(d/x).as_posix()]=(m/x).read_bytes()
     names['development/professional-workspace/catalog.json']=(root/'development/professional-workspace/catalog.json').read_bytes()
     for t in reg['tasks']:
@@ -18,11 +19,16 @@ def build(root,out):
             raw=(root/rel).read_bytes()
             assert hashlib.sha256(raw).hexdigest()==sha,rel
             names[rel]=raw
-    for name in ('START-WORKSPACE.cmd','RUN-REQUEST.cmd'):
+    office=(root/'development/office.py').read_bytes()
+    assert hashlib.sha256(office).hexdigest()=='f505c789717d9b7b98717d554d69dfbe6bb6e0f7f0ea3332416b2133eacc024f'
+    names['development/office.py']=office
+    for name in ('START-WORKSPACE.cmd','RUN-REQUEST.cmd','EXPORT-OFFICE.cmd'):
         names[name]=('@echo off\r\ncall "%~dp0development\\professional-workspace\\mvp\\'+name+'"\r\n').encode()
     names['START-HERE.md']=(m/'README.md').read_bytes()
     for x in ['qa','handover','architecture','security']:
         name=f'research/TASK-WEB-015B-{x}.md';names[name]=(root/name).read_bytes()
+    for x in ['qa','handover','architecture','security','qa-results.json']:
+        name=f'research/TASK-WEB-015C-{x}' + ('' if x.endswith('.json') else '.md');names[name]=(root/name).read_bytes()
     assert not any('sk04-' in k.lower() for k in names)
     names['SHA256-MANIFEST.json']=(json.dumps({k:hashlib.sha256(v).hexdigest() for k,v in sorted(names.items())},indent=2)+'\n').encode()
     with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
