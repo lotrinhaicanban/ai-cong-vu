@@ -1,0 +1,81 @@
+{
+  "approved": false,
+  "audience": "Tổ B",
+  "changes": [
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "Tổ A",
+      "field": "sender",
+      "input_ref": "/data/confirmed_fields/sender",
+      "input_value": "Tổ A",
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "Tổ B",
+      "field": "recipient",
+      "input_ref": "/data/confirmed_fields/recipient",
+      "input_value": "Tổ B",
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": [
+        "Kỳ báo cáo",
+        "Đơn vị cung cấp"
+      ],
+      "field": "requested_fields",
+      "input_ref": "/data/confirmed_fields/requested_fields",
+      "input_value": [
+        "Kỳ báo cáo",
+        "Đơn vị cung cấp"
+      ],
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "request",
+      "field": "request_level",
+      "input_ref": "/data/confirmed_fields/request_level",
+      "input_value": "request",
+      "state": "UNCHANGED"
+    }
+  ],
+  "dispatch": false,
+  "draft_message": "DỰ THẢO — ĐÀO TẠO — CHƯA GỬI\nNgười gửi (khai báo): Tổ A\nNgười nhận: Tổ B\nMục đích (khai báo): Đề nghị bổ sung thông tin\nThông tin đề nghị bổ sung:\n- Kỳ báo cáo\n- Đơn vị cung cấp\nMức độ khai báo: Đề nghị\nChưa xác nhận: deadline_date",
+  "draft_only": true,
+  "evidence": {},
+  "human_review_required": true,
+  "input_sha256": "e715e2fdab3e18eba8ba1120a5bea3b280486e9b971939cf566961cf30d9a4a7",
+  "limits": [
+    "Cổng quyền là khai báo, không phát hiện dữ liệu nhạy cảm tự động.",
+    "Đối chiếu literal không chứng minh ý nghĩa, thẩm quyền hoặc giọng điệu.",
+    "Không gửi/ký/hứa, không xác nhận duyệt, không tạo quy định."
+  ],
+  "missing_fields": [
+    "deadline_date"
+  ],
+  "packet": null,
+  "protected_fields": {
+    "recipient": "Tổ B",
+    "request_level": "request",
+    "requested_fields": [
+      "Kỳ báo cáo",
+      "Đơn vị cung cấp"
+    ],
+    "sender": "Tổ A"
+  },
+  "purpose": "Đề nghị bổ sung thông tin",
+  "review_checklist": [
+    "Đối chiếu đúng đối tượng, lịch cũ/mới, số lượng, nguồn và thông tin còn thiếu.",
+    "Kiểm mức độ đề nghị, không biến thông báo thành mệnh lệnh; nhận không đồng nghĩa duyệt.",
+    "Kiểm ý nghĩa, giọng điệu, phạm vi nội bộ và thẩm quyền. Không dùng bản nháp làm quy định.",
+    "Người có trách nhiệm duyệt và tự quyết định kênh gửi; không tự gửi/ký/hứa."
+  ],
+  "schema": "AICV-SK10-1",
+  "semantic_verified": false,
+  "state": "DRAFT_LIMITED",
+  "task": "clarify",
+  "tone": "neutral",
+  "version": "0.1"
+}

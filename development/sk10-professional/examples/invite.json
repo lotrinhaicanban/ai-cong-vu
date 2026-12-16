@@ -1,0 +1,97 @@
+{
+  "approved": false,
+  "audience": "Tổ B",
+  "changes": [
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "Tổ A",
+      "field": "sender",
+      "input_ref": "/data/confirmed_fields/sender",
+      "input_value": "Tổ A",
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "Tổ B",
+      "field": "recipient",
+      "input_ref": "/data/confirmed_fields/recipient",
+      "input_value": "Tổ B",
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "2026-12-18",
+      "field": "date",
+      "input_ref": "/data/confirmed_fields/date",
+      "input_value": "2026-12-18",
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "08:00",
+      "field": "time",
+      "input_ref": "/data/confirmed_fields/time",
+      "input_value": "08:00",
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "P3",
+      "field": "room",
+      "input_ref": "/data/confirmed_fields/room",
+      "input_value": "P3",
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "Trao đổi tiến độ số hóa giả lập",
+      "field": "topic",
+      "input_ref": "/data/confirmed_fields/topic",
+      "input_value": "Trao đổi tiến độ số hóa giả lập",
+      "state": "UNCHANGED"
+    },
+    {
+      "basis": "DECLARED_ONLY",
+      "draft_value": "request",
+      "field": "request_level",
+      "input_ref": "/data/confirmed_fields/request_level",
+      "input_value": "request",
+      "state": "UNCHANGED"
+    }
+  ],
+  "dispatch": false,
+  "draft_message": "DỰ THẢO — ĐÀO TẠO — CHƯA GỬI\nNgười gửi (khai báo): Tổ A\nNgười nhận: Tổ B\nMục đích (khai báo): Mời trao đổi nội bộ\nNội dung mời: Trao đổi tiến độ số hóa giả lập\nNgày: 2026-12-18\nGiờ: 08:00\nĐịa điểm: P3\nMức độ khai báo: Đề nghị",
+  "draft_only": true,
+  "evidence": {},
+  "human_review_required": true,
+  "input_sha256": "34764a956cef63fbf226717b0a71eccbe852cbc90dde18eba0d18c6011257633",
+  "limits": [
+    "Cổng quyền là khai báo, không phát hiện dữ liệu nhạy cảm tự động.",
+    "Đối chiếu literal không chứng minh ý nghĩa, thẩm quyền hoặc giọng điệu.",
+    "Không gửi/ký/hứa, không xác nhận duyệt, không tạo quy định."
+  ],
+  "missing_fields": [],
+  "packet": null,
+  "protected_fields": {
+    "date": "2026-12-18",
+    "recipient": "Tổ B",
+    "request_level": "request",
+    "room": "P3",
+    "sender": "Tổ A",
+    "time": "08:00",
+    "topic": "Trao đổi tiến độ số hóa giả lập"
+  },
+  "purpose": "Mời trao đổi nội bộ",
+  "review_checklist": [
+    "Đối chiếu đúng đối tượng, lịch cũ/mới, số lượng, nguồn và thông tin còn thiếu.",
+    "Kiểm mức độ đề nghị, không biến thông báo thành mệnh lệnh; nhận không đồng nghĩa duyệt.",
+    "Kiểm ý nghĩa, giọng điệu, phạm vi nội bộ và thẩm quyền. Không dùng bản nháp làm quy định.",
+    "Người có trách nhiệm duyệt và tự quyết định kênh gửi; không tự gửi/ký/hứa."
+  ],
+  "schema": "AICV-SK10-1",
+  "semantic_verified": false,
+  "state": "DRAFT_REVIEW",
+  "task": "invite",
+  "tone": "neutral",
+  "version": "0.1"
+}

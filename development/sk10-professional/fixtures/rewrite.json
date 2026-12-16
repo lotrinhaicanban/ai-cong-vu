@@ -1,0 +1,32 @@
+{
+  "schema": "AICV-SK10-1",
+  "scope": "synthetic-only",
+  "permitted": true,
+  "suspected_sensitive": false,
+  "data": {
+    "task_type": "rewrite",
+    "audience": "Tổ B",
+    "purpose": "Biên tập thông báo nháp",
+    "confirmed_fields": {
+      "sender": "Tổ A",
+      "recipient": "Tổ B",
+      "original_text": "Đề nghị Tổ B cập nhật bảng tổng hợp giả lập.",
+      "request_level": "request"
+    },
+    "source_packet": [
+      {
+        "id": "S01",
+        "text": "Đề nghị Tổ B cập nhật bảng tổng hợp giả lập.",
+        "sha256": "47922266c75c14fc1fc15d04df564d24844b810e666b0a9673485b38d81e04b9"
+      }
+    ],
+    "field_evidence": {
+      "original_text": {
+        "ref": "S01-D001",
+        "source_sha256": "47922266c75c14fc1fc15d04df564d24844b810e666b0a9673485b38d81e04b9",
+        "quote": "Đề nghị Tổ B cập nhật bảng tổng hợp giả lập."
+      }
+    },
+    "tone": "polite"
+  }
+}

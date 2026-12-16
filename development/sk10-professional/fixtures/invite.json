@@ -1,0 +1,20 @@
+{
+  "schema": "AICV-SK10-1",
+  "scope": "synthetic-only",
+  "permitted": true,
+  "suspected_sensitive": false,
+  "data": {
+    "task_type": "invite",
+    "audience": "Tổ B",
+    "purpose": "Mời trao đổi nội bộ",
+    "confirmed_fields": {
+      "sender": "Tổ A",
+      "recipient": "Tổ B",
+      "date": "2026-12-18",
+      "time": "08:00",
+      "room": "P3",
+      "topic": "Trao đổi tiến độ số hóa giả lập",
+      "request_level": "request"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+﻿field,confirmed,draft,state,basis,ref
+sender,"""Tổ A""","""Tổ A""",UNCHANGED,DECLARED_ONLY,
+recipient,"""Tổ B""","""Tổ B""",UNCHANGED,DECLARED_ONLY,
+date,"""2026-12-18""","""2026-12-18""",UNCHANGED,DECLARED_ONLY,
+old_time,"""08:00""","""08:00""",UNCHANGED,DECLARED_ONLY,
+new_time,"""10:00""","""10:00""",UNCHANGED,DECLARED_ONLY,
+room,"""P3""","""P3""",UNCHANGED,DECLARED_ONLY,
+approval,"""not_reviewed""","""not_reviewed""",UNCHANGED,DECLARED_ONLY,
+request_level,"""reminder""","""reminder""",UNCHANGED,DECLARED_ONLY,

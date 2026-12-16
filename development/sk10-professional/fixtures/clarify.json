@@ -1,0 +1,20 @@
+{
+  "schema": "AICV-SK10-1",
+  "scope": "synthetic-only",
+  "permitted": true,
+  "suspected_sensitive": false,
+  "data": {
+    "task_type": "clarify",
+    "audience": "Tổ B",
+    "purpose": "Đề nghị bổ sung thông tin",
+    "confirmed_fields": {
+      "sender": "Tổ A",
+      "recipient": "Tổ B",
+      "requested_fields": [
+        "Kỳ báo cáo",
+        "Đơn vị cung cấp"
+      ],
+      "request_level": "request"
+    }
+  }
+}

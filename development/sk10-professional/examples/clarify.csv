@@ -1,0 +1,5 @@
+﻿field,confirmed,draft,state,basis,ref
+sender,"""Tổ A""","""Tổ A""",UNCHANGED,DECLARED_ONLY,
+recipient,"""Tổ B""","""Tổ B""",UNCHANGED,DECLARED_ONLY,
+requested_fields,"[""Kỳ báo cáo"",""Đơn vị cung cấp""]","[""Kỳ báo cáo"",""Đơn vị cung cấp""]",UNCHANGED,DECLARED_ONLY,
+request_level,"""request""","""request""",UNCHANGED,DECLARED_ONLY,

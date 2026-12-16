@@ -1,0 +1,8 @@
+﻿field,confirmed,draft,state,basis,ref
+sender,"""Tổ A""","""Tổ A""",UNCHANGED,DECLARED_ONLY,
+recipient,"""Tổ B""","""Tổ B""",UNCHANGED,DECLARED_ONLY,
+date,"""2026-12-18""","""2026-12-18""",UNCHANGED,DECLARED_ONLY,
+time,"""08:00""","""08:00""",UNCHANGED,DECLARED_ONLY,
+room,"""P3""","""P3""",UNCHANGED,DECLARED_ONLY,
+topic,"""Trao đổi tiến độ số hóa giả lập""","""Trao đổi tiến độ số hóa giả lập""",UNCHANGED,DECLARED_ONLY,
+request_level,"""request""","""request""",UNCHANGED,DECLARED_ONLY,

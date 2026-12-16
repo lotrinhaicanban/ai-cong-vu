@@ -1,0 +1,7 @@
+﻿field,confirmed,draft,state,basis,ref
+sender,"""Tổ A""","""Tổ A""",UNCHANGED,DECLARED_ONLY,
+recipient,"""Tổ B""","""Tổ B""",UNCHANGED,DECLARED_ONLY,
+document,"""Bảng tiến độ giả lập""","""Bảng tiến độ giả lập""",UNCHANGED,DECLARED_ONLY,
+received,2,2,UNCHANGED,DECLARED_ONLY,
+approval,"""not_reviewed""","""not_reviewed""",UNCHANGED,DECLARED_ONLY,
+date,"""2026-12-16""","""2026-12-16""",UNCHANGED,DECLARED_ONLY,
