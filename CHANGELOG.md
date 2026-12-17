@@ -236,3 +236,7 @@ Office MVP 0.2 DRAFT: xuất Word/Excel/PDF từ result replay-verified của 30
 ## 16/12/2026 — TASK-WEB-015D
 
 Workflow Orchestration: job replay, phiếu chuyển giao, adapter ghim, hàng đợi rà soát, UI/CLI local, xuất Office theo bước và tổng hợp, 5 recipe (có 1 recipe danh mục nguồn bổ sung). 0 AI API; SK04 khóa, không merge/deploy. [QA](research/TASK-WEB-015D-qa.md).
+
+## 17/12/2026 — TASK-WEB-015E
+
+Tổng kiểm kê SK01–10, kiểm định liên Skill/Office từ nguồn và output thực; thêm script audit/QA một lần, hồ sơ 7 cổng và UAT tối giản. Không đổi core, engine, web public, bằng chứng AI hay khóa SK04; không merge/deploy. [QA](research/TASK-WEB-015E-qa.md).

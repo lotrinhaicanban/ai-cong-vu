@@ -47,7 +47,8 @@
       "codex/web-015a-workspace-design": false,
       "codex/web-015b-workspace-mvp": false,
       "codex/web-015c-office-professional": false,
-      "codex/web-015d-workflow-orchestration": false
+      "codex/web-015d-workflow-orchestration": false,
+      "codex/web-015e-release-readiness": false
     }
   },
   "headers": [

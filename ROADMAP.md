@@ -165,3 +165,7 @@ Office Professional MVP 0.2 DRAFT: tích hợp 3 định dạng Word/Excel/PDF, 
 ## TASK-WEB-015D · 16/12/2026
 
 Chủ dự án duyệt WEB-015C; Workflow MVP 0.3 DRAFT: 5 recipe, 6 cạnh nối/4 chặn, 3 hoàn thành dự thảo/2 dừng theo cổng; Office tổng hợp và từng bước. QA ngoại tuyến, không phí AI API. [Bàn giao](research/TASK-WEB-015D-handover.md). Chờ duyệt WEB-015E, giữ SK04 khóa và production.
+
+## TASK-WEB-015E · 17/12/2026
+
+Chủ dự án duyệt WEB-015D; tổng kiểm định Workspace 0.3 DRAFT và thêm runner QA ngoại tuyến một lần. Không phê duyệt phát hành; giữ SK04, các nợ và production. [Hồ sơ readiness](research/TASK-WEB-015E-handover.md). Chờ quyết định phạm vi UAT riêng.
