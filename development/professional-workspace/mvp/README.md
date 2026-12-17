@@ -61,3 +61,14 @@ python -B workflow.py --confirm-synthetic office job-02.json --out-dir office-02
 python -B tests/qa_workflow.py --out qa-new --renderer libreoffice
 ```
 Job là bản snapshot bất biến trong ứng dụng, không chữ ký số; không xác thực danh tính hoặc thẩm quyền. DRAFT_COMPLETE là hết các bước kỹ thuật, không phê duyệt nghiệp vụ. B/C runner và Office riêng không nhận schema D. Không dùng QA_SYNTHETIC làm kết quả nghiệm thu.
+
+## WEB-015E — Chạy tổng QA một lần (tùy chọn)
+Phiên bản ứng dụng vẫn là 0.3 DRAFT, không phải bản phát hành. Mở QA-READINESS.cmd trên Windows, xác nhận chỉ dữ liệu giả lập, chờ runner tự chạy Python unit, Node contract/UI mock (nếu Node có sẵn), 30 tác vụ Office, 5 recipe và đối chiếu lại từng pack. Cần Python, Office dependencies và Word hoặc LibreOffice local đã cài. Không tải dependency, không gọi AI API. Thư mục mới có logs, kết quả và readiness-audit.json nếu tất cả phần bắt buộc đạt; lỗi dừng, không cấp phép phát hành. Node không có được ghi NOT RUN, không phải PASS. Không chạy với dữ liệu thật. CLI từ MVP:
+```shell
+python -B tests/qa_readiness.py --confirm-synthetic --out ./qa-new --renderer libreoffice
+```
+Hoặc chỉ đối soát đầu ra QA giả lập đã có:
+```shell
+python -B tests/qa_readiness.py --confirm-synthetic --office-run ./previous/office --workflow-run ./previous/workflow --out ./audit-new
+```
+Không cần người dùng nhập prompt AI để chạy QA kỹ thuật. Cổng chuyên môn/AI/native/release vẫn phải duyệt riêng. Không sử dụng các mẫu QA_SYNTHETIC như phiếu nghiệm thu. [Hồ sơ](../../../research/TASK-WEB-015E-handover.md).
