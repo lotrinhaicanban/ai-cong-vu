@@ -169,3 +169,7 @@ Chủ dự án duyệt WEB-015C; Workflow MVP 0.3 DRAFT: 5 recipe, 6 cạnh nố
 ## TASK-WEB-015E · 17/12/2026
 
 Chủ dự án duyệt WEB-015D; tổng kiểm định Workspace 0.3 DRAFT và thêm runner QA ngoại tuyến một lần. Không phê duyệt phát hành; giữ SK04, các nợ và production. [Hồ sơ readiness](research/TASK-WEB-015E-handover.md). Chờ quyết định phạm vi UAT riêng.
+
+## TASK-WEB-016A · 17/12/2026
+
+Chủ dự án duyệt kết thúc WEB-015 và triển khai Professional Workspace Pilot. Pilot 0.4 DRAFT: một giao diện local với 3 quy trình đầy đủ, 6 điểm xác nhận, lưu tiếp tục, xuất Office và phiếu trải nghiệm NEED_REVIEW; CLI dự phòng. Không đổi engine/core, không phí AI API, không merge/deploy, SK04 khóa. [Bàn giao](research/TASK-WEB-016A-handover.md). Chờ trải nghiệm thực tế tối giản và duyệt nghiệp vụ trước mọi bước phát hành.
