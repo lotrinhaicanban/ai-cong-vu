@@ -1,4 +1,21 @@
 # AI Công Vụ Professional Workspace Hybrid MVP 0.3 — DRAFT
+## WEB-016A — Pilot 0.4 DRAFT (khuyến nghị thử trước)
+
+**Một lần mở, một thư mục làm việc, không nhập prompt AI.** Giải nén toàn bộ ZIP, kiểm điều kiện Python và Office ở dưới, mở **PILOT.cmd**. Nếu thiếu Tk, mở **PILOT-CLI.cmd** (hoặc chạy `python -B pilot_cli.py` trong thư mục MVP). Không cần trình duyệt, tài khoản AI hay kết nối mạng.
+1. Xác nhận chỉ mẫu giả lập được phép, không nghi nhạy cảm. Chọn một thư mục local đã tồn tại; chọn **Giao ban và theo dõi việc** rồi bấm Bắt đầu.
+2. Đọc dự thảo, nguồn, dữ kiện chuyển và hàng đợi. Chọn vai trò một lần trong phiên, đánh dấu đủ 4 mục kiểm tra cho từng điểm chuyển, rồi bấm Xác nhận & sang bước tiếp. Không tự duyệt. Đổi quy trình giữ thư mục đã chọn và toàn bộ các snapshot trước.
+3. Khi hoàn tất kỹ thuật, bấm **Xuất bộ tài liệu**. Mỗi phiên có thư mục riêng; xuất một bộ tổng hợp và một bộ cho mỗi bước (Word/Excel/PDF, report/manifest). Mở tệp trong Office local. Nếu đã xuất, dùng cùng nút để kiểm lại bộ có sẵn, không ghi đè. Thiếu renderer thì dừng Office, giữ JSON.
+4. Nếu cần ngừng giữa chừng: mở Pilot, xác nhận phạm vi, chọn lại thư mục, bấm Tiếp tục phiên đã lưu; chọn snapshot `aicv-job-...-NN.json` mới nhất trong thư mục phiên `pilot-...`. Không mở job QA hoặc file lịch sử ngoài Pilot.
+5. Tùy chọn: Ghi nhận trải nghiệm, mức dễ sử dụng, tự khai đã mở Word/Excel/PDF hoặc chưa kiểm, và tình trạng vướng mắc. Phiếu local NEED_REVIEW, không gửi đi. Không chứa nội dung hồ sơ hoặc thông tin cá nhân.
+
+Ba mẫu đã nối đủ: giao ban (4 bước), tiếp nhận/đối chiếu hồ sơ (3 bước), danh mục nguồn (2 bước). Không mở quy trình đang chặn hoặc SK04. Chỉ preset ghim; không nhập hồ sơ thật, không xác nhận căn cứ hoặc phê duyệt pháp lý. Pilot 0.4 là phiên bản giao diện/controller; schema và engine WEB-015D 0.3 giữ nguyên. Phần còn lại của MVP 0.3 vẫn dùng như dưới đây.
+
+Kiểm thử kỹ thuật (chỉ mẫu, không sinh bằng chứng người dùng thật):
+```shell
+python -B tests/qa_pilot.py --confirm-synthetic --out ./pilot-qa-new.json --renderer libreoffice
+```
+Xem [hồ sơ Pilot](../../../research/TASK-WEB-016A-handover.md).
+
 ## Bắt đầu (Windows)
 1. Giải nén **toàn bộ** gói bàn giao vào thư mục local. Không chạy trực tiếp trong ZIP. Cần Python 3.10+ (khuyến nghị bản có Tk; Python cục bộ đã cài). Không cần API key, npm, pip hoặc tài khoản AI. Không tự cài từ mạng.
 2. Mở `START-WORKSPACE.cmd` hoặc mở `WORKSPACE.html` bằng Chrome/Edge hiện đại, có Web Crypto. Chọn SK06–10 và công việc, xác nhận dữ liệu giả lập, sửa các trường có sẵn hoặc dùng mẫu ghim.

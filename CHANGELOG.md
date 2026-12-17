@@ -240,3 +240,7 @@ Workflow Orchestration: job replay, phiếu chuyển giao, adapter ghim, hàng �
 ## 17/12/2026 — TASK-WEB-015E
 
 Tổng kiểm kê SK01–10, kiểm định liên Skill/Office từ nguồn và output thực; thêm script audit/QA một lần, hồ sơ 7 cổng và UAT tối giản. Không đổi core, engine, web public, bằng chứng AI hay khóa SK04; không merge/deploy. [QA](research/TASK-WEB-015E-qa.md).
+
+## 17/12/2026 — TASK-WEB-016A
+
+Professional Workspace Pilot 0.4 DRAFT: UX local thống nhất, chọn thư mục một lần, 3 recipe ghim, rà soát inline và tiếp tục phiên, Office export/reopen replay-verified; khai báo UAT local không tự nghiệm thu. Không thay schema 0.3, engine, public website, dữ liệu AI hoặc cổng SK04. [QA](research/TASK-WEB-016A-qa.md).
