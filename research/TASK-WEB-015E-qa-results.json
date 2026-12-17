@@ -1,0 +1,1020 @@
+{
+  "acceptance": "NOT_GRANTED",
+  "ai_api_requests": 0,
+  "method": "OFFLINE",
+  "release_authorized": false,
+  "runs": [
+    {
+      "check": "unit",
+      "elapsed_seconds": 9.0,
+      "exit_code": 0,
+      "state": "TECHNICAL_OK"
+    },
+    {
+      "check": "make-cases",
+      "elapsed_seconds": 1.37,
+      "exit_code": 0,
+      "state": "TECHNICAL_OK"
+    },
+    {
+      "check": "contract",
+      "elapsed_seconds": 0.16,
+      "exit_code": 0,
+      "state": "TECHNICAL_OK"
+    },
+    {
+      "check": "ui-mock",
+      "elapsed_seconds": 0.21,
+      "exit_code": 0,
+      "state": "TECHNICAL_OK"
+    },
+    {
+      "check": "office",
+      "elapsed_seconds": 23.18,
+      "exit_code": 0,
+      "state": "TECHNICAL_OK"
+    },
+    {
+      "check": "workflow",
+      "elapsed_seconds": 12.21,
+      "exit_code": 0,
+      "state": "TECHNICAL_OK"
+    }
+  ],
+  "schema": "AICV-015E-TECHNICAL-AUDIT-1",
+  "single": [
+    {
+      "docx_cells": 65,
+      "files": {
+        "du-thao.docx": "bf957f0a8cf7fdecc9ff81604e040920b5073a0ca50cd8cebce795bb5f3d455d",
+        "du-thao.pdf": "1dca3c4f07ebb04e9c899bbc25ec7777d775114dfa49779cf2d1700b7c63c441",
+        "report.json": "e41079e76bef0ad0b4d831132c9187326696131a56a47b807e6c62583ab9cc01",
+        "so-lieu.xlsx": "77f1a295cd920335c352eec079656d491cc17f92cfb363e4aaa76a677a9c47d9"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "d9cfb8f5c67ff0a346f6a36a2d19ad7917a0c3aeba2b239e7fe2cb5216910cde",
+      "state": "TECHNICAL_OK",
+      "task": "SK06:agenda",
+      "xlsx_cells": 118
+    },
+    {
+      "docx_cells": 54,
+      "files": {
+        "du-thao.docx": "55c539fbf99c4fcc269e2d623bdcc3ebfb426d35294e260be91e7237e84e56bc",
+        "du-thao.pdf": "20e8371200ce08b8886e990c9432a13b5af1ff031bbd13ee939b8140dc221501",
+        "report.json": "14787ef9b480ac86336ecacc070680b86f12b6e9a10dbc6383c7f3f3cbb47cb5",
+        "so-lieu.xlsx": "7b1f2e0fac4a4333b54e50fa54ce2c4d243ca73d78345e005966eff61495a666"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "876d9a95668e9efd19c8a9bb18bd09d78518aa2f48e6720f929a4b7cc760da9a",
+      "state": "TECHNICAL_OK",
+      "task": "SK06:questions",
+      "xlsx_cells": 105
+    },
+    {
+      "docx_cells": 107,
+      "files": {
+        "du-thao.docx": "c404734638f0eb0e6f5677525db645d288f86b3a0d8cf47599d7f7b0cdee47ce",
+        "du-thao.pdf": "3a9b5adb35c2fa4e8b7d064c4c8fd6ba9721d39f3ea641c90aa03b29e16e0cbb",
+        "report.json": "fac641346263442c4d1013a9a75be46856a1fcb1f7db983fa97bf1c0eb614c18",
+        "so-lieu.xlsx": "c3aac3edfe46715d3dde15ac3cb338db2712a7dadb6b4bcdb0d1544fc8ca6a7c"
+      },
+      "pdf_pages": 3,
+      "source_result_sha256": "6fa7229654cb679189daa547fb7e64f9938792af2fe458aa63984286d48d89e4",
+      "state": "TECHNICAL_OK",
+      "task": "SK06:minutes",
+      "xlsx_cells": 416
+    },
+    {
+      "docx_cells": 60,
+      "files": {
+        "du-thao.docx": "5e6804a4da610006761775bb0db030143e1003214b1fd13c45b831130afa44da",
+        "du-thao.pdf": "62c6cc254529e1d6ec08977d51358f6c7fc876ddad705188ca8b17cea7cc94a7",
+        "report.json": "f0071d70fdc8b655eb4395beda0410ab4c7e8b8593fc8098cee9d67d4a392ae8",
+        "so-lieu.xlsx": "55783b005e459e36f160457c3ee7ed3ed1c7d937977efac8635488788fd93d15"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "5e06ff202c2dccf124d62fec694a9c06472419ee5879b46e71f2645c2f5bb166",
+      "state": "TECHNICAL_OK",
+      "task": "SK06:decision-log",
+      "xlsx_cells": 213
+    },
+    {
+      "docx_cells": 55,
+      "files": {
+        "du-thao.docx": "1eba33650f57d8c9799d846712ae06aa192cc60ab22e9a76b18bca8d49e27107",
+        "du-thao.pdf": "a19dadd50d76913a8a05342a63d307a9513c1b3bd05845fd40fc585ccc221def",
+        "report.json": "0e01210eb35e86e79ff875f763315c6541ffd78ae5709e2a41c8905deb57e6b2",
+        "so-lieu.xlsx": "023bc88f9cba6b1eec34d3317c2df673fc114845a707c09425f6da78b587e7a7"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "da57475ae59830c15e6f817105e31ec26685bfa2a12d2b0d5642efd9974020c3",
+      "state": "TECHNICAL_OK",
+      "task": "SK06:action-handoff",
+      "xlsx_cells": 116
+    },
+    {
+      "docx_cells": 75,
+      "files": {
+        "du-thao.docx": "c048a376ba664a0947de03b11df02d7faac44110de95f48d4874f97b30d07b07",
+        "du-thao.pdf": "39aaca85b36a6e70ced90f7b9542cd322af8d42ec5a283b036ea3ff71b045bec",
+        "report.json": "cbb0f88f2ca4938fcd5acb9eace9bfb0b254d51cca873407a73c935cf638c7c5",
+        "so-lieu.xlsx": "7e2ce219333235a4fab5638fca903f64fdc7602567c6244fb8ebb683a82f0933"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "c8cc34dea84b356deaae8e270e736cf4d86ea4329a31b26c538248269c03c2d8",
+      "state": "TECHNICAL_OK",
+      "task": "SK06:follow-up",
+      "xlsx_cells": 252
+    },
+    {
+      "docx_cells": 90,
+      "files": {
+        "du-thao.docx": "bec4e9ad8a47298fccb55b824dc78f16939cb3ddb49cc89ed2b363a2c9538fc7",
+        "du-thao.pdf": "d978d059e658df9b67f5e27891b5b026111a277721768c9b825cd0244d89e14b",
+        "report.json": "0bfa77ef9200626ecdc9e3b3f1a3adc43c51532289dcafc0d069b01ff70ed177",
+        "so-lieu.xlsx": "9e83d7d4f26617d1ea6ef851f6d7706e297e08da97e72e42c9fa5883335ccc81"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "031ec7aea94733e8f15b40b2208af29349caa704ad71c03d9cfec48f69860abf",
+      "state": "TECHNICAL_OK",
+      "task": "SK07:week-plan",
+      "xlsx_cells": 343
+    },
+    {
+      "docx_cells": 113,
+      "files": {
+        "du-thao.docx": "92ea602c511146e13ef37f27d02981a8cb54214329b98a494bb4124273bae958",
+        "du-thao.pdf": "8d52d55f2f11349ba997fbfa83db6fa29d84186459aa31b1e384f5e750b80c79",
+        "report.json": "590a2bbb1e2efd7cdac1fc3d5925f8e603dd977b3497ed77764d8ab6f58f020a",
+        "so-lieu.xlsx": "78e2eb7580c71ae55e7ee5f29d4dcaa81624931d0ea8de4c7dd6716e73230de5"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "e4d7bf459fcaef8fa3cba35e1f3342aa1f9060e108afcb7f476f17f48599fe4f",
+      "state": "TECHNICAL_OK",
+      "task": "SK07:tracker",
+      "xlsx_cells": 498
+    },
+    {
+      "docx_cells": 78,
+      "files": {
+        "du-thao.docx": "d8ecba778f3c2e0f4dcd24ff1538bba38461f8098a0d8c672b8f250aca67eeba",
+        "du-thao.pdf": "036e844e11ee9b8436a5a049ef9b6a279eea0d4ccb9ddb29e2081f2a9c5038b7",
+        "report.json": "78afd829e875df52a9e65f60a42197515b556c504ce8cd60c2fdca5671f2c4fb",
+        "so-lieu.xlsx": "addb9264896fba9288bf82f1d97c069ed74005da0a07067922305ab44763c8fe"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "60168739303aa6b83b30adcc07d5f3f910ecc23e33284c9c3d37518940d28384",
+      "state": "TECHNICAL_OK",
+      "task": "SK07:deadline-check",
+      "xlsx_cells": 275
+    },
+    {
+      "docx_cells": 76,
+      "files": {
+        "du-thao.docx": "d6b29c2b464bd0f42cf236f1dffe65aaa6c5c193be37b8824b206de8fa79ef8c",
+        "du-thao.pdf": "396e4c5dde52e632d8b094fd55efeabf28bd335b2879d5826aff4fb96822e6e7",
+        "report.json": "926cfada29c08e76050d175449d251ecf0be7e0f806b80a562bc6a1b52c59d07",
+        "so-lieu.xlsx": "7e929e7fb2f2e1de7ccc6296d1d122333341af483e90de42fdadb8a0bcc21e90"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "830fe22c2a5d7a8c357c138a3723b2862d13d1790463e9fe733abeaeddea56d8",
+      "state": "TECHNICAL_OK",
+      "task": "SK07:overlap",
+      "xlsx_cells": 226
+    },
+    {
+      "docx_cells": 62,
+      "files": {
+        "du-thao.docx": "1b17a4d6c83cee92fd170b379abc0c08fc5796df9d7a7682f8b6515d5bd1959f",
+        "du-thao.pdf": "072b999fdc99788278601bb0b2fdb817670857f711d9d80e8a53c1fbaccff064",
+        "report.json": "72ad1c76cf1aee617f5a17ea3991dfc12dd3a90534827a6a81f15554a491c537",
+        "so-lieu.xlsx": "c6789f4a5f1878efc4154e1e5b36dbbd68381a51fbe5967eb97afc95bcc81253"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "04c172cfc47d4024184ad8cde8f0014e6914b0e85415d4d0a9918670b8d97cdf",
+      "state": "TECHNICAL_OK",
+      "task": "SK07:dependency",
+      "xlsx_cells": 150
+    },
+    {
+      "docx_cells": 65,
+      "files": {
+        "du-thao.docx": "092e8b1430690389a26beb6a18ac97e041ede4e0e5e2ddfa603975c306074b70",
+        "du-thao.pdf": "a6bd9cdd1c51ed31ecba6e79bd8dc819fbf9947fa22c1333d88849e827b72fda",
+        "report.json": "696f9ad5d33e4eb5f0e0bf2a58c1665a2e985025bfe7ad482120f92f3fb43df8",
+        "so-lieu.xlsx": "994d9aef4db17c84c09c0c623714d08b9960cadc764871932c5cfc1fc5b7951c"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "e452d5336db8ae2e31982e408925024d4d53847c66a1a5e76517a4a4bd31a9a5",
+      "state": "TECHNICAL_OK",
+      "task": "SK07:handoff-report",
+      "xlsx_cells": 150
+    },
+    {
+      "docx_cells": 63,
+      "files": {
+        "du-thao.docx": "b6921e708275ae26275d0bfdd1da795005b09f399352a9fe242e98818b142385",
+        "du-thao.pdf": "ff0d20314a55708732c14dcec5c8650abfed3f89173b8f486374010b9a2c7a42",
+        "report.json": "883b64528beea1f1a5ac2dfa44f9b82f42d84036c4bd81dfefbf492d61fa32b4",
+        "so-lieu.xlsx": "f3c8c12be9a4078c682a20770778f744054d27e2896c3971393955cd7283584d"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "89ed79d31ccba12140e224fdd3508876d2462dc95408df99b168337d0ddd4fe5",
+      "state": "TECHNICAL_OK",
+      "task": "SK08:source-list",
+      "xlsx_cells": 258
+    },
+    {
+      "docx_cells": 73,
+      "files": {
+        "du-thao.docx": "2f145a09137b776e18eb228e751a62cc75cd4ae53a53d75b04c2d47df4c66f9d",
+        "du-thao.pdf": "64cab51f6b800cb3d7ce843b2f25ae82a1082ee33291888312b36aa7141577b4",
+        "report.json": "7be29cf09c0a38532f78e684a82cd46ff7c781b3dc063c27db345e1026df4527",
+        "so-lieu.xlsx": "e67ea71c00f93da947cc553b63b991c00676dd6a04f3b9d03abf1f183fb89213"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "b31e73d102a39b2978b05fd9371bb88d9eb3bb3fca59c059d04f1f02bb2d3e0b",
+      "state": "TECHNICAL_OK",
+      "task": "SK08:scope-check",
+      "xlsx_cells": 373
+    },
+    {
+      "docx_cells": 73,
+      "files": {
+        "du-thao.docx": "9ec965bf5e27bc30bb491a948f95efad7b1e0cc76df8755c8345947fc045311c",
+        "du-thao.pdf": "4a872674034056b1c95b22a1a12df045123817b2566995122396360c2d03de46",
+        "report.json": "a735013af31438ffedb3adfba56deb0d8f7de84e4dd719f4210b9d1b73a963d4",
+        "so-lieu.xlsx": "640b083846b602231667903bc0b11532ac3011a0080ec6aa03b6ed6a36cff29f"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "140563551021302384c7598a83f53e568f78280573fdfadf09e52a817621d0e0",
+      "state": "TECHNICAL_OK",
+      "task": "SK08:effectiveness",
+      "xlsx_cells": 448
+    },
+    {
+      "docx_cells": 87,
+      "files": {
+        "du-thao.docx": "a12e8fb1d44627e8a2da1c06eb677d131aed3cc80d30d1c4dcdacb1cbcda8c7a",
+        "du-thao.pdf": "6fa1c96e5f2cc2f1b6f1d604bf2134e4b3b92cfec0d599d3240672f3fdea43e4",
+        "report.json": "a010f34eb9278965256b95916d18109725aaa53a409bda16fce886d9ebae4f2f",
+        "so-lieu.xlsx": "f2191a580d16a9d00a84e30156969bb20ea148656afddc8f9a0861dd884294ca"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "4688114b29ebf41794e3bc07a2888fadaf9506efe7ba188b3d1b582718ac9cdc",
+      "state": "TECHNICAL_OK",
+      "task": "SK08:claim-check",
+      "xlsx_cells": 816
+    },
+    {
+      "docx_cells": 55,
+      "files": {
+        "du-thao.docx": "49399bda64743d21b0a26e792fb1617eba29a4195dcc69900e10e214efd62ce5",
+        "du-thao.pdf": "1da5c788f5cbb8893ea2aa80bba49a4397b0d62610d7d8f9396d183a75825f2f",
+        "report.json": "a436cc019dec5665e29c0e0d22b5800e87aabf680f65b04ab4088af339136da5",
+        "so-lieu.xlsx": "d56de26f6b8c71b359a0e58b6b3eb44391565f4dfcaf8d1b7e817e0cd52e517d"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "94205cd1b2ffd0fdd9a56a401159cf3d3fdc47cf19a0681f07bf6ee132c15de1",
+      "state": "TECHNICAL_OK",
+      "task": "SK08:conflict",
+      "xlsx_cells": 398
+    },
+    {
+      "docx_cells": 88,
+      "files": {
+        "du-thao.docx": "e431e78c270f8d08f99961c92e8d11966d432b48d2eb27562dddc7d1a19307f8",
+        "du-thao.pdf": "dfbf18103be7910a3bacccd4a246f8ae2bbc592bd0ea822285bbd6bb2f35bef9",
+        "report.json": "463fcf9a38ab4ebc02f06753cd4202ff0d4f660d4cc6b01f4e8f7ab678432859",
+        "so-lieu.xlsx": "ca17c029122c8aa12439c09a0c99d78458d67b655a40dabe992cee4cab4b8716"
+      },
+      "pdf_pages": 3,
+      "source_result_sha256": "9ba3c78869b0f0cbe9d712f0dc9db0c72c746ac31ad556e68a15f9b7bd6dcdd9",
+      "state": "TECHNICAL_OK",
+      "task": "SK08:questions",
+      "xlsx_cells": 219
+    },
+    {
+      "docx_cells": 104,
+      "files": {
+        "du-thao.docx": "bc037973064c67f2be57c09661163e9be46096603b52ebdb75c4f6efa727358f",
+        "du-thao.pdf": "2a2e2587e738b46cab963e7658c51e5dc2729550c98631ca7d01f5c3ba68acb9",
+        "report.json": "b3d1994d96f03285d318714aaa56793fadf6342ef97e3a219457f1c22b2ed348",
+        "so-lieu.xlsx": "21a243c43c558bc3c3b18f0cac19e2d147e63ba4393e67fc5a8b13c7a7e87b44"
+      },
+      "pdf_pages": 3,
+      "source_result_sha256": "ecf8ac9d56acca00f879663b8fc4d850f6ab25452bd52d1af1e31968dd558c95",
+      "state": "TECHNICAL_OK",
+      "task": "SK09:inventory",
+      "xlsx_cells": 615
+    },
+    {
+      "docx_cells": 99,
+      "files": {
+        "du-thao.docx": "02ce642386e447c5d3c403d30370cd12f53f514ea0fcc951f98c82278c90fb32",
+        "du-thao.pdf": "575e0eeb4f537289c436459eb056506cdc69206797f63c983169a67e52f40d51",
+        "report.json": "e5ae4645fe833d63f8cf0c69a32eeb465b069573eb582c0381b4e25b9f016ecc",
+        "so-lieu.xlsx": "3103f9e3d19b482399f7f6472b0352e0300f77c3c7a84cb949875f0a67d92341"
+      },
+      "pdf_pages": 3,
+      "source_result_sha256": "2d579e09c2bc194577580d69050bf9a609a17978162c6c5c5596d87a7c88dd3b",
+      "state": "TECHNICAL_OK",
+      "task": "SK09:compare",
+      "xlsx_cells": 593
+    },
+    {
+      "docx_cells": 66,
+      "files": {
+        "du-thao.docx": "9d4026c83dfeca15148bb78f140012aa5e8993d55f4669f95067d2b6fb58ecf4",
+        "du-thao.pdf": "df6a41a9f4c18447be24b620f265a1d377f402de05e08abe3ab516d331cd053e",
+        "report.json": "b13c31c1fd16e3d18b32d9f50ea8c9b6876a44c73d113336a1926d8ad7de7df8",
+        "so-lieu.xlsx": "8d09d096000ba183e154db6b2e34e84bab82651eb332783e248874274ddeecaf"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "a5085a54c91f9bb5fb25adf1aaed34c7ee7dd7dab2acccf9ba14228dc59e5c60",
+      "state": "TECHNICAL_OK",
+      "task": "SK09:versions",
+      "xlsx_cells": 254
+    },
+    {
+      "docx_cells": 85,
+      "files": {
+        "du-thao.docx": "8e09f147eca44d086e9ae27f7b7c75da2c11ba6e864c6328f7cba9d63309dc4d",
+        "du-thao.pdf": "c418a3d7134b820eb85ffc2fc3033cc56f350d7655b218c4f87e0f6e884f6d29",
+        "report.json": "3d13901226b4c2680e1a1cff83723434215b1d7f4003e9a5e6fe8529d68013b6",
+        "so-lieu.xlsx": "e2401b610af74e4ebb551934d34651b4047594b04b8e39370fdf57c6e07e6df3"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "c6361094e28528ba48d13c577d97adf7d3e48add91389934c7df034ae4e6a814",
+      "state": "TECHNICAL_OK",
+      "task": "SK09:toc",
+      "xlsx_cells": 285
+    },
+    {
+      "docx_cells": 62,
+      "files": {
+        "du-thao.docx": "3203fa5171d138725b5f1e4130ac16fcc049f79a6f167c3d7c77eff3d3d81a6b",
+        "du-thao.pdf": "2af976a679164f82c48ef65d14842ef8e822faa20b2bc1bdb36b3242fc18f565",
+        "report.json": "2e7959d84534e2ee385fae2730861abddd960ec2ebcf618ecdddae679f271f0d",
+        "so-lieu.xlsx": "375fcab8f808eb9870802c42c90c010bd88fe5a45d18771b2316e793139296f1"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "2ca8e269e1b3d94cff3892c489294dd8a72a95e3739cc2e6b8a7b43ac4243b3d",
+      "state": "TECHNICAL_OK",
+      "task": "SK09:duplicate",
+      "xlsx_cells": 211
+    },
+    {
+      "docx_cells": 115,
+      "files": {
+        "du-thao.docx": "891b427290000c613abe9ddbae655ab8df651568942ad122c32e76930d5078bd",
+        "du-thao.pdf": "2837c08513424cab78051a80cb52a27960817cc370bac9542c8965cf93f8c71b",
+        "report.json": "4f511a7bdd11091c83deee05af2b2ae25c59c56cb9fec2e537700f1b52e73eec",
+        "so-lieu.xlsx": "c18542489a8b9a52e0b62a3838119e611904c2d2fd5bdabb44f4ea681d49c2a1"
+      },
+      "pdf_pages": 3,
+      "source_result_sha256": "5272c6aff323f18d3a914e51a32dc2e5ca559ba87704b7ad7534386348aa14f5",
+      "state": "TECHNICAL_OK",
+      "task": "SK09:handover",
+      "xlsx_cells": 707
+    },
+    {
+      "docx_cells": 61,
+      "files": {
+        "du-thao.docx": "0c8c845cb12e9c3c3f7ad59ca675cf771a8aeb4688b8f60a8eed67d623dd66c6",
+        "du-thao.pdf": "980d74adcf5a60b6e643d7d48a9bf3c7a4ec3c289dc47cade3240548713f1752",
+        "report.json": "27b24f204a66322f481ecbe0d2ca0d0daa2d90472c2b7f61c99c88b26ab21152",
+        "so-lieu.xlsx": "85548e18f7f18e41c5fc3c8cc0c817e94940d31cf622eca047c866d198fa011c"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "46dc48ae9d969bcba99d971e8ea9e720ae39d96818881091f6172a8ceef84a9e",
+      "state": "TECHNICAL_OK",
+      "task": "SK10:invite",
+      "xlsx_cells": 210
+    },
+    {
+      "docx_cells": 63,
+      "files": {
+        "du-thao.docx": "c2da205d147d82329ba127142fcd6ba1d36563456cf6f8bdde3e12737bab7f2b",
+        "du-thao.pdf": "9a54d25139157de81c5780840ca83ddbc9aa94f8b6613c448463d14ef84c3222",
+        "report.json": "2b3b00f5a39f2d94ef44e235c1cf3601c16e1b69e54b9d6bd90aedae29193f4a",
+        "so-lieu.xlsx": "50080a5b11a72f3b093dda1680bfa469f8483c6f61c59a632d088fbf32ad2202"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "cba610903bec691baa5c58d9b9a4c43cb7dc1ad7a122012e02c889a210e2dab1",
+      "state": "TECHNICAL_OK",
+      "task": "SK10:reschedule",
+      "xlsx_cells": 233
+    },
+    {
+      "docx_cells": 59,
+      "files": {
+        "du-thao.docx": "078433b8135937bee13499e544d135f1a3207afbfa56672bcc12096f605745d2",
+        "du-thao.pdf": "05b30453622e5801aebd6895362db98d66472b6350eab4b6d85c00e6d195f103",
+        "report.json": "afe38155217f35130d37d3c1fa4ab91f7d0b1ee0f3987627b95bc7d68e4feccb",
+        "so-lieu.xlsx": "e3d8fe17e3cc20ebb07284a07cce145eade2894bcbfba651cb2110cd27b8a237"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "50b145cac7f249a894ad2efd8fd4d13018f6e3de969eac69f0eea09b59339b50",
+      "state": "TECHNICAL_OK",
+      "task": "SK10:acknowledge",
+      "xlsx_cells": 187
+    },
+    {
+      "docx_cells": 55,
+      "files": {
+        "du-thao.docx": "d9844c223a969cac792d217c57be6d7a959d2f2b21f14577218654606d56793e",
+        "du-thao.pdf": "dad76975cbff58683b1e0cf695e155373b54e25fa13763f7915e645ff21da469",
+        "report.json": "1578914e92eb1f1bfcdea824c6a2bc8fd5395ee80dcc89066871e899c4c40a16",
+        "so-lieu.xlsx": "a88b177013fdea478ce057bb821c5b98fc5ef4277b66b199a4234cac45c01666"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "bde9a1fcde6176ebe13730424ef41af9374c23ef3a594c46b300fce658649a75",
+      "state": "TECHNICAL_OK",
+      "task": "SK10:clarify",
+      "xlsx_cells": 150
+    },
+    {
+      "docx_cells": 55,
+      "files": {
+        "du-thao.docx": "92112576bc7c0b859741a124910ae9c61dbceb746d765275bb6fed8a7395b97c",
+        "du-thao.pdf": "15f8b96f955ad972d3aac200d7e569e088ebf69fbbd7f134138bccc3a5813308",
+        "report.json": "4976eef2246a014637665a8a0166397bde5dfa92b499b15c9527c6474546c08e",
+        "so-lieu.xlsx": "424cc7003ade2de8a722b693f937679792048adfeb300d0d0f573bc1d9b2fd60"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "a442d326cb6341a6b67a9f598d2dd9f8774213f67421b8d61a761e05a3f7d474",
+      "state": "TECHNICAL_OK",
+      "task": "SK10:rewrite",
+      "xlsx_cells": 149
+    },
+    {
+      "docx_cells": 59,
+      "files": {
+        "du-thao.docx": "5c0e403b43fb98872f2264c6a3a079e50c2bfb0c1ba3e8fb392d88f410db6e7e",
+        "du-thao.pdf": "85f042c7a85bdc6e9c483ce923166026360a8fbe0ec5910ec7c0730536b6ab8c",
+        "report.json": "2f9d86bf62d8fd927c9af9ed7ec80e5d31f128b9e7d5961682bcf9adb35ebf8a",
+        "so-lieu.xlsx": "deeb7bae1225d16236f0995d0cf3af4ab5d9bcf057fe27f706c6dfcaf004224b"
+      },
+      "pdf_pages": 2,
+      "source_result_sha256": "a3ccb37456fc3762cb8b2feef17163d603e3f43c3ea914f432ff6baf461d8034",
+      "state": "TECHNICAL_OK",
+      "task": "SK10:faq",
+      "xlsx_cells": 186
+    }
+  ],
+  "totals": {
+    "docx_cells": 3570,
+    "edges": 6,
+    "office_files": 132,
+    "packs": 44,
+    "pdf_pages": 101,
+    "recipes": 5,
+    "single": 30,
+    "steps": 10,
+    "xlsx_cells": 17804
+  },
+  "workflows": [
+    {
+      "edges": 3,
+      "job_sha256": "d46ccd4f78f62e71343b605d490f1a6d695e6bf065d1ade155ca7b7485584c06",
+      "packs": [
+        {
+          "docx_cells": 133,
+          "files": {
+            "du-thao.docx": "d74961c115d4f80987d2120e6fa7175a3cd29ac849ba0f25e8cd89f6b7be1793",
+            "du-thao.pdf": "b438aeeb274db9a026cf26f87d03a593b62eb9d9dd4984526bf86df6693f5e98",
+            "report.json": "473ae80b816807907cf4be0d294837e52591af2bc98ae26f136527adcd3ea103",
+            "so-lieu.xlsx": "eaa33dde09d288befc7fc14c886618c842fcbd8513a7c97c2c465f34fce0de87"
+          },
+          "pack": "tong-hop",
+          "pdf_pages": 3,
+          "xlsx_cells": 1282
+        },
+        {
+          "docx_cells": 113,
+          "files": {
+            "du-thao.docx": "b115cffc8449a07d6213d9a8afdd86e5eb37039164a3d33c5b4ecd3d1f093c80",
+            "du-thao.pdf": "de6891a46cf6fe8b9033db93caa928c84d1eda584ee16e6699422c2c13374ef7",
+            "report.json": "12fb6ddd1eccc126e22382a4d2f13171fe4c4d184f937edb90dfe772769aa54e",
+            "so-lieu.xlsx": "8818ac283649aaad658ee9fdff12b44f2db33ff2bbe2e61d16e74a45ddad62cd"
+          },
+          "pack": "buoc-01",
+          "pdf_pages": 3,
+          "xlsx_cells": 422
+        },
+        {
+          "docx_cells": 64,
+          "files": {
+            "du-thao.docx": "b5c65d83f83fd15ee0847325fe2848f99f97e0cb81360effd79822db88fb2765",
+            "du-thao.pdf": "bdc187035fbdb1e8bf8a35e58fee6e5b58544da7eb65937d3e95cd906521c761",
+            "report.json": "9a8fc3898c0764e150725823b51b6f1f18d238c3343d1589fa17c57ea8809047",
+            "so-lieu.xlsx": "9cf29820efeeb8ffcfdbe64f5f074f1fb76b0d222167c8eec4fdd53aeb70c0fb"
+          },
+          "pack": "buoc-02",
+          "pdf_pages": 2,
+          "xlsx_cells": 263
+        },
+        {
+          "docx_cells": 122,
+          "files": {
+            "du-thao.docx": "4955572f5ca62fccb99e1701dbc0a13551b8d0e2d09ad985409b4c7e1d5e9c31",
+            "du-thao.pdf": "adc3befbc26875891ea5f89da3b873bc851a336b15984dde89d2bd50c2731ba4",
+            "report.json": "7c5d43ece4c191a9f27999ff78cc21227113ffce4f5786b510540e62392b8c85",
+            "so-lieu.xlsx": "2fcb45a2044f6004e5f99e463f0617c77266c0a5f928c24898a492bf58a4fb7c"
+          },
+          "pack": "buoc-03",
+          "pdf_pages": 3,
+          "xlsx_cells": 738
+        },
+        {
+          "docx_cells": 64,
+          "files": {
+            "du-thao.docx": "38444ab452942b302476504bd24c0e68c8b32cf59b407df0f9f65b2e3dd2ea8c",
+            "du-thao.pdf": "75b1c4de62132c23bcab9484c43fac1f5c24aaebded013eb2245aa0761cfb0c7",
+            "report.json": "b757395c3aacff77b94c2e9e3defe9936ba681e3f9d5488682119e7a84228621",
+            "so-lieu.xlsx": "45340ed8ea9b7eddab4fb4540013acc1d575e461ec6bae9ac3b55967636434dc"
+          },
+          "pack": "buoc-04",
+          "pdf_pages": 2,
+          "xlsx_cells": 387
+        }
+      ],
+      "queue": 9,
+      "recipe": "meeting",
+      "state": "DRAFT_COMPLETE",
+      "steps": 4
+    },
+    {
+      "edges": 2,
+      "job_sha256": "2a657532f25510b8eec1eb584716f14190b16e72ee895630b7fafd22ef2c06e2",
+      "packs": [
+        {
+          "docx_cells": 177,
+          "files": {
+            "du-thao.docx": "1e33740a63722d414443f9528c012705f30eaa9373b96a309685e0a2ab3202f5",
+            "du-thao.pdf": "23512cc53373b611c7243351351c8411a4ebb60be24f37ee0b88c4ff6455cb6a",
+            "report.json": "c7a99e7562aaca659d785eea2174ae390285a9b27609cdea34edc991b150310d",
+            "so-lieu.xlsx": "c536ebc479efbe8b2b51781b07ef35f98fef57534cec0b68ba8aaec9a1bd4e7a"
+          },
+          "pack": "tong-hop",
+          "pdf_pages": 4,
+          "xlsx_cells": 1414
+        },
+        {
+          "docx_cells": 105,
+          "files": {
+            "du-thao.docx": "f4006500dde31088d1dac45531f0fc4f235d3b055f5e441397540346647a0370",
+            "du-thao.pdf": "87e8a66b6669c3d52ceb3cf57f53abc06397ecd2f39d0fb34acedbd68df2f042",
+            "report.json": "0135e6d54a59b5ac0558cc670bf653eecee56f1bcecdeff764eab20372c8957f",
+            "so-lieu.xlsx": "421e98479a5b5ea1373e2e0c9eeb7b67d80df8e1a5ac0838adb95356f2ccd314"
+          },
+          "pack": "buoc-01",
+          "pdf_pages": 3,
+          "xlsx_cells": 599
+        },
+        {
+          "docx_cells": 124,
+          "files": {
+            "du-thao.docx": "605d06d2271149e12223b2f09c1b7cba2be5fcaa407ab024c55af332a0301204",
+            "du-thao.pdf": "c2df3330b364e7845721e6b04e5a6f81b098ab9acca671ef421ee81808fe4456",
+            "report.json": "f7adeb008b802f856f0327750f1f2d474f93e79f4e264ba89e53f8af6b6df51e",
+            "so-lieu.xlsx": "63efb5d4b639959169b6d08eae2966f29833bc780ccad9566fb52aeb7feea8f1"
+          },
+          "pack": "buoc-02",
+          "pdf_pages": 3,
+          "xlsx_cells": 944
+        },
+        {
+          "docx_cells": 66,
+          "files": {
+            "du-thao.docx": "2ad808e9e23b29b1daa856f575afb2f24fda9250e0df57bf9e2c7976710619d0",
+            "du-thao.pdf": "8f7185cd2a5d511d466170408c901650396ceab6d64acaea634f4abf1ce10eda",
+            "report.json": "e037e8e1e8cb1e4fab16a58171bd17f99c19efbd0b1fa6aed7f7e80607f54425",
+            "so-lieu.xlsx": "58d0320c3e6978ec181cbe62a8a6d4921e3b050f83a1a2ebfc673d27d23fdaca"
+          },
+          "pack": "buoc-03",
+          "pdf_pages": 2,
+          "xlsx_cells": 464
+        }
+      ],
+      "queue": 21,
+      "recipe": "dossier",
+      "state": "DRAFT_COMPLETE",
+      "steps": 3
+    },
+    {
+      "edges": 1,
+      "job_sha256": "844a94f3f484b8f9fec9a18d226f3dbbd1cf055ad5f95432a1fe12bced79d58a",
+      "packs": [
+        {
+          "docx_cells": 94,
+          "files": {
+            "du-thao.docx": "61a7920a055b6e6199c884e3eb5ae888d0ee1f3b23e278ad332e71a78bf78b6e",
+            "du-thao.pdf": "91e0bbab86a5f766381ebd04ecbba3b21cb8f8f36cc17f286d1ca502e272b285",
+            "report.json": "d9d91a902c41aad63ad879dab2425fcde64f9014401b8986f071f4afbb121bdf",
+            "so-lieu.xlsx": "6ffbc3901d5bf45055d666f43407b9a561c2257e299be197a4b59d28a8a5b4f9"
+          },
+          "pack": "tong-hop",
+          "pdf_pages": 3,
+          "xlsx_cells": 529
+        },
+        {
+          "docx_cells": 69,
+          "files": {
+            "du-thao.docx": "c047bf1ebb8fe9ef72e8125ba81d5c2a37fce4c5efbc893d8bb61f1cd235c9a1",
+            "du-thao.pdf": "ac9b9407fa08783989e6065a145ab6a916d888a9f81b1d1b513d194a61fb4d56",
+            "report.json": "c604607d2255c7a73e0af27a16728437305e9b07bbb447d1cf8ab14e5366e41b",
+            "so-lieu.xlsx": "5741bb199c40496015ad4979cc18d7ac7d2ddeb6a2e982ed3ccc0baff558d6cf"
+          },
+          "pack": "buoc-01",
+          "pdf_pages": 2,
+          "xlsx_cells": 264
+        },
+        {
+          "docx_cells": 61,
+          "files": {
+            "du-thao.docx": "6b4afe728066705db16d4afa160387782673903842e7e227f6180deae2e12e8f",
+            "du-thao.pdf": "58cc25b407eb1e3e9f5fb8e7542f244997394453bfe2aec6fd1133162eb2a5cf",
+            "report.json": "fc0ef1280787501aa1761025e7df912e398bdaecc095e05e3ef059ca415e3d60",
+            "so-lieu.xlsx": "783d314107372848042ab27568712d6b6991ee8de496ea41f6856473e3f44f23"
+          },
+          "pack": "buoc-02",
+          "pdf_pages": 2,
+          "xlsx_cells": 299
+        }
+      ],
+      "queue": 5,
+      "recipe": "source-dossier",
+      "state": "DRAFT_COMPLETE",
+      "steps": 2
+    },
+    {
+      "edges": 0,
+      "job_sha256": "9b8fb0a3babbc9eec9e0c76c72a90ea8bfc9a510eaa7bf945f8d65a2f0610814",
+      "packs": [
+        {
+          "docx_cells": 63,
+          "files": {
+            "du-thao.docx": "10ca8c96dfd0b58ebfbd43539acfbb27c42be818e44f0d2c97ba16ceb5c1bf09",
+            "du-thao.pdf": "3c7452ab68736fef7d9bb175d676716bbe03441c34db2ad22fe06f2d554ba58f",
+            "report.json": "eadaf563f983696ac13c70fe09abac1891924a09c5b7a2936e884d26a01a3495",
+            "so-lieu.xlsx": "ea91809d69cf92f2114eb2b9b621d07e8d1fb6560ebd6fcfc8aedc1fa3017ca9"
+          },
+          "pack": "tong-hop",
+          "pdf_pages": 2,
+          "xlsx_cells": 223
+        },
+        {
+          "docx_cells": 93,
+          "files": {
+            "du-thao.docx": "b812ae85cd14aa4e94a4ed6b93a53f4a3fe4e884fcd95ec436859cc7e65eb9e6",
+            "du-thao.pdf": "9c89548f4b6f507f5cc66657973723b08a625fbefc4dd071faa593b5b5a1504b",
+            "report.json": "283d00c87b368c2ce50ac9556cdc9d710bca6f755a55f72e3e8c44e71c94cc1b",
+            "so-lieu.xlsx": "b7eb4b420c98345162bba94842f405675cbf73343f45dbf89b8e646421c3b3ae"
+          },
+          "pack": "buoc-01",
+          "pdf_pages": 2,
+          "xlsx_cells": 822
+        }
+      ],
+      "queue": 3,
+      "recipe": "source",
+      "state": "BLOCKED_ROUTE",
+      "steps": 1
+    },
+    {
+      "edges": 0,
+      "packs": [],
+      "recipe": "report",
+      "state": "BLOCKED_ROUTE",
+      "steps": 0
+    }
+  ],
+  "date": "2026-12-17",
+  "base_commit": "2d0883889eee6a24d2423440152e6af96b685f25",
+  "base_tree": "4188b836f31ca8933b70b62adc5f3beeba1d8f5d",
+  "base_blobs": 1046,
+  "workspace_local_verified_blobs": 244,
+  "prototype_local_verified_blobs": 27,
+  "website_source_verified_blobs": 118,
+  "inventory_pins": [
+    {
+      "skill": "SK01",
+      "version": "0.6",
+      "mode": "FIXTURE_ONLY",
+      "registry_git_blob": "43d53442c77a18a38201d43847610e33fb48095b",
+      "registry_verified": true,
+      "engine_git_blob": "218c6b342b69245f5e92c8e406d7ea3012344d62",
+      "engine_verified": true
+    },
+    {
+      "skill": "SK02",
+      "version": "0.3",
+      "mode": "FIXTURE_ONLY",
+      "registry_git_blob": "0bed43e5304bd755064c9947fcf199f6f46f0493",
+      "registry_verified": true,
+      "engine_git_blob": "568380f97fb447548b0d7fe28e305163ef97c33d",
+      "engine_verified": true
+    },
+    {
+      "skill": "SK03",
+      "version": "0.5",
+      "mode": "FIXTURE_ONLY",
+      "registry_git_blob": "276537e044b1bb84d41db0d4b35cf8b35c00d4d2",
+      "registry_verified": true,
+      "engine_git_blob": "3f5c367ebcd9e593834c3be30737dc406a3a1169",
+      "engine_verified": true
+    },
+    {
+      "skill": "SK04",
+      "version": "0.4",
+      "mode": "BLOCKED_RECOVERY",
+      "registry_git_blob": "9e2ac4f381d7d6081b75e2d38f83a021f9af5617",
+      "registry_verified": true,
+      "engine_git_blob": null,
+      "engine_verified": null
+    },
+    {
+      "skill": "SK05",
+      "version": "0.5",
+      "mode": "FIXTURE_ONLY",
+      "registry_git_blob": "116aa27435f26cdca30ef04f08ecbc07fad2de50",
+      "registry_verified": true,
+      "engine_git_blob": "42c66191aec04ee04a4b5d931860d890aa900bf8",
+      "engine_verified": true
+    },
+    {
+      "skill": "SK06",
+      "version": "0.1",
+      "mode": "OFFLINE_CANDIDATE",
+      "registry_git_blob": "9a849f445d87dfa3b512f8354ffa647023b21006",
+      "registry_verified": true,
+      "engine_git_blob": "8bc2fafd0031900e365f7b2ac9b97d3ec9601f7e",
+      "engine_verified": true
+    },
+    {
+      "skill": "SK07",
+      "version": "0.1",
+      "mode": "OFFLINE_CANDIDATE",
+      "registry_git_blob": "29b683863011c1149352f12ab3bf4989a358f390",
+      "registry_verified": true,
+      "engine_git_blob": "9679344079db36aeb0ff39de54cee423b7c3593f",
+      "engine_verified": true
+    },
+    {
+      "skill": "SK08",
+      "version": "0.1",
+      "mode": "OFFLINE_CANDIDATE",
+      "registry_git_blob": "7967cf8bee0e7b52c54dd93b5e2ea3753d6801ca",
+      "registry_verified": true,
+      "engine_git_blob": "d46965fd826ce85baef092ddf25b3a72d4124813",
+      "engine_verified": true
+    },
+    {
+      "skill": "SK09",
+      "version": "0.1",
+      "mode": "OFFLINE_CANDIDATE",
+      "registry_git_blob": "1c83452bb46f955985fc75dea8a1ca99eb05d607",
+      "registry_verified": true,
+      "engine_git_blob": "3d75772cba3dedfb0ecaff14d6f242783a9901ff",
+      "engine_verified": true
+    },
+    {
+      "skill": "SK10",
+      "version": "0.1",
+      "mode": "OFFLINE_CANDIDATE",
+      "registry_git_blob": "20bf2444c6db2d0d6621f3fa11e797e1ceedca4c",
+      "registry_verified": true,
+      "engine_git_blob": "dbfbe3144a35fffc56f8b46d44449af47d27c538",
+      "engine_verified": true
+    }
+  ],
+  "regression": {
+    "mvp_unit": 58,
+    "web014a_unit": 64,
+    "web014_engine_unit": {
+      "sk06": 42,
+      "sk07": 53,
+      "sk08": 52,
+      "sk09": 53,
+      "sk10": 54
+    },
+    "web015a_python": 13,
+    "total_python": 389,
+    "b_js_envelope": 30,
+    "b_js_negative_review": 14,
+    "mvp_ui_mock_groups": 10,
+    "web015a_js_design": 20,
+    "web015a_ui_mock": 1
+  },
+  "roundtrip": [
+    {
+      "sample": "SK06-minutes",
+      "du-thao.docx": {
+        "state": "TECHNICAL_OK",
+        "cells": 107
+      },
+      "so-lieu.xlsx": {
+        "state": "TECHNICAL_OK",
+        "cells": 416
+      }
+    },
+    {
+      "sample": "SK07-tracker",
+      "du-thao.docx": {
+        "state": "TECHNICAL_OK",
+        "cells": 113
+      },
+      "so-lieu.xlsx": {
+        "state": "TECHNICAL_OK",
+        "cells": 498
+      }
+    },
+    {
+      "sample": "SK08-claim-check",
+      "du-thao.docx": {
+        "state": "TECHNICAL_OK",
+        "cells": 87
+      },
+      "so-lieu.xlsx": {
+        "state": "TECHNICAL_OK",
+        "cells": 816
+      }
+    },
+    {
+      "sample": "SK09-handover",
+      "du-thao.docx": {
+        "state": "TECHNICAL_OK",
+        "cells": 115
+      },
+      "so-lieu.xlsx": {
+        "state": "TECHNICAL_OK",
+        "cells": 707
+      }
+    },
+    {
+      "sample": "SK10-acknowledge",
+      "du-thao.docx": {
+        "state": "TECHNICAL_OK",
+        "cells": 59
+      },
+      "so-lieu.xlsx": {
+        "state": "TECHNICAL_OK",
+        "cells": 187
+      }
+    },
+    {
+      "sample": "meeting",
+      "du-thao.docx": {
+        "state": "TECHNICAL_OK",
+        "cells": 133
+      },
+      "so-lieu.xlsx": {
+        "state": "TECHNICAL_OK",
+        "cells": 1282
+      }
+    },
+    {
+      "sample": "dossier",
+      "du-thao.docx": {
+        "state": "TECHNICAL_OK",
+        "cells": 177
+      },
+      "so-lieu.xlsx": {
+        "state": "TECHNICAL_OK",
+        "cells": 1414
+      }
+    },
+    {
+      "sample": "source-dossier",
+      "du-thao.docx": {
+        "state": "TECHNICAL_OK",
+        "cells": 94
+      },
+      "so-lieu.xlsx": {
+        "state": "TECHNICAL_OK",
+        "cells": 529
+      }
+    }
+  ],
+  "timing": [
+    {
+      "recipe": "meeting",
+      "steps": 4,
+      "confirmations": 3,
+      "manual_prompt_submissions": 0,
+      "engine_replay_elapsed_seconds": 1.034,
+      "human_uat": "NOT RUN",
+      "human_time": "NOT RUN",
+      "baseline_actions": "NOT MEASURED"
+    },
+    {
+      "recipe": "dossier",
+      "steps": 3,
+      "confirmations": 2,
+      "manual_prompt_submissions": 0,
+      "engine_replay_elapsed_seconds": 0.563,
+      "human_uat": "NOT RUN",
+      "human_time": "NOT RUN",
+      "baseline_actions": "NOT MEASURED"
+    },
+    {
+      "recipe": "source-dossier",
+      "steps": 2,
+      "confirmations": 1,
+      "manual_prompt_submissions": 0,
+      "engine_replay_elapsed_seconds": 0.258,
+      "human_uat": "NOT RUN",
+      "human_time": "NOT RUN",
+      "baseline_actions": "NOT MEASURED"
+    }
+  ],
+  "website": {
+    "source_paths": 29,
+    "lessons": 8,
+    "steps_static": 40,
+    "apps_static": 30,
+    "forms_static": 29,
+    "toolkit_verified": 13,
+    "premium_slides_static": 16,
+    "illustrations_verified": 10,
+    "matches_production_except_vercel_guard": 87,
+    "npm_ci_offline": "BLOCKED_ENOTCACHED_NODE_VERSION_MISMATCH",
+    "lint_typecheck_build_and_export_guard": "NOT_RUN",
+    "browser_visual": "NOT_RUN_MISSING_BINARY",
+    "sk04_zip_txt_absent_source": true,
+    "sk04_http_status": "NOT_RUN"
+  },
+  "environment": {
+    "native_windows_tk": "NOT_RUN_GUI_NOT_AVAILABLE",
+    "native_microsoft_office": "NOT_RUN",
+    "office_renderer": "LibreOfficeDev 26.8.0.0.alpha0",
+    "pdf_visual_montage_pages": 10
+  },
+  "gates": {
+    "G01": "TECHNICAL_OK_SCOPE",
+    "G02": "PARTIAL_OFFLINE",
+    "G03": "NOT_GRANTED",
+    "G04": "PARTIAL_OFFLINE",
+    "G05": "NOT_RUN",
+    "G06": "NOT_GRANTED",
+    "G07": "NOT_GRANTED"
+  },
+  "history": {
+    "WEB013G": {
+      "combinations": 384,
+      "state": "NOT RUN"
+    },
+    "WEB014A": {
+      "combinations": 180,
+      "state": "NOT RUN"
+    },
+    "WEB014B_F": [
+      {
+        "skill": "SK06",
+        "rows": 72,
+        "status": "NOT RUN"
+      },
+      {
+        "skill": "SK07",
+        "rows": 72,
+        "status": "NOT RUN"
+      },
+      {
+        "skill": "SK08",
+        "rows": 72,
+        "status": "NOT RUN"
+      },
+      {
+        "skill": "SK09",
+        "rows": 72,
+        "status": "NOT RUN"
+      },
+      {
+        "skill": "SK10",
+        "rows": 72,
+        "status": "NOT RUN"
+      }
+    ],
+    "free_responses_NEED_REVIEW": 39,
+    "public": "7/44",
+    "priority": "5/36",
+    "SK04": {
+      "FIX03": "NOT RUN",
+      "T13": "0/3",
+      "T11": "0/3 LOCKED"
+    },
+    "debts": [
+      "DEBT-SK03-001",
+      "DEBT-SK05-001",
+      "DEBT-RECOVERY-SK04",
+      "DEBT-ACCEPTANCE"
+    ]
+  },
+  "tamper": {
+    "rehash_report_manifest": "QA_REPORT_REPLAY"
+  },
+  "human_uat": "NOT RUN"
+}
