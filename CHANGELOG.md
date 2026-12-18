@@ -244,3 +244,7 @@ Tổng kiểm kê SK01–10, kiểm định liên Skill/Office từ nguồn và 
 ## 17/12/2026 — TASK-WEB-016A
 
 Professional Workspace Pilot 0.4 DRAFT: UX local thống nhất, chọn thư mục một lần, 3 recipe ghim, rà soát inline và tiếp tục phiên, Office export/reopen replay-verified; khai báo UAT local không tự nghiệm thu. Không thay schema 0.3, engine, public website, dữ liệu AI hoặc cổng SK04. [QA](research/TASK-WEB-016A-qa.md).
+
+## 18/12/2026 — TASK-WEB-016B
+
+Chủ dự án duyệt điều chỉnh Online First: audit toàn bộ tree/47 PR, thiết kế tích hợp WEB-013–016A vào website đào tạo hiện có, registry plan-only và validator. Không thêm website runtime, chỉ thêm deploy guard nhánh mới. 77 unittest kế thừa, JS contract/UI mock và 14 mutation design qua; chưa kiểm browser parity, native Office/UAT/AI. Giữ production, history và SK04. [QA](research/TASK-WEB-016B-qa.md).

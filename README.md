@@ -21,3 +21,7 @@
 Chỉ lưu tài liệu công khai được phép sử dụng và dữ liệu giả lập. Không lưu hồ sơ thật, bí mật nhà nước, dữ liệu cá nhân, mật khẩu hoặc API key. AI hỗ trợ dự thảo; con người kiểm duyệt.
 
 Website [AI Công Vụ Beta](https://ai-cong-vu-website.vercel.app/) phục vụ học tập và thực hành với dữ liệu giả lập. Chủ dự án đã duyệt [lộ trình WEB-004–WEB-010](ROADMAP.md#lộ-trình-website-đã-duyệt), ưu tiên trải nghiệm khóa học trước khi tiếp tục [kiểm thử Skill chuyên sâu](pilot/teaching-priority-tests.md).
+
+## Định hướng Online First — 18/12/2026
+
+Chủ dự án duyệt WEB-016B: website đào tạo trực tuyến là sản phẩm chính; Professional Workspace là chức năng trong website, không yêu cầu học viên cài Python hay phần mềm. Engine/Office/launcher ngoại tuyến WEB-013–016A giữ cho dev/QA tham chiếu. [Thiết kế Online First](research/TASK-WEB-016B-architecture.md) · [Lộ trình](research/TASK-WEB-016B-roadmap.md). Đây là thiết kế, chưa triển khai lên production. SK04 khóa và không phí AI API; phát hành phải được duyệt riêng.
