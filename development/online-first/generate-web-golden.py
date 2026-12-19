@@ -18,6 +18,8 @@ def main():
         ("2026-12-18","08:00","P3"), ("2026-12-18","00:00","P1"), ("2026-12-18","23:59","P2"),
         ("2028-02-29","12:30","P4"), ("2000-02-29","09:01","P1"), ("1900-02-28","01:00","P2"),
         ("0001-01-01","00:00","P4"), ("9999-12-31","23:59","P3")]]
+    cases += [(task, {"data/declared_transfer_date": day}) for task in ("SK09:compare","SK09:handover") for day in ("2026-12-16","2028-02-29","0001-01-01","9999-12-31")]
+    cases += [("SK10:acknowledge", {"data/confirmed_fields/received": count, "data/confirmed_fields/date": day}) for count,day in [(2,"2026-12-16"),(0,"2028-02-29"),(1,"0001-01-01"),(1000,"9999-12-31"),(7,"2026-12-19")]]
     out = []
     for i,(tid,fields) in enumerate(cases):
         q = runner.make_request(tid,reg,f"{i:032x}",fields)

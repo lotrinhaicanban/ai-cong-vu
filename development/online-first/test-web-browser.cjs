@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
 const base=new URL(process.argv[2]||'http://127.0.0.1:4173');
 assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname),'local-only');
 const mode=process.argv[3]||'pilot';
-const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','SK10:clarify'];
+const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','SK10:clarify','SK09:compare','SK09:handover','SK10:acknowledge'];
 (async()=>{
  const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
  let count=0;
@@ -34,8 +34,8 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','
     assert.equal(await page.getByRole('button',{name:'Tạo bản nháp'}).count(),0);
     await page.getByText('Trạng thái kết nối 10 Skill',{exact:true}).click();
     await page.getByText('Đang khóa (T13 0/3, T11 0/3 khóa).',{exact:true}).waitFor();
-    assert.equal(await page.locator('details[aria-label="Trạng thái kết nối Skill"] a').count(),5);
-    for(const blocked of ['SK01:letter','SK08:claim-check','SK06:decision-log']){
+    assert.equal(await page.locator('details[aria-label="Trạng thái kết nối Skill"] a').count(),8);
+    for(const blocked of ['SK01:letter','SK08:claim-check','SK06:decision-log','SK09:inventory']){
      await page.goto(new URL('/workspace/?task='+encodeURIComponent(blocked),base).href);
      await page.getByRole('alert').filter({hasText:'Tác vụ hoặc tham số không hợp lệ'}).waitFor();
      assert.equal(await page.getByRole('button',{name:'Tạo bản nháp'}).count(),0);
@@ -52,6 +52,13 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','
      assert.equal(await preview.count(),1);
      if(task==='SK07:tracker')await page.getByLabel('Ngày đối chiếu').fill('2026-12-23');
      if(task==='SK10:invite'){await page.getByLabel('Ngày',{exact:true}).fill('2028-02-29');await page.getByLabel('Giờ',{exact:true}).fill('23:59');await page.getByLabel('Phòng giả lập').selectOption('P4');}
+     if(task.startsWith('SK09:'))await page.getByLabel('Ngày bàn giao khai báo').fill('2028-02-29');
+     if(task==='SK10:acknowledge'){
+      const n=page.getByLabel('Số lượng nhận khai báo',{exact:true});
+      await n.fill('1001');await run.click();assert.equal(await page.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).count(),0);
+      assert.equal(await n.evaluate(el=>el.validity.rangeOverflow),true);
+      await n.fill('0');await page.getByLabel('Ngày nhận',{exact:true}).fill('2028-02-29');
+     }
      await run.click();
      await page.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).waitFor();
      if(task==='SK06:minutes')await page.getByRole('heading',{name:'Đề xuất (không phải kết luận)'}).waitFor();
@@ -65,6 +72,22 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','
      if(task==='SK10:clarify'){
       await page.getByText('Chưa xác nhận: Hạn. Không tự điền.',{exact:true}).waitFor();
       assert((await page.locator('pre').innerText()).includes('Kỳ báo cáo'));
+     }
+     if(task.startsWith('SK09:')){
+      await page.getByText('Thiếu: E002 · B.txt',{exact:true}).waitFor();
+      await page.getByText('Ngoài dự kiến: D006 · X.txt',{exact:true}).waitFor();
+      await page.getByRole('row').filter({hasText:'Hash khai báo không khớp'}).waitFor();
+      await page.getByText('Cùng tên, khác hash khai báo · D002, D003 · C.txt, C.txt',{exact:true}).waitFor();
+      if(task==='SK09:handover'){
+       await page.getByRole('heading',{name:'Danh mục bàn giao — chưa chấp nhận'}).waitFor();
+       await page.getByText('0 mục đã duyệt.',{exact:false}).waitFor();
+      }
+     }
+     if(task==='SK10:acknowledge'){
+      const msg=await page.locator('pre').innerText();
+      assert(msg.includes('Số lượng nhận khai báo: 0')&&msg.includes('2028-02-29')&&msg.includes('không đồng nghĩa đã kiểm hoặc chấp nhận'));
+      await page.getByLabel('Số lượng nhận khai báo',{exact:true}).fill('2');
+      assert.equal(await page.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).count(),0);
      }
      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
      assert(!overflow,'page overflow '+width+' '+task);
@@ -83,12 +106,21 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','
     await page.getByRole('heading',{name:'Lọc nhiệm vụ bàn giao',exact:true}).waitFor();
     assert.equal(await page.getByRole('checkbox').isChecked(),false);
     assert.equal(await page.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).count(),0);
+    await page.goto(new URL('/workspace/?task=SK09%3Acompare',base).href);
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button',{name:'Tạo bản nháp'}).click();
+    await page.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).waitFor();
+    await page.getByRole('link',{name:'Bước thực hành tiếp theo'}).click();
+    await page.waitForURL('**/workspace/?task=SK09%3Ahandover');
+    await page.getByRole('heading',{name:'Danh mục bàn giao',exact:true}).waitFor();
+    assert.equal(await page.getByRole('checkbox').isChecked(),false);
+    assert.equal(await page.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).count(),0);
     await page.goto(new URL('/lab/',base).href);await page.locator('a[href="/workspace/"]').first().waitFor();
     for(const [slug,task] of [['b07-su-dung-ai-skill',tasks[0]],['b02-giao-viec-cho-ai',tasks[1]],['b01-lam-quen-ai',tasks[2]],['b08-thuc-hanh-tong-hop',tasks[4]]]){
      await page.goto(new URL('/learn/'+slug+'/#muc-3',base).href);await page.locator('a[href="/workspace/?task='+encodeURIComponent(task)+'"]').waitFor();
     }
     await page.goto(new URL('/ung-dung/',base).href);
-    for(const task of tasks.filter(t=>t!=='SK06:action-handoff'))assert.equal(await page.locator('a[href="/workspace/?task='+encodeURIComponent(task)+'"]').count(),1);
+    for(const task of tasks.filter(t=>!['SK06:action-handoff','SK09:handover'].includes(t)))assert.equal(await page.locator('a[href="/workspace/?task='+encodeURIComponent(task)+'"]').count(),1);
    }
    for(const path of ['/toolkit/sk04.zip','/toolkit/sk04-prompt.txt'])assert.equal((await context.request.get(new URL(path,base).href)).status(),404);
    assert.deepEqual(external,[]);assert.deepEqual(errors,[]);

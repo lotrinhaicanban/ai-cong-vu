@@ -3,7 +3,7 @@
 import { isTask, registrySha, tasks } from './registry.ts';
 import type { TaskId } from './registry.ts';
 
-export type Fields = Record<string, string>;
+export type Fields = Record<string, string|number>;
 export type Request = {
   schema: 'AICV-016C-REQUEST-1'; run_id: string; task_id: TaskId;
   permission: true; scope: 'synthetic-only'; suspected_sensitive: false;
@@ -23,6 +23,7 @@ type Edge = {task: string; requires: string; evidence: Evidence};
 type Plan = {plan_id: string; as_of: string; scope: string; source_packet: Source[]; confirmed_tasks: TaskRow[]; events: Event[]; dependencies: Edge[]; reporting_period: {start: string; end: string}};
 type Invite = {audience: string; purpose: string; confirmed_fields: Record<string,string>};
 type Clarify = {task_type:'clarify'; audience:string; purpose:string; confirmed_fields:{sender:string;recipient:string;requested_fields:string[];request_level:'request'}};
+type Acknowledge={task_type:'acknowledge';audience:string;purpose:string;confirmed_fields:{sender:string;recipient:string;document:string;received:number;approval:'not_reviewed';date:string}};
 type Doc = {schema: string; permitted: true; scope: 'synthetic-only'; suspected_sensitive: false; data: unknown};
 export class ContractError extends Error {}
 function need(condition: unknown, code: string): asserts condition { if (!condition) throw new ContractError(code); }
@@ -62,7 +63,7 @@ export async function validateRequest(v: unknown): Promise<Request> {
   need(keys(fields,t.fields.map(f=>f.path)), 'FIELD_SET');
   for(const f of t.fields) {
     const x=fields[f.path];
-    need(f.kind==='date'?date(x):f.kind==='time'?time(x):typeof x==='string' && ['P1','P2','P3','P4'].includes(x),'FIELD_VALUE');
+    need(f.kind==='date'?date(x):f.kind==='time'?time(x):f.kind==='int'?typeof x==='number'&&Number.isSafeInteger(x)&&x>=f.min&&x<=f.max:typeof x==='string' && (f.choices as readonly string[]).includes(x),'FIELD_VALUE');
   }
   need(bytes(canonical(v)).length<=32768 && v.fields_sha256===await sha(canonical(fields)),'FIELD_HASH');
   return v as unknown as Request;
@@ -170,27 +171,105 @@ async function tracker(d: Plan) {
   if(schedule_conflicts.length||dependency.blocked_order.length)limitations.push('Có xung đột hoặc phụ thuộc chưa giải quyết.');
   return {...base('SK07','tracker',limitations.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),dispatch:false,plan_id:d.plan_id,as_of:d.as_of,scope:d.scope,packet,plan,held,schedule_conflicts,deadline_flags,unassigned,dependency,handoff_counts,view:{plan,held,unassigned},limitations,review_checklist:['Đối chiếu nguyên bản, chủ trì, điều kiện và hạn.','Xác nhận tình trạng và phạm vi; không suy đã hoàn thành.','Người có thẩm quyền duyệt cảnh báo, phụ thuộc và số liệu trước sử dụng.','Không tự giao việc, dời hạn, đặt lịch hay gửi báo cáo.']};
 }
-async function communication(d: Invite|Clarify, task:'invite'|'clarify') {
+// SK09 fixture-scoped metadata reconciliation, never treats names as file paths.
+type ExpectedInput={name:string;sha256?:string|null;evidence?:Evidence};
+type ReceiptInput=ExpectedInput & {id:string;size_bytes?:number;page_count?:number|null;category?:string;note?:string;review_confirmed:boolean;review_evidence?:Evidence};
+type Dossier={dossier_id:string;scope:string;expected_manifest:ExpectedInput[];received_manifest:ReceiptInput[];source_packet:Source[];version_labels:{receipt_id:string;series_id:string;label:string;evidence?:Evidence}[];page_index:{receipt_id:string;heading:string;start_page:number;end_page:number|null;evidence?:Evidence}[];declared_transfer_date:string};
+const DOSSIER_REVIEW=['Đối chiếu danh mục với bản gốc và người phụ trách; dữ liệu hiện chỉ là khai báo.','Kiểm byte/hash thực tế bằng công cụ được phép và rà từng thành phần, phiên bản, trang.','Xác nhận riêng tình trạng nhận, kiểm, duyệt, quyền, thẩm quyền bàn giao; không suy đã đủ hồ sơ.','Không xóa, đổi tên, di chuyển, đánh độ mật, tính thời hạn lưu, OCR, ký hoặc gửi tự động.'];
+function grouped<T>(items:T[],key:(r:T)=>string){const g=new Map<string,T[]>();for(const r of items){const k=key(r);if(!g.has(k))g.set(k,[]);g.get(k)!.push(r);}return g;}
+async function dossier(d:Dossier,task:'compare'|'handover'){
+  const packet=await index(d.source_packet);
+  need(date(d.declared_transfer_date),'TRANSFER_DATE');
+  function evidence(e:Evidence|undefined,...fields:(string|number|null|undefined)[]){
+    if(!e)return null;
+    const q=quote(packet,e);
+    for(const f of fields)if(f!=null)need(typeof f==='number'?new RegExp('(?<![0-9])'+f+'(?![0-9])').test(q):q.includes(f),'FIELD_NOT_IN_QUOTE');
+    return e;
+  }
+  // All names in this pinned fixture are ASCII basenames. Reject other names rather
+  // than claiming JavaScript lowercase implements Python's full Unicode casefold.
+  function filename(n:string){need(/^[A-Za-z0-9_-]+\.[A-Za-z0-9]+$/.test(n),'FIXTURE_NAME');return n;}
+  const alias=(n:string)=>filename(n).toLowerCase();
+  const eid=(i:number)=>'E'+String(i+1).padStart(3,'0');
+  const expected=d.expected_manifest.map((r,i)=>{const e=evidence(r.evidence,r.name,r.sha256);return {id:eid(i),name:filename(r.name),sha256:r.sha256??null,evidence:e,input_ref:'/data/expected_manifest/'+i,evidence_state:e?'QUOTE_MATCH_REVIEW':'DECLARED_ONLY'};});
+  const inventory=d.received_manifest.map((r,i)=>{
+    const e=evidence(r.evidence,r.name,r.sha256,r.size_bytes,r.page_count,r.category,r.note),rev=evidence(r.review_evidence);
+    need(r.review_confirmed?rev&&(rev.quote.includes(r.id)||rev.quote.includes(r.name)):!rev,'REVIEW_EVIDENCE');
+    return {id:r.id,name:filename(r.name),sha256:r.sha256??null,size_bytes:r.size_bytes??null,page_count:r.page_count??null,category:r.category??null,note:r.note??null,evidence:e,input_ref:'/data/received_manifest/'+i,evidence_state:e?'QUOTE_MATCH_REVIEW':'DECLARED_ONLY',receipt_state:'RECEIVED_DECLARED',review_state:r.review_confirmed?'REVIEW_DECLARED_NEED_APPROVAL':'RECEIVED_UNCHECKED',review_evidence:rev,actual_file_verified:false,approved:false};
+  });
+  const by=grouped(inventory,r=>r.name),expectedNames=new Set(expected.map(e=>e.name));
+  const missing=expected.filter(e=>!by.has(e.name)),unexpected=inventory.filter(r=>!expectedNames.has(r.name));
+  const matches=expected.filter(e=>by.has(e.name)).map(e=>{const rs=by.get(e.name)!;return {expected_id:e.id,name:e.name,receipt_ids:rs.map(r=>r.id),evidence:[e,...rs].flatMap(r=>r.evidence?[r.evidence]:[])};});
+  const hash_checks=expected.flatMap(e=>{const rs=by.get(e.name)??[];return rs.map(r=>({expected_id:e.id,receipt_id:r.id,name:e.name,expected_sha256:e.sha256,received_sha256:r.sha256,state:rs.length>1?'AMBIGUOUS_NAME_REVIEW':e.sha256===null||r.sha256===null?'HASH_UNKNOWN_REVIEW':e.sha256.toLowerCase()===r.sha256.toLowerCase()?'DECLARED_HASH_MATCH_REVIEW':'DECLARED_HASH_MISMATCH_REVIEW',actual_file_verified:false,evidence:[e,r].flatMap(x=>x.evidence?[x.evidence]:[])}));});
+  const name_alias_signals=expected.flatMap(e=>inventory.filter(r=>e.name!==r.name&&alias(e.name)===alias(r.name)).map(r=>({expected_id:e.id,receipt_id:r.id,expected_name:e.name,received_name:r.name,state:'CASE_OR_UNICODE_ALIAS_REVIEW'})));
+  const reconciliation={name_alias_signals,expected_count:expected.length,received_count:inventory.length,matched_unique_names:matches.length,matches,missing,unexpected,hash_checks,comparison_basis:'EXACT_ORIGINAL_NAME',completeness_verified:false};
+  type Row=typeof inventory[number];
+  const signal=(kind:string,rows:Row[],declared_hash:string|null=null)=>({kind,receipt_ids:rows.map(r=>r.id),names:rows.map(r=>r.name),declared_hash,evidence:rows.flatMap(r=>r.evidence?[r.evidence]:[]),action:'REVIEW_ONLY'});
+  const duplicate_signals:ReturnType<typeof signal>[]=[];
+  for(const rs of by.values())if(rs.length>1)duplicate_signals.push(signal(new Set(rs.flatMap(r=>r.sha256?[r.sha256.toLowerCase()]:[])).size>1?'NAME_DIFF_DECLARED_HASH_REVIEW':'DUPLICATE_EXACT_NAME_REVIEW',rs));
+  for(const [h,rs] of grouped(inventory.filter(r=>r.sha256!==null),r=>r.sha256!.toLowerCase()))if(rs.length>1)duplicate_signals.push(signal('DUPLICATE_DECLARED_HASH_REVIEW',rs,h));
+  for(const rs of grouped(inventory,r=>alias(r.name)).values())if(new Set(rs.map(r=>r.name)).size>1)duplicate_signals.push(signal('CASE_OR_UNICODE_ALIAS_REVIEW',rs));
+  const receipt=(id:string)=>{const r=inventory.find(r=>r.id===id);need(r,'RECEIPT_ID');return r;};
+  const labels=d.version_labels.map(r=>({receipt_id:r.receipt_id,name:receipt(r.receipt_id).name,series_id:r.series_id,label:r.label,sha256:receipt(r.receipt_id).sha256,evidence:evidence(r.evidence,r.receipt_id,r.series_id,r.label)}));
+  const groups=Array.from(grouped(labels,r=>r.series_id),([series_id,versions])=>{
+    const flags:string[]=[];
+    if(versions.length>1)flags.push('MULTIPLE_DECLARED_VERSIONS_REVIEW');
+    if([...grouped(versions,r=>r.label).values()].some(rs=>new Set(rs.flatMap(r=>r.sha256?[r.sha256.toLowerCase()]:[])).size>1))flags.push('SAME_LABEL_DIFFERENT_DECLARED_HASH_REVIEW');
+    if(versions.some(r=>!r.evidence))flags.push('UNANCHORED_VERSION_METADATA');
+    return {series_id,versions,flags,preferred_receipt:null,official_version_verified:false,question:'Bản nào được người có thẩm quyền xác nhận? Kiểm nguyên bản, ngày và lịch sử phiên bản.'};
+  });
+  const version_questions={groups,unlabelled_receipt_ids:inventory.filter(r=>!labels.some(x=>x.receipt_id===r.id)).map(r=>r.id),official_version_verified:false};
+  const entries=d.page_index.map((r,i)=>{
+    const limit=receipt(r.receipt_id).page_count,e=evidence(r.evidence,r.receipt_id,r.heading,r.start_page,r.end_page),flags:string[]=[];
+    if(r.end_page===null)flags.push('END_UNKNOWN');
+    if(limit===null)flags.push('PAGE_COUNT_UNKNOWN');else if(r.start_page>limit||r.end_page!==null&&r.end_page>limit)flags.push('OUTSIDE_DECLARED_PAGE_COUNT');
+    if(!e)flags.push('UNANCHORED_PAGE_METADATA');
+    return {id:'P'+String(i+1).padStart(3,'0'),receipt_id:r.receipt_id,heading:r.heading,start_page:r.start_page,end_page:r.end_page,declared_page_count:limit,evidence:e,flags,page_verified:false,input_ref:'/data/page_index/'+i};
+  });
+  const declared_overlaps=entries.flatMap((a,i)=>entries.slice(i+1).flatMap(b=>{
+    if(a.receipt_id!==b.receipt_id||a.end_page===null||b.end_page===null)return [];
+    const n=Math.min(a.end_page,b.end_page)-Math.max(a.start_page,b.start_page)+1;
+    return n>0?[{a:a.id,b:b.id,receipt_id:a.receipt_id,declared_overlap_pages:n,state:'RANGE_OVERLAP_REVIEW'}]:[];
+  }));
+  const toc={entries,declared_overlaps,unindexed_receipt_ids:inventory.filter(r=>!entries.some(x=>x.receipt_id===r.id)).map(r=>r.id),pages_verified:false};
+  const handover_draft={declared_transfer_date:d.declared_transfer_date,received_declared_ids:inventory.map(r=>r.id),unchecked_ids:inventory.filter(r=>r.review_state==='RECEIVED_UNCHECKED').map(r=>r.id),reviewer_declared_ids:inventory.filter(r=>r.review_state==='REVIEW_DECLARED_NEED_APPROVAL').map(r=>r.id),approved_ids:[],missing_expected_ids:missing.map(r=>r.id),unexpected_receipt_ids:unexpected.map(r=>r.id),handover_status:'DRAFT_NOT_ACCEPTED',real_receipt_verified:false,dispatch:false,checklist:DOSSIER_REVIEW};
+  const reasons:string[]=[];
+  if(!expected.length)reasons.push('Danh mục dự kiến rỗng; không suy hồ sơ thực đầy đủ.');
+  if([...expected,...inventory].some(x=>x.evidence===null))reasons.push('Có metadata chưa ghim nguồn.');
+  if(missing.length||unexpected.length||duplicate_signals.length)reasons.push('Có thiếu/thừa/trùng hoặc tên gần giống cần rà.');
+  if(hash_checks.some(x=>x.state!=='DECLARED_HASH_MATCH_REVIEW'))reasons.push('Có khai báo hash chưa khớp, thiếu hoặc tên chưa phân biệt.');
+  if(handover_draft.unchecked_ids.length)reasons.push('Có việc nhận khai báo chưa kiểm.');
+  if(version_questions.unlabelled_receipt_ids.length||groups.some(g=>g.flags.length))reasons.push('Còn phiên bản cần đối chiếu.');
+  if(toc.unindexed_receipt_ids.length||declared_overlaps.length||entries.some(r=>r.flags.length))reasons.push('Còn trang/mục lục chưa rõ; không suy trang cuối.');
+  const limitations=['Chỉ so metadata và hash khai báo; chưa đọc hoặc đo byte tệp thực.','Tên nguyên bản chỉ dùng so khớp, không dùng làm đường dẫn. Không OCR/scan, không xóa/đổi tên/copy/di chuyển.','Không xác nhận đủ điều kiện lưu trữ/pháp lý hay bàn giao; mọi cờ review là lời khai.',...reasons];
+  return {...base('SK09',task,reasons.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),actual_files_opened:0,actual_file_integrity_verified:false,dossier_accepted:false,dispatch:false,dossier_id:d.dossier_id,scope:d.scope,input_manifest_sha256:await sha(canonical(d)),packet,expected,inventory,reconciliation,missing,unexpected,duplicate_signals,version_questions,toc,handover_draft,view:task==='compare'?{reconciliation}:{handover_draft,inventory,missing,unexpected},limitations,review_checklist:DOSSIER_REVIEW};
+}
+
+async function communication(d: Invite|Clarify|Acknowledge, task:'invite'|'clarify'|'acknowledge') {
   const f=d.confirmed_fields;
-  need(d.audience===f.recipient&&f.request_level==='request','COMMUNICATION_FIELDS');
+  need(d.audience===f.recipient&&(task==='acknowledge'||'request_level' in f&&f.request_level==='request'),'COMMUNICATION_FIELDS');
   const lines=['DỰ THẢO — ĐÀO TẠO — CHƯA GỬI','Người gửi (khai báo): '+f.sender,'Người nhận: '+f.recipient,'Mục đích (khai báo): '+d.purpose];
   const missing_fields:string[]=[];
   if(task==='invite'){
     const x=(d as Invite).confirmed_fields;
     need(date(x.date)&&time(x.time),'INVITE_FIELDS');
     lines.push('Nội dung mời: '+x.topic,'Ngày: '+x.date,'Giờ: '+x.time,'Địa điểm: '+x.room);
+  }else if(task==='acknowledge'){
+    const x=(d as Acknowledge).confirmed_fields;
+    need((d as Acknowledge).task_type==='acknowledge'&&x.approval==='not_reviewed'&&Number.isSafeInteger(x.received)&&x.received>=0&&x.received<=1000&&date(x.date),'ACK_FIELDS');
+    lines.push('Tài liệu: '+x.document,'Số lượng nhận khai báo: '+x.received,'Chưa xác nhận duyệt nội dung; không đồng nghĩa đã kiểm hoặc chấp nhận.','Ngày nhận khai báo: '+x.date);
   }else{
     const x=(d as Clarify).confirmed_fields;
     need((d as Clarify).task_type==='clarify'&&Array.isArray(x.requested_fields)&&x.requested_fields.length>0,'CLARIFY_FIELDS');
     lines.push('Thông tin đề nghị bổ sung:',...x.requested_fields.map(v=>'- '+v));
     missing_fields.push('deadline_date');
   }
-  lines.push('Mức độ khai báo: Đề nghị');
+  if(task!=='acknowledge')lines.push('Mức độ khai báo: Đề nghị');
   if(missing_fields.length)lines.push('Chưa xác nhận: '+missing_fields.join(', '));
   const draft_message=lines.join('\n');
   return {...base('SK10',task,missing_fields.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),dispatch:false,approved:false,semantic_verified:false,audience:d.audience,purpose:d.purpose,tone:'neutral',input_sha256:await sha(canonical(d)),draft_message,protected_fields:f,changes:Object.entries(f).map(([field,v])=>({field,input_value:v,draft_value:v,state:'UNCHANGED',basis:'DECLARED_ONLY',input_ref:'/data/confirmed_fields/'+field})),missing_fields,evidence:{},packet:null,review_checklist:['Đối chiếu đúng đối tượng, lịch cũ/mới, số lượng, nguồn và thông tin còn thiếu.','Kiểm mức độ đề nghị, không biến thông báo thành mệnh lệnh; nhận không đồng nghĩa duyệt.','Kiểm ý nghĩa, giọng điệu, phạm vi nội bộ và thẩm quyền. Không dùng bản nháp làm quy định.','Người có trách nhiệm duyệt và tự quyết định kênh gửi; không tự gửi/ký/hứa.'],limits:['Cổng quyền là khai báo, không phát hiện dữ liệu nhạy cảm tự động.','Đối chiếu literal không chứng minh ý nghĩa, thẩm quyền hoặc giọng điệu.','Không gửi/ký/hứa, không xác nhận duyệt, không tạo quy định.']};
 }
-export type Core = Awaited<ReturnType<typeof meeting>> | Awaited<ReturnType<typeof tracker>> | Awaited<ReturnType<typeof communication>>;
+export type Core = Awaited<ReturnType<typeof meeting>> | Awaited<ReturnType<typeof tracker>> | Awaited<ReturnType<typeof communication>> | Awaited<ReturnType<typeof dossier>>;
 export type Result = {schema:'AICV-016C-WEB-RUN-1'; method:'BROWSER_DETERMINISTIC'; engine_port_version:'0.1'; request:Request; request_sha256:string; input_sha256:string; core:Core; review_required:true; release_authorized:false; result_sha256:string};
 export async function run(v: unknown, fixtureRaw: string): Promise<Result> {
   const q=await validateRequest(v);
@@ -199,9 +278,11 @@ export async function run(v: unknown, fixtureRaw: string): Promise<Result> {
   need(doc.permitted===true&&doc.scope==='synthetic-only'&&doc.suspected_sensitive===false&&doc.schema==='AICV-'+q.task_id.slice(0,4)+'-1','FIXTURE_GATE');
   let core:Core;
   if(q.task_id==='SK06:minutes'||q.task_id==='SK06:action-handoff')core=await meeting(doc.data as Meeting,q.task_id==='SK06:minutes'?'minutes':'action-handoff');
-  else if(q.task_id==='SK07:tracker'){(doc.data as Plan).as_of=q.fields['data/as_of'];core=await tracker(doc.data as Plan);}
+  else if(q.task_id==='SK07:tracker'){(doc.data as Plan).as_of=q.fields['data/as_of'] as string;core=await tracker(doc.data as Plan);}
+  else if(q.task_id==='SK09:compare'||q.task_id==='SK09:handover'){const d=doc.data as Dossier;d.declared_transfer_date=q.fields['data/declared_transfer_date'] as string;core=await dossier(d,q.task_id==='SK09:compare'?'compare':'handover');}
+  else if(q.task_id==='SK10:acknowledge'){const f=(doc.data as Acknowledge).confirmed_fields;f.received=q.fields['data/confirmed_fields/received'] as number;f.date=q.fields['data/confirmed_fields/date'] as string;core=await communication(JSON.parse(canonical(doc.data)) as Acknowledge,'acknowledge');}
   else if(q.task_id==='SK10:clarify')core=await communication(JSON.parse(canonical(doc.data)) as Clarify,'clarify');
-  else {const f=(doc.data as Invite).confirmed_fields;f.date=q.fields['data/confirmed_fields/date'];f.time=q.fields['data/confirmed_fields/time'];f.room=q.fields['data/confirmed_fields/room'];core=await communication(JSON.parse(canonical(doc.data)) as Invite,'invite');}
+  else {const f=(doc.data as Invite).confirmed_fields;f.date=q.fields['data/confirmed_fields/date'] as string;f.time=q.fields['data/confirmed_fields/time'] as string;f.room=q.fields['data/confirmed_fields/room'] as string;core=await communication(JSON.parse(canonical(doc.data)) as Invite,'invite');}
   const payload={schema:'AICV-016C-WEB-RUN-1',method:'BROWSER_DETERMINISTIC',engine_port_version:'0.1',request:q,request_sha256:await sha(canonical(q)),input_sha256:await sha(canonical(doc)),core,review_required:true,release_authorized:false} as const;
   need(bytes(canonical(payload)).length<=4000000,'RESULT_SIZE');
   return {...payload,result_sha256:await sha(canonical(payload))};

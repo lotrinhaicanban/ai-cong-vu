@@ -62,6 +62,53 @@ export const tasks = {
         "default": "P3"
       }
     ]
+  },
+  "SK09:compare": {
+    "title": "Đối chiếu hồ sơ",
+    "reference": "2cf185eba6f954f8eaa3d108763e8a333ea0cb2f59aeac4a3cc287f6665c0da0",
+    "fixture": "d2bf160e74d1d1e0f2393b655aca8adccb93365b8986435b8f8a46d06e34d49c",
+    "fields": [
+      {
+        "path": "data/declared_transfer_date",
+        "label": "Ngày bàn giao khai báo",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
+  },
+  "SK09:handover": {
+    "title": "Danh mục bàn giao",
+    "reference": "2cf185eba6f954f8eaa3d108763e8a333ea0cb2f59aeac4a3cc287f6665c0da0",
+    "fixture": "d2bf160e74d1d1e0f2393b655aca8adccb93365b8986435b8f8a46d06e34d49c",
+    "fields": [
+      {
+        "path": "data/declared_transfer_date",
+        "label": "Ngày bàn giao khai báo",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
+  },
+  "SK10:acknowledge": {
+    "title": "Xác nhận tiếp nhận",
+    "reference": "8c30bf3ee5c1aaea1d6f69aae43a51c5a18eddc9bc6e793dff568c3cf8ccefd1",
+    "fixture": "f256ea44743838e60cab9c194cfe714603b330e4a691c4df90bcb8a857c2c9ff",
+    "fields": [
+      {
+        "path": "data/confirmed_fields/received",
+        "label": "Số lượng nhận khai báo",
+        "kind": "int",
+        "min": 0,
+        "max": 1000,
+        "default": 2
+      },
+      {
+        "path": "data/confirmed_fields/date",
+        "label": "Ngày nhận",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
   }
 } as const;
 export type TaskId = keyof typeof tasks;

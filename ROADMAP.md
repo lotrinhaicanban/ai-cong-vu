@@ -189,3 +189,7 @@ Chủ dự án yêu cầu rà lại toàn lịch sử, sửa lệch định hư�
 ## TASK-WEB-016D · 19/12/2026 — Online Skill Bridge (lát giao ban)
 
 Chủ dự án duyệt FIX01 và lát nghiệp vụ giao ban. Bổ sung SK06 action-handoff và SK10 clarify, giữ 3 task C, liên kết B08/UD14; 5/30 route pilot, 25 chưa nối, 6 alias chặn, SK04 khóa riêng. Chuỗi 4 bước mẫu độc lập, chưa workflow tự chuyển dữ liệu (016E). [Thiết kế](research/TASK-WEB-016D-design.md) · [QA](research/TASK-WEB-016D-qa.md). Chờ duyệt lát tiếp theo; không merge/deploy, không phí AI API, production nguyên trạng.
+
+## TASK-WEB-016D2 · 19/12/2026 — Online Skill Bridge (lát quản lý hồ sơ)
+
+Chủ dự án duyệt D, bổ sung SK09 compare, handover và SK10 acknowledge. 8/30 route pilot, 22 chưa nối, 6 alias chặn; SK04 khóa riêng. Chuỗi điều hướng mẫu độc lập, metadata khai báo chứ không kiểm file thực; không tự chấp nhận hồ sơ, không gửi. [Thiết kế](research/TASK-WEB-016D2-design.md) · [QA](research/TASK-WEB-016D2-qa.md). Chờ duyệt lát tiếp; không API, merge/deploy.

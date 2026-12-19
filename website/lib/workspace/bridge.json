@@ -1,5 +1,5 @@
 {
-  "schema": "AICV-016D-SKILL-BRIDGE-1",
+  "schema": "AICV-016D2-SKILL-BRIDGE-1",
   "release_authorized": false,
   "skills": [
     {
@@ -172,7 +172,7 @@
     {
       "id": "SK09:compare",
       "title": "Đối chiếu dự kiến và nhận",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK09:versions",
@@ -192,7 +192,7 @@
     {
       "id": "SK09:handover",
       "title": "Dự thảo bàn giao",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK10:invite",
@@ -207,7 +207,7 @@
     {
       "id": "SK10:acknowledge",
       "title": "Xác nhận tiếp nhận",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK10:clarify",
@@ -230,5 +230,10 @@
     "SK06:action-handoff",
     "SK07:tracker",
     "SK10:clarify"
+  ],
+  "dossier_sequence": [
+    "SK09:compare",
+    "SK09:handover",
+    "SK10:acknowledge"
   ]
 }

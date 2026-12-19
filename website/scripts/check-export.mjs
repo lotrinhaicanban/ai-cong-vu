@@ -38,12 +38,14 @@ const fixturePins=[
   'd3aa519a7aeaa90d439648e1b1358ea6e55f4eb2168fb8aadafe5107645a3a6f',
   'f59c9c918659223d7badc09ea2c49077954b171e744edb134c4ba2d577c3ae69',
   'bfd8d1ea2be7d2a9c284ccbfb2cd89ec4522d1050800cede0286ac28e249bce1',
-  '0de5e671b46bfb2bf493e100f394d39c97fd555c74990dadf7d481885c91a8d6'
+  '0de5e671b46bfb2bf493e100f394d39c97fd555c74990dadf7d481885c91a8d6',
+  'd2bf160e74d1d1e0f2393b655aca8adccb93365b8986435b8f8a46d06e34d49c',
+  'f256ea44743838e60cab9c194cfe714603b330e4a691c4df90bcb8a857c2c9ff'
 ];
 for (const name of assets) {
   const data=readFileSync(new URL(name.replaceAll('\\','/'),out),'utf8');
   if(data.includes(pilotMarker))pilotCount++;
-  if(data.includes('AICV-016D-SKILL-BRIDGE-1'))bridgeCount++;
+  if(data.includes('AICV-016D2-SKILL-BRIDGE-1')||data.includes('AICV-016D-SKILL-BRIDGE-1'))bridgeCount++;
   if(!pilot)for(const pin of fixturePins)assert(!data.includes(pin),'Disabled pilot payload in '+name);
 }
 if(pilot){

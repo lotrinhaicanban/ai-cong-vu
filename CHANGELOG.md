@@ -260,3 +260,7 @@ Tổng audit chiều hướng dự án, bổ sung PROJECT-STATUS/PROJECT-LOG và
 ## 19/12/2026 — TASK-WEB-016D
 
 Online Skill Bridge draft: thêm view action-handoff (giữ nguyên lý do chặn/điều kiện/ref) và clarify (không suy hạn, không gửi); hướng dẫn 4 bước, danh mục trạng thái 36 task/10 Skill, liên kết B08/UD14 chỉ khi opt-in. Không đổi core, registry, fixture tham chiếu, snapshot, dependency hoặc quyền phân phối. [Thiết kế](research/TASK-WEB-016D-design.md) · [QA](research/TASK-WEB-016D-qa.md).
+
+## 19/12/2026 — TASK-WEB-016D2
+
+Online Skill Bridge draft: thêm SK09 compare/handover và SK10 acknowledge với fixture ghim, full-core parity, số lượng number nguyên và cổng review. Mở rộng trạng thái pilot 8 task và chuỗi dossier, liên kết UD12/UD23, giữ chuỗi giao ban. Không sửa core Python, registry, fixture gốc, snapshot, dependency, production, SK04. [Thiết kế](research/TASK-WEB-016D2-design.md) · [QA](research/TASK-WEB-016D2-qa.md).
