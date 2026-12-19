@@ -29,3 +29,6 @@ Chủ dự án duyệt WEB-016B: website đào tạo trực tuyến là sản ph
 ## WEB-016C — Workspace Online MVP (DRAFT)
 
 Đã viết mã tích hợp trực tiếp vào website: /workspace (local pilot flag), SK06 biên bản, SK07 theo dõi, SK10 thư mời. 18 parity so engine Python, 36 negative, 77 unittest kế thừa. Chưa đủ môi trường build/browser; không mở public, không yêu cầu học viên cài đặt. [Bàn giao](research/TASK-WEB-016C-handover.md).
+
+## Điểm bắt đầu khi tiếp tục dự án (19/12/2026)
+Đọc [PROJECT-STATUS.md](PROJECT-STATUS.md) (hiện trạng, cổng, bước tiếp theo) và [PROJECT-LOG.md](PROJECT-LOG.md) (nhật ký bắt buộc). [WEB-016C-FIX01 tổng rà soát](research/TASK-WEB-016C-FIX01-audit.md) · [QA](research/TASK-WEB-016C-FIX01-qa.md). Hồ sơ cũ giữ nguyên; không suy tiến độ production từ số commit/PR.

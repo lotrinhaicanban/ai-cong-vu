@@ -10,7 +10,7 @@ const pairs = [[1,3],[2,2],[2,5],[3,7],[4,4]];
 const errors = [];
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   try {
     const page = await browser.newPage({ permissions: ['clipboard-read','clipboard-write'], reducedMotion: 'reduce' });
     page.setDefaultTimeout(6000);

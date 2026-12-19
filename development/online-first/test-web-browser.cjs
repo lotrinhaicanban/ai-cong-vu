@@ -30,7 +30,7 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite'];
     count++;
    }else{
     await page.goto(new URL('/workspace/?task=SK04%3Aminutes',base).href);
-    await page.getByRole('alert').waitFor();
+    await page.getByRole('alert').filter({hasText:'Tác vụ hoặc tham số không hợp lệ'}).waitFor();
     assert.equal(await page.getByRole('button',{name:'Tạo bản nháp'}).count(),0);
     for(const task of tasks){
      await page.goto(new URL('/workspace/?task='+encodeURIComponent(task),base).href);
@@ -38,7 +38,10 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite'];
      assert.equal(await gate.isChecked(),false);
      const run=page.getByRole('button',{name:'Tạo bản nháp'});
      assert.equal(await run.isDisabled(),true);
+     assert.equal(await page.getByText('Xem nguồn mẫu trước khi tạo bản nháp',{exact:true}).count(),0);
      await gate.focus();await gate.press('Space');
+     const preview=page.getByText('Xem nguồn mẫu trước khi tạo bản nháp',{exact:true});await preview.click();
+     assert.equal(await preview.count(),1);
      if(task==='SK07:tracker')await page.getByLabel('Ngày đối chiếu').fill('2026-12-23');
      if(task==='SK10:invite'){await page.getByLabel('Ngày',{exact:true}).fill('2028-02-29');await page.getByLabel('Giờ',{exact:true}).fill('23:59');await page.getByLabel('Phòng giả lập').selectOption('P4');}
      await run.click();
@@ -50,6 +53,7 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite'];
      assert(!overflow,'page overflow '+width+' '+task);
      await gate.uncheck();assert.equal(await page.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).count(),0);
      assert.equal(await run.isDisabled(),true);
+     assert.equal(await preview.count(),0);
      await page.getByRole('button',{name:'Đặt lại'}).click();
      count++;
     }

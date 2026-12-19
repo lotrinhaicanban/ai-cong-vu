@@ -1,0 +1,28 @@
+# AI Công Vụ — Trạng thái hiện hành
+Cập nhật 19/12/2026 (+07) · WEB-016C-FIX01 · **Internal draft, không phát hành**.
+
+## Mục tiêu duy nhất
+Website đào tạo trực tuyến cho cán bộ/công chức, dễ học, dễ thực hành, sát nghiệp vụ. Học viên vào website bằng trình duyệt; không cài Workspace/Python/Office để học, không API key hoặc phí AI API bắt buộc. Hybrid = xử lý xác định tại trình duyệt, AI Free chỉ tùy chọn khi phù hợp, con người kiểm chứng. Không xử lý hồ sơ thật trong pilot.
+
+## Trạng thái theo bề mặt
+| Phần | Thực tế | Tiếp theo |
+|---|---|---|
+| Production V1.1 Beta | a8b2b54dfeb39a66ffab5e3d60492f1ac6f84ad2; 8 bài/40 bước, 30 ứng dụng, 29 biểu mẫu, 13 toolkit, 16 slide Premium | Giữ nguyên; chưa phát hành V2 |
+| WEB-013–016A | Core/fixture/validator, 10 Skill ứng viên, 36 task/6 alias chưa nối, 5 recipe và engine Office nội bộ | Tham chiếu dev/QA; không giao app cài đặt |
+| WEB-016B | Online First design, PR #48 draft | Lộ trình được duyệt |
+| WEB-016C | PR #49 draft: 3 route browser | FIX01: TECHNICAL_OK_SCOPE (2 build, 24 browser cases, 3 fault injection, 252 render) · chờ duyệt nghiệm thu kỹ thuật/phạm vi D |
+| WEB-016D | 27 task còn lại, 6 legacy alias chặn | Chờ chủ dự án duyệt, làm từng lát dọc theo nghiệp vụ; mỗi task cần parity |
+| WEB-016E | Workflow + Office trên browser | Chưa xây, chỉ tiếp tục khi D/gate liên quan đủ |
+| WEB-017 | UI/UX khóa học | Ưu tiên ngắn, trực quan, học thật; không đổi snapshot tùy tiện |
+| WEB-018 | Pilot học viên online | NOT RUN; chọn ít tình huống có giá trị, không buộc 384 ca |
+| WEB-019 | Readiness/release | NOT_GRANTED, chọn lọc file public-safe từ production sau phép riêng |
+
+## Cổng bất biến
+- SK04 BLOCKED_RECOVERY; T13 0/3, T11 0/3 khóa, ZIP/TXT không công khai; giữ MD self-check.
+- SK03-D03 DEBT-SK03-001; SK05-G01 DEBT-SK05-001; không suy PASS hay chuyển nhiệm vụ chưa duyệt.
+- Giữ 7/44 và 5/36 lịch sử, 39 NEED REVIEW, ma trận 384/180/360 NOT RUN độc lập; không cộng thành PASS.
+- QA kỹ thuật ≠ nghiệm thu chuyên môn/AI/UAT/Office/native/pháp lý; mọi đầu ra DỰ THẢO. Không sửa production, merge, deploy hoặc dùng ngân sách API.
+
+## Quản trị
+[Nhật ký dự án](PROJECT-LOG.md) · [Audit mới](research/TASK-WEB-016C-FIX01-audit.md) · [QA FIX01](research/TASK-WEB-016C-FIX01-qa.md) · [Lộ trình WEB-016B](research/TASK-WEB-016B-roadmap.md).
+Đọc trang này trước khi bắt đầu nhiệm vụ, xác minh GitHub HEAD/PR hiện hành, cập nhật sau mỗi checkpoint và trước khi bàn giao. Báo rõ phần chưa đạt; không tự tiến hành release.

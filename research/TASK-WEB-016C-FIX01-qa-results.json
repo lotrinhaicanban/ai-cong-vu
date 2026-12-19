@@ -1,0 +1,64 @@
+{
+  "schema": "AICV-WEB-016C-FIX01-QA-1",
+  "date": "2026-12-19",
+  "technical_state": "TECHNICAL_OK_SCOPE",
+  "release_authorized": false,
+  "environment": {
+    "node": "22.24.0",
+    "npm": "11.21.3",
+    "next": "15.5.29",
+    "playwright": "1.62.1",
+    "chromium": "158.0.8127.0",
+    "browser_distribution": "@sparticuz/chromium@158.0.1 dev-only"
+  },
+  "actual": {
+    "npm_packages": 403,
+    "lint_exit": 0,
+    "typecheck_exit": 0,
+    "default_export_text_assets": 83,
+    "default_engine_markers": 0,
+    "pilot_export_text_assets": 84,
+    "pilot_engine_markers": 2,
+    "browser_default": 6,
+    "browser_pilot": 18,
+    "browser_fault_injection": 3,
+    "full_reference_parity": 18,
+    "negative_contract": 36,
+    "worker_threads_checks": 5,
+    "python_tests": 77,
+    "sources": 29,
+    "toolkit_hashes": 13,
+    "lessons": 8,
+    "steps": 40,
+    "lab_pairs": 40,
+    "applications": 30,
+    "forms": 29,
+    "multi_ai_copy": 87,
+    "beta_render": 252,
+    "beta_links": 166,
+    "premium_slides": 16,
+    "locked_download_404s": 2,
+    "visual_screenshots_local": 3,
+    "ai_api_requests": 0,
+    "ai_api_cost_usd": 0
+  },
+  "initial_failures": [
+    "DEFAULT_PILOT_BUNDLE_LEAK",
+    "BROWSER_LOCATOR_STRICT",
+    "PYTHON_SERVER_404_DOCUMENT"
+  ],
+  "not_run": [
+    "human_uat",
+    "multi_ai_real",
+    "native_office",
+    "professional_acceptance",
+    "release",
+    "qa_wrapper_full_repeat"
+  ],
+  "constraints": {
+    "sk04": "LOCKED",
+    "t13": "0/3",
+    "t11": "0/3 LOCKED",
+    "production_sha": "a8b2b54dfeb39a66ffab5e3d60492f1ac6f84ad2"
+  }
+}

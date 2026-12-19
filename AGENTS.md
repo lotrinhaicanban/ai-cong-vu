@@ -22,3 +22,10 @@ Chỉ dùng dữ liệu giả lập hoặc công khai được phép sử dụng
 
 ## Hoàn thành
 Đầu ra đủ theo template, không có dữ liệu cấm, có kiểm tra thực tế hoặc ghi rõ chưa chạy. Nội dung dùng công vụ thật phải được chuyên môn và cơ quan duyệt trước.
+
+## Nhật ký dự án và cổng định hướng (WEB-016C-FIX01)
+- Phạm vi V1 ở trên là baseline lịch sử. Mục tiêu hiện hành đã được chủ dự án duyệt: **website đào tạo Online First** (8 bài hiện có, Workspace trong website, 10 Skill ứng viên). Học viên không cần cài phần mềm/launcher, không bắt buộc AI API hoặc nhập/copy hàng loạt prompt. Dev/QA ngoại tuyến và engine Python chỉ là công cụ tham chiếu.
+- **Bắt buộc ở mỗi nhiệm vụ:** trước khi thay đổi, đọc [PROJECT-STATUS.md](PROJECT-STATUS.md), [PROJECT-LOG.md](PROJECT-LOG.md), kế hoạch/QA liên quan và HEAD/PR thực tế. Ghi log khởi đầu: ngày/giờ theo +07, mã task, phạm vi được duyệt, base branch/SHA, mục tiêu người học và cổng không được vượt.
+- Cập nhật log theo từng checkpoint: phần đã kiểm, file thay đổi, lệnh/bằng chứng và kết quả thực; lỗi và cách sửa; việc chưa chạy/lý do; quyết định tiếp tục hoặc dừng. Không ghi khóa bí mật, hồ sơ thật, raw evidence, prompt riêng. Log append-only; nếu thông tin cũ sai, thêm đính chính có tham chiếu, không xóa lịch sử.
+- Sau QA, cập nhật PROJECT-STATUS (trạng thái hiện hành), ROADMAP, CHANGELOG và nhật ký trước commit; ghi branch/PR hoặc liên kết branch dự kiến rồi xác minh HEAD/PR khi bàn giao. GitHub là nguồn thực tế, không suy trạng thái từ báo cáo cũ. Không tự coi build/fixture parity là PASS nghiệp vụ, UAT, pháp lý hay phát hành.
+- Cổng bất biến trong giai đoạn này: production giữ nguyên; không merge/deploy; SK04 T13 0/3, T11 0/3 khóa, không runner/ZIP/TXT; giữ nợ D03/G01 và mọi bằng chứng. Chỉ triển khai nhiệm vụ kế tiếp sau phê duyệt phạm vi và cổng trước. Release chọn lọc từ production phải được duyệt riêng. Không ép học viên cài tools để thay cho QA developer.

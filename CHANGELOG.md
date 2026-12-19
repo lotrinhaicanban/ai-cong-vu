@@ -252,3 +252,7 @@ Chủ dự án duyệt điều chỉnh Online First: audit toàn bộ tree/47 PR
 ## 19/12/2026 — TASK-WEB-016C
 
 Professional Workspace Online MVP DRAFT: route /workspace trong website Next.js, Web Worker với 3 tác vụ giả lập (SK06 minutes, SK07 tracker, SK10 invite); links local test flag, cổng quyền, SHA và replay; không upload cài đặt, API, tự gửi hoặc duyệt. 18 reference parity, 36 ca từ chối, 77 unittest. Build/lint/typecheck/browser chưa chạy hết do thiếu môi trường. Giữ nguyên registry, engine gốc, 29 nguồn, 13 toolkit, Premium, lịch sử, production và SK04; thêm guard branch. [QA](research/TASK-WEB-016C-qa.md).
+
+## 19/12/2026 — TASK-WEB-016C-FIX01
+
+Tổng audit chiều hướng dự án, bổ sung PROJECT-STATUS/PROJECT-LOG và quy tắc append-only trong AGENTS. Khắc phục leak bundle thử nghiệm khi flag tắt (tái hiện scanner thực), tách tsconfig default/pilot; thêm xem nguồn mẫu trước run, sửa test selector, test lỗi UI timeout/revoke/switch, QA một lệnh và local static 404 server. [Audit](research/TASK-WEB-016C-FIX01-audit.md) · [QA thực tế](research/TASK-WEB-016C-FIX01-qa.md). Giữ lockfile, engine/fixture/registry, 8 bài/30 ứng dụng, cổng SK04, nợ, production. Không phí AI API, không merge/deploy.

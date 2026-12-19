@@ -5,7 +5,7 @@ import lessons from '../content/lessons.json' with { type: 'json' };
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv[2] || 'http://127.0.0.1:3238';
 const key = 'ai-cong-vu:completed-lessons';
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   page.setDefaultTimeout(6000);
