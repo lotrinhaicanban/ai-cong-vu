@@ -1,5 +1,6 @@
 'use client';
 
+import { workspaceHref } from '../../lib/workspace/links';
 import Workbench from './workbench';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
@@ -44,6 +45,7 @@ function WorkCard({ item, open }: { item: Application; open: () => void }) {
       </>}
     </details>
     <div className={styles.actions}>
+      {workspaceHref(item.id) && <Link href={workspaceHref(item.id)!}>Thực hành trực tiếp (mẫu liên quan)</Link>}
       <button type="button" className="btn" onClick={open}>{item.status === 'Đang phát triển' ? 'Tự đối chiếu' : 'Tạo prompt'}<span className={styles.sr}> {item.id}</span></button>
       {lesson ? <>
         <Link href={'/lab/?' + lesson.query}>Thực hành {lesson.code}</Link>

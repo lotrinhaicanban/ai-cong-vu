@@ -27,3 +27,34 @@ for (const file of readdirSync(out,{ recursive: true })) {
 }
 assert(count > 20);
 console.log('Static export checked:',count,'files, 13 pinned downloads, no SK04 quickstart signatures');
+
+// WEB-016C: regression gates for default and opt-in static output.
+const pilot = process.env.NEXT_PUBLIC_AICV_WORKSPACE_PILOT === '1';
+const workspaceHtml=readFileSync(new URL('workspace/index.html',out),'utf8');
+const assets=readdirSync(out,{recursive:true}).filter(f=>/\.(?:html|js|json|txt|md|map|rsc)$/i.test(f));
+const pilotMarker='AICV-016C-WEB-RUN-1';
+let pilotCount=0;
+const fixturePins=[
+  'd3aa519a7aeaa90d439648e1b1358ea6e55f4eb2168fb8aadafe5107645a3a6f',
+  'f59c9c918659223d7badc09ea2c49077954b171e744edb134c4ba2d577c3ae69',
+  'bfd8d1ea2be7d2a9c284ccbfb2cd89ec4522d1050800cede0286ac28e249bce1'
+];
+for (const name of assets) {
+  const data=readFileSync(new URL(name.replaceAll('\\','/'),out),'utf8');
+  if(data.includes(pilotMarker))pilotCount++;
+  if(!pilot)for(const pin of fixturePins)assert(!data.includes(pin),'Disabled pilot payload in '+name);
+}
+if(pilot){
+  assert(pilotCount>0,'Opt-in worker code missing');
+  assert(workspaceHtml.includes('Workspace thực hành'));
+  for(const [path,task] of [['lab/index.html',null],['ung-dung/index.html','SK06%3Aminutes']]){
+    const html=readFileSync(new URL(path,out),'utf8');
+    assert(html.includes('/workspace/'),'Missing pilot entry '+path);
+    if(task)assert(html.includes(task),'Missing related task '+path);
+  }
+} else {
+  assert.equal(pilotCount,0,'Disabled pilot worker found');
+  assert(workspaceHtml.includes('Chưa mở cho học viên'));
+  assert(!readFileSync(new URL('lab/index.html',out),'utf8').includes('/workspace/'),'Disabled lab link visible');
+}
+console.log('Workspace export gate:',pilot?'opt-in':'disabled',pilotCount,'engine markers');

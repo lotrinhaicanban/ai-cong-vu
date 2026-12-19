@@ -25,3 +25,7 @@ Website [AI Công Vụ Beta](https://ai-cong-vu-website.vercel.app/) phục vụ
 ## Định hướng Online First — 18/12/2026
 
 Chủ dự án duyệt WEB-016B: website đào tạo trực tuyến là sản phẩm chính; Professional Workspace là chức năng trong website, không yêu cầu học viên cài Python hay phần mềm. Engine/Office/launcher ngoại tuyến WEB-013–016A giữ cho dev/QA tham chiếu. [Thiết kế Online First](research/TASK-WEB-016B-architecture.md) · [Lộ trình](research/TASK-WEB-016B-roadmap.md). Đây là thiết kế, chưa triển khai lên production. SK04 khóa và không phí AI API; phát hành phải được duyệt riêng.
+
+## WEB-016C — Workspace Online MVP (DRAFT)
+
+Đã viết mã tích hợp trực tiếp vào website: /workspace (local pilot flag), SK06 biên bản, SK07 theo dõi, SK10 thư mời. 18 parity so engine Python, 36 negative, 77 unittest kế thừa. Chưa đủ môi trường build/browser; không mở public, không yêu cầu học viên cài đặt. [Bàn giao](research/TASK-WEB-016C-handover.md).

@@ -1,0 +1,30 @@
+"""Re-run pinned Python engines; no AI/API, no saved raw results under repo."""
+import json
+import sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "development/professional-workspace/mvp"))
+import runner
+def main():
+    dest = Path(sys.argv[1]).resolve()
+    if dest.is_relative_to(ROOT):
+        raise SystemExit("Golden output must be outside repository")
+    reg = runner.registry()
+    cases = [("SK06:minutes", {})]
+    cases += [("SK07:tracker", {"data/as_of": day}) for day in [
+        "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-18", "2026-12-23",
+        "2026-12-24", "2000-02-29", "0001-01-01", "9999-12-31"]]
+    cases += [("SK10:invite", {"data/confirmed_fields/date": d, "data/confirmed_fields/time": t, "data/confirmed_fields/room": r}) for d,t,r in [
+        ("2026-12-18","08:00","P3"), ("2026-12-18","00:00","P1"), ("2026-12-18","23:59","P2"),
+        ("2028-02-29","12:30","P4"), ("2000-02-29","09:01","P1"), ("1900-02-28","01:00","P2"),
+        ("0001-01-01","00:00","P4"), ("9999-12-31","23:59","P3")]]
+    out = []
+    for i,(tid,fields) in enumerate(cases):
+        q = runner.make_request(tid,reg,f"{i:032x}",fields)
+        res = runner.execute(q,reg,ROOT)
+        core = json.loads(next(a["text"] for a in res["artifacts"] if a["name"] == "result.json"))
+        out.append(dict(task=tid,fields=fields,core=core,input_sha256=res["input_sha256"]))
+    dest.write_text(json.dumps(out,ensure_ascii=False),encoding="utf-8")
+    print(f"{len(out)} reference reruns")
+if __name__ == "__main__":
+    main()

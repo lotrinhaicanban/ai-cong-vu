@@ -177,3 +177,7 @@ Chủ dự án duyệt kết thúc WEB-015 và triển khai Professional Workspa
 ## TASK-WEB-016B · 18/12/2026 — Online First (định hướng được duyệt)
 
 Kết thúc hướng đóng gói ứng dụng Windows cho học viên. Tổng kiểm kê GitHub, thiết kế Workspace trong website Next.js static, port deterministic TS trong browser; 3 route đầu tại WEB-016C, 27 ứng viên tiếp tại WEB-016D, 6 legacy alias chưa nối. WEB-016E workflow/Office trực tuyến theo gate, WEB-017 UI/UX học, WEB-018 UAT, WEB-019 readiness. [Bàn giao](research/TASK-WEB-016B-handover.md) · [Lộ trình thay thế](research/TASK-WEB-016B-roadmap.md). Không cài phần mềm cho học viên, không API, không merge/deploy, khóa SK04. 016A giữ dev/QA; không phát hành.
+
+## TASK-WEB-016C · 19/12/2026 — Workspace Online MVP
+
+Chủ dự án duyệt thực hiện C. Mã ba task trên website đã phát triển, parity xác định đã kiểm độc lập, build/browser còn BLOCKED. Không merge/deploy, giữ khóa SK04. [QA](research/TASK-WEB-016C-qa.md). Chưa qua cổng C; hoàn tất build/lint/typecheck/static scan/browser trước khi xin duyệt D.
