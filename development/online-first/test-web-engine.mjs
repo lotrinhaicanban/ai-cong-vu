@@ -28,7 +28,7 @@ async function reject(f,code){await assert.rejects(f,code?new RegExp(code):undef
 await reject(()=>makeRequest('SK06:minutes',{},false),'PERMISSION');
 for(const [key,value,code] of [
  ['permission',false,'PERMISSION'],['permission','true','PERMISSION'],['scope','real','PERMISSION'],['suspected_sensitive',true,'PERMISSION'],
- ['task_id','SK04:ocr','TASK_BLOCKED'],['task_id','SK08:claim-check','TASK_BLOCKED'],['task_id','__proto__','TASK_BLOCKED'],
+ ['task_id','SK04:ocr','TASK_BLOCKED'],['task_id','SK08:effectiveness','TASK_BLOCKED'],['task_id','__proto__','TASK_BLOCKED'],
  ['task_id','sk06:minutes','TASK_BLOCKED'],['schema','AICV-015B-REQUEST-1','REQUEST_SCHEMA'],['run_id','1','RUN_ID'],
  ['registry_sha256','0','REQUEST_PIN'],['reference_engine_sha256','0','REQUEST_PIN'],['fixture_raw_sha256','0','REQUEST_PIN'],
  ['fields_sha256','0','FIELD_HASH'],['secret','data','REQUEST_SCHEMA'],['fields',{},'FIELD_SET']]){
@@ -93,6 +93,38 @@ for(const [req,fields] of [[ack,{...ack.fields,'data/confirmed_fields/approval':
 for(const req of [dc.request,dh,ack])await reject(()=>run(req,fixtures[req.task_id]+' '),'FIXTURE_PIN');
 await reject(()=>run(ack,fixtures[compare.task_id]),'FIXTURE_PIN');
 await reject(()=>run(compare,fixtures[ack.task_id]),'FIXTURE_PIN');
-await reject(()=>makeRequest('SK09:inventory',{},true));
+await reject(()=>makeRequest('SK09:inventory',{},true),'FIELD_SET');
 await reject(()=>makeRequest('SK09:duplicate',{},true));
-console.log('Contract negative:',negatives,'; handoff/clarify/dossier/acknowledge explicit invariants checked');
+const source=await makeRequest('SK08:claim-check',{'data/as_of':'2026-12-16'},true);
+const sr=await run(source,fixtures[source.task_id]);
+const sc=sr.core;
+assert.equal(sc.source_register.length,3);assert.equal(sc.quote_table.length,5);assert.equal(sc.claims.length,4);
+assert.deepEqual(sc.source_register.map(x=>x.source_state),['DECLARED_METADATA_REVIEW','DECLARED_METADATA_REVIEW','UNKNOWN_REVIEW']);
+assert.deepEqual(sc.scope_comparison.map(x=>x.scope_literal),['DECLARED_LITERAL_MATCH','DECLARED_LITERAL_MATCH','DECLARED_LITERAL_MATCH','DECLARED_LITERAL_DIFFERENCE','UNKNOWN']);
+assert.deepEqual(sc.conflicts.map(x=>x.state),['DIFFERENT_DECLARED_VALUES_REVIEW','UNKNOWN_INCOMPLETE_REVIEW']);
+assert.deepEqual(sc.claims.map(x=>x.state),['UNKNOWN_REVIEW','QUOTE_EXISTS_NEED_SEMANTIC_REVIEW','UNKNOWN_REVIEW','UNKNOWN_REVIEW']);
+for(const c of cases.filter(c=>c.task.startsWith('SK08:'))){
+ assert.equal(c.core.legal_validity,'UNKNOWN_NOT_VERIFIED');assert.equal(c.core.legal_conclusion,false);assert.equal(c.core.dispatch,false);
+ assert(c.core.source_register.every(x=>!x.official_source_verified));
+ assert(c.core.quote_table.every(x=>!x.semantic_verified&&!x.law_verified));
+ assert(c.core.scope_comparison.every(x=>x.applicability==='UNKNOWN_NOT_VERIFIED'&&x.legal_validity==='UNKNOWN_NOT_VERIFIED'));
+ assert(c.core.claims.every(x=>!x.claim_verified));assert(c.core.conflicts.every(x=>!x.legal_conflict_verified&&x.preferred_citation===null));
+}
+const inv=await makeRequest('SK09:inventory',compare.fields,true);const ir=await run(inv,fixtures[inv.task_id]);
+assert.equal(ir.core.view.expected.length,5);assert.equal(ir.core.view.inventory.length,7);
+assert.equal(ir.core.actual_files_opened,0);assert.equal(ir.core.dossier_accepted,false);
+for(const value of ['0000-01-01','2026-02-30','2026-12-16\n',20261216,null]){
+ const fields={'data/as_of':value};await reject(()=>validateRequest({...source,fields}),'FIELD_VALUE');
+}
+for(const fields of [{...source.fields,'data/declared_scope':'Tổ B'},{...source.fields,'data/source_packet/0/text':'Tự ban hành'},{...source.fields,'data/source_metadata/0/review_confirmed':true},{...inv.fields,'data/received_manifest/0/name':'../private'}]){
+ const req=Object.hasOwn(fields,'data/as_of')?source:inv;await reject(()=>validateRequest({...req,fields}),'FIELD_SET');
+}
+for(const id of ['SK08:effectiveness','SK08:conflict','SK08:questions','SK09:versions','SK09:toc'])await reject(()=>validateRequest({...source,task_id:id}),'TASK_BLOCKED');
+for(const id of ['SK08:source-list','SK08:scope-check','SK08:claim-check','SK09:inventory']){
+ const req=await makeRequest(id,id.startsWith('SK08:')?source.fields:compare.fields,true);
+ await reject(()=>run(req,fixtures[id]+' '),'FIXTURE_PIN');
+}
+await reject(()=>run(source,fixtures[inv.task_id]),'FIXTURE_PIN');
+await reject(()=>run(inv,fixtures[source.task_id]),'FIXTURE_PIN');
+await reject(()=>makeRequest('SK08:source-list',source.fields,false),'PERMISSION_OR_SCOPE');
+console.log('Contract negative:',negatives,'; handoff/clarify/dossier/acknowledge/source claims and inventory explicit invariants checked');

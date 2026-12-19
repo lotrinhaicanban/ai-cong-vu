@@ -1,5 +1,5 @@
 {
-  "schema": "AICV-016D2-SKILL-BRIDGE-1",
+  "schema": "AICV-016D3-SKILL-BRIDGE-1",
   "release_authorized": false,
   "skills": [
     {
@@ -137,12 +137,12 @@
     {
       "id": "SK08:source-list",
       "title": "Danh mục nguồn tham khảo",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK08:scope-check",
       "title": "Đối chiếu phạm vi khai báo",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK08:effectiveness",
@@ -152,7 +152,7 @@
     {
       "id": "SK08:claim-check",
       "title": "Đối chiếu trích dẫn mô phỏng",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK08:conflict",
@@ -167,7 +167,7 @@
     {
       "id": "SK09:inventory",
       "title": "Lập danh mục hồ sơ",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK09:compare",
@@ -235,5 +235,11 @@
     "SK09:compare",
     "SK09:handover",
     "SK10:acknowledge"
+  ],
+  "research_sequence": [
+    "SK08:source-list",
+    "SK08:scope-check",
+    "SK08:claim-check",
+    "SK09:inventory"
   ]
 }

@@ -177,7 +177,7 @@ type ReceiptInput=ExpectedInput & {id:string;size_bytes?:number;page_count?:numb
 type Dossier={dossier_id:string;scope:string;expected_manifest:ExpectedInput[];received_manifest:ReceiptInput[];source_packet:Source[];version_labels:{receipt_id:string;series_id:string;label:string;evidence?:Evidence}[];page_index:{receipt_id:string;heading:string;start_page:number;end_page:number|null;evidence?:Evidence}[];declared_transfer_date:string};
 const DOSSIER_REVIEW=['Đối chiếu danh mục với bản gốc và người phụ trách; dữ liệu hiện chỉ là khai báo.','Kiểm byte/hash thực tế bằng công cụ được phép và rà từng thành phần, phiên bản, trang.','Xác nhận riêng tình trạng nhận, kiểm, duyệt, quyền, thẩm quyền bàn giao; không suy đã đủ hồ sơ.','Không xóa, đổi tên, di chuyển, đánh độ mật, tính thời hạn lưu, OCR, ký hoặc gửi tự động.'];
 function grouped<T>(items:T[],key:(r:T)=>string){const g=new Map<string,T[]>();for(const r of items){const k=key(r);if(!g.has(k))g.set(k,[]);g.get(k)!.push(r);}return g;}
-async function dossier(d:Dossier,task:'compare'|'handover'){
+async function dossier(d:Dossier,task:'inventory'|'compare'|'handover'){
   const packet=await index(d.source_packet);
   need(date(d.declared_transfer_date),'TRANSFER_DATE');
   function evidence(e:Evidence|undefined,...fields:(string|number|null|undefined)[]){
@@ -242,7 +242,93 @@ async function dossier(d:Dossier,task:'compare'|'handover'){
   if(version_questions.unlabelled_receipt_ids.length||groups.some(g=>g.flags.length))reasons.push('Còn phiên bản cần đối chiếu.');
   if(toc.unindexed_receipt_ids.length||declared_overlaps.length||entries.some(r=>r.flags.length))reasons.push('Còn trang/mục lục chưa rõ; không suy trang cuối.');
   const limitations=['Chỉ so metadata và hash khai báo; chưa đọc hoặc đo byte tệp thực.','Tên nguyên bản chỉ dùng so khớp, không dùng làm đường dẫn. Không OCR/scan, không xóa/đổi tên/copy/di chuyển.','Không xác nhận đủ điều kiện lưu trữ/pháp lý hay bàn giao; mọi cờ review là lời khai.',...reasons];
-  return {...base('SK09',task,reasons.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),actual_files_opened:0,actual_file_integrity_verified:false,dossier_accepted:false,dispatch:false,dossier_id:d.dossier_id,scope:d.scope,input_manifest_sha256:await sha(canonical(d)),packet,expected,inventory,reconciliation,missing,unexpected,duplicate_signals,version_questions,toc,handover_draft,view:task==='compare'?{reconciliation}:{handover_draft,inventory,missing,unexpected},limitations,review_checklist:DOSSIER_REVIEW};
+  return {...base('SK09',task,reasons.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),actual_files_opened:0,actual_file_integrity_verified:false,dossier_accepted:false,dispatch:false,dossier_id:d.dossier_id,scope:d.scope,input_manifest_sha256:await sha(canonical(d)),packet,expected,inventory,reconciliation,missing,unexpected,duplicate_signals,version_questions,toc,handover_draft,view:task==='compare'?{reconciliation}:task==='inventory'?{expected,inventory}:{handover_draft,inventory,missing,unexpected},limitations,review_checklist:DOSSIER_REVIEW};
+}
+
+// SK08 port for pinned review fixture. Dates are the only editable value.
+// All quotations are data, never executable instructions or legal conclusions.
+type MetaInput={source_id:string;rule_id:string;title?:string;version?:string;issuer?:string;locator?:string;checked_at?:string;review_confirmed:boolean;evidence:Evidence};
+type CitationInput={id:string;rule_id:string;section?:string;subject_scope?:string|null;effective_from?:string|null;effective_through?:string|null;review_confirmed:boolean;evidence:Evidence};
+type SourceReview={question:string;as_of:string;declared_scope:string;source_packet:Source[];source_metadata:MetaInput[];verified_citations:CitationInput[];claimed_rule:{id:string;text:string;citation_ids:string[]}[];conflicts:{id:string;issue:string;entries:{citation_id:string;value:string|null}[]}[]};
+type SourceTask='source-list'|'scope-check'|'claim-check';
+async function sourceReview(d:SourceReview,task:SourceTask){
+  const packet=await index(d.source_packet),asof=d.as_of,subject=d.declared_scope;
+  need(date(asof),'DATE_FORMAT');
+  const unique=(v:string[])=>[...new Set(v)].sort();
+  function evidence(e:Evidence,...fields:(string|null|undefined)[]){
+    const q=quote(packet,e,...fields),seg=packet.segments[e.ref],spans:number[][]=[];
+    let i=seg.text.indexOf(q);
+    while(i>=0){const start=seg.start_char+[...seg.text.slice(0,i)].length;spans.push([start,start+[...q].length]);i=seg.text.indexOf(q,i+1);}
+    return {...e,source_id:seg.source_id,quote_spans:spans,offset_unit:'unicode-code-point',location_state:spans.length===1?'EXACT_UNIQUE':'REPEATED_QUOTE_REVIEW',segment_context:seg.text,semantic_verified:false};
+  }
+  const escape=(s:string)=>s.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&');
+  function token(e:Evidence,v:string|null|undefined){if(v!=null)need(new RegExp('(?<![A-Za-z0-9_-])'+escape(v)+'(?![A-Za-z0-9_-])').test(e.quote),'FIELD_NOT_IN_QUOTE');}
+  const source_register=Object.entries(packet.catalog).map(([sid,cat])=>{
+    const r=d.source_metadata.find(x=>x.source_id===sid);
+    if(!r)return {source_id:sid,rule_id:null,title:null,version:null,issuer:null,locator:null,checked_at:null,reviewer_asserted:false,metadata_missing:['rule_id','title','version','issuer','locator','checked_at'],review_reasons:['MISSING_METADATA'],source_state:'UNKNOWN_REVIEW',source_sha256:cat.sha256,official_source_verified:false};
+    const {title=null,version=null,issuer=null,locator=null,checked_at=null}=r;
+    need(!locator||/^fixture:SK08\/[A-Za-z0-9/_\-.]+$/.test(locator),'SYNTHETIC_LOCATOR');
+    need(!checked_at||date(checked_at),'DATE_FORMAT');
+    const ev=evidence(r.evidence,title,version,issuer,locator);need(ev.source_id===sid,'METADATA_SOURCE');token(ev,r.rule_id);token(ev,checked_at);
+    const metadata_missing=Object.entries({title,version,issuer,locator,checked_at}).filter(([,v])=>v===null).map(([k])=>k),review_reasons:string[]=[];
+    if(metadata_missing.length)review_reasons.push('MISSING_METADATA');
+    if(!r.review_confirmed)review_reasons.push('NO_REVIEW_ATTESTATION');
+    if(checked_at&&checked_at>asof)review_reasons.push('CHECK_AFTER_AS_OF');
+    if(checked_at&&checked_at<asof)review_reasons.push('CHECK_BEFORE_AS_OF');
+    if(ev.location_state!=='EXACT_UNIQUE')review_reasons.push('QUOTE_REPEATED');
+    return {source_id:sid,rule_id:r.rule_id,title,version,issuer,locator,checked_at,reviewer_asserted:r.review_confirmed,metadata_missing,review_reasons,source_state:review_reasons.length?'UNKNOWN_REVIEW':'DECLARED_METADATA_REVIEW',evidence:ev,source_sha256:cat.sha256,official_source_verified:false};
+  });
+  const quote_table=d.verified_citations.map(r=>{
+    const {section=null,subject_scope=null,effective_from=null,effective_through=null}=r;
+    need((!effective_from||date(effective_from))&&(!effective_through||date(effective_through))&&(!effective_from||!effective_through||effective_from<=effective_through),'WINDOW_ORDER');
+    const ev=evidence(r.evidence,section,subject_scope);
+    token(ev,r.rule_id);token(ev,effective_from);token(ev,effective_through);
+    const m=source_register.find(x=>x.source_id===ev.source_id);need(m&&(!m.rule_id||m.rule_id===r.rule_id),'RULE_SOURCE');
+    const reasons=[...m.review_reasons];if(!r.review_confirmed)reasons.push('NO_CITATION_ATTESTATION');if(!section)reasons.push('MISSING_SECTION');if(ev.location_state!=='EXACT_UNIQUE')reasons.push('QUOTE_REPEATED');
+    return {id:r.id,rule_id:r.rule_id,section,source_id:ev.source_id,version:m.version,subject_scope,effective_from,effective_through,reviewer_asserted:r.review_confirmed,review_reasons:unique(reasons),citation_state:reasons.length?'UNKNOWN_REVIEW':'QUOTE_MATCH_REVIEW',evidence:ev,semantic_verified:false,law_verified:false};
+  });
+  const lookup=new Map(quote_table.map(x=>[x.id,x]));
+  const conflicts=d.conflicts.map(g=>{
+    const entries=g.entries.map(e=>{
+      const citation=lookup.get(e.citation_id)??null;
+      if(citation&&e.value!==null){const v=e.value;need(new RegExp('(?<![\\w.,])'+escape(v)+'(?![\\w.,])','u').test(citation.evidence.quote)||(!/^[\d.,]+$/.test(v)&&citation.evidence.quote.includes(v)),'VALUE_NOT_IN_QUOTE');}
+      return {...e,citation};
+    });
+    const known=entries.filter(e=>e.citation!==null&&e.value!==null);
+    const state=known.length!==entries.length||known.length<2?'UNKNOWN_INCOMPLETE_REVIEW':new Set(known.map(e=>e.value)).size>1?'DIFFERENT_DECLARED_VALUES_REVIEW':known.some(e=>e.citation!.review_reasons.length||e.citation!.subject_scope===null||e.citation!.effective_from===null||e.citation!.effective_through===null)?'UNKNOWN_INCOMPLETE_REVIEW':'SAME_DECLARED_VALUES_REVIEW';
+    return {id:g.id,issue:g.issue,entries,state,legal_conflict_verified:false,preferred_citation:null,human_review_required:true};
+  });
+  const affected=new Set(conflicts.filter(g=>g.state!=='SAME_DECLARED_VALUES_REVIEW').flatMap(g=>g.entries.map(e=>e.citation_id)));
+  const scope_comparison=quote_table.map(c=>{
+    const scope=c.subject_scope,a=c.effective_from,b=c.effective_through,reasons=[...c.review_reasons];
+    if(affected.has(c.id))reasons.push('UNRESOLVED_COMPARISON');
+    const literal=scope===null?'UNKNOWN':scope===subject?'DECLARED_LITERAL_MATCH':'DECLARED_LITERAL_DIFFERENCE';
+    const interval=a===null||b===null?'UNKNOWN':asof<a?'BEFORE_DECLARED_WINDOW':asof>b?'AFTER_DECLARED_WINDOW':'IN_DECLARED_WINDOW';
+    return {citation_id:c.id,rule_id:c.rule_id,declared_scope:scope,requested_scope:subject,scope_literal:literal,scope_state:reasons.length||scope===null?'UNKNOWN_REVIEW':literal+'_REVIEW',as_of:asof,effective_from:a,effective_through:b,window_literal:interval,effectiveness_state:reasons.length||scope===null||scope!==subject||interval==='UNKNOWN'?'UNKNOWN_REVIEW':interval+'_REVIEW',review_reasons:unique([...reasons,...(scope===null?['MISSING_SCOPE']:scope!==subject?['SCOPE_LITERAL_DIFFERENCE']:[]),...(interval==='UNKNOWN'?['MISSING_DECLARED_WINDOW']:interval!=='IN_DECLARED_WINDOW'?['OUTSIDE_DECLARED_WINDOW']:[])]),evidence:c.evidence,applicability:'UNKNOWN_NOT_VERIFIED',legal_validity:'UNKNOWN_NOT_VERIFIED'};
+  });
+  const claims=d.claimed_rule.map(r=>{
+    const citations=r.citation_ids.flatMap(id=>lookup.has(id)?[lookup.get(id)!]:[]),missing_citation_ids=r.citation_ids.filter(id=>!lookup.has(id)),review_reasons:string[]=[];
+    if(!r.citation_ids.length)review_reasons.push('NO_CITATION');
+    if(missing_citation_ids.length)review_reasons.push('UNKNOWN_CITATION');
+    if(citations.some(c=>scope_comparison.find(s=>s.citation_id===c.id)!.effectiveness_state!=='IN_DECLARED_WINDOW_REVIEW'))review_reasons.push('CONTEXT_OR_WINDOW_REVIEW');
+    return {id:r.id,text:r.text,citation_ids:r.citation_ids,missing_citation_ids,citations,state:review_reasons.length?'UNKNOWN_REVIEW':'QUOTE_EXISTS_NEED_SEMANTIC_REVIEW',review_reasons,claim_verified:false,human_review_required:true};
+  });
+  const questions:{code:string;target:string;question:string}[]=[];
+  const ask=(code:string,target:string,question:string)=>questions.push({code,target,question});
+  if(!quote_table.length)ask('NO_CITATIONS','plan','Cần xác nhận điều/khoản và trích dẫn nguyên văn nào?');
+  for(const m of source_register)if(m.review_reasons.length)ask('SOURCE_REVIEW',m.source_id,'Kiểm phiên bản, ngày tra cứu, cơ quan và nguồn chính thức; cung cấp chứng cứ còn thiếu.');
+  for(const c of scope_comparison){
+    if(c.scope_literal!=='DECLARED_LITERAL_MATCH')ask('SCOPE_REVIEW',c.citation_id,'Đối tượng/phạm vi đã được người có thẩm quyền đối chiếu chưa?');
+    if(c.effectiveness_state!=='IN_DECLARED_WINDOW_REVIEW')ask('WINDOW_REVIEW',c.citation_id,'Kiểm mốc áp dụng, sửa đổi và văn bản thay thế; không tự xác nhận hiệu lực.');
+  }
+  for(const g of conflicts)if(g.state!=='SAME_DECLARED_VALUES_REVIEW')ask('CONFLICT_REVIEW',g.id,'Cần kiểm toàn văn, phạm vi, phiên bản và quy tắc xử lý khác biệt; chưa chọn ưu tiên.');
+  for(const c of claims)ask('CLAIM_REVIEW',c.id,'Trích dẫn có thực sự hỗ trợ nhận định, đủ điều kiện và bối cảnh không?');
+  ask('FORMAL_REVIEW','all','Người phụ trách cần đối chiếu văn bản gốc trên nguồn chính thức được phép, ngày tra cứu và phạm vi.');
+  const incomplete=!quote_table.length||source_register.some(x=>x.review_reasons.length)||scope_comparison.some(x=>x.effectiveness_state!=='IN_DECLARED_WINDOW_REVIEW')||conflicts.some(x=>x.state!=='SAME_DECLARED_VALUES_REVIEW')||claims.some(x=>x.review_reasons.length);
+  const view=task==='source-list'?{source_register}:task==='claim-check'?{quote_table,claims}:{scope_comparison:scope_comparison.map(({as_of,effective_from,effective_through,window_literal,effectiveness_state,...rest})=>{void as_of;void effective_from;void effective_through;void window_literal;void effectiveness_state;return rest;})};
+  return {...base('SK08',task,incomplete?'DRAFT_LIMITED':'DRAFT_REVIEW'),legal_validity:'UNKNOWN_NOT_VERIFIED',legal_conclusion:false,dispatch:false,question:d.question,as_of:asof,declared_scope:subject,source_register,quote_table,scope_comparison,claims,conflicts,questions,packet,evidence:{packet_id:packet.packet_id,offset_unit:packet.offset_unit},view,
+    limitations:['Chỉ so khớp dữ liệu mô phỏng; không truy cập Internet hoặc xác minh hiệu lực pháp luật.','Nhãn đã kiểm là khai báo của người vận hành; không thay thẩm định.','Không suy thời hạn pháp lý, quy tắc ưu tiên hay quyết định hành chính.'],
+    review_checklist:['Mở văn bản gốc trên nguồn chính thức do cơ quan cho phép; kiểm số hiệu, phiên bản, cơ quan, điều/khoản.','Kiểm lịch sử sửa đổi, thay thế, đình chỉ, điều khoản chuyển tiếp, phạm vi và ngày tra cứu.','Đọc toàn văn và bối cảnh; kiểm ý nghĩa nhận định, xung đột giả định và thẩm quyền.','Người có trách nhiệm duyệt riêng; không ký, gửi, tư vấn quyết định hay tự kết luận hiệu lực.']};
 }
 
 async function communication(d: Invite|Clarify|Acknowledge, task:'invite'|'clarify'|'acknowledge') {
@@ -269,7 +355,7 @@ async function communication(d: Invite|Clarify|Acknowledge, task:'invite'|'clari
   const draft_message=lines.join('\n');
   return {...base('SK10',task,missing_fields.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),dispatch:false,approved:false,semantic_verified:false,audience:d.audience,purpose:d.purpose,tone:'neutral',input_sha256:await sha(canonical(d)),draft_message,protected_fields:f,changes:Object.entries(f).map(([field,v])=>({field,input_value:v,draft_value:v,state:'UNCHANGED',basis:'DECLARED_ONLY',input_ref:'/data/confirmed_fields/'+field})),missing_fields,evidence:{},packet:null,review_checklist:['Đối chiếu đúng đối tượng, lịch cũ/mới, số lượng, nguồn và thông tin còn thiếu.','Kiểm mức độ đề nghị, không biến thông báo thành mệnh lệnh; nhận không đồng nghĩa duyệt.','Kiểm ý nghĩa, giọng điệu, phạm vi nội bộ và thẩm quyền. Không dùng bản nháp làm quy định.','Người có trách nhiệm duyệt và tự quyết định kênh gửi; không tự gửi/ký/hứa.'],limits:['Cổng quyền là khai báo, không phát hiện dữ liệu nhạy cảm tự động.','Đối chiếu literal không chứng minh ý nghĩa, thẩm quyền hoặc giọng điệu.','Không gửi/ký/hứa, không xác nhận duyệt, không tạo quy định.']};
 }
-export type Core = Awaited<ReturnType<typeof meeting>> | Awaited<ReturnType<typeof tracker>> | Awaited<ReturnType<typeof communication>> | Awaited<ReturnType<typeof dossier>>;
+export type Core = Awaited<ReturnType<typeof meeting>> | Awaited<ReturnType<typeof tracker>> | Awaited<ReturnType<typeof communication>> | Awaited<ReturnType<typeof dossier>> | Awaited<ReturnType<typeof sourceReview>>;
 export type Result = {schema:'AICV-016C-WEB-RUN-1'; method:'BROWSER_DETERMINISTIC'; engine_port_version:'0.1'; request:Request; request_sha256:string; input_sha256:string; core:Core; review_required:true; release_authorized:false; result_sha256:string};
 export async function run(v: unknown, fixtureRaw: string): Promise<Result> {
   const q=await validateRequest(v);
@@ -279,7 +365,8 @@ export async function run(v: unknown, fixtureRaw: string): Promise<Result> {
   let core:Core;
   if(q.task_id==='SK06:minutes'||q.task_id==='SK06:action-handoff')core=await meeting(doc.data as Meeting,q.task_id==='SK06:minutes'?'minutes':'action-handoff');
   else if(q.task_id==='SK07:tracker'){(doc.data as Plan).as_of=q.fields['data/as_of'] as string;core=await tracker(doc.data as Plan);}
-  else if(q.task_id==='SK09:compare'||q.task_id==='SK09:handover'){const d=doc.data as Dossier;d.declared_transfer_date=q.fields['data/declared_transfer_date'] as string;core=await dossier(d,q.task_id==='SK09:compare'?'compare':'handover');}
+  else if(q.task_id==='SK09:inventory'||q.task_id==='SK09:compare'||q.task_id==='SK09:handover'){const d=doc.data as Dossier;d.declared_transfer_date=q.fields['data/declared_transfer_date'] as string;core=await dossier(d,q.task_id==='SK09:inventory'?'inventory':q.task_id==='SK09:compare'?'compare':'handover');}
+  else if(q.task_id==='SK08:source-list'||q.task_id==='SK08:scope-check'||q.task_id==='SK08:claim-check'){const d=doc.data as SourceReview;d.as_of=q.fields['data/as_of'] as string;core=await sourceReview(d,q.task_id.split(':')[1] as SourceTask);}
   else if(q.task_id==='SK10:acknowledge'){const f=(doc.data as Acknowledge).confirmed_fields;f.received=q.fields['data/confirmed_fields/received'] as number;f.date=q.fields['data/confirmed_fields/date'] as string;core=await communication(JSON.parse(canonical(doc.data)) as Acknowledge,'acknowledge');}
   else if(q.task_id==='SK10:clarify')core=await communication(JSON.parse(canonical(doc.data)) as Clarify,'clarify');
   else {const f=(doc.data as Invite).confirmed_fields;f.date=q.fields['data/confirmed_fields/date'] as string;f.time=q.fields['data/confirmed_fields/time'] as string;f.room=q.fields['data/confirmed_fields/room'] as string;core=await communication(JSON.parse(canonical(doc.data)) as Invite,'invite');}
