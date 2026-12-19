@@ -18,15 +18,19 @@ const descriptions: Record<TaskId,string> = {
   'SK10:clarify':'Soạn đề nghị bổ sung trường còn thiếu, không tự đặt hạn hoặc gửi thư.',
   'SK07:tracker':'Đối chiếu hạn, chủ trì, trạng thái và việc chưa đủ bằng chứng.',
   'SK10:invite':'Tạo thư mời nội bộ, giữ đúng người nhận và lịch đã khai báo.',
+  'SK09:compare':'So danh mục dự kiến và nhận khai báo; tìm thiếu, thừa, trùng và hash cần rà.',
+  'SK09:handover':'Lập danh mục dự thảo, phân biệt đã khai báo nhận, kiểm và chưa duyệt.',
+  'SK10:acknowledge':'Soạn ghi nhận số lượng nhận khai báo, không xác nhận hồ sơ đã được kiểm hay chấp nhận.',
 };
 const flagText: Record<string,string> = {UNKNOWN_DUE:'Chưa rõ hạn',DONE_INPUT:'Đã hoàn thành theo đầu vào',PAST_DUE_REVIEW:'Quá hạn · cần rà soát',DUE_TODAY:'Đến hạn hôm nay',UPCOMING:'Chưa đến hạn'};
 const statusText: Record<string,string> = {not_started:'Chưa bắt đầu',in_progress:'Đang thực hiện',blocked:'Đang vướng',done:'Hoàn thành theo nguồn',unknown:'Chưa rõ'};
-const lessonReturn: Record<TaskId,string> = {"SK06:minutes": "b07-su-dung-ai-skill", "SK06:action-handoff": "b07-su-dung-ai-skill", "SK10:clarify": "b08-thuc-hanh-tong-hop", "SK07:tracker": "b02-giao-viec-cho-ai", "SK10:invite": "b01-lam-quen-ai"};
+const lessonReturn: Record<TaskId,string> = {"SK06:minutes": "b07-su-dung-ai-skill", "SK06:action-handoff": "b07-su-dung-ai-skill", "SK10:clarify": "b08-thuc-hanh-tong-hop", "SK07:tracker": "b02-giao-viec-cho-ai", "SK10:invite": "b01-lam-quen-ai", "SK09:compare":"b08-thuc-hanh-tong-hop","SK09:handover":"b08-thuc-hanh-tong-hop","SK10:acknowledge":"b08-thuc-hanh-tong-hop"};
 const href=(id:TaskId)=>'/workspace/?task='+encodeURIComponent(id);
-const defaults=(id:TaskId):Fields=>Object.fromEntries(tasks[id].fields.map(f=>[f.path,f.default]));
-const labels: Record<string,string>={sender:'Người gửi',recipient:'Người nhận',date:'Ngày',time:'Giờ',room:'Phòng',topic:'Nội dung',request_level:'Mức độ đề nghị',requested_fields:'Thông tin đề nghị bổ sung',deadline_date:'Hạn'};
+const defaults=(id:TaskId):Record<string,string>=>Object.fromEntries(tasks[id].fields.map(f=>[f.path,String(f.default)]));
+const labels: Record<string,string>={sender:'Người gửi',recipient:'Người nhận',date:'Ngày',time:'Giờ',room:'Phòng',topic:'Nội dung',request_level:'Mức độ đề nghị',requested_fields:'Thông tin đề nghị bổ sung',deadline_date:'Hạn',document:'Tài liệu',received:'Số lượng nhận khai báo',approval:'Tình trạng duyệt'};
 
-const display=(v:string|string[])=>Array.isArray(v)?v.join('; '):v;
+const display=(v:string|string[]|number)=>Array.isArray(v)?v.join('; '):v==='not_reviewed'?'Chưa duyệt':String(v);
+const dossierFlags:Record<string,string>={AMBIGUOUS_NAME_REVIEW:'Tên trùng, cần phân biệt',HASH_UNKNOWN_REVIEW:'Hash chưa rõ',DECLARED_HASH_MATCH_REVIEW:'Hash khai báo khớp, chưa kiểm byte',DECLARED_HASH_MISMATCH_REVIEW:'Hash khai báo không khớp',NAME_DIFF_DECLARED_HASH_REVIEW:'Cùng tên, khác hash khai báo',DUPLICATE_EXACT_NAME_REVIEW:'Trùng tên nguyên bản',DUPLICATE_DECLARED_HASH_REVIEW:'Trùng hash khai báo',CASE_OR_UNICODE_ALIAS_REVIEW:'Tên khác cách viết cần rà',RECEIVED_DECLARED:'Đã nhận theo khai báo',REVIEW_DECLARED_NEED_APPROVAL:'Đã khai báo kiểm, chưa duyệt',RECEIVED_UNCHECKED:'Nhận khai báo, chưa kiểm',END_UNKNOWN:'Chưa rõ trang cuối',PAGE_COUNT_UNKNOWN:'Chưa rõ số trang',OUTSIDE_DECLARED_PAGE_COUNT:'Ngoài số trang khai báo',UNANCHORED_PAGE_METADATA:'Trang chưa có nguồn',MULTIPLE_DECLARED_VERSIONS_REVIEW:'Nhiều phiên bản khai báo',SAME_LABEL_DIFFERENT_DECLARED_HASH_REVIEW:'Cùng nhãn, khác hash khai báo',UNANCHORED_VERSION_METADATA:'Nhãn chưa có nguồn'};
 const reasonText:Record<string,string>={UNCONFIRMED:'Chưa xác nhận',NOT_APPROVED_FOR_HANDOFF:'Chưa cho phép bàn giao',MISSING_OWNER:'Thiếu chủ trì',MISSING_DUE:'Thiếu hạn'};
 function Evidence({e}:{e:{ref:string;quote:string;source_sha256:string}}) {
   return <details className={styles.evidence}><summary>Nguồn {e.ref}</summary><blockquote>{e.quote}</blockquote><code>{e.source_sha256}</code></details>;
@@ -59,8 +63,21 @@ function Results({result}:{result:Result}) {
       <h3>Phạm vi báo cáo và cảnh báo</h3><p>{r.handoff_counts.total} việc có hạn trong kỳ {r.handoff_counts.period.start} đến {r.handoff_counts.period.end}; {r.handoff_counts.excluded_unknown_due.length} việc chưa rõ hạn; {r.handoff_counts.excluded_outside.length} việc ngoài kỳ.</p><p>Chưa rõ chủ trì: {r.unassigned.join(', ')||'Không có'} · Xung đột lịch: {r.schedule_conflicts.length} · Chặn thứ tự: {r.dependency.blocked_order.join(', ')||'Không có'}.</p>
       <details><summary>Xem dữ liệu phụ thuộc và xung đột đã tính</summary><pre>{JSON.stringify({dependency:r.dependency,schedule_conflicts:r.schedule_conflicts,handoff_counts:r.handoff_counts},null,2)}</pre></details>
     </>}
+    {'dossier_id' in r && <>
+      <p><strong>Chỉ đối chiếu metadata khai báo.</strong> Không mở tệp thực, không xác minh byte/hash thực tế, không chấp nhận bàn giao.</p>
+      <div className={styles.summary}><div><strong>{r.reconciliation.expected_count}</strong><span>Thành phần dự kiến</span></div><div><strong>{r.reconciliation.received_count}</strong><span>Dòng nhận khai báo</span></div><div><strong>{r.reconciliation.matched_unique_names}</strong><span>Tên dự kiến có đối ứng (không phải hồ sơ đủ)</span></div></div>
+      <h3>{r.task==='compare'?'Đối chiếu tên và hash khai báo':'Danh mục bàn giao — chưa chấp nhận'}</h3>
+      {r.task==='handover'&&<><p>Ngày bàn giao khai báo: <strong>{r.handover_draft.declared_transfer_date}</strong> · {r.handover_draft.approved_ids.length} mục đã duyệt.</p><p>{r.handover_draft.reviewer_declared_ids.length} mục khai báo đã kiểm, {r.handover_draft.unchecked_ids.length} mục nhận khai báo chưa kiểm. Không tự xác nhận đã bàn giao.</p>
+      <div className={styles.tableScroll} tabIndex={0} aria-label="Cuộn danh mục bàn giao"><table><thead><tr><th>Mã / tên khai báo</th><th>Trang / nhóm</th><th>Trạng thái</th></tr></thead><tbody>{r.inventory.map(x=><tr key={x.id}><td>{x.id} · {x.name}{x.evidence&&<Evidence e={x.evidence}/>}</td><td>{x.page_count??'Chưa rõ'} / {x.category??'Chưa rõ'}</td><td>{dossierFlags[x.receipt_state]}<br/>{dossierFlags[x.review_state]}{x.review_evidence&&<Evidence e={x.review_evidence}/>}</td></tr>)}</tbody></table></div></>}
+      <h3>Thiếu và thừa theo tên nguyên bản</h3>
+      {r.missing.map(x=><article className={styles.item} key={x.id}><p>Thiếu: {x.id} · {x.name}</p>{x.evidence&&<Evidence e={x.evidence}/>}</article>)}
+      {r.unexpected.map(x=><article className={styles.item} key={x.id}><p>Ngoài dự kiến: {x.id} · {x.name}</p>{x.evidence&&<Evidence e={x.evidence}/>}</article>)}
+      <h3>So hash khai báo</h3><div className={styles.tableScroll} tabIndex={0} aria-label="Cuộn đối chiếu hash"><table><thead><tr><th>Tên / mã</th><th>Trạng thái</th></tr></thead><tbody>{r.reconciliation.hash_checks.map(x=><tr key={x.receipt_id}><td>{x.name} · {x.receipt_id}</td><td>{dossierFlags[x.state]}{x.evidence.map((e,i)=><Evidence key={i} e={e}/>)}<details><summary>Hai hash khai báo</summary><p>Dự kiến: <code>{x.expected_sha256??'Chưa rõ'}</code></p><p>Nhận: <code>{x.received_sha256??'Chưa rõ'}</code></p></details></td></tr>)}</tbody></table></div>
+      <h3>Cảnh báo trùng / tên gần giống</h3>{r.duplicate_signals.map((x,i)=><article className={styles.item} key={i}><p>{dossierFlags[x.kind]} · {x.receipt_ids.join(', ')} · {x.names.join(', ')}</p><p>Chỉ rà soát, không xóa hoặc đổi tên.</p>{x.evidence.map((e,j)=><Evidence key={j} e={e}/>)}</article>)}
+      <details><summary>Phiên bản và số trang cần rà</summary>{r.version_questions.groups.filter(g=>g.flags.length).map(g=><p key={g.series_id}>{g.series_id}: {g.flags.map(f=>dossierFlags[f]??f).join('; ')}.</p>)}<p>{r.version_questions.unlabelled_receipt_ids.length} mục chưa có nhãn phiên bản; chưa chọn bản chính thức.</p>{r.toc.entries.filter(x=>x.flags.length).map(x=><p key={x.id}>{x.receipt_id} · {x.heading}: {x.flags.map(f=>dossierFlags[f]??f).join('; ')}.</p>)}<p>{r.toc.declared_overlaps.length} khoảng trang chồng lấn; {r.toc.unindexed_receipt_ids.length} mục chưa có chỉ mục trang. Chưa xác minh trang thực.</p></details>
+    </>}
     {'draft_message' in r && <>
-      <h3>{r.task==='clarify'?'Yêu cầu bổ sung thông tin':'Thư mời nội bộ'}</h3><pre className={styles.message}>{r.draft_message}</pre>
+      <h3>{r.task==='clarify'?'Yêu cầu bổ sung thông tin':r.task==='acknowledge'?'Xác nhận tiếp nhận — dự thảo':'Thư mời nội bộ'}</h3><pre className={styles.message}>{r.draft_message}</pre>
       <h3>Đối chiếu trường bảo toàn</h3><div className={styles.tableScroll} tabIndex={0} aria-label="Cuộn bảng đối chiếu"><table><thead><tr><th>Trường</th><th>Đã khai báo</th><th>Bản nháp</th></tr></thead><tbody>{r.changes.map(c=><tr key={c.field}><td>{labels[c.field]??c.field}</td><td>{display(c.input_value)}</td><td>{display(c.draft_value)}</td></tr>)}</tbody></table></div><p>Đối chiếu khai báo, không xác minh người nhận, thẩm quyền hay gửi thư.</p>{r.missing_fields.length>0&&<p>Chưa xác nhận: {r.missing_fields.map(k=>labels[k]??k).join(', ')}. Không tự điền.</p>}
     </>}
     <details className={styles.source}><summary>Truy vết nguồn và phiên bản</summary>
@@ -76,12 +93,12 @@ function Results({result}:{result:Result}) {
 function SourcePreview({task}:{task:TaskId}) {
   const {data}=JSON.parse(fixtures[task]) as {data:{
     source_packet?:{id:string;text:string}[];
-    confirmed_fields?:Record<string,string|string[]>;
+    confirmed_fields?:Record<string,string|string[]|number>;
   }};
   return <details className={styles.source}><summary>Xem nguồn mẫu trước khi tạo bản nháp</summary>
     {data.source_packet?.map(source=><article className={styles.item} key={source.id}><strong>{source.id}</strong><p className={styles.sourceText}>{source.text}</p></article>)}
     {data.confirmed_fields&&<dl className={styles.hashes}>{Object.entries(data.confirmed_fields).map(([k,v])=><div key={k}><dt>{labels[k]??k}</dt><dd>{display(v)}</dd></div>)}</dl>}
-    <p>{task.startsWith('SK06:')?'Thử nhận diện đề xuất, kết luận và việc chưa thống nhất.':task==='SK07:tracker'?'Tìm dữ kiện xác nhận trạng thái và hạn; không tự gán việc.':task==='SK10:clarify'?'Hãy nhận diện thông tin còn thiếu; hạn chưa được xác nhận.':'Đây là khai báo mẫu ban đầu; ngày, giờ, phòng bên dưới có thể điều chỉnh.'}</p>
+    <p>{task.startsWith('SK06:')?'Thử nhận diện đề xuất, kết luận và việc chưa thống nhất.':task==='SK07:tracker'?'Tìm dữ kiện xác nhận trạng thái và hạn; không tự gán việc.':task==='SK10:clarify'?'Hãy nhận diện thông tin còn thiếu; hạn chưa được xác nhận.':task.startsWith('SK09:')?'Tên và hash chỉ là khai báo mẫu, không đọc tệp thực.':task==='SK10:acknowledge'?'Số lượng nhận là khai báo độc lập; không đồng nghĩa đã kiểm hoặc duyệt.':'Đây là khai báo mẫu ban đầu; ngày, giờ, phòng bên dưới có thể điều chỉnh.'}</p>
   </details>;
 }
 
@@ -104,7 +121,8 @@ function Practice({task}:{task:TaskId}) {
     cancel();const c=current.current,token=c.token;setResult(null);setError('');setBusy(true);
     function fail(message:string) {if(c.token!==token)return;cancel();setBusy(false);setError(message);}
     try {
-      const request=await makeRequest(task,fields,permission);
+      const typed:Fields=Object.fromEntries(tasks[task].fields.map(f=>{const v=fields[f.path];if(f.kind==='int'&&!/^\d{1,4}$/.test(v))throw new Error('FIELD_VALUE');return [f.path,f.kind==='int'?Number(v):v];}));
+      const request=await makeRequest(task,typed,permission);
       if(c.token!==token)return;
       const worker=new Worker(new URL('../../lib/workspace/worker.ts',import.meta.url));c.worker=worker;
       c.timer=setTimeout(()=>fail('Quá thời gian xử lý. Không có bản nháp được tạo; hãy thử lại.'),20000);
@@ -126,9 +144,9 @@ function Practice({task}:{task:TaskId}) {
         <h3>1. Xác nhận dữ liệu đào tạo</h3>
         <label className={styles.check}><input type="checkbox" checked={permission} onChange={e=>{cancel();setResult(null);setBusy(false);setError('');setPermission(e.target.checked);}}/><span>Tôi chỉ sử dụng mẫu giả lập này cho đào tạo, không chứa dữ liệu nhạy cảm hoặc dữ liệu thực tế.</span></label>
         <h3>2. Kiểm tra thông tin mẫu</h3>
-        {task.startsWith('SK06:')?<p>Mẫu ghi chú giao ban cố định: chương trình, các phát biểu đã gắn nhãn và các nội dung chưa rõ. Không cần nhập văn bản.</p>:task==='SK10:invite'?<p>Tổ A mời Tổ B trao đổi tiến độ số hóa giả lập. Chỉ thay đổi ngày, giờ và phòng.</p>:task==='SK10:clarify'?<p>Mẫu đề nghị bổ sung kỳ báo cáo và đơn vị cung cấp. Chưa khai báo hạn, không tự đặt hạn.</p>:<p>Mẫu nhiệm vụ đã khai báo. Thay đổi ngày đối chiếu để quan sát cảnh báo hạn.</p>}
+        {task.startsWith('SK06:')?<p>Mẫu ghi chú giao ban cố định: chương trình, các phát biểu đã gắn nhãn và các nội dung chưa rõ. Không cần nhập văn bản.</p>:task==='SK10:invite'?<p>Tổ A mời Tổ B trao đổi tiến độ số hóa giả lập. Chỉ thay đổi ngày, giờ và phòng.</p>:task==='SK10:clarify'?<p>Mẫu đề nghị bổ sung kỳ báo cáo và đơn vị cung cấp. Chưa khai báo hạn, không tự đặt hạn.</p>:task.startsWith('SK09:')?<p>Danh mục hồ sơ mô phỏng với các dấu hiệu thiếu, thừa, trùng. Chỉ thay đổi ngày bàn giao khai báo.</p>:task==='SK10:acknowledge'?<p>Mẫu ghi nhận tài liệu độc lập. Điều chỉnh số lượng nhận (0–1.000) và ngày; không lấy số từ danh mục bàn giao.</p>:<p>Mẫu nhiệm vụ đã khai báo. Thay đổi ngày đối chiếu để quan sát cảnh báo hạn.</p>}
         {permission&&<SourcePreview task={task}/>}
-        <div className={styles.fields}>{tasks[task].fields.map(f=><label key={f.path}>{f.label}{f.kind==='enum'?<select required disabled={!permission||busy} value={fields[f.path]} onChange={e=>change(f.path,e.target.value)}>{f.choices.map(x=><option key={x}>{x}</option>)}</select>:<input required type={f.kind==='date'?'date':'time'} min={f.kind==='date'?'0001-01-01':undefined} max={f.kind==='date'?'9999-12-31':undefined} value={fields[f.path]} disabled={!permission||busy} onChange={e=>change(f.path,e.target.value)}/>}</label>)}</div>
+        <div className={styles.fields}>{tasks[task].fields.map(f=><label key={f.path}>{f.label}{f.kind==='enum'?<select required disabled={!permission||busy} value={fields[f.path]} onChange={e=>change(f.path,e.target.value)}>{f.choices.map(x=><option key={x}>{x}</option>)}</select>:<input required type={f.kind==='date'?'date':f.kind==='int'?'number':'time'} min={f.kind==='date'?'0001-01-01':f.kind==='int'?f.min:undefined} max={f.kind==='date'?'9999-12-31':f.kind==='int'?f.max:undefined} step={f.kind==='int'?1:undefined} value={fields[f.path]} disabled={!permission||busy} onChange={e=>change(f.path,e.target.value)}/>}</label>)}</div>
         <h3>3. Tạo bản nháp</h3>
         {!ready&&<p role="status">Chờ trình duyệt hỗ trợ Web Worker và SHA-256 (HTTPS hoặc localhost).</p>}
         <div className={styles.buttons}><button className="btn" disabled={!ready||!permission||busy} type="submit">{busy?'Đang kiểm tra…':'Tạo bản nháp'}</button><button className="btn secondary" type="button" onClick={reset}>{busy?'Hủy và đặt lại':'Đặt lại'}</button></div>
@@ -144,18 +162,20 @@ export default function WorkspaceClient() {
   const selected=params.getAll('task');
   const valid=Array.from(params.keys()).every(k=>k==='task') && (selected.length===0||selected.length===1&&isTask(selected[0]));
   const task=selected.length===1&&isTask(selected[0])?selected[0]:null;
+  const workflows=[{id:'meeting',label:'Thực hành giao ban',steps:bridge.sequence},{id:'dossier',label:'Thực hành quản lý hồ sơ',steps:bridge.dossier_sequence}];
+  const active=task?workflows.find(w=>w.steps.includes(task)):undefined;
+  const next=active&&task?active.steps[active.steps.indexOf(task)+1]:undefined;
   return <div className={styles.workspace} data-bridge={bridge.schema}>
-    <aside className={styles.notice}>Bản thử nghiệm nội bộ · 5 mẫu chạy trong trình duyệt. SK04 vẫn khóa. Không phải bản phát hành nghiệp vụ.</aside>
-    <section className={styles.panel} aria-label="Lộ trình thực hành giao ban">
-      <h2>Thực hành giao ban</h2>
-      <p>Đi theo bốn bước; mỗi bước dùng mẫu ghim riêng, cần xác nhận lại quyền. Chưa chuyển dữ liệu tự động giữa các bước.</p>
-      <ol className={styles.sequence}>{bridge.sequence.filter(isTask).map(id=><li key={id}><Link href={href(id)} aria-current={valid&&task===id?'step':undefined}>{tasks[id].title}</Link></li>)}</ol>
-    </section>
+    <aside className={styles.notice}>Bản thử nghiệm nội bộ · 8 mẫu chạy trong trình duyệt. SK04 vẫn khóa. Không phải bản phát hành nghiệp vụ.</aside>
+    {(active?[active]:workflows).map(w=><section key={w.id} className={styles.panel} aria-label={'Lộ trình '+w.label.toLowerCase()}>
+      <h2>{w.label}</h2><p>Mỗi bước dùng mẫu ghim riêng, cần xác nhận lại quyền. Chưa chuyển dữ liệu tự động giữa các bước.</p>
+      <ol className={styles.sequence}>{w.steps.filter(isTask).map(id=><li key={id}><Link href={href(id)} aria-current={valid&&task===id?'step':undefined}>{tasks[id].title}</Link></li>)}</ol>
+    </section>)}
     <nav className={valid&&task?styles.compactTasks:styles.tasks} aria-label="Chọn tác vụ">{(Object.keys(tasks) as TaskId[]).map(id=><Link key={id} href={href(id)} className={styles.task} aria-current={valid&&id===task?'page':undefined}><span>{id.slice(0,4)}</span><strong>{tasks[id].title}</strong>{(!valid||!task)&&<small>{descriptions[id]}</small>}</Link>)}</nav>
-    {!valid?<p role="alert" className={styles.error}>Tác vụ hoặc tham số không hợp lệ / đang khóa. Không có dữ liệu được xử lý. Chọn lại một trong năm mẫu được phép.</p>:task?<Practice key={task} task={task}/>:<p className={styles.panel}>Chọn một tác vụ ở trên để thực hành.</p>}
-    {valid&&task&&bridge.sequence.includes(task)&&bridge.sequence.indexOf(task)<bridge.sequence.length-1&&<div className={styles.buttons}><Link className="btn secondary" href={href(bridge.sequence[bridge.sequence.indexOf(task)+1] as TaskId)}>Bước thực hành tiếp theo</Link></div>}
+    {!valid?<p role="alert" className={styles.error}>Tác vụ hoặc tham số không hợp lệ / đang khóa. Không có dữ liệu được xử lý. Chọn lại một trong tám mẫu được phép.</p>:task?<Practice key={task} task={task}/>:<p className={styles.panel}>Chọn một tác vụ ở trên để thực hành.</p>}
+    {valid&&isTask(next)&&<div className={styles.buttons}><Link className="btn secondary" href={href(next)}>Bước thực hành tiếp theo</Link></div>}
     <details className={styles.panel} aria-label="Trạng thái kết nối Skill"><summary>Trạng thái kết nối 10 Skill</summary>
-      <p>5 tác vụ pilot, 25 chưa kết nối, 6 alias cũ bị chặn; SK04 khóa riêng. Chỉ các tác vụ pilot có thể chạy.</p>
+      <p>8 tác vụ pilot, 22 chưa kết nối, 6 alias cũ bị chặn; SK04 khóa riêng. Chỉ các tác vụ pilot có thể chạy.</p>
       {bridge.skills.map(skill=><section key={skill.id}><h3>{skill.id} · {skill.title}</h3>{skill.id==='SK04'?<p>Đang khóa (T13 0/3, T11 0/3 khóa).</p>:<ul>{bridge.tasks.filter(t=>t.id.startsWith(skill.id+':')).map(t=><li key={t.id}>{isTask(t.id)?<Link href={href(t.id)}>{t.title}</Link>:t.title} — {t.state==='PILOT'?'Mẫu pilot':t.state==='LEGACY_ALIAS_BLOCKED'?'Alias cũ bị chặn':'Chưa kết nối'}</li>)}</ul>}</section>)}
     </details>
     <div className={styles.buttons}><Link href="/lab/"  className="back">Quay lại phòng thực hành</Link>{valid&&task&&<><Link href={'/learn/'+lessonReturn[task]+'/#muc-3'}>Quay lại bài liên quan</Link><Link href="/ung-dung/">Thư viện ứng dụng</Link></>}</div>

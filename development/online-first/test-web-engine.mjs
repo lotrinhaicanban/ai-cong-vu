@@ -63,4 +63,36 @@ for(const [req,fields] of [[handoff,{handoff_approved:'true'}],[clarify,{'data/c
 await reject(()=>run(clarify,fixtures[q.task_id]),'FIXTURE_PIN');
 await reject(()=>run(handoff,fixtures['SK07:tracker']),'FIXTURE_PIN');
 for(const id of ['SK01:letter','SK03:tasks','SK05:inspect','SK06:decision-log','SK10:reschedule'])await reject(()=>makeRequest(id,{},true));
-console.log('Contract negative:',negatives,'; handoff/clarify explicit invariants checked');
+const compare=await makeRequest('SK09:compare',{'data/declared_transfer_date':'2026-12-16'},true);
+const dc=await run(compare,fixtures[compare.task_id]);
+assert.deepEqual([dc.core.reconciliation.expected_count,dc.core.reconciliation.received_count,dc.core.reconciliation.matched_unique_names],[5,7,4]);
+assert.deepEqual(dc.core.missing.map(x=>x.id),['E002']);
+assert.deepEqual(dc.core.unexpected.map(x=>x.id),['D006','D007']);
+assert.deepEqual(dc.core.duplicate_signals.map(x=>x.kind),['NAME_DIFF_DECLARED_HASH_REVIEW','DUPLICATE_DECLARED_HASH_REVIEW','CASE_OR_UNICODE_ALIAS_REVIEW']);
+assert.deepEqual(dc.core.reconciliation.hash_checks.map(x=>x.state),['DECLARED_HASH_MATCH_REVIEW','AMBIGUOUS_NAME_REVIEW','AMBIGUOUS_NAME_REVIEW','DECLARED_HASH_MISMATCH_REVIEW','HASH_UNKNOWN_REVIEW']);
+const dh=await makeRequest('SK09:handover',compare.fields,true);
+const dres=await run(dh,fixtures[dh.task_id]);
+for(const x of [dc.core,dres.core]){
+ assert.equal(x.actual_files_opened,0);assert.equal(x.actual_file_integrity_verified,false);assert.equal(x.dossier_accepted,false);assert.equal(x.dispatch,false);assert.equal(x.reconciliation.completeness_verified,false);
+ assert.deepEqual(x.handover_draft.approved_ids,[]);assert.equal(x.handover_draft.unchecked_ids.length,6);
+ assert.equal(x.handover_draft.real_receipt_verified,false);
+ assert.equal(x.handover_draft.handover_status,'DRAFT_NOT_ACCEPTED');
+ assert.equal(x.toc.declared_overlaps.length,1);assert.equal(x.version_questions.official_version_verified,false);
+}
+const ack=await makeRequest('SK10:acknowledge',{'data/confirmed_fields/received':0,'data/confirmed_fields/date':'2026-12-19'},true);
+const ar=await run(ack,fixtures[ack.task_id]);
+assert.equal(ar.core.protected_fields.received,0);assert.equal(ar.core.protected_fields.approval,'not_reviewed');
+assert.equal(ar.core.approved,false);assert.equal(ar.core.dispatch,false);assert.match(ar.core.draft_message,/không đồng nghĩa đã kiểm hoặc chấp nhận/);
+for(const x of [-1,1001,1.5,'2','',true,null]){
+ const fields={...ack.fields,'data/confirmed_fields/received':x};
+ await reject(async()=>validateRequest({...ack,fields}),'FIELD_VALUE');
+}
+for(const [req,fields] of [[ack,{...ack.fields,'data/confirmed_fields/approval':'approved'}],[compare,{...compare.fields,'data/received_manifest/0/name':'../private'}],[dh,{...dh.fields,'data/confirmed_fields/received':7}]]){
+ await reject(async()=>validateRequest({...req,fields,fields_sha256:await sha(canonical(fields))}),'FIELD_SET');
+}
+for(const req of [dc.request,dh,ack])await reject(()=>run(req,fixtures[req.task_id]+' '),'FIXTURE_PIN');
+await reject(()=>run(ack,fixtures[compare.task_id]),'FIXTURE_PIN');
+await reject(()=>run(compare,fixtures[ack.task_id]),'FIXTURE_PIN');
+await reject(()=>makeRequest('SK09:inventory',{},true));
+await reject(()=>makeRequest('SK09:duplicate',{},true));
+console.log('Contract negative:',negatives,'; handoff/clarify/dossier/acknowledge explicit invariants checked');
