@@ -52,7 +52,8 @@
       "codex/web-016a-workspace-pilot": false,
       "codex/web-016b-online-first": false,
       "codex/web-016c-workspace-online-mvp": false,
-      "codex/web-016c-fix01-audit-qa": false
+      "codex/web-016c-fix01-audit-qa": false,
+      "codex/web-016d-meeting-skill-bridge": false
     }
   },
   "headers": [

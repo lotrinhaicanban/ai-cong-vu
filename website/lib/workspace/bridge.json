@@ -1,0 +1,234 @@
+{
+  "schema": "AICV-016D-SKILL-BRIDGE-1",
+  "release_authorized": false,
+  "skills": [
+    {
+      "id": "SK01",
+      "title": "Soạn công văn"
+    },
+    {
+      "id": "SK02",
+      "title": "Báo cáo và số liệu"
+    },
+    {
+      "id": "SK03",
+      "title": "Tóm tắt và trích nhiệm vụ"
+    },
+    {
+      "id": "SK04",
+      "title": "Số hóa và trích xuất"
+    },
+    {
+      "id": "SK05",
+      "title": "Kiểm tra thể thức"
+    },
+    {
+      "id": "SK06",
+      "title": "Họp và giao ban"
+    },
+    {
+      "id": "SK07",
+      "title": "Kế hoạch và theo dõi"
+    },
+    {
+      "id": "SK08",
+      "title": "Rà soát nguồn và quy định"
+    },
+    {
+      "id": "SK09",
+      "title": "Quản lý hồ sơ"
+    },
+    {
+      "id": "SK10",
+      "title": "Giao tiếp và hướng dẫn"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "SK01:letter",
+      "title": "Soạn công văn đề nghị / phối hợp",
+      "state": "LEGACY_ALIAS_BLOCKED"
+    },
+    {
+      "id": "SK02:report",
+      "title": "Lập báo cáo tiến độ",
+      "state": "LEGACY_ALIAS_BLOCKED"
+    },
+    {
+      "id": "SK02:period-compare",
+      "title": "So sánh hai kỳ và tổng",
+      "state": "LEGACY_ALIAS_BLOCKED"
+    },
+    {
+      "id": "SK03:summary",
+      "title": "Tóm tắt nguồn đã ghim",
+      "state": "LEGACY_ALIAS_BLOCKED"
+    },
+    {
+      "id": "SK03:tasks",
+      "title": "Trích nhiệm vụ từ nguồn",
+      "state": "LEGACY_ALIAS_BLOCKED"
+    },
+    {
+      "id": "SK05:inspect",
+      "title": "Kiểm tra Word/PDF mẫu đã ghim",
+      "state": "LEGACY_ALIAS_BLOCKED"
+    },
+    {
+      "id": "SK06:agenda",
+      "title": "Lập chương trình họp",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK06:questions",
+      "title": "Chuẩn bị câu hỏi giao ban",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK06:minutes",
+      "title": "Biên bản họp dự thảo",
+      "state": "PILOT"
+    },
+    {
+      "id": "SK06:decision-log",
+      "title": "Theo dõi kết luận và đề xuất",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK06:action-handoff",
+      "title": "Danh sách việc được giao",
+      "state": "PILOT"
+    },
+    {
+      "id": "SK06:follow-up",
+      "title": "Nhắc việc sau họp",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK07:week-plan",
+      "title": "Kế hoạch tuần",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK07:tracker",
+      "title": "Theo dõi công việc",
+      "state": "PILOT"
+    },
+    {
+      "id": "SK07:deadline-check",
+      "title": "Rà hạn công việc",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK07:overlap",
+      "title": "Phát hiện lịch trùng",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK07:dependency",
+      "title": "Kiểm tra phụ thuộc",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK07:handoff-report",
+      "title": "Tổng hợp tiến độ bàn giao",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK08:source-list",
+      "title": "Danh mục nguồn tham khảo",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK08:scope-check",
+      "title": "Đối chiếu phạm vi khai báo",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK08:effectiveness",
+      "title": "Kiểm khoảng ngày mô phỏng",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK08:claim-check",
+      "title": "Đối chiếu trích dẫn mô phỏng",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK08:conflict",
+      "title": "Nhóm nội dung khác biệt",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK08:questions",
+      "title": "Câu hỏi cần xác minh",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK09:inventory",
+      "title": "Lập danh mục hồ sơ",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK09:compare",
+      "title": "Đối chiếu dự kiến và nhận",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK09:versions",
+      "title": "Đối chiếu phiên bản",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK09:toc",
+      "title": "Lập mục lục tài liệu",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK09:duplicate",
+      "title": "Cảnh báo dấu hiệu trùng",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK09:handover",
+      "title": "Dự thảo bàn giao",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK10:invite",
+      "title": "Thư mời nội bộ",
+      "state": "PILOT"
+    },
+    {
+      "id": "SK10:reschedule",
+      "title": "Thông báo đổi lịch",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK10:acknowledge",
+      "title": "Xác nhận tiếp nhận",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK10:clarify",
+      "title": "Yêu cầu bổ sung thông tin",
+      "state": "PILOT"
+    },
+    {
+      "id": "SK10:rewrite",
+      "title": "Biên tập nội bộ",
+      "state": "NOT_CONNECTED"
+    },
+    {
+      "id": "SK10:faq",
+      "title": "FAQ hướng dẫn từ nguồn",
+      "state": "NOT_CONNECTED"
+    }
+  ],
+  "sequence": [
+    "SK06:minutes",
+    "SK06:action-handoff",
+    "SK07:tracker",
+    "SK10:clarify"
+  ]
+}

@@ -42,3 +42,12 @@
 @media(max-width:700px) { .tasks,.fields { grid-template-columns:1fr; } .task,.panel,.results { padding:.95rem; } .summary { gap:.35rem; } .summary>div { padding:.55rem; } .summary span { font-size:.76rem; } }
 
 .sourceText { white-space:pre-wrap; overflow-wrap:anywhere; }
+
+.sequence { display:flex; flex-wrap:wrap; gap:.65rem 1.75rem; margin:.85rem 0 .2rem; padding-left:1.5rem; }
+.sequence a { display:inline-block; padding:.35rem .15rem; }
+.sequence a[aria-current=step] { font-weight:700; text-decoration:underline; text-underline-offset:.2rem; }
+/* Compact task switch while practicing; omit duplicated descriptions. */
+.compactTasks { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.5rem; }
+.compactTasks .task { padding:.6rem; gap:.2rem; }
+.compactTasks .task strong { font-size:.86rem; }
+@media(max-width:700px){.sequence{gap:.15rem 1.4rem;}.compactTasks{grid-template-columns:repeat(2,minmax(0,1fr));}}

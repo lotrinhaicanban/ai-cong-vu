@@ -10,7 +10,7 @@ def main():
     if dest.is_relative_to(ROOT):
         raise SystemExit("Golden output must be outside repository")
     reg = runner.registry()
-    cases = [("SK06:minutes", {})]
+    cases = [("SK06:minutes", {}), ("SK06:action-handoff", {}), ("SK10:clarify", {})]
     cases += [("SK07:tracker", {"data/as_of": day}) for day in [
         "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-18", "2026-12-23",
         "2026-12-24", "2000-02-29", "0001-01-01", "9999-12-31"]]

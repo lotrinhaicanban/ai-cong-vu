@@ -7,6 +7,12 @@ export const tasks = {
     "fixture": "d3aa519a7aeaa90d439648e1b1358ea6e55f4eb2168fb8aadafe5107645a3a6f",
     "fields": []
   },
+  "SK06:action-handoff": {
+    "title": "Lọc nhiệm vụ bàn giao",
+    "reference": "b59042c1abaa9a3781b445cba30c473f34d89a3354a1728ea6954d044fcb4db2",
+    "fixture": "d3aa519a7aeaa90d439648e1b1358ea6e55f4eb2168fb8aadafe5107645a3a6f",
+    "fields": []
+  },
   "SK07:tracker": {
     "title": "Theo dõi công việc",
     "reference": "d8eddfed530e84305e1e4f6420a99b584b57701ce6f4c84c6075954458fa01e9",
@@ -19,6 +25,12 @@ export const tasks = {
         "default": "2026-12-16"
       }
     ]
+  },
+  "SK10:clarify": {
+    "title": "Yêu cầu bổ sung thông tin",
+    "reference": "8c30bf3ee5c1aaea1d6f69aae43a51c5a18eddc9bc6e793dff568c3cf8ccefd1",
+    "fixture": "0de5e671b46bfb2bf493e100f394d39c97fd555c74990dadf7d481885c91a8d6",
+    "fields": []
   },
   "SK10:invite": {
     "title": "Thư mời nội bộ",

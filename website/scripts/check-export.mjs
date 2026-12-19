@@ -33,19 +33,22 @@ const pilot = process.env.NEXT_PUBLIC_AICV_WORKSPACE_PILOT === '1';
 const workspaceHtml=readFileSync(new URL('workspace/index.html',out),'utf8');
 const assets=readdirSync(out,{recursive:true}).filter(f=>/\.(?:html|js|json|txt|md|map|rsc)$/i.test(f));
 const pilotMarker='AICV-016C-WEB-RUN-1';
-let pilotCount=0;
+let pilotCount=0, bridgeCount=0;
 const fixturePins=[
   'd3aa519a7aeaa90d439648e1b1358ea6e55f4eb2168fb8aadafe5107645a3a6f',
   'f59c9c918659223d7badc09ea2c49077954b171e744edb134c4ba2d577c3ae69',
-  'bfd8d1ea2be7d2a9c284ccbfb2cd89ec4522d1050800cede0286ac28e249bce1'
+  'bfd8d1ea2be7d2a9c284ccbfb2cd89ec4522d1050800cede0286ac28e249bce1',
+  '0de5e671b46bfb2bf493e100f394d39c97fd555c74990dadf7d481885c91a8d6'
 ];
 for (const name of assets) {
   const data=readFileSync(new URL(name.replaceAll('\\','/'),out),'utf8');
   if(data.includes(pilotMarker))pilotCount++;
+  if(data.includes('AICV-016D-SKILL-BRIDGE-1'))bridgeCount++;
   if(!pilot)for(const pin of fixturePins)assert(!data.includes(pin),'Disabled pilot payload in '+name);
 }
 if(pilot){
   assert(pilotCount>0,'Opt-in worker code missing');
+  assert(bridgeCount>0,'Opt-in bridge missing');
   assert(workspaceHtml.includes('Workspace thực hành'));
   for(const [path,task] of [['lab/index.html',null],['ung-dung/index.html','SK06%3Aminutes']]){
     const html=readFileSync(new URL(path,out),'utf8');
@@ -54,6 +57,7 @@ if(pilot){
   }
 } else {
   assert.equal(pilotCount,0,'Disabled pilot worker found');
+  assert.equal(bridgeCount,0,'Disabled bridge found');
   assert(workspaceHtml.includes('Chưa mở cho học viên'));
   assert(!readFileSync(new URL('lab/index.html',out),'utf8').includes('/workspace/'),'Disabled lab link visible');
 }

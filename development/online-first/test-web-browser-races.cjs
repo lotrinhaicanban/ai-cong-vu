@@ -46,7 +46,7 @@ assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname),'local-only');
    await gate.check();await p.getByRole('button',{name:'Tạo bản nháp'}).click();
    await p.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).waitFor();
   }else{
-   await p.locator('a[href="/workspace/?task=SK07%3Atracker"]').click();
+   await p.getByRole('navigation',{name:'Chọn tác vụ'}).locator('a[href="/workspace/?task=SK07%3Atracker"]').click();
    await p.waitForTimeout(800);
    assert.equal(await p.getByRole('checkbox').isChecked(),false);
    assert.equal(await p.getByRole('alert').filter({hasText:'Engine đã dừng'}).count(),0);

@@ -256,3 +256,7 @@ Professional Workspace Online MVP DRAFT: route /workspace trong website Next.js,
 ## 19/12/2026 — TASK-WEB-016C-FIX01
 
 Tổng audit chiều hướng dự án, bổ sung PROJECT-STATUS/PROJECT-LOG và quy tắc append-only trong AGENTS. Khắc phục leak bundle thử nghiệm khi flag tắt (tái hiện scanner thực), tách tsconfig default/pilot; thêm xem nguồn mẫu trước run, sửa test selector, test lỗi UI timeout/revoke/switch, QA một lệnh và local static 404 server. [Audit](research/TASK-WEB-016C-FIX01-audit.md) · [QA thực tế](research/TASK-WEB-016C-FIX01-qa.md). Giữ lockfile, engine/fixture/registry, 8 bài/30 ứng dụng, cổng SK04, nợ, production. Không phí AI API, không merge/deploy.
+
+## 19/12/2026 — TASK-WEB-016D
+
+Online Skill Bridge draft: thêm view action-handoff (giữ nguyên lý do chặn/điều kiện/ref) và clarify (không suy hạn, không gửi); hướng dẫn 4 bước, danh mục trạng thái 36 task/10 Skill, liên kết B08/UD14 chỉ khi opt-in. Không đổi core, registry, fixture tham chiếu, snapshot, dependency hoặc quyền phân phối. [Thiết kế](research/TASK-WEB-016D-design.md) · [QA](research/TASK-WEB-016D-qa.md).
