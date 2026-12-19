@@ -4,6 +4,7 @@ const routes: Record<string,string> = {
   B07:'SK06:minutes', UD27:'SK06:minutes',
   B02:'SK07:tracker', UD28:'SK07:tracker',
   B01:'SK10:invite', UD10:'SK10:invite',
+  B08:'SK10:clarify', UD14:'SK10:clarify',
 };
 export function workspaceHref(code: string) {
   return workspacePilot && Object.hasOwn(routes,code) ? '/workspace/?task='+encodeURIComponent(routes[code]) : null;

@@ -185,3 +185,7 @@ Chủ dự án duyệt thực hiện C. Mã ba task trên website đã phát tri
 ## TASK-WEB-016C-FIX01 · 19/12/2026 — audit và ổn định Online MVP
 
 Chủ dự án yêu cầu rà lại toàn lịch sử, sửa lệch định hướng và duy trì nhật ký. Rà 49 PR, 27 stacked Draft, production 325 blob vs C 1.095; xác nhận website online là đích, phần desktop chỉ dev/QA. Sửa leak pilot trong default build bằng tsconfig phân tách, sửa browser harness và thêm xem nguồn trước chạy; hoàn tất/ghi thực tế QA tại [báo cáo](research/TASK-WEB-016C-FIX01-qa.md). Trạng thái hiện hành tại [PROJECT-STATUS](PROJECT-STATUS.md), checkpoint tại [PROJECT-LOG](PROJECT-LOG.md). Không tự khởi động D hoặc merge/deploy, chờ duyệt.
+
+## TASK-WEB-016D · 19/12/2026 — Online Skill Bridge (lát giao ban)
+
+Chủ dự án duyệt FIX01 và lát nghiệp vụ giao ban. Bổ sung SK06 action-handoff và SK10 clarify, giữ 3 task C, liên kết B08/UD14; 5/30 route pilot, 25 chưa nối, 6 alias chặn, SK04 khóa riêng. Chuỗi 4 bước mẫu độc lập, chưa workflow tự chuyển dữ liệu (016E). [Thiết kế](research/TASK-WEB-016D-design.md) · [QA](research/TASK-WEB-016D-qa.md). Chờ duyệt lát tiếp theo; không merge/deploy, không phí AI API, production nguyên trạng.

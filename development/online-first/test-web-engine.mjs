@@ -46,4 +46,21 @@ await reject(()=>run(q,fixtures['SK06:minutes']),'FIXTURE_PIN');
 const r=await run(q,fixtures[q.task_id]);
 for(const m of [{...r,release_authorized:true},{...r,result_sha256:'0'},{...r,core:{...r.core,approved:true}},{...r,core:{...r.core,draft_only:false}}])await reject(()=>verifyResult(m,q));
 await reject(async()=>verifyResult(r,await makeRequest(q.task_id,q.fields,true)),'STALE_RESULT');
-console.log('Contract negative:',negatives);
+const handoff=await makeRequest('SK06:action-handoff',{},true);
+const hr=await run(handoff,fixtures[handoff.task_id]);
+assert.deepEqual(hr.core.view.review_ready.map(x=>x.id),['M04']);
+assert.equal(hr.core.view.review_ready[0].dispatch,false);
+assert.equal(hr.core.view.review_ready[0].condition_text,'nếu đủ nhãn');
+assert.deepEqual(hr.core.view.held,[{id:'M05',ref:'S02-D002',reasons:['UNCONFIRMED','NOT_APPROVED_FOR_HANDOFF','MISSING_OWNER','MISSING_DUE']}]);
+const clarify=await makeRequest('SK10:clarify',{},true);
+const cr=await run(clarify,fixtures[clarify.task_id]);
+assert.deepEqual(cr.core.missing_fields,['deadline_date']);
+assert.deepEqual(cr.core.protected_fields.requested_fields,['Kỳ báo cáo','Đơn vị cung cấp']);
+assert.equal(cr.core.dispatch,false);assert.equal(cr.core.semantic_verified,false);
+for(const [req,fields] of [[handoff,{handoff_approved:'true'}],[clarify,{'data/confirmed_fields/deadline_date':'2026-12-20'}]]){
+ await reject(async()=>validateRequest({...req,fields,fields_sha256:await sha(canonical(fields))}),'FIELD_SET');
+}
+await reject(()=>run(clarify,fixtures[q.task_id]),'FIXTURE_PIN');
+await reject(()=>run(handoff,fixtures['SK07:tracker']),'FIXTURE_PIN');
+for(const id of ['SK01:letter','SK03:tasks','SK05:inspect','SK06:decision-log','SK10:reschedule'])await reject(()=>makeRequest(id,{},true));
+console.log('Contract negative:',negatives,'; handoff/clarify explicit invariants checked');
