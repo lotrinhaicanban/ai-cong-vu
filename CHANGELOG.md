@@ -264,3 +264,7 @@ Online Skill Bridge draft: thêm view action-handoff (giữ nguyên lý do chặ
 ## 19/12/2026 — TASK-WEB-016D2
 
 Online Skill Bridge draft: thêm SK09 compare/handover và SK10 acknowledge với fixture ghim, full-core parity, số lượng number nguyên và cổng review. Mở rộng trạng thái pilot 8 task và chuỗi dossier, liên kết UD12/UD23, giữ chuỗi giao ban. Không sửa core Python, registry, fixture gốc, snapshot, dependency, production, SK04. [Thiết kế](research/TASK-WEB-016D2-design.md) · [QA](research/TASK-WEB-016D2-qa.md).
+
+## 19/12/2026 — TASK-WEB-016D3
+
+Online Skill Bridge internal draft: mở 4 task SK08 source-list/scope-check/claim-check, SK09 inventory; danh mục nguồn, phạm vi literal, claim/quote/span, khác biệt chưa giải quyết, danh mục khai báo. 12 task pilot, chuỗi nghiên cứu độc lập, UD24/UD25. Giữ registry/engine Python/fixture gốc, snapshot, dependency và SK04. [Thiết kế](research/TASK-WEB-016D3-design.md) · [QA](research/TASK-WEB-016D3-qa.md).

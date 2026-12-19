@@ -1,0 +1,6 @@
+# WEB-016D3 — Bàn giao lát nghiên cứu nguồn (DRAFT)
+19/12/2026 (+07). [Thiết kế](TASK-WEB-016D3-design.md) · [QA](TASK-WEB-016D3-qa.md) · [Nhật ký](../PROJECT-LOG.md).
+- Base PR #52 / `b96de9ea6afcf6d9f5aa7a3f08e18e5d62f62250`, nhánh `codex/web-016d3-source-skill-bridge`, guard false. Không merge/deploy, không thay production/main.
+- Opt-in local test: /workspace/?task=SK08%3Asource-list, SK08:scope-check, SK08:claim-check, SK09:inventory. Mẫu đều độc lập. Không cần cài đặt hoặc AI API ở người học. Chỉ nguồn mô phỏng, không xác minh pháp luật, nội dung hay byte file thật. Không tự đưa nhận định sang SK03 hoặc ký/gửi/chấp nhận hồ sơ.
+- 12/30 candidate, 18 chưa nối, 6 alias chặn. WEB-016B yêu cầu 30 candidate port theo từng scope; chưa gọi D hoàn tất. Đề xuất lát tiếp theo WEB-016D4 nhóm kế hoạch SK07 week-plan/deadline-check/overlap/dependency/handoff-report (5 tác vụ), chỉ sau duyệt; sau đó tách lát SK06 agenda/questions/decision-log/follow-up. Không chạy effectiveness/conflict/questions, versions/toc/duplicate hoặc communication ngoài phạm vi hôm nay. WEB-016E mới chuyển dữ liệu và Office browser.
+- Giữ 39 NEED REVIEW, 7/44, 5/36, D03/G01, 384/180/360 NOT RUN độc lập, SK04 T13 0/3, T11 0/3 khóa. Không có PASS nghiệp vụ/UAT/pháp lý hoặc phê duyệt phát hành.

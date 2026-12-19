@@ -5,6 +5,7 @@ const routes: Record<string,string> = {
   B02:'SK07:tracker', UD28:'SK07:tracker',
   B01:'SK10:invite', UD10:'SK10:invite',
   B08:'SK10:clarify', UD14:'SK10:clarify',
+  UD24:'SK08:claim-check', UD25:'SK08:scope-check',
   UD23:'SK09:compare', UD12:'SK10:acknowledge',
 };
 export function workspaceHref(code: string) {

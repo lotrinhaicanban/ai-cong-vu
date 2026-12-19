@@ -1,5 +1,5 @@
 # AI Công Vụ — Trạng thái hiện hành
-Cập nhật 19/12/2026 (+07) · WEB-016D2 · **Internal draft, không phát hành**.
+Cập nhật 19/12/2026 (+07) · WEB-016D3 · **Internal draft, không phát hành**.
 
 ## Mục tiêu duy nhất
 Website đào tạo trực tuyến cho cán bộ/công chức, dễ học, dễ thực hành, sát nghiệp vụ. Học viên vào website bằng trình duyệt; không cài Workspace/Python/Office để học, không API key hoặc phí AI API bắt buộc. Hybrid = xử lý xác định tại trình duyệt, AI Free chỉ tùy chọn khi phù hợp, con người kiểm chứng. Không xử lý hồ sơ thật trong pilot.
@@ -12,7 +12,8 @@ Website đào tạo trực tuyến cho cán bộ/công chức, dễ học, dễ 
 | WEB-016B | Online First design, PR #48 draft | Lộ trình được duyệt |
 | WEB-016C | PR #49 draft: 3 route browser | FIX01: TECHNICAL_OK_SCOPE; chủ dự án duyệt chuyển D (không phải nghiệm thu nghiệp vụ) |
 | WEB-016D | Lát giao ban: 5/30 task pilot (thêm action-handoff, clarify), 25 chưa nối, 6 legacy alias chặn; TECHNICAL_OK_SCOPE (20 parity, 45 negative, 36 browser, 3 fault, 252 render) | Đã duyệt lát hồ sơ D2; không tự nối dữ liệu |
-| WEB-016D2 | Lát quản lý hồ sơ: 8/30 task pilot (thêm compare/handover/acknowledge), 22 chưa nối, 6 alias chặn; TECHNICAL_OK_SCOPE (33 parity, 62 negative, 54 browser, 4 fault, 252 render) | Chờ duyệt lát tiếp; mẫu độc lập, chưa liên Skill |
+| WEB-016D2 | Lát quản lý hồ sơ: 8/30 task pilot (thêm compare/handover/acknowledge), 22 chưa nối, 6 alias chặn; TECHNICAL_OK_SCOPE (33 parity, 62 negative, 54 browser, 4 fault, 252 render) | Đã duyệt D3; mẫu độc lập, chưa liên Skill |
+| WEB-016D3 | Lát nghiên cứu nguồn: 12/30 candidate pilot (SK08 source-list/scope-check/claim-check + SK09 inventory), 18 chưa nối, 6 alias chặn; TECHNICAL_OK_SCOPE (58 parity, 83 negative, 78 browser, 5 fault, 252 render) | Chờ duyệt lát tiếp; không kết luận pháp lý |
 | WEB-016E | Workflow + Office trên browser | Chưa xây, chỉ tiếp tục khi D/gate liên quan đủ; chuỗi D chỉ điều hướng giữa mẫu |
 | WEB-017 | UI/UX khóa học | Ưu tiên ngắn, trực quan, học thật; không đổi snapshot tùy tiện |
 | WEB-018 | Pilot học viên online | NOT RUN; chọn ít tình huống có giá trị, không buộc 384 ca |
@@ -25,5 +26,5 @@ Website đào tạo trực tuyến cho cán bộ/công chức, dễ học, dễ 
 - QA kỹ thuật ≠ nghiệm thu chuyên môn/AI/UAT/Office/native/pháp lý; mọi đầu ra DỰ THẢO. Không sửa production, merge, deploy hoặc dùng ngân sách API.
 
 ## Quản trị
-[Nhật ký dự án](PROJECT-LOG.md) · [Audit FIX01](research/TASK-WEB-016C-FIX01-audit.md) · [QA FIX01](research/TASK-WEB-016C-FIX01-qa.md) · [Thiết kế WEB-016D](research/TASK-WEB-016D-design.md) · [QA WEB-016D](research/TASK-WEB-016D-qa.md) · [Bàn giao WEB-016D](research/TASK-WEB-016D-handover.md) · [Thiết kế D2](research/TASK-WEB-016D2-design.md) · [QA D2](research/TASK-WEB-016D2-qa.md) · [Bàn giao D2](research/TASK-WEB-016D2-handover.md) · [Lộ trình WEB-016B](research/TASK-WEB-016B-roadmap.md).
+[Nhật ký dự án](PROJECT-LOG.md) · [Audit FIX01](research/TASK-WEB-016C-FIX01-audit.md) · [QA FIX01](research/TASK-WEB-016C-FIX01-qa.md) · [Thiết kế WEB-016D](research/TASK-WEB-016D-design.md) · [QA WEB-016D](research/TASK-WEB-016D-qa.md) · [Bàn giao WEB-016D](research/TASK-WEB-016D-handover.md) · [Thiết kế D2](research/TASK-WEB-016D2-design.md) · [QA D2](research/TASK-WEB-016D2-qa.md) · [Bàn giao D2](research/TASK-WEB-016D2-handover.md) · [Thiết kế D3](research/TASK-WEB-016D3-design.md) · [QA D3](research/TASK-WEB-016D3-qa.md) · [Bàn giao D3](research/TASK-WEB-016D3-handover.md) · [Lộ trình WEB-016B](research/TASK-WEB-016B-roadmap.md).
 Đọc trang này trước khi bắt đầu nhiệm vụ, xác minh GitHub HEAD/PR hiện hành, cập nhật sau mỗi checkpoint và trước khi bàn giao. Báo rõ phần chưa đạt; không tự tiến hành release.

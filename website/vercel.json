@@ -54,7 +54,8 @@
       "codex/web-016c-workspace-online-mvp": false,
       "codex/web-016c-fix01-audit-qa": false,
       "codex/web-016d-meeting-skill-bridge": false,
-      "codex/web-016d2-dossier-skill-bridge": false
+      "codex/web-016d2-dossier-skill-bridge": false,
+      "codex/web-016d3-source-skill-bridge": false
     }
   },
   "headers": [
