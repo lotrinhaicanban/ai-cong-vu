@@ -14,7 +14,7 @@ const routes = ['/','/learn/','/skills/','/lab/','/ung-dung/','/resources/','/sa
 assert.equal(routes.length,21);
 assert.equal(config.git.deploymentEnabled['codex/web-010-beta'],false);
 assert.equal(config.headers[0].headers.find(h => h.key === 'X-Content-Type-Options').value,'nosniff');
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const links = new Set(), errors = new Set(), sizes = [];
 const ids = new Map();
 try {

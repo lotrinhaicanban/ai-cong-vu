@@ -8,6 +8,7 @@ import { makeRequest, verifyResult } from '../../lib/workspace/engine';
 import type { Fields, Result } from '../../lib/workspace/engine';
 import { isTask, tasks } from '../../lib/workspace/registry';
 import type { TaskId } from '../../lib/workspace/registry';
+import fixtures from '../../lib/workspace/fixtures.json';
 import styles from './workspace.module.css';
 
 const descriptions: Record<TaskId,string> = {
@@ -57,6 +58,20 @@ function Results({result}:{result:Result}) {
   </section>;
 }
 
+// Read-only projection of the same three synthetic inputs. No expected
+// answers are imported. The worker remains responsible for the pin + gate.
+function SourcePreview({task}:{task:TaskId}) {
+  const {data}=JSON.parse(fixtures[task]) as {data:{
+    source_packet?:{id:string;text:string}[];
+    confirmed_fields?:Record<string,string>;
+  }};
+  return <details className={styles.source}><summary>Xem nguồn mẫu trước khi tạo bản nháp</summary>
+    {data.source_packet?.map(source=><article className={styles.item} key={source.id}><strong>{source.id}</strong><p className={styles.sourceText}>{source.text}</p></article>)}
+    {data.confirmed_fields&&<dl className={styles.hashes}>{Object.entries(data.confirmed_fields).map(([k,v])=><div key={k}><dt>{labels[k]??k}</dt><dd>{v}</dd></div>)}</dl>}
+    <p>{task==='SK06:minutes'?'Thử nhận diện đề xuất, kết luận và việc chưa thống nhất.':task==='SK07:tracker'?'Tìm dữ kiện xác nhận trạng thái và hạn; không tự gán việc.':'Đây là khai báo mẫu ban đầu; ngày, giờ, phòng bên dưới có thể điều chỉnh.'}</p>
+  </details>;
+}
+
 function Practice({task}:{task:TaskId}) {
   const [fields,setFields]=useState(()=>defaults(task));
   const [permission,setPermission]=useState(false);
@@ -99,6 +114,7 @@ function Practice({task}:{task:TaskId}) {
         <label className={styles.check}><input type="checkbox" checked={permission} onChange={e=>{cancel();setResult(null);setBusy(false);setError('');setPermission(e.target.checked);}}/><span>Tôi chỉ sử dụng mẫu giả lập này cho đào tạo, không chứa dữ liệu nhạy cảm hoặc dữ liệu thực tế.</span></label>
         <h3>2. Kiểm tra thông tin mẫu</h3>
         {task==='SK06:minutes'?<p>Mẫu ghi chú giao ban cố định: chương trình, các phát biểu đã gắn nhãn và các nội dung chưa rõ. Không cần nhập văn bản.</p>:task==='SK10:invite'?<p>Tổ A mời Tổ B trao đổi tiến độ số hóa giả lập. Chỉ thay đổi ngày, giờ và phòng.</p>:<p>Mẫu nhiệm vụ đã khai báo. Thay đổi ngày đối chiếu để quan sát cảnh báo hạn.</p>}
+        {permission&&<SourcePreview task={task}/>}
         <div className={styles.fields}>{tasks[task].fields.map(f=><label key={f.path}>{f.label}{f.kind==='enum'?<select required disabled={!permission||busy} value={fields[f.path]} onChange={e=>change(f.path,e.target.value)}>{f.choices.map(x=><option key={x}>{x}</option>)}</select>:<input required type={f.kind==='date'?'date':'time'} min={f.kind==='date'?'0001-01-01':undefined} max={f.kind==='date'?'9999-12-31':undefined} value={fields[f.path]} disabled={!permission||busy} onChange={e=>change(f.path,e.target.value)}/>}</label>)}</div>
         <h3>3. Tạo bản nháp</h3>
         {!ready&&<p role="status">Chờ trình duyệt hỗ trợ Web Worker và SHA-256 (HTTPS hoặc localhost).</p>}

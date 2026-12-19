@@ -25,7 +25,7 @@
     "allowImportingTsExtensions": true,
     "paths": {
       "aicv-workspace-entry": [
-        "./app/workspace/client.tsx"
+        "./app/workspace/disabled.tsx"
       ]
     }
   },

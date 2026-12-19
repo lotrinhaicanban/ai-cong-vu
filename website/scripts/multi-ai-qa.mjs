@@ -8,7 +8,7 @@ const base = process.argv[2] || 'http://127.0.0.1:3311';
 assert(['localhost','127.0.0.1'].includes(new URL(base).hostname));
 assert.equal(config.git.deploymentEnabled['codex/web-011-multi-ai'],false);
 const urls = {ChatGPT:'https://chatgpt.com/', Claude:'https://claude.ai/', Gemini:'https://gemini.google.com/app'};
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 try {
   const page = await browser.newPage({reducedMotion:'reduce',viewport:{width:1440,height:960}});
   page.setDefaultTimeout(4500);

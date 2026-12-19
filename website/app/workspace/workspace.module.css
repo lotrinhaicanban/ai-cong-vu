@@ -40,3 +40,5 @@
 .error { padding:.8rem; border:1px solid #c65757; border-left:4px solid #c65757; border-radius:.5rem; }
 .workspace :focus-visible { outline:3px solid #0d9488; outline-offset:3px; }
 @media(max-width:700px) { .tasks,.fields { grid-template-columns:1fr; } .task,.panel,.results { padding:.95rem; } .summary { gap:.35rem; } .summary>div { padding:.55rem; } .summary span { font-size:.76rem; } }
+
+.sourceText { white-space:pre-wrap; overflow-wrap:anywhere; }

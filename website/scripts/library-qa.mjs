@@ -6,7 +6,7 @@ import skills from '../content/skills.json' with { type: 'json' };
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv[2] || 'http://127.0.0.1:3237';
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   const errors = [];

@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "aicv-workspace-entry": [
+        "./app/workspace/client.tsx"
+      ]
+    }
+  }
+}

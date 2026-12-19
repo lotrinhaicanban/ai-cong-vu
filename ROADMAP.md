@@ -181,3 +181,7 @@ Kết thúc hướng đóng gói ứng dụng Windows cho học viên. Tổng ki
 ## TASK-WEB-016C · 19/12/2026 — Workspace Online MVP
 
 Chủ dự án duyệt thực hiện C. Mã ba task trên website đã phát triển, parity xác định đã kiểm độc lập, build/browser còn BLOCKED. Không merge/deploy, giữ khóa SK04. [QA](research/TASK-WEB-016C-qa.md). Chưa qua cổng C; hoàn tất build/lint/typecheck/static scan/browser trước khi xin duyệt D.
+
+## TASK-WEB-016C-FIX01 · 19/12/2026 — audit và ổn định Online MVP
+
+Chủ dự án yêu cầu rà lại toàn lịch sử, sửa lệch định hướng và duy trì nhật ký. Rà 49 PR, 27 stacked Draft, production 325 blob vs C 1.095; xác nhận website online là đích, phần desktop chỉ dev/QA. Sửa leak pilot trong default build bằng tsconfig phân tách, sửa browser harness và thêm xem nguồn trước chạy; hoàn tất/ghi thực tế QA tại [báo cáo](research/TASK-WEB-016C-FIX01-qa.md). Trạng thái hiện hành tại [PROJECT-STATUS](PROJECT-STATUS.md), checkpoint tại [PROJECT-LOG](PROJECT-LOG.md). Không tự khởi động D hoặc merge/deploy, chờ duyệt.
