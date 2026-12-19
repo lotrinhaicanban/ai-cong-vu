@@ -1,0 +1,10 @@
+// Public navigation is unchanged unless the local test build explicitly opts in.
+export const workspacePilot = process.env.NEXT_PUBLIC_AICV_WORKSPACE_PILOT === '1';
+const routes: Record<string,string> = {
+  B07:'SK06:minutes', UD27:'SK06:minutes',
+  B02:'SK07:tracker', UD28:'SK07:tracker',
+  B01:'SK10:invite', UD10:'SK10:invite',
+};
+export function workspaceHref(code: string) {
+  return workspacePilot && Object.hasOwn(routes,code) ? '/workspace/?task='+encodeURIComponent(routes[code]) : null;
+}

@@ -1,0 +1,69 @@
+// Developer-only browser QA for the static export served on localhost.
+// Run with Playwright installed in the QA environment; never deployed.
+// A failing/absent browser is NOT a successful test.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const base=new URL(process.argv[2]||'http://127.0.0.1:4173');
+assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname),'local-only');
+const mode=process.argv[3]||'pilot';
+const tasks=['SK06:minutes','SK07:tracker','SK10:invite'];
+(async()=>{
+ const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
+ let count=0;
+ try {
+  for(const width of [390,768,1440])for(const colorScheme of ['light','dark']){
+   const context=await browser.newContext({viewport:{width,height:900},colorScheme});
+   const external=[],errors=[];
+   await context.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.origin!==base.origin){external.push(url.origin);return route.abort();}
+    return route.continue();
+   });
+   const page=await context.newPage();
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(new URL('/workspace/',base).href);
+   if(mode==='default'){
+    await page.getByText('Chưa mở cho học viên.',{exact:false}).waitFor();
+    assert.equal(await page.getByRole('button',{name:'Tạo bản nháp'}).count(),0);
+    await page.goto(new URL('/lab/',base).href);
+    assert.equal(await page.locator('a[href^="/workspace/"]').count(),0);
+    count++;
+   }else{
+    await page.goto(new URL('/workspace/?task=SK04%3Aminutes',base).href);
+    await page.getByRole('alert').waitFor();
+    assert.equal(await page.getByRole('button',{name:'Tạo bản nháp'}).count(),0);
+    for(const task of tasks){
+     await page.goto(new URL('/workspace/?task='+encodeURIComponent(task),base).href);
+     const gate=page.getByRole('checkbox');await gate.waitFor();
+     assert.equal(await gate.isChecked(),false);
+     const run=page.getByRole('button',{name:'Tạo bản nháp'});
+     assert.equal(await run.isDisabled(),true);
+     await gate.focus();await gate.press('Space');
+     if(task==='SK07:tracker')await page.getByLabel('Ngày đối chiếu').fill('2026-12-23');
+     if(task==='SK10:invite'){await page.getByLabel('Ngày',{exact:true}).fill('2028-02-29');await page.getByLabel('Giờ',{exact:true}).fill('23:59');await page.getByLabel('Phòng giả lập').selectOption('P4');}
+     await run.click();
+     await page.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).waitFor();
+     if(task==='SK06:minutes')await page.getByRole('heading',{name:'Đề xuất (không phải kết luận)'}).waitFor();
+     if(task==='SK07:tracker')await page.getByText('Nợ kiểm định SK03 — giữ nguyên',{exact:false}).waitFor();
+     if(task==='SK10:invite')assert((await page.locator('pre').innerText()).includes('2028-02-29'));
+     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
+     assert(!overflow,'page overflow '+width+' '+task);
+     await gate.uncheck();assert.equal(await page.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).count(),0);
+     assert.equal(await run.isDisabled(),true);
+     await page.getByRole('button',{name:'Đặt lại'}).click();
+     count++;
+    }
+    await page.goto(new URL('/lab/',base).href);await page.locator('a[href="/workspace/"]').first().waitFor();
+    for(const [slug,task] of [['b07-su-dung-ai-skill',tasks[0]],['b02-giao-viec-cho-ai',tasks[1]],['b01-lam-quen-ai',tasks[2]]]){
+     await page.goto(new URL('/learn/'+slug+'/#muc-3',base).href);await page.locator('a[href="/workspace/?task='+encodeURIComponent(task)+'"]').waitFor();
+    }
+    await page.goto(new URL('/ung-dung/',base).href);
+    for(const task of tasks)assert.equal(await page.locator('a[href="/workspace/?task='+encodeURIComponent(task)+'"]').count(),1);
+   }
+   for(const path of ['/toolkit/sk04.zip','/toolkit/sk04-prompt.txt'])assert.equal((await context.request.get(new URL(path,base).href)).status(),404);
+   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
+   await context.close();
+  }
+ }finally{await browser.close();}
+ console.log('Browser QA cases:',count,mode);
+})().catch(e=>{console.error(e);process.exitCode=1;});

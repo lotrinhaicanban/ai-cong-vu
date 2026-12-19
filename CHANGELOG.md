@@ -248,3 +248,7 @@ Professional Workspace Pilot 0.4 DRAFT: UX local thống nhất, chọn thư m�
 ## 18/12/2026 — TASK-WEB-016B
 
 Chủ dự án duyệt điều chỉnh Online First: audit toàn bộ tree/47 PR, thiết kế tích hợp WEB-013–016A vào website đào tạo hiện có, registry plan-only và validator. Không thêm website runtime, chỉ thêm deploy guard nhánh mới. 77 unittest kế thừa, JS contract/UI mock và 14 mutation design qua; chưa kiểm browser parity, native Office/UAT/AI. Giữ production, history và SK04. [QA](research/TASK-WEB-016B-qa.md).
+
+## 19/12/2026 — TASK-WEB-016C
+
+Professional Workspace Online MVP DRAFT: route /workspace trong website Next.js, Web Worker với 3 tác vụ giả lập (SK06 minutes, SK07 tracker, SK10 invite); links local test flag, cổng quyền, SHA và replay; không upload cài đặt, API, tự gửi hoặc duyệt. 18 reference parity, 36 ca từ chối, 77 unittest. Build/lint/typecheck/browser chưa chạy hết do thiếu môi trường. Giữ nguyên registry, engine gốc, 29 nguồn, 13 toolkit, Premium, lịch sử, production và SK04; thêm guard branch. [QA](research/TASK-WEB-016C-qa.md).

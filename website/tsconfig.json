@@ -21,7 +21,13 @@
       {
         "name": "next"
       }
-    ]
+    ],
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "aicv-workspace-entry": [
+        "./app/workspace/client.tsx"
+      ]
+    }
   },
   "include": [
     "next-env.d.ts",

@@ -1,3 +1,4 @@
+import { workspaceHref } from '../lib/workspace/links';
 import { OpenPlatform, PlatformPicker } from './platform';
 import { guides } from './lesson-guides';
 import Image from 'next/image';
@@ -104,6 +105,7 @@ export function CourseLesson({ lesson, code, checks, previousHref, nextHref }: {
       <LessonStep index={3}>
       <section className="reading-card practice" id="muc-3">
         <h2><span className="step">4</span>Tự làm</h2>
+        {workspaceHref(code) && <p><Link className="btn secondary" href={workspaceHref(code)!}>Thử tác vụ liên quan trong Workspace (mẫu riêng)</Link></p>}
         {first && <ol className="micro-steps">
           <li><strong>Mở chat mới.</strong> Kiểm tra đúng tên miền của nền tảng đã chọn; chỉ đăng nhập hoặc đăng ký nếu được phép. Không chia sẻ mật khẩu hoặc mã xác thực. Nếu chưa có tài khoản, học theo cặp với người được phép hoặc dùng bản in và ghi chưa đánh giá thao tác độc lập.</li>
           <li><strong>Thử một yêu cầu ngắn.</strong> Gõ “Giải thích AI tạo sinh bằng 3 câu dễ hiểu cho người mới”. Đọc phản hồi rồi hỏi “Cho một ví dụ giả lập về công việc văn phòng”. Vị trí nút gửi có thể khác theo thiết bị.</li>
