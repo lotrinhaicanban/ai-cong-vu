@@ -1,6 +1,84 @@
 // Exact scoped subset of the pinned WEB-015B registry; only synthetic inputs.
 export const registrySha = "69ea30b11345b9eae9786e8182dfbbb9d21589d7ff9cd29b357723609c6be20f";
 export const tasks = {
+  "SK08:effectiveness": {
+    "title": "Kiểm khoảng ngày mô phỏng",
+    "reference": "0b6575d60c4c9856a30e67f902e1a3c1c0a60f630754b688d8539d9a50e6d862",
+    "fixture": "0aa7f39a7c6b6dbede9fd83189e756e01c571b1cc754c041b402aaaeee1fd292",
+    "fields": [
+      {
+        "path": "data/as_of",
+        "label": "Ngày đối chiếu mô phỏng",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
+  },
+  "SK08:conflict": {
+    "title": "Nhóm nội dung khác biệt",
+    "reference": "0b6575d60c4c9856a30e67f902e1a3c1c0a60f630754b688d8539d9a50e6d862",
+    "fixture": "0aa7f39a7c6b6dbede9fd83189e756e01c571b1cc754c041b402aaaeee1fd292",
+    "fields": [
+      {
+        "path": "data/as_of",
+        "label": "Ngày đối chiếu mô phỏng",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
+  },
+  "SK08:questions": {
+    "title": "Câu hỏi cần xác minh",
+    "reference": "0b6575d60c4c9856a30e67f902e1a3c1c0a60f630754b688d8539d9a50e6d862",
+    "fixture": "0aa7f39a7c6b6dbede9fd83189e756e01c571b1cc754c041b402aaaeee1fd292",
+    "fields": [
+      {
+        "path": "data/as_of",
+        "label": "Ngày đối chiếu mô phỏng",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
+  },
+  "SK09:versions": {
+    "title": "Đối chiếu phiên bản",
+    "reference": "2cf185eba6f954f8eaa3d108763e8a333ea0cb2f59aeac4a3cc287f6665c0da0",
+    "fixture": "d2bf160e74d1d1e0f2393b655aca8adccb93365b8986435b8f8a46d06e34d49c",
+    "fields": [
+      {
+        "path": "data/declared_transfer_date",
+        "label": "Ngày bàn giao khai báo",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
+  },
+  "SK09:toc": {
+    "title": "Lập mục lục tài liệu",
+    "reference": "2cf185eba6f954f8eaa3d108763e8a333ea0cb2f59aeac4a3cc287f6665c0da0",
+    "fixture": "d2bf160e74d1d1e0f2393b655aca8adccb93365b8986435b8f8a46d06e34d49c",
+    "fields": [
+      {
+        "path": "data/declared_transfer_date",
+        "label": "Ngày bàn giao khai báo",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
+  },
+  "SK09:duplicate": {
+    "title": "Cảnh báo dấu hiệu trùng",
+    "reference": "2cf185eba6f954f8eaa3d108763e8a333ea0cb2f59aeac4a3cc287f6665c0da0",
+    "fixture": "d2bf160e74d1d1e0f2393b655aca8adccb93365b8986435b8f8a46d06e34d49c",
+    "fields": [
+      {
+        "path": "data/declared_transfer_date",
+        "label": "Ngày bàn giao khai báo",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
+  },
   "SK06:agenda": {
     "title": "Lập chương trình họp",
     "reference": "b59042c1abaa9a3781b445cba30c473f34d89a3354a1728ea6954d044fcb4db2",

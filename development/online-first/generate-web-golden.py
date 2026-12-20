@@ -38,6 +38,12 @@ def main():
         ("0001-01-01","12:00","12:03",(1,1,1)),
     ]]
     cases += [(task,{}) for task in ("SK06:questions","SK06:decision-log","SK06:follow-up")]
+    cases += [(task, {"data/as_of": day})
+              for task in ("SK08:effectiveness","SK08:conflict","SK08:questions")
+              for day in ("2026-11-30","2026-12-01","2026-12-16","2026-12-31","2027-01-01","2028-02-29","0001-01-01","9999-12-31")]
+    cases += [(task, {"data/declared_transfer_date": day})
+              for task in ("SK09:versions","SK09:toc","SK09:duplicate")
+              for day in ("2026-12-16","2028-02-29","0001-01-01","9999-12-31")]
     out = []
     for i,(tid,fields) in enumerate(cases):
         q = runner.make_request(tid,reg,f"{i:032x}",fields)

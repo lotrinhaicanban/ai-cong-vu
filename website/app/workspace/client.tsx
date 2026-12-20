@@ -13,6 +13,12 @@ import fixtures from '../../lib/workspace/fixtures.json';
 import styles from './workspace.module.css';
 
 const descriptions: Record<TaskId,string> = {
+  'SK08:effectiveness':'So ngày đối chiếu với khoảng được khai báo. Không kết luận văn bản có hiệu lực.',
+  'SK08:conflict':'Đặt các giá trị khác nhau cạnh nguồn mô phỏng; không chọn nguồn ưu tiên.',
+  'SK08:questions':'Xem câu hỏi cần làm rõ trước khi dùng nhận định, phạm vi hoặc mốc ngày.',
+  'SK09:versions':'Đối chiếu nhãn và hash khai báo theo nhóm; không chọn phiên bản chính thức.',
+  'SK09:toc':'Rà khoảng trang khai báo, mục thiếu trang cuối và phần chồng lấn; không mở tệp.',
+  'SK09:duplicate':'Phân biệt dấu hiệu cùng tên, cùng hash khai báo và tên gần giống; không xóa tệp.',
   'SK08:source-list':'Lập danh mục nguồn mô phỏng, nhận diện metadata thiếu và ngày kiểm khai báo.',
   'SK08:scope-check':'So phạm vi theo đúng chữ đã khai báo, không xác định áp dụng pháp luật.',
   'SK08:claim-check':'Đối chiếu nhận định với trích dẫn; giữ khác biệt và phần chưa có nguồn.',
@@ -37,7 +43,7 @@ const descriptions: Record<TaskId,string> = {
 };
 const flagText: Record<string,string> = {UNKNOWN_DUE:'Chưa rõ hạn',DONE_INPUT:'Đã hoàn thành theo đầu vào',PAST_DUE_REVIEW:'Quá hạn · cần rà soát',DUE_TODAY:'Đến hạn hôm nay',UPCOMING:'Chưa đến hạn'};
 const statusText: Record<string,string> = {not_started:'Chưa bắt đầu',in_progress:'Đang thực hiện',blocked:'Đang vướng',done:'Hoàn thành theo nguồn',unknown:'Chưa rõ'};
-const lessonReturn: Record<TaskId,string> = {"SK06:agenda":"b07-su-dung-ai-skill","SK06:questions":"b07-su-dung-ai-skill","SK06:decision-log":"b07-su-dung-ai-skill","SK06:follow-up":"b07-su-dung-ai-skill","SK07:week-plan":"b02-giao-viec-cho-ai","SK07:deadline-check":"b02-giao-viec-cho-ai","SK07:overlap":"b02-giao-viec-cho-ai","SK07:dependency":"b02-giao-viec-cho-ai","SK07:handoff-report":"b02-giao-viec-cho-ai","SK08:source-list":"b08-thuc-hanh-tong-hop","SK08:scope-check":"b08-thuc-hanh-tong-hop","SK08:claim-check":"b08-thuc-hanh-tong-hop","SK09:inventory":"b08-thuc-hanh-tong-hop","SK06:minutes": "b07-su-dung-ai-skill", "SK06:action-handoff": "b07-su-dung-ai-skill", "SK10:clarify": "b08-thuc-hanh-tong-hop", "SK07:tracker": "b02-giao-viec-cho-ai", "SK10:invite": "b01-lam-quen-ai", "SK09:compare":"b08-thuc-hanh-tong-hop","SK09:handover":"b08-thuc-hanh-tong-hop","SK10:acknowledge":"b08-thuc-hanh-tong-hop"};
+const lessonReturn: Record<TaskId,string> = {"SK08:effectiveness":"b08-thuc-hanh-tong-hop","SK08:conflict":"b08-thuc-hanh-tong-hop","SK08:questions":"b08-thuc-hanh-tong-hop","SK09:versions":"b08-thuc-hanh-tong-hop","SK09:toc":"b08-thuc-hanh-tong-hop","SK09:duplicate":"b08-thuc-hanh-tong-hop","SK06:agenda":"b07-su-dung-ai-skill","SK06:questions":"b07-su-dung-ai-skill","SK06:decision-log":"b07-su-dung-ai-skill","SK06:follow-up":"b07-su-dung-ai-skill","SK07:week-plan":"b02-giao-viec-cho-ai","SK07:deadline-check":"b02-giao-viec-cho-ai","SK07:overlap":"b02-giao-viec-cho-ai","SK07:dependency":"b02-giao-viec-cho-ai","SK07:handoff-report":"b02-giao-viec-cho-ai","SK08:source-list":"b08-thuc-hanh-tong-hop","SK08:scope-check":"b08-thuc-hanh-tong-hop","SK08:claim-check":"b08-thuc-hanh-tong-hop","SK09:inventory":"b08-thuc-hanh-tong-hop","SK06:minutes": "b07-su-dung-ai-skill", "SK06:action-handoff": "b07-su-dung-ai-skill", "SK10:clarify": "b08-thuc-hanh-tong-hop", "SK07:tracker": "b02-giao-viec-cho-ai", "SK10:invite": "b01-lam-quen-ai", "SK09:compare":"b08-thuc-hanh-tong-hop","SK09:handover":"b08-thuc-hanh-tong-hop","SK10:acknowledge":"b08-thuc-hanh-tong-hop"};
 const pilotCount=Object.keys(tasks).length;
 const pendingCount=bridge.tasks.filter(t=>t.state==='NOT_CONNECTED').length;
 const blockedCount=bridge.tasks.filter(t=>t.state==='LEGACY_ALIAS_BLOCKED').length;
@@ -135,6 +141,75 @@ function MeetingPracticeResult({r}:{r:MeetingResult}) {
   return null;
 }
 
+type SourcePracticeCore=Extract<Result['core'],{source_register:unknown}>;
+type DossierPracticeCore=Extract<Result['core'],{dossier_id:unknown}>;
+const windowText:Record<string,string>={BEFORE_DECLARED_WINDOW:'Trước khoảng ngày khai báo',IN_DECLARED_WINDOW:'Trong khoảng ngày khai báo',AFTER_DECLARED_WINDOW:'Sau khoảng ngày khai báo',UNKNOWN:'Chưa đủ mốc ngày để so'};
+function SourcePractice({r}:{r:SourcePracticeCore}) {
+  return <>
+    <p><strong>Chỉ đối chiếu nguồn mô phỏng.</strong> Không xác minh hiệu lực pháp luật, không chọn nguồn ưu tiên.</p>
+    <p>Ngày đối chiếu: <strong>{r.as_of}</strong> · Phạm vi khai báo: {r.declared_scope}</p>
+    {r.task==='effectiveness'&&<>
+      <h3>Đối chiếu khoảng ngày khai báo</h3>
+      <p>So với hai mốc đã khai báo, tính cả ngày đầu và cuối. Khớp khoảng ngày không đồng nghĩa văn bản có hiệu lực hoặc áp dụng được.</p>
+      {r.scope_comparison.map(c=><article key={c.citation_id} className={styles.item}>
+        <p><strong>{c.citation_id} · {windowText[c.window_literal]}</strong></p>
+        <p>Từ {c.effective_from??'chưa rõ'} đến {c.effective_through??'chưa rõ'} · Phạm vi nguồn: {c.declared_scope??'Chưa rõ'}</p>
+        {c.review_reasons.length>0&&<p>{c.review_reasons.map(x=>sourceFlags[x]??x).join(' · ')}</p>}
+        <Evidence e={c.evidence}/>
+      </article>)}
+    </>}
+    {r.task==='conflict'&&<>
+      <h3>Khác biệt giữa các giá trị khai báo</h3>
+      {r.conflicts.map(g=><article className={styles.item} key={g.id}>
+        <p><strong>{g.id} · {g.issue}</strong></p><p>{sourceFlags[g.state]}</p>
+        <ul>{g.entries.map((e,i)=><li key={i}>{e.citation_id}: {e.value??'Chưa rõ'}{e.citation&&<Evidence e={e.citation.evidence}/>}</li>)}</ul>
+        <p>Chưa chọn nguồn ưu tiên hay kết luận xung đột pháp lý.</p>
+      </article>)}
+    </>}
+    {r.task==='questions'&&<>
+      <h3>Câu hỏi cần xác minh</h3>
+      <p>{r.questions.length} câu hỏi gợi ý; không phải nhận định đã được xác minh.</p>
+      <ul>{r.questions.map((q,i)=><li key={i}><strong>{q.target==='all'?'Rà toàn bộ':q.target}</strong> · {q.question}</li>)}</ul>
+    </>}
+  </>;
+}
+function DossierPractice({r}:{r:DossierPracticeCore}) {
+  const flag=(x:string)=>dossierFlags[x]??x;
+  return <>
+    <p><strong>Chỉ đối chiếu hồ sơ mô phỏng.</strong> Không mở tệp thực, không kiểm byte/hash, không chấp nhận bàn giao.</p>
+    {r.task==='versions'&&<>
+      <h3>Đối chiếu nhãn phiên bản khai báo</h3>
+      {r.version_questions.groups.map(g=><article className={styles.item} key={g.series_id}>
+        <p><strong>Nhóm {g.series_id}</strong></p>
+        {g.flags.length>0&&<p>{g.flags.map(flag).join(' · ')}</p>}
+        <ul>{g.versions.map(v=><li key={v.receipt_id}>{v.receipt_id} · {v.name} · Nhãn: {v.label}
+          <details><summary>Hash khai báo</summary><code>{v.sha256??'Chưa rõ'}</code></details>{v.evidence&&<Evidence e={v.evidence}/>}
+        </li>)}</ul>
+        <p>{g.question}</p>
+      </article>)}
+      <p>Chưa có nhãn: {r.version_questions.unlabelled_receipt_ids.join(', ')||'Không có'}. Chưa chọn bản chính thức.</p>
+    </>}
+    {r.task==='toc'&&<>
+      <h3>Mục lục theo trang khai báo</h3>
+      {r.toc.entries.map(e=><article className={styles.item} key={e.id}>
+        <p><strong>{e.id} · {e.receipt_id} · {e.heading}</strong></p>
+        <p>Trang đầu: {e.start_page} · Trang cuối: {e.end_page??'Chưa rõ'} · Số trang tệp khai báo: {e.declared_page_count??'Chưa rõ'}</p>
+        {e.flags.length>0&&<p>{e.flags.map(flag).join(' · ')}</p>}{e.evidence&&<Evidence e={e.evidence}/>}
+      </article>)}
+      <h3>Khoảng trang chồng lấn cần rà</h3>
+      {r.toc.declared_overlaps.length?<ul>{r.toc.declared_overlaps.map(e=><li key={e.a+':'+e.b}>{e.receipt_id} · {e.a}/{e.b}: Chồng lấn {e.declared_overlap_pages} trang khai báo.</li>)}</ul>:<p>Không thấy khoảng khai báo chồng lấn trong mẫu.</p>}
+      <p>Chưa có mục lục: {r.toc.unindexed_receipt_ids.join(', ')||'Không có'}. Không suy trang cuối còn thiếu.</p>
+    </>}
+    {r.task==='duplicate'&&<>
+      <h3>Dấu hiệu trùng cần đối chiếu</h3>
+      <p>Cùng tên hoặc hash khai báo chưa chứng minh tệp giống nhau. Không xóa, gộp hoặc đổi tên tệp.</p>
+      {r.duplicate_signals.map((g,i)=><article className={styles.item} key={i}><p><strong>{flag(g.kind)}</strong></p>
+        <p>{g.receipt_ids.join(', ')} · {g.names.join(', ')}</p>{g.evidence.map((e,j)=><Evidence key={j} e={e}/>)}
+      </article>)}
+    </>}
+  </>;
+}
+
 function Results({result}:{result:Result}) {
   const r=result.core;
   const limits='limitations' in r?r.limitations:r.limits;
@@ -165,7 +240,8 @@ function Results({result}:{result:Result}) {
       <details><summary>Xem dữ liệu phụ thuộc và xung đột đã tính</summary><pre>{JSON.stringify({dependency:r.dependency,schedule_conflicts:r.schedule_conflicts,handoff_counts:r.handoff_counts},null,2)}</pre></details>
     </>}
     {'plan' in r && r.task!=='tracker' && <PlannerView r={r}/>}
-    {'source_register' in r && <>
+    {'source_register' in r && ['effectiveness','conflict','questions'].includes(r.task) && <SourcePractice r={r}/>}
+    {'source_register' in r && ['source-list','scope-check','claim-check'].includes(r.task) && <>
       <p><strong>Chỉ đối chiếu nguồn mô phỏng.</strong> Chưa xác minh nguồn chính thức, ý nghĩa, phạm vi áp dụng hoặc hiệu lực pháp luật. Không tự chọn quy tắc ưu tiên.</p>
       <p>{r.question} · Ngày đối chiếu: <strong>{r.as_of}</strong> · Phạm vi khai báo: {r.declared_scope}</p>
       <div className={styles.summary}><div><strong>{r.source_register.length}</strong><span>Nguồn mô phỏng</span></div><div><strong>{r.quote_table.length}</strong><span>Trích dẫn khai báo</span></div><div><strong>{r.claims.filter(x=>!x.claim_verified).length}</strong><span>Nhận định chưa xác minh</span></div></div>
@@ -176,7 +252,8 @@ function Results({result}:{result:Result}) {
       <h3>Khác biệt cần kiểm tra</h3>{r.conflicts.map(g=><article className={styles.item} key={g.id}><p><strong>{g.id} · {g.issue}</strong></p><p>{g.entries.map(e=>e.citation_id+': '+(e.value??'Chưa rõ')).join(' · ')} · {sourceFlags[g.state]}</p><p>Không xác minh xung đột pháp lý; không chọn nguồn ưu tiên.</p></article>)}
       <details><summary>Câu hỏi cần xác minh ({r.questions.length})</summary>{r.questions.map((q,i)=><p key={i}>{q.target} · {q.question}</p>)}</details>
     </>}
-    {'dossier_id' in r && <>
+    {'dossier_id' in r && ['versions','toc','duplicate'].includes(r.task) && <DossierPractice r={r}/>}
+    {'dossier_id' in r && ['inventory','compare','handover'].includes(r.task) && <>
       <p><strong>Chỉ đối chiếu metadata khai báo.</strong> Không mở tệp thực, không xác minh byte/hash thực tế, không chấp nhận bàn giao.</p>
       <div className={styles.summary}><div><strong>{r.reconciliation.expected_count}</strong><span>Thành phần dự kiến</span></div><div><strong>{r.reconciliation.received_count}</strong><span>Dòng nhận khai báo</span></div><div><strong>{r.reconciliation.matched_unique_names}</strong><span>Tên dự kiến có đối ứng (không phải hồ sơ đủ)</span></div></div>
       <h3>{r.task==='compare'?'Đối chiếu tên và hash khai báo':r.task==='inventory'?'Danh mục hồ sơ khai báo':'Danh mục bàn giao — chưa chấp nhận'}</h3>

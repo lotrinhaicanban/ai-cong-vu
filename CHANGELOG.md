@@ -274,3 +274,6 @@ Bổ sung năm mẫu SK07 Online First trong Workspace nội bộ, dùng cùng h
 
 ## 20/12/2026 — TASK-WEB-016D5
 Bổ sung bốn bài SK06 trong Workspace thử nghiệm: đối chiếu thời lượng và khung giờ, hỏi để xác nhận, phân biệt kết luận/đề xuất và làm rõ mục chờ sau họp. Kết quả theo fixture ghim và xử lý tại trình duyệt, không gửi, tự duyệt hay chuyển dữ liệu. Giữ fixture gốc, registry, engine Python, dependency, SK04 và production. Không merge/deploy. [QA](research/TASK-WEB-016D5-qa.md).
+
+## 20/12/2026 — TASK-WEB-016D6
+Sáu view mới cho SK08/SK09 trong Workspace pilot, dựa metadata và trích dẫn mô phỏng: không kết luận hiệu lực, không chọn nguồn/phiên bản, không đo byte hay suy trang thật. Tách shard theo viewport cho QA dev, giữ mặc định chạy đủ ba viewport. Không đổi fixture/core Python, dependency, khóa SK04 hoặc production. [QA](research/TASK-WEB-016D6-qa.md).

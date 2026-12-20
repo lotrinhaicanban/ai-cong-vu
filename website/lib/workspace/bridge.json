@@ -1,5 +1,5 @@
 {
-  "schema": "AICV-016D5-SKILL-BRIDGE-1",
+  "schema": "AICV-016D6-SKILL-BRIDGE-1",
   "release_authorized": false,
   "skills": [
     {
@@ -147,7 +147,7 @@
     {
       "id": "SK08:effectiveness",
       "title": "Kiểm khoảng ngày mô phỏng",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK08:claim-check",
@@ -157,12 +157,12 @@
     {
       "id": "SK08:conflict",
       "title": "Nhóm nội dung khác biệt",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK08:questions",
       "title": "Câu hỏi cần xác minh",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK09:inventory",
@@ -177,17 +177,17 @@
     {
       "id": "SK09:versions",
       "title": "Đối chiếu phiên bản",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK09:toc",
       "title": "Lập mục lục tài liệu",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK09:duplicate",
       "title": "Cảnh báo dấu hiệu trùng",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK09:handover",

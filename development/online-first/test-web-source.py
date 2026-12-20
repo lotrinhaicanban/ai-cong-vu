@@ -15,7 +15,7 @@ def main():
         assert f"{code}:'{task}'" in links
     assert 'SK04:' not in links and 'NEXT_PUBLIC_AICV_WORKSPACE_PILOT' in links
     data=json.loads(read(L/'fixtures.json'))
-    assert set(data)=={'SK06:minutes','SK06:action-handoff','SK07:tracker','SK10:invite','SK10:clarify','SK09:compare','SK09:handover','SK10:acknowledge','SK08:source-list','SK08:scope-check','SK08:claim-check','SK09:inventory','SK07:week-plan','SK07:deadline-check','SK07:overlap','SK07:dependency','SK07:handoff-report','SK06:agenda','SK06:questions','SK06:decision-log','SK06:follow-up'}
+    assert set(data)=={'SK06:minutes','SK06:action-handoff','SK07:tracker','SK10:invite','SK10:clarify','SK09:compare','SK09:handover','SK10:acknowledge','SK08:source-list','SK08:scope-check','SK08:claim-check','SK09:inventory','SK07:week-plan','SK07:deadline-check','SK07:overlap','SK07:dependency','SK07:handoff-report','SK06:agenda','SK06:questions','SK06:decision-log','SK06:follow-up','SK08:effectiveness','SK08:conflict','SK08:questions','SK09:versions','SK09:toc','SK09:duplicate'}
     bridge=json.loads(read(L/'bridge.json'))
     assert set(bridge)=={'schema','release_authorized','skills','tasks','sequence','dossier_sequence','research_sequence'}
     assert bridge['release_authorized'] is False
@@ -27,17 +27,17 @@ def main():
     for t,ref in zip(bridge['tasks'],p['tasks']):
         expected='PILOT' if t['id'] in data else 'LEGACY_ALIAS_BLOCKED' if ref['target_mode']=='LEGACY_ALIAS_BLOCKED' else 'NOT_CONNECTED'
         assert t==dict(id=ref['id'],title=ref['title'],state=expected)
-    assert {state:sum(t['state']==state for t in bridge['tasks']) for state in ['PILOT','LEGACY_ALIAS_BLOCKED','NOT_CONNECTED']}=={'PILOT':21,'LEGACY_ALIAS_BLOCKED':6,'NOT_CONNECTED':9}
+    assert {state:sum(t['state']==state for t in bridge['tasks']) for state in ['PILOT','LEGACY_ALIAS_BLOCKED','NOT_CONNECTED']}=={'PILOT':27,'LEGACY_ALIAS_BLOCKED':6,'NOT_CONNECTED':3}
     assert not any(t['id'].startswith('SK04:') for t in bridge['tasks'])
     for path in [L/'engine.ts',L/'worker.ts',L/'worker-handler.ts',W/'app/workspace/client.tsx']:
         assert not re.search(r'\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|eval|importScripts)\s*\(',read(path)),path
     assert 'deploymentEnabled' in read(W/'vercel.json')
     guard=json.loads(read(W/'vercel.json'))['git']['deploymentEnabled']
-    assert guard['codex/web-016c-workspace-online-mvp'] is False and guard['production'] is True and guard['codex/web-016d-meeting-skill-bridge'] is False and guard['codex/web-016d2-dossier-skill-bridge'] is False and guard['codex/web-016d3-source-skill-bridge'] is False and guard['codex/web-016d4-work-planner-bridge'] is False and guard['codex/web-016d5-meeting-completion-bridge'] is False
+    assert guard['codex/web-016c-workspace-online-mvp'] is False and guard['production'] is True and guard['codex/web-016d-meeting-skill-bridge'] is False and guard['codex/web-016d2-dossier-skill-bridge'] is False and guard['codex/web-016d3-source-skill-bridge'] is False and guard['codex/web-016d4-work-planner-bridge'] is False and guard['codex/web-016d5-meeting-completion-bridge'] is False and guard['codex/web-016d6-source-dossier-completion'] is False
     hashes=json.loads(read(W/'scripts/toolkit-hashes.json'))
     assert len(hashes)==13
     assert set(hashes)=={x.name for x in (W/'public/toolkit').iterdir()}
     for name,digest in hashes.items():assert hashlib.sha256((W/'public/toolkit'/name).read_bytes()).hexdigest()==digest
     assert 'sk04.zip' not in hashes and 'sk04-prompt.txt' not in hashes and 'sk04-form.md' in hashes
-    print('Source scope: 21 tasks, 36 metadata states, 12 related links, 13 pinned assets, branch guard; no network/storage call in new modules.')
+    print('Source scope: 27 tasks, 36 metadata states, 12 related links, 13 pinned assets, branch guard; no network/storage call in new modules.')
 if __name__=='__main__':main()

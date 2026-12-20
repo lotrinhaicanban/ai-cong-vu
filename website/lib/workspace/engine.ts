@@ -202,7 +202,8 @@ type ReceiptInput=ExpectedInput & {id:string;size_bytes?:number;page_count?:numb
 type Dossier={dossier_id:string;scope:string;expected_manifest:ExpectedInput[];received_manifest:ReceiptInput[];source_packet:Source[];version_labels:{receipt_id:string;series_id:string;label:string;evidence?:Evidence}[];page_index:{receipt_id:string;heading:string;start_page:number;end_page:number|null;evidence?:Evidence}[];declared_transfer_date:string};
 const DOSSIER_REVIEW=['Đối chiếu danh mục với bản gốc và người phụ trách; dữ liệu hiện chỉ là khai báo.','Kiểm byte/hash thực tế bằng công cụ được phép và rà từng thành phần, phiên bản, trang.','Xác nhận riêng tình trạng nhận, kiểm, duyệt, quyền, thẩm quyền bàn giao; không suy đã đủ hồ sơ.','Không xóa, đổi tên, di chuyển, đánh độ mật, tính thời hạn lưu, OCR, ký hoặc gửi tự động.'];
 function grouped<T>(items:T[],key:(r:T)=>string){const g=new Map<string,T[]>();for(const r of items){const k=key(r);if(!g.has(k))g.set(k,[]);g.get(k)!.push(r);}return g;}
-async function dossier(d:Dossier,task:'inventory'|'compare'|'handover'){
+type DossierTask='inventory'|'compare'|'handover'|'versions'|'toc'|'duplicate';
+async function dossier(d:Dossier,task:DossierTask){
   const packet=await index(d.source_packet);
   need(date(d.declared_transfer_date),'TRANSFER_DATE');
   function evidence(e:Evidence|undefined,...fields:(string|number|null|undefined)[]){
@@ -267,7 +268,8 @@ async function dossier(d:Dossier,task:'inventory'|'compare'|'handover'){
   if(version_questions.unlabelled_receipt_ids.length||groups.some(g=>g.flags.length))reasons.push('Còn phiên bản cần đối chiếu.');
   if(toc.unindexed_receipt_ids.length||declared_overlaps.length||entries.some(r=>r.flags.length))reasons.push('Còn trang/mục lục chưa rõ; không suy trang cuối.');
   const limitations=['Chỉ so metadata và hash khai báo; chưa đọc hoặc đo byte tệp thực.','Tên nguyên bản chỉ dùng so khớp, không dùng làm đường dẫn. Không OCR/scan, không xóa/đổi tên/copy/di chuyển.','Không xác nhận đủ điều kiện lưu trữ/pháp lý hay bàn giao; mọi cờ review là lời khai.',...reasons];
-  return {...base('SK09',task,reasons.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),actual_files_opened:0,actual_file_integrity_verified:false,dossier_accepted:false,dispatch:false,dossier_id:d.dossier_id,scope:d.scope,input_manifest_sha256:await sha(canonical(d)),packet,expected,inventory,reconciliation,missing,unexpected,duplicate_signals,version_questions,toc,handover_draft,view:task==='compare'?{reconciliation}:task==='inventory'?{expected,inventory}:{handover_draft,inventory,missing,unexpected},limitations,review_checklist:DOSSIER_REVIEW};
+  const views={inventory:{expected,inventory},compare:{reconciliation},handover:{handover_draft,inventory,missing,unexpected},versions:{version_questions},toc:{toc},duplicate:{duplicate_signals}};
+  return {...base('SK09',task,reasons.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),actual_files_opened:0,actual_file_integrity_verified:false,dossier_accepted:false,dispatch:false,dossier_id:d.dossier_id,scope:d.scope,input_manifest_sha256:await sha(canonical(d)),packet,expected,inventory,reconciliation,missing,unexpected,duplicate_signals,version_questions,toc,handover_draft,view:views[task],limitations,review_checklist:DOSSIER_REVIEW};
 }
 
 // SK08 port for pinned review fixture. Dates are the only editable value.
@@ -275,7 +277,7 @@ async function dossier(d:Dossier,task:'inventory'|'compare'|'handover'){
 type MetaInput={source_id:string;rule_id:string;title?:string;version?:string;issuer?:string;locator?:string;checked_at?:string;review_confirmed:boolean;evidence:Evidence};
 type CitationInput={id:string;rule_id:string;section?:string;subject_scope?:string|null;effective_from?:string|null;effective_through?:string|null;review_confirmed:boolean;evidence:Evidence};
 type SourceReview={question:string;as_of:string;declared_scope:string;source_packet:Source[];source_metadata:MetaInput[];verified_citations:CitationInput[];claimed_rule:{id:string;text:string;citation_ids:string[]}[];conflicts:{id:string;issue:string;entries:{citation_id:string;value:string|null}[]}[]};
-type SourceTask='source-list'|'scope-check'|'claim-check';
+type SourceTask='source-list'|'scope-check'|'claim-check'|'effectiveness'|'conflict'|'questions';
 async function sourceReview(d:SourceReview,task:SourceTask){
   const packet=await index(d.source_packet),asof=d.as_of,subject=d.declared_scope;
   need(date(asof),'DATE_FORMAT');
@@ -350,7 +352,12 @@ async function sourceReview(d:SourceReview,task:SourceTask){
   for(const c of claims)ask('CLAIM_REVIEW',c.id,'Trích dẫn có thực sự hỗ trợ nhận định, đủ điều kiện và bối cảnh không?');
   ask('FORMAL_REVIEW','all','Người phụ trách cần đối chiếu văn bản gốc trên nguồn chính thức được phép, ngày tra cứu và phạm vi.');
   const incomplete=!quote_table.length||source_register.some(x=>x.review_reasons.length)||scope_comparison.some(x=>x.effectiveness_state!=='IN_DECLARED_WINDOW_REVIEW')||conflicts.some(x=>x.state!=='SAME_DECLARED_VALUES_REVIEW')||claims.some(x=>x.review_reasons.length);
-  const view=task==='source-list'?{source_register}:task==='claim-check'?{quote_table,claims}:{scope_comparison:scope_comparison.map(({as_of,effective_from,effective_through,window_literal,effectiveness_state,...rest})=>{void as_of;void effective_from;void effective_through;void window_literal;void effectiveness_state;return rest;})};
+  const views={
+    'source-list':{source_register}, 'claim-check':{quote_table,claims},
+    'scope-check':{scope_comparison:scope_comparison.map(({as_of,effective_from,effective_through,window_literal,effectiveness_state,...rest})=>{void as_of;void effective_from;void effective_through;void window_literal;void effectiveness_state;return rest;})},
+    effectiveness:{effectiveness:scope_comparison}, conflict:{conflicts}, questions:{questions},
+  };
+  const view=views[task];
   return {...base('SK08',task,incomplete?'DRAFT_LIMITED':'DRAFT_REVIEW'),legal_validity:'UNKNOWN_NOT_VERIFIED',legal_conclusion:false,dispatch:false,question:d.question,as_of:asof,declared_scope:subject,source_register,quote_table,scope_comparison,claims,conflicts,questions,packet,evidence:{packet_id:packet.packet_id,offset_unit:packet.offset_unit},view,
     limitations:['Chỉ so khớp dữ liệu mô phỏng; không truy cập Internet hoặc xác minh hiệu lực pháp luật.','Nhãn đã kiểm là khai báo của người vận hành; không thay thẩm định.','Không suy thời hạn pháp lý, quy tắc ưu tiên hay quyết định hành chính.'],
     review_checklist:['Mở văn bản gốc trên nguồn chính thức do cơ quan cho phép; kiểm số hiệu, phiên bản, cơ quan, điều/khoản.','Kiểm lịch sử sửa đổi, thay thế, đình chỉ, điều khoản chuyển tiếp, phạm vi và ngày tra cứu.','Đọc toàn văn và bối cảnh; kiểm ý nghĩa nhận định, xung đột giả định và thẩm quyền.','Người có trách nhiệm duyệt riêng; không ký, gửi, tư vấn quyết định hay tự kết luận hiệu lực.']};
@@ -401,8 +408,8 @@ export async function run(v: unknown, fixtureRaw: string): Promise<Result> {
     d.as_of=q.fields['data/as_of'] as string;
     core=await planner(d,q.task_id.slice(5) as PlannerTask);
   }
-  else if(q.task_id==='SK09:inventory'||q.task_id==='SK09:compare'||q.task_id==='SK09:handover'){const d=doc.data as Dossier;d.declared_transfer_date=q.fields['data/declared_transfer_date'] as string;core=await dossier(d,q.task_id==='SK09:inventory'?'inventory':q.task_id==='SK09:compare'?'compare':'handover');}
-  else if(q.task_id==='SK08:source-list'||q.task_id==='SK08:scope-check'||q.task_id==='SK08:claim-check'){const d=doc.data as SourceReview;d.as_of=q.fields['data/as_of'] as string;core=await sourceReview(d,q.task_id.split(':')[1] as SourceTask);}
+  else if(q.task_id.startsWith('SK09:')){const d=doc.data as Dossier;d.declared_transfer_date=q.fields['data/declared_transfer_date'] as string;core=await dossier(d,q.task_id.slice(5) as DossierTask);}
+  else if(q.task_id.startsWith('SK08:')){const d=doc.data as SourceReview;d.as_of=q.fields['data/as_of'] as string;core=await sourceReview(d,q.task_id.split(':')[1] as SourceTask);}
   else if(q.task_id==='SK10:acknowledge'){const f=(doc.data as Acknowledge).confirmed_fields;f.received=q.fields['data/confirmed_fields/received'] as number;f.date=q.fields['data/confirmed_fields/date'] as string;core=await communication(JSON.parse(canonical(doc.data)) as Acknowledge,'acknowledge');}
   else if(q.task_id==='SK10:clarify')core=await communication(JSON.parse(canonical(doc.data)) as Clarify,'clarify');
   else {const f=(doc.data as Invite).confirmed_fields;f.date=q.fields['data/confirmed_fields/date'] as string;f.time=q.fields['data/confirmed_fields/time'] as string;f.room=q.fields['data/confirmed_fields/room'] as string;core=await communication(JSON.parse(canonical(doc.data)) as Invite,'invite');}
