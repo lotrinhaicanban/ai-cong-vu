@@ -62,7 +62,7 @@ for(const [req,fields] of [[handoff,{handoff_approved:'true'}],[clarify,{'data/c
 }
 await reject(()=>run(clarify,fixtures[q.task_id]),'FIXTURE_PIN');
 await reject(()=>run(handoff,fixtures['SK07:tracker']),'FIXTURE_PIN');
-for(const id of ['SK01:letter','SK03:tasks','SK05:inspect','SK06:decision-log','SK10:reschedule'])await reject(()=>makeRequest(id,{},true));
+for(const id of ['SK01:letter','SK03:tasks','SK05:inspect','SK06:dispatch','SK10:reschedule'])await reject(()=>makeRequest(id,{},true));
 const compare=await makeRequest('SK09:compare',{'data/declared_transfer_date':'2026-12-16'},true);
 const dc=await run(compare,fixtures[compare.task_id]);
 assert.deepEqual([dc.core.reconciliation.expected_count,dc.core.reconciliation.received_count,dc.core.reconciliation.matched_unique_names],[5,7,4]);
@@ -160,4 +160,44 @@ for(const [day,flag] of [['2026-12-19','UPCOMING'],['2026-12-20','DUE_TODAY'],['
  assert.equal(h.flag,flag);assert.equal(h.due_time,'16:00');
  assert.equal(core.plan.find(t=>t.id==='NV-H').condition_text,'nếu đủ nhãn');
 }
+const sk06ids=['SK06:agenda','SK06:questions','SK06:decision-log','SK06:follow-up'];
+const agendaFields=Object.fromEntries(tasks['SK06:agenda'].fields.map(f=>[f.path,f.default]));
+const agendaTask=sk06ids[0];
+const agendaReq=await makeRequest(agendaTask,agendaFields,true);
+const agendaCase=async(changes)=>{const q=await makeRequest(agendaTask,{...agendaFields,...changes},true);return (await run(q,fixtures[agendaTask])).core;};
+const ea=await agendaCase({});
+assert.equal(ea.view.agenda.status,'EXACT');
+assert.deepEqual(ea.view.agenda.items.map(x=>[x.start,x.end]),[['08:00','08:10'],['08:10','08:25'],['08:25','08:30']]);
+const spare=await agendaCase({'data/time_window/end':'08:40'});
+assert.equal(spare.view.agenda.unallocated_minutes,10);
+const excess=await agendaCase({'data/time_window/end':'08:20'});
+assert.equal(excess.view.agenda.excess_minutes,10);
+assert(excess.view.agenda.items.every(i=>!('start' in i)&&!('end' in i)));
+for(const value of ['08:00','07:59'])await reject(()=>agendaCase({'data/time_window/end':value}),'TIME_ORDER');
+for(const [path,value] of [['data/time_window/date','2026-02-29'],['data/time_window/start','24:00'],['data/agenda_items/1/minutes',0],['data/agenda_items/0/minutes',181],['data/agenda_items/2/minutes',1.5],['data/agenda_items/0/minutes','10']]){
+ await reject(()=>agendaCase({[path]:value}),value===1.5?'NUMBER':'FIELD_VALUE');
+ if(value===1.5)await reject(()=>validateRequest({...agendaReq,fields:{...agendaFields,[path]:value}}),'FIELD_VALUE');
+}
+await reject(()=>agendaCase({'data/annotations/4/human_confirmed':true}),'FIELD_SET');
+const meetingCores={};
+for(const task of sk06ids) {
+ const f=task===agendaTask?agendaFields:{};
+ const request=await makeRequest(task,f,true);
+ meetingCores[task]=(await run(request,fixtures[task])).core;
+ await reject(()=>makeRequest(task,f,false),'PERMISSION_OR_SCOPE');
+ await reject(()=>run(request,fixtures[task]+' '),'FIXTURE_PIN');
+ if(task!==agendaTask)await reject(()=>makeRequest(task,{'data/time_window/end':'08:45'},true),'FIELD_SET');
+ assert.equal(meetingCores[task].draft_only,true);assert.equal(meetingCores[task].human_review_required,true);
+}
+const decision=meetingCores['SK06:decision-log'].view;
+assert.deepEqual(decision.confirmed_decisions.map(a=>a.id),['M03']);
+assert.deepEqual(decision.proposals.map(a=>a.id),['M02']);
+assert.deepEqual(decision.unresolved.map(a=>a.id),['M05','M06']);
+assert.deepEqual(meetingCores['SK06:questions'].view.questions.map(q=>q.id),['M02','M05','M06','M05']);
+assert.deepEqual(meetingCores['SK06:follow-up'].view.held.map(h=>h.id),['M05']);
+assert.equal('review_ready' in meetingCores['SK06:follow-up'].view,false);
+assert(meetingCores['SK06:follow-up'].unclassified_refs.includes('S02-D004'));
+const sibling=await makeRequest('SK06:questions',{},true);
+const siblingResult=await run(sibling,fixtures[sibling.task_id]);
+await reject(()=>verifyResult(siblingResult,agendaReq),'STALE_RESULT');
 console.log('Contract negative:',negatives,'; handoff/clarify/dossier/acknowledge/source claims and inventory explicit invariants checked');

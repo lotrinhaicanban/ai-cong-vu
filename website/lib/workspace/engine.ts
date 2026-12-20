@@ -102,17 +102,23 @@ function quote(packet: Packet,e: Evidence,...fields:(string|null|undefined)[]) {
 const mins=(v:string)=>{need(time(v),'TIME_FORMAT');const [h,m]=v.split(':').map(Number);return h*60+m;};
 const hhmm=(n:number)=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
 const base=(skill:string,task:string,state:string)=>({schema:'AICV-'+skill+'-1',version:'0.1',state,task,draft_only:true,human_review_required:true});
-async function meeting(d: Meeting, task: 'minutes'|'action-handoff') {
+type MeetingTask = 'agenda'|'questions'|'minutes'|'decision-log'|'action-handoff'|'follow-up';
+async function meeting(d: Meeting, task: MeetingTask) {
   const packet=await index(d.source_packet);
   const annotations=d.annotations.map(a=>{
     quote(packet,a,a.speaker,a.owner,a.due_text,a.condition_text);
     need(!a.handoff_approved || a.kind==='action' && a.human_confirmed,'HANDOFF_GATE');
     return {id:a.id,kind:a.kind,quote:a.quote,ref:a.ref,source_sha256:a.source_sha256,speaker:a.speaker||null,owner:a.owner||null,due_text:a.due_text||null,condition_text:a.condition_text||null,operator_confirmed:a.human_confirmed,operator_handoff_approved:a.handoff_approved,classification:a.human_confirmed?'operator_confirmed_input':'unconfirmed_input',human_review_required:true};
   });
-  const start=mins(d.time_window.start),end=mins(d.time_window.end);let now=start;
-  const items=d.agenda_items.map(a=>{const t={...a,start:hhmm(now),end:hhmm(now+a.minutes)};now+=a.minutes;return t;});
-  need(now<=end && date(d.time_window.date),'AGENDA');
-  const agenda={status:now===end?'EXACT':'UNALLOCATED',items,allocated_minutes:now-start,available_minutes:end-start,unallocated_minutes:end-now,date:d.time_window.date};
+  const start=mins(d.time_window.start),end=mins(d.time_window.end);
+  need(end>start&&date(d.time_window.date),'TIME_ORDER');
+  const allocated=d.agenda_items.reduce((sum,item)=>sum+item.minutes,0), available=end-start;
+  let now=start;
+  const agenda=allocated>available
+    ? {status:'OVERBOOKED' as const,items:d.agenda_items,allocated_minutes:allocated,available_minutes:available,excess_minutes:allocated-available,date:d.time_window.date}
+    : {status:allocated===available?'EXACT' as const:'UNALLOCATED' as const,
+       items:d.agenda_items.map(a=>{const t={...a,start:hhmm(now),end:hhmm(now+a.minutes)};now+=a.minutes;return t;}),
+       allocated_minutes:allocated,available_minutes:available,unallocated_minutes:available-allocated,date:d.time_window.date};
   const statements=annotations.filter(a=>a.kind==='statement'),proposals=annotations.filter(a=>a.kind==='proposal'),confirmed_decisions=annotations.filter(a=>a.kind==='decision'&&a.operator_confirmed);
   const unresolved=annotations.filter(a=>a.kind==='unresolved'||(['decision','action'].includes(a.kind)&&!a.operator_confirmed));
   const action_inputs=annotations.filter(a=>a.kind==='action');
@@ -132,7 +138,17 @@ async function meeting(d: Meeting, task: 'minutes'|'action-handoff') {
   if(!annotations.length)limitations.push('Chưa có đoạn được người vận hành gắn nhãn; không suy kết luận.');
   if(agenda.status!=='EXACT')limitations.push('Chương trình cần rà thời lượng hoặc khung giờ.');
   if(unclassified_refs.length)limitations.push('Có đoạn chưa gắn nhãn; chưa phân loại nội dung.');
-  return {...base('SK06',task,limitations.length||held.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),meeting_id:d.meeting_id,context:d.context,purpose:d.purpose,participant_labels:d.participant_labels,packet,annotations,unclassified_refs,view:task==='minutes'?{agenda,statements,proposals,confirmed_decisions,unresolved,action_inputs}:{review_ready,held},limitations,review_checklist:['Đối chiếu nguyên bản, mã đoạn và hash.','Kiểm lại người, nội dung, mốc thời gian và phần chưa rõ.','Xác nhận riêng kết luận/nhiệm vụ với người có thẩm quyền.','Không ký, gửi, ban hành tự động.']};
+  const questions=[
+    ...[...proposals,...unresolved].map(a=>({id:a.id,ref:a.ref,question:'Nội dung tại đoạn này đã được thống nhất chưa? Ai xác nhận?'})),
+    ...held.map(a=>({id:a.id,ref:a.ref,question:'Đã được giao, xác nhận chủ thể, hạn và cho phép bàn giao chưa?',reason_codes:a.reasons})),
+    ...(!d.participant_labels.length?[{question:'Thành phần tham dự đã được xác nhận chưa?'}]:[]),
+  ];
+  const views={
+    agenda:{agenda}, questions:{questions}, minutes:{agenda,statements,proposals,confirmed_decisions,unresolved,action_inputs},
+    'decision-log':{confirmed_decisions,proposals,unresolved},
+    'action-handoff':{review_ready,held}, 'follow-up':{proposals,unresolved,held,questions},
+  };
+  return {...base('SK06',task,limitations.length||held.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),meeting_id:d.meeting_id,context:d.context,purpose:d.purpose,participant_labels:d.participant_labels,packet,annotations,unclassified_refs,view:views[task],limitations,review_checklist:['Đối chiếu nguyên bản, mã đoạn và hash.','Kiểm lại người, nội dung, mốc thời gian và phần chưa rõ.','Xác nhận riêng kết luận/nhiệm vụ với người có thẩm quyền.','Không ký, gửi, ban hành tự động.']};
 }
 async function planner(d: Plan, task: PlannerTask) {
   const packet=await index(d.source_packet);
@@ -372,7 +388,14 @@ export async function run(v: unknown, fixtureRaw: string): Promise<Result> {
   const doc=JSON.parse(fixtureRaw) as Doc;
   need(doc.permitted===true&&doc.scope==='synthetic-only'&&doc.suspected_sensitive===false&&doc.schema==='AICV-'+q.task_id.slice(0,4)+'-1','FIXTURE_GATE');
   let core:Core;
-  if(q.task_id==='SK06:minutes'||q.task_id==='SK06:action-handoff')core=await meeting(doc.data as Meeting,q.task_id==='SK06:minutes'?'minutes':'action-handoff');
+  if(q.task_id.startsWith('SK06:')){
+    const d=doc.data as Meeting;
+    if(q.task_id==='SK06:agenda'){
+      d.time_window={date:q.fields['data/time_window/date'] as string,start:q.fields['data/time_window/start'] as string,end:q.fields['data/time_window/end'] as string};
+      d.agenda_items=d.agenda_items.map((item,i)=>({...item,minutes:q.fields['data/agenda_items/'+i+'/minutes'] as number}));
+    }
+    core=await meeting(d,q.task_id.slice(5) as MeetingTask);
+  }
   else if(q.task_id.startsWith('SK07:')){
     const d=doc.data as Plan;
     d.as_of=q.fields['data/as_of'] as string;

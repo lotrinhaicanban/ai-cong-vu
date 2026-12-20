@@ -271,3 +271,6 @@ Online Skill Bridge internal draft: mở 4 task SK08 source-list/scope-check/cla
 
 ## 20/12/2026 — TASK-WEB-016D4
 Bổ sung năm mẫu SK07 Online First trong Workspace nội bộ, dùng cùng hợp đồng Python và Worker xác định. Giữ khác biệt giữa việc có hạn trong kỳ và việc hoàn thành; so ngày mô phỏng, giữ giờ/điều kiện trong nguồn; tách lịch trùng và phụ thuộc chưa xác nhận. Bỏ số mẫu lỗi thời ở Lab. Không sửa core, fixture gốc, snapshot, dependency, khóa SK04 hay production. Không merge/deploy. [QA](research/TASK-WEB-016D4-qa.md).
+
+## 20/12/2026 — TASK-WEB-016D5
+Bổ sung bốn bài SK06 trong Workspace thử nghiệm: đối chiếu thời lượng và khung giờ, hỏi để xác nhận, phân biệt kết luận/đề xuất và làm rõ mục chờ sau họp. Kết quả theo fixture ghim và xử lý tại trình duyệt, không gửi, tự duyệt hay chuyển dữ liệu. Giữ fixture gốc, registry, engine Python, dependency, SK04 và production. Không merge/deploy. [QA](research/TASK-WEB-016D5-qa.md).

@@ -1,6 +1,73 @@
 // Exact scoped subset of the pinned WEB-015B registry; only synthetic inputs.
 export const registrySha = "69ea30b11345b9eae9786e8182dfbbb9d21589d7ff9cd29b357723609c6be20f";
 export const tasks = {
+  "SK06:agenda": {
+    "title": "Lập chương trình họp",
+    "reference": "b59042c1abaa9a3781b445cba30c473f34d89a3354a1728ea6954d044fcb4db2",
+    "fixture": "d3aa519a7aeaa90d439648e1b1358ea6e55f4eb2168fb8aadafe5107645a3a6f",
+    "fields": [
+      {
+        "path": "data/time_window/date",
+        "label": "Ngày họp",
+        "kind": "date",
+        "default": "2026-12-18"
+      },
+      {
+        "path": "data/time_window/start",
+        "label": "Bắt đầu",
+        "kind": "time",
+        "default": "08:00"
+      },
+      {
+        "path": "data/time_window/end",
+        "label": "Kết thúc",
+        "kind": "time",
+        "default": "08:30"
+      },
+      {
+        "path": "data/agenda_items/0/minutes",
+        "label": "Phút: Cập nhật",
+        "kind": "int",
+        "min": 1,
+        "max": 180,
+        "default": 10
+      },
+      {
+        "path": "data/agenda_items/1/minutes",
+        "label": "Phút: Thảo luận",
+        "kind": "int",
+        "min": 1,
+        "max": 180,
+        "default": 15
+      },
+      {
+        "path": "data/agenda_items/2/minutes",
+        "label": "Phút: Chốt việc",
+        "kind": "int",
+        "min": 1,
+        "max": 180,
+        "default": 5
+      }
+    ]
+  },
+  "SK06:questions": {
+    "title": "Chuẩn bị câu hỏi giao ban",
+    "reference": "b59042c1abaa9a3781b445cba30c473f34d89a3354a1728ea6954d044fcb4db2",
+    "fixture": "d3aa519a7aeaa90d439648e1b1358ea6e55f4eb2168fb8aadafe5107645a3a6f",
+    "fields": []
+  },
+  "SK06:decision-log": {
+    "title": "Theo dõi kết luận và đề xuất",
+    "reference": "b59042c1abaa9a3781b445cba30c473f34d89a3354a1728ea6954d044fcb4db2",
+    "fixture": "d3aa519a7aeaa90d439648e1b1358ea6e55f4eb2168fb8aadafe5107645a3a6f",
+    "fields": []
+  },
+  "SK06:follow-up": {
+    "title": "Nhắc việc sau họp",
+    "reference": "b59042c1abaa9a3781b445cba30c473f34d89a3354a1728ea6954d044fcb4db2",
+    "fixture": "d3aa519a7aeaa90d439648e1b1358ea6e55f4eb2168fb8aadafe5107645a3a6f",
+    "fields": []
+  },
   "SK06:minutes": {
     "title": "Biên bản họp dự thảo",
     "reference": "b59042c1abaa9a3781b445cba30c473f34d89a3354a1728ea6954d044fcb4db2",

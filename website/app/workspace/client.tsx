@@ -17,6 +17,10 @@ const descriptions: Record<TaskId,string> = {
   'SK08:scope-check':'So phạm vi theo đúng chữ đã khai báo, không xác định áp dụng pháp luật.',
   'SK08:claim-check':'Đối chiếu nhận định với trích dẫn; giữ khác biệt và phần chưa có nguồn.',
   'SK09:inventory':'Lập danh mục dự kiến và nhận khai báo; không đọc tệp thực.',
+  'SK06:agenda':'Kiểm tổng số phút trong khung giờ họp; đổi các giá trị mô phỏng để xem đủ, còn dư hay vượt.',
+  'SK06:questions':'Tìm đề xuất và việc chưa xác nhận, rồi chuẩn bị câu hỏi dựa trên nguồn.',
+  'SK06:decision-log':'Tách kết luận đã xác nhận khỏi đề xuất và nội dung còn mở.',
+  'SK06:follow-up':'Soạn danh sách điều cần hỏi lại sau họp, không giao việc hay gửi nhắc tự động.',
   'SK06:minutes':'Tách đề xuất, kết luận và việc chờ xác nhận từ ghi chú họp mẫu.',
   'SK06:action-handoff':'Tách việc đủ đầu vào rà soát và việc phải giữ lại; không tự giao nhiệm vụ.',
   'SK10:clarify':'Soạn đề nghị bổ sung trường còn thiếu, không tự đặt hạn hoặc gửi thư.',
@@ -33,7 +37,7 @@ const descriptions: Record<TaskId,string> = {
 };
 const flagText: Record<string,string> = {UNKNOWN_DUE:'Chưa rõ hạn',DONE_INPUT:'Đã hoàn thành theo đầu vào',PAST_DUE_REVIEW:'Quá hạn · cần rà soát',DUE_TODAY:'Đến hạn hôm nay',UPCOMING:'Chưa đến hạn'};
 const statusText: Record<string,string> = {not_started:'Chưa bắt đầu',in_progress:'Đang thực hiện',blocked:'Đang vướng',done:'Hoàn thành theo nguồn',unknown:'Chưa rõ'};
-const lessonReturn: Record<TaskId,string> = {"SK07:week-plan":"b02-giao-viec-cho-ai","SK07:deadline-check":"b02-giao-viec-cho-ai","SK07:overlap":"b02-giao-viec-cho-ai","SK07:dependency":"b02-giao-viec-cho-ai","SK07:handoff-report":"b02-giao-viec-cho-ai","SK08:source-list":"b08-thuc-hanh-tong-hop","SK08:scope-check":"b08-thuc-hanh-tong-hop","SK08:claim-check":"b08-thuc-hanh-tong-hop","SK09:inventory":"b08-thuc-hanh-tong-hop","SK06:minutes": "b07-su-dung-ai-skill", "SK06:action-handoff": "b07-su-dung-ai-skill", "SK10:clarify": "b08-thuc-hanh-tong-hop", "SK07:tracker": "b02-giao-viec-cho-ai", "SK10:invite": "b01-lam-quen-ai", "SK09:compare":"b08-thuc-hanh-tong-hop","SK09:handover":"b08-thuc-hanh-tong-hop","SK10:acknowledge":"b08-thuc-hanh-tong-hop"};
+const lessonReturn: Record<TaskId,string> = {"SK06:agenda":"b07-su-dung-ai-skill","SK06:questions":"b07-su-dung-ai-skill","SK06:decision-log":"b07-su-dung-ai-skill","SK06:follow-up":"b07-su-dung-ai-skill","SK07:week-plan":"b02-giao-viec-cho-ai","SK07:deadline-check":"b02-giao-viec-cho-ai","SK07:overlap":"b02-giao-viec-cho-ai","SK07:dependency":"b02-giao-viec-cho-ai","SK07:handoff-report":"b02-giao-viec-cho-ai","SK08:source-list":"b08-thuc-hanh-tong-hop","SK08:scope-check":"b08-thuc-hanh-tong-hop","SK08:claim-check":"b08-thuc-hanh-tong-hop","SK09:inventory":"b08-thuc-hanh-tong-hop","SK06:minutes": "b07-su-dung-ai-skill", "SK06:action-handoff": "b07-su-dung-ai-skill", "SK10:clarify": "b08-thuc-hanh-tong-hop", "SK07:tracker": "b02-giao-viec-cho-ai", "SK10:invite": "b01-lam-quen-ai", "SK09:compare":"b08-thuc-hanh-tong-hop","SK09:handover":"b08-thuc-hanh-tong-hop","SK10:acknowledge":"b08-thuc-hanh-tong-hop"};
 const pilotCount=Object.keys(tasks).length;
 const pendingCount=bridge.tasks.filter(t=>t.state==='NOT_CONNECTED').length;
 const blockedCount=bridge.tasks.filter(t=>t.state==='LEGACY_ALIAS_BLOCKED').length;
@@ -88,19 +92,63 @@ function PlannerView({r}:{r:PlannerResult}) {
   return null;
 }
 
+type MeetingResult=Extract<Result['core'],{annotations:unknown}>;
+type MeetingQuestion={id?:string;ref?:string;question:string;reason_codes?:string[]};
+function MeetingPracticeResult({r}:{r:MeetingResult}) {
+  const v=r.view;
+  function questions(rows:MeetingQuestion[]) {
+    return rows.length?<ul>{rows.map((q,i)=>{
+      const a=r.annotations.find(a=>a.id===q.id&&a.ref===q.ref);
+      return <li key={i}>{q.id&&<strong>{q.id} · </strong>}{q.question}
+        {q.reason_codes&&<p>{q.reason_codes.map(x=>reasonText[x]??x).join(' · ')}</p>}
+        {a&&<Evidence e={a}/>}</li>;
+    })}</ul>:<p>Không có câu hỏi thêm trong mẫu.</p>;
+  }
+  function notes(title:string,rows:MeetingResult['annotations']) {
+    return <section><h3>{title}</h3>{rows.length?rows.map(a=><article className={styles.item} key={a.id}><p><strong>{a.id}</strong> · {a.quote}</p><Evidence e={a}/></article>):<p>Không có trong mẫu.</p>}</section>;
+  }
+  if(r.task==='agenda'&&'agenda' in v){
+    const a=v.agenda;
+    return <>
+      <h3>Chương trình họp dự kiến</h3>
+      <p>Ngày họp mô phỏng: <strong>{a.date}</strong> · Tổng {a.allocated_minutes}/{a.available_minutes} phút.</p>
+      {'excess_minutes' in a?<p><strong>Vượt khung {a.excess_minutes} phút.</strong> Chưa phân giờ cho từng mục.</p>:a.unallocated_minutes>0?<p><strong>Còn trống {a.unallocated_minutes} phút.</strong> Phần này chưa được phân bổ.</p>:<p><strong>Vừa đủ khung giờ.</strong></p>}
+      <ol>{a.items.map((item,i)=><li key={i}>{item.label} · {item.minutes} phút{'start' in item?' · '+item.start+'–'+item.end:''}</li>)}</ol>
+      <p>Dự kiến theo số phút đã nhập, không đặt hay đổi lịch thật.</p>
+    </>;
+  }
+  if(r.task==='questions'&&'questions' in v)return <><h3>Câu hỏi cần làm rõ</h3><p>Hỏi để xác nhận thông tin; câu hỏi không phải kết luận.</p>{questions(v.questions)}</>;
+  if(r.task==='decision-log'&&'confirmed_decisions' in v)return <>
+    <h3>Sổ kết luận giao ban</h3>
+    {notes('Đã xác nhận trong mẫu',v.confirmed_decisions)}
+    {notes('Đề xuất chưa phải kết luận',v.proposals)}
+    {notes('Còn chờ xác nhận',v.unresolved)}
+  </>;
+  if(r.task==='follow-up'&&'questions' in v&&'held' in v)return <>
+    <h3>Nội dung cần hỏi lại sau họp</h3><p>Chỉ là danh sách để rà, không tạo nhiệm vụ hoặc gửi lời nhắc.</p>
+    {notes('Đề xuất chưa phải kết luận',v.proposals)}
+    {notes('Còn chờ xác nhận',v.unresolved)}
+    <h3>Việc giữ lại, chưa chuyển giao</h3>
+    {v.held.length?<ul>{v.held.map(a=><li key={a.id}>{a.id} · {a.reasons.map(x=>reasonText[x]??x).join(' · ')}</li>)}</ul>:<p>Không có việc giữ lại trong mẫu.</p>}
+    <h3>Câu hỏi cần làm rõ</h3>{questions(v.questions)}
+  </>;
+  return null;
+}
+
 function Results({result}:{result:Result}) {
   const r=result.core;
   const limits='limitations' in r?r.limitations:r.limits;
   return <section className={styles.results} aria-label="Kết quả xử lý" aria-live="polite">
     <div className={styles.resultHeader}><div><span className={styles.badge}>DỰ THẢO — CHƯA DUYỆT</span><h2>Kết quả thực hành</h2><p>{r.state==='DRAFT_LIMITED'?'Có nội dung cần xác nhận trước khi sử dụng.':'Đã tạo bản nháp, chờ người kiểm tra.'}</p></div><span className={styles.local}>Xử lý trong trình duyệt</span></div>
-    {'annotations' in r && r.view.agenda && <>
+    {'annotations' in r && r.task!=='minutes' && r.task!=='action-handoff' && <MeetingPracticeResult r={r}/>}
+    {'annotations' in r && 'statements' in r.view && <>
       <div className={styles.summary}><div><strong>{r.view.confirmed_decisions.length}</strong><span>Kết luận đã khai báo</span></div><div><strong>{r.view.proposals.length}</strong><span>Đề xuất</span></div><div><strong>{r.view.action_inputs.length}</strong><span>Việc được nêu</span></div></div>
       <h3>{r.context}</h3><p>{r.purpose} · {r.view.agenda.date} · {r.participant_labels.join(', ')}</p>
-      <h3>Chương trình</h3><ul>{r.view.agenda.items.map(a=><li key={a.label}>{a.start}–{a.end} · {a.label}</li>)}</ul>
+      <h3>Chương trình</h3><ul>{r.view.agenda.items.map(a=><li key={a.label}>{'start' in a?a.start+'–'+a.end+' · ':''}{a.label}</li>)}</ul>
       {([['Phát biểu',r.view.statements],['Đề xuất (không phải kết luận)',r.view.proposals],['Kết luận đã xác nhận trong mẫu',r.view.confirmed_decisions],['Việc được nêu — không tự bàn giao',r.view.action_inputs],['Nội dung còn mở',r.view.unresolved]] as const).map(([heading,rows])=><section key={heading}><h3>{heading}</h3>{rows.length?rows.map(a=><article className={styles.item} key={a.id}><p><strong>{a.id}</strong> · {a.quote}</p>{a.kind==='action'&&<p>Chủ trì: {a.owner??'Chưa rõ'} · Hạn: {a.due_text??'Chưa rõ'} · {a.operator_confirmed&&a.operator_handoff_approved&&a.owner&&a.due_text?'Đủ đầu vào để rà soát bàn giao':'Chờ xác nhận'}</p>}<Evidence e={a}/></article>):<p>Không có trong mẫu.</p>}</section>)}
       <p>Đoạn chưa phân loại: {r.unclassified_refs.join(', ')||'Không có'}. Không suy diễn nội dung.</p>
     </>}
-    {'annotations' in r && r.view.review_ready && r.view.held && <>
+    {'annotations' in r && 'review_ready' in r.view && <>
       <div className={styles.summary}><div><strong>{r.view.review_ready.length}</strong><span>Đủ đầu vào rà soát</span></div><div><strong>{r.view.held.length}</strong><span>Giữ lại</span></div></div>
       <h3>Đủ đầu vào rà soát bàn giao — chưa giao việc</h3>
       {r.view.review_ready.map(a=><article className={styles.item} key={a.id}><strong>{a.id}</strong><p>{a.quote}</p><p>Chủ trì: {a.owner} · Hạn: {a.due_text} · Điều kiện: {a.condition_text??'Chưa khai báo'}</p><Evidence e={a}/></article>)}
@@ -188,6 +236,7 @@ function Practice({task}:{task:TaskId}) {
     function fail(message:string) {if(c.token!==token)return;cancel();setBusy(false);setError(message);}
     try {
       const typed:Fields=Object.fromEntries(tasks[task].fields.map(f=>{const v=fields[f.path];if(f.kind==='int'&&!/^\d{1,4}$/.test(v))throw new Error('FIELD_VALUE');return [f.path,f.kind==='int'?Number(v):v];}));
+      if(task==='SK06:agenda'&&String(typed['data/time_window/end'])<=String(typed['data/time_window/start'])){fail('Giờ kết thúc phải sau giờ bắt đầu trong cùng ngày mô phỏng.');return;}
       const request=await makeRequest(task,typed,permission);
       if(c.token!==token)return;
       const worker=new Worker(new URL('../../lib/workspace/worker.ts',import.meta.url));c.worker=worker;
@@ -210,7 +259,7 @@ function Practice({task}:{task:TaskId}) {
         <h3>1. Xác nhận dữ liệu đào tạo</h3>
         <label className={styles.check}><input type="checkbox" checked={permission} onChange={e=>{cancel();setResult(null);setBusy(false);setError('');setPermission(e.target.checked);}}/><span>Tôi chỉ sử dụng mẫu giả lập này cho đào tạo, không chứa dữ liệu nhạy cảm hoặc dữ liệu thực tế.</span></label>
         <h3>2. Kiểm tra thông tin mẫu</h3>
-        {task.startsWith('SK06:')?<p>Mẫu ghi chú giao ban cố định: chương trình, các phát biểu đã gắn nhãn và các nội dung chưa rõ. Không cần nhập văn bản.</p>:task==='SK10:invite'?<p>Tổ A mời Tổ B trao đổi tiến độ số hóa giả lập. Chỉ thay đổi ngày, giờ và phòng.</p>:task==='SK10:clarify'?<p>Mẫu đề nghị bổ sung kỳ báo cáo và đơn vị cung cấp. Chưa khai báo hạn, không tự đặt hạn.</p>:task.startsWith('SK08:')?<p>Nguồn, nhận định và phạm vi Tổ A đã ghim. Chỉ điều chỉnh ngày đối chiếu mô phỏng; không tra cứu luật thật.</p>:task.startsWith('SK09:')?<p>Danh mục hồ sơ mô phỏng với các dấu hiệu thiếu, thừa, trùng. Chỉ thay đổi ngày bàn giao khai báo.</p>:task==='SK10:acknowledge'?<p>Mẫu ghi nhận tài liệu độc lập. Điều chỉnh số lượng nhận (0–1.000) và ngày; không lấy số từ danh mục bàn giao.</p>:<p>Mẫu nhiệm vụ đã khai báo. Thay đổi ngày đối chiếu để quan sát cảnh báo hạn.</p>}
+        {task==='SK06:agenda'?<p>Chỉ điều chỉnh ngày, giờ và số phút cho ba mục của buổi họp mô phỏng; không đặt lịch thật.</p>:task.startsWith('SK06:')?<p>Mẫu ghi chú giao ban cố định: chương trình, các phát biểu đã gắn nhãn và các nội dung chưa rõ. Không cần nhập văn bản.</p>:task==='SK10:invite'?<p>Tổ A mời Tổ B trao đổi tiến độ số hóa giả lập. Chỉ thay đổi ngày, giờ và phòng.</p>:task==='SK10:clarify'?<p>Mẫu đề nghị bổ sung kỳ báo cáo và đơn vị cung cấp. Chưa khai báo hạn, không tự đặt hạn.</p>:task.startsWith('SK08:')?<p>Nguồn, nhận định và phạm vi Tổ A đã ghim. Chỉ điều chỉnh ngày đối chiếu mô phỏng; không tra cứu luật thật.</p>:task.startsWith('SK09:')?<p>Danh mục hồ sơ mô phỏng với các dấu hiệu thiếu, thừa, trùng. Chỉ thay đổi ngày bàn giao khai báo.</p>:task==='SK10:acknowledge'?<p>Mẫu ghi nhận tài liệu độc lập. Điều chỉnh số lượng nhận (0–1.000) và ngày; không lấy số từ danh mục bàn giao.</p>:<p>Mẫu nhiệm vụ đã khai báo. Thay đổi ngày đối chiếu để quan sát cảnh báo hạn.</p>}
         {permission&&<SourcePreview task={task}/>}
         <div className={styles.fields}>{tasks[task].fields.map(f=><label key={f.path}>{f.label}{f.kind==='enum'?<select required disabled={!permission||busy} value={fields[f.path]} onChange={e=>change(f.path,e.target.value)}>{f.choices.map(x=><option key={x}>{x}</option>)}</select>:<input required type={f.kind==='date'?'date':f.kind==='int'?'number':'time'} min={f.kind==='date'?'0001-01-01':f.kind==='int'?f.min:undefined} max={f.kind==='date'?'9999-12-31':f.kind==='int'?f.max:undefined} step={f.kind==='int'?1:undefined} value={fields[f.path]} disabled={!permission||busy} onChange={e=>change(f.path,e.target.value)}/>}</label>)}</div>
         <h3>3. Tạo bản nháp</h3>
