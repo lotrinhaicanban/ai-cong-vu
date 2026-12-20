@@ -209,3 +209,6 @@ Chủ dự án duyệt D5. Thêm SK08 khoảng ngày, nhóm khác biệt và câ
 
 ## TASK-WEB-016D7 · 20/12/2026 — Online Skill Bridge (hoàn thiện SK10)
 Chủ dự án duyệt D6. Thêm đổi lịch, đối chiếu câu gốc trước khi biên tập và FAQ có trích dẫn. Đủ 6/6 SK10 và 30/30 tác vụ ứng viên trong Workspace thử nghiệm; 6 alias chặn riêng, SK04 giữ khóa. [Thiết kế](research/TASK-WEB-016D7-design.md) · [QA](research/TASK-WEB-016D7-qa.md) · [Bàn giao](research/TASK-WEB-016D7-handover.md). WEB-016E cần duyệt riêng; không merge/deploy, không phí AI API.
+
+## TASK-WEB-016E · 20/12/2026 — Luồng và tệp dự thảo trên trình duyệt
+Chủ dự án duyệt D7. Nối 3 luồng giao ban, hồ sơ, danh mục nguồn: 6 điểm chuyển sau phiếu rà; 4 cạnh ngoài phạm vi vẫn chặn. Workspace opt-in khôi phục và dựng lại phiên trong tab, xuất Word/Excel từ nháp đủ bước. PDF chưa mở do chưa có renderer qua gate. [Thiết kế](research/TASK-WEB-016E-design.md) · [QA](research/TASK-WEB-016E-qa.md) · [Bàn giao](research/TASK-WEB-016E-handover.md). Không đổi production; WEB-017 cần duyệt riêng.

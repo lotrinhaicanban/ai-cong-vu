@@ -24,7 +24,7 @@ type PlannerTask = 'tracker'|'week-plan'|'deadline-check'|'overlap'|'dependency'
 type Plan = {capacity?: string | null; plan_id: string; as_of: string; scope: string; source_packet: Source[]; confirmed_tasks: TaskRow[]; events: Event[]; dependencies: Edge[]; reporting_period: {start: string; end: string}};
 type Invite = {task_type:'invite'; audience: string; purpose: string; confirmed_fields: Record<string,string>};
 type Clarify = {task_type:'clarify'; audience:string; purpose:string; confirmed_fields:{sender:string;recipient:string;requested_fields:string[];request_level:'request'}};
-type Acknowledge={task_type:'acknowledge';audience:string;purpose:string;confirmed_fields:{sender:string;recipient:string;document:string;received:number;approval:'not_reviewed';date:string}};
+type Acknowledge={task_type:'acknowledge';audience:string;purpose:string;confirmed_fields:{sender:string;recipient:string;document:string;received:number;approval:'not_reviewed';date?:string}};
 type MessageFields = {sender:string;recipient:string};
 type Reschedule = {task_type:'reschedule';audience:string;purpose:string;confirmed_fields:MessageFields&{date:string;old_time:string;new_time:string;room:string;approval:'not_reviewed';request_level:'reminder'}};
 type Rewrite = {task_type:'rewrite';audience:string;purpose:string;tone:'polite';confirmed_fields:MessageFields&{original_text:string;request_level:'request'};source_packet:Source[];field_evidence:{original_text:Evidence}};
@@ -209,9 +209,9 @@ type Dossier={dossier_id:string;scope:string;expected_manifest:ExpectedInput[];r
 const DOSSIER_REVIEW=['Đối chiếu danh mục với bản gốc và người phụ trách; dữ liệu hiện chỉ là khai báo.','Kiểm byte/hash thực tế bằng công cụ được phép và rà từng thành phần, phiên bản, trang.','Xác nhận riêng tình trạng nhận, kiểm, duyệt, quyền, thẩm quyền bàn giao; không suy đã đủ hồ sơ.','Không xóa, đổi tên, di chuyển, đánh độ mật, tính thời hạn lưu, OCR, ký hoặc gửi tự động.'];
 function grouped<T>(items:T[],key:(r:T)=>string){const g=new Map<string,T[]>();for(const r of items){const k=key(r);if(!g.has(k))g.set(k,[]);g.get(k)!.push(r);}return g;}
 type DossierTask='inventory'|'compare'|'handover'|'versions'|'toc'|'duplicate';
-async function dossier(d:Dossier,task:DossierTask){
+async function dossier(d:Omit<Dossier,'declared_transfer_date'>&{declared_transfer_date:string|null},task:DossierTask,sourceTitles=false){
   const packet=await index(d.source_packet);
-  need(date(d.declared_transfer_date),'TRANSFER_DATE');
+  need(sourceTitles ? task==='inventory'&&d.declared_transfer_date===null&&d.received_manifest.length===0 : date(d.declared_transfer_date),'TRANSFER_DATE');
   function evidence(e:Evidence|undefined,...fields:(string|number|null|undefined)[]){
     if(!e)return null;
     const q=quote(packet,e);
@@ -223,7 +223,7 @@ async function dossier(d:Dossier,task:DossierTask){
   function filename(n:string){need(/^[A-Za-z0-9_-]+\.[A-Za-z0-9]+$/.test(n),'FIXTURE_NAME');return n;}
   const alias=(n:string)=>filename(n).toLowerCase();
   const eid=(i:number)=>'E'+String(i+1).padStart(3,'0');
-  const expected=d.expected_manifest.map((r,i)=>{const e=evidence(r.evidence,r.name,r.sha256);return {id:eid(i),name:filename(r.name),sha256:r.sha256??null,evidence:e,input_ref:'/data/expected_manifest/'+i,evidence_state:e?'QUOTE_MATCH_REVIEW':'DECLARED_ONLY'};});
+  const expected=d.expected_manifest.map((r,i)=>{const e=evidence(r.evidence,r.name,r.sha256);return {id:eid(i),name:sourceTitles?r.name:filename(r.name),sha256:r.sha256??null,evidence:e,input_ref:'/data/expected_manifest/'+i,evidence_state:e?'QUOTE_MATCH_REVIEW':'DECLARED_ONLY'};});
   const inventory=d.received_manifest.map((r,i)=>{
     const e=evidence(r.evidence,r.name,r.sha256,r.size_bytes,r.page_count,r.category,r.note),rev=evidence(r.review_evidence);
     need(r.review_confirmed?rev&&(rev.quote.includes(r.id)||rev.quote.includes(r.name)):!rev,'REVIEW_EVIDENCE');
@@ -273,9 +273,10 @@ async function dossier(d:Dossier,task:DossierTask){
   if(handover_draft.unchecked_ids.length)reasons.push('Có việc nhận khai báo chưa kiểm.');
   if(version_questions.unlabelled_receipt_ids.length||groups.some(g=>g.flags.length))reasons.push('Còn phiên bản cần đối chiếu.');
   if(toc.unindexed_receipt_ids.length||declared_overlaps.length||entries.some(r=>r.flags.length))reasons.push('Còn trang/mục lục chưa rõ; không suy trang cuối.');
+  if(d.declared_transfer_date===null)reasons.push('Chưa có ngày bàn giao khai báo.');
   const limitations=['Chỉ so metadata và hash khai báo; chưa đọc hoặc đo byte tệp thực.','Tên nguyên bản chỉ dùng so khớp, không dùng làm đường dẫn. Không OCR/scan, không xóa/đổi tên/copy/di chuyển.','Không xác nhận đủ điều kiện lưu trữ/pháp lý hay bàn giao; mọi cờ review là lời khai.',...reasons];
   const views={inventory:{expected,inventory},compare:{reconciliation},handover:{handover_draft,inventory,missing,unexpected},versions:{version_questions},toc:{toc},duplicate:{duplicate_signals}};
-  return {...base('SK09',task,reasons.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),actual_files_opened:0,actual_file_integrity_verified:false,dossier_accepted:false,dispatch:false,dossier_id:d.dossier_id,scope:d.scope,input_manifest_sha256:await sha(canonical(d)),packet,expected,inventory,reconciliation,missing,unexpected,duplicate_signals,version_questions,toc,handover_draft,view:views[task],limitations,review_checklist:DOSSIER_REVIEW};
+  return {...base('SK09',task,reasons.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),actual_files_opened:0,actual_file_integrity_verified:false,dossier_accepted:false,dispatch:false,dossier_id:d.dossier_id,scope:d.scope,input_manifest_sha256:await sha(canonical(sourceTitles?{dossier_id:d.dossier_id,scope:d.scope,expected_manifest:d.expected_manifest,received_manifest:d.received_manifest,source_packet:d.source_packet}:d)),packet,expected,inventory,reconciliation,missing,unexpected,duplicate_signals,version_questions,toc,handover_draft,view:views[task],limitations,review_checklist:DOSSIER_REVIEW};
 }
 
 // SK08 port for pinned review fixture. Dates are the only editable value.
@@ -383,8 +384,9 @@ async function communication(d: Invite|Clarify|Acknowledge|Reschedule|Rewrite|Fa
     lines.push('Nội dung mời: '+x.topic,'Ngày: '+x.date,'Giờ: '+x.time,'Địa điểm: '+x.room);
   }else if(task==='acknowledge'){
     const x=(d as Acknowledge).confirmed_fields;
-    need((d as Acknowledge).task_type==='acknowledge'&&x.approval==='not_reviewed'&&Number.isSafeInteger(x.received)&&x.received>=0&&x.received<=1000&&date(x.date),'ACK_FIELDS');
-    lines.push('Tài liệu: '+x.document,'Số lượng nhận khai báo: '+x.received,'Chưa xác nhận duyệt nội dung; không đồng nghĩa đã kiểm hoặc chấp nhận.','Ngày nhận khai báo: '+x.date);
+    need((d as Acknowledge).task_type==='acknowledge'&&x.approval==='not_reviewed'&&Number.isSafeInteger(x.received)&&x.received>=0&&x.received<=1000&&(x.date===undefined||date(x.date)),'ACK_FIELDS');
+    lines.push('Tài liệu: '+x.document,'Số lượng nhận khai báo: '+x.received,'Chưa xác nhận duyệt nội dung; không đồng nghĩa đã kiểm hoặc chấp nhận.');
+    if(x.date!==undefined)lines.push('Ngày nhận khai báo: '+x.date);
   }else if(task==='reschedule'){
     const x=(d as Reschedule).confirmed_fields;
     need(date(x.date)&&time(x.old_time)&&time(x.new_time)&&x.approval==='not_reviewed','RESCHEDULE_FIELDS');
@@ -472,4 +474,23 @@ export async function verifyResult(v: unknown,q:Request): Promise<Result> {
   const {result_sha256,...payload}=v;
   need(bytes(canonical(payload)).length<=4000000&&result_sha256===await sha(canonical(payload)),'RESULT_HASH');
   return v as unknown as Result;
+}
+
+// Internal, fixed browser-workflow adapters. No raw document accepts input from
+// the page: the workflow replays pinned sources and derives these six cases.
+export async function workflowCore(doc:unknown, id:string):Promise<Core> {
+  need(keys(doc,['schema','permitted','scope','suspected_sensitive','data'])&&doc.permitted===true&&doc.scope==='synthetic-only'&&doc.suspected_sensitive===false&&doc.schema==='AICV-'+id.slice(0,4)+'-1','WORKFLOW_INPUT');
+  const d=JSON.parse(canonical(doc.data)) as unknown;
+  switch(id){
+    case 'SK06:action-handoff':return meeting(d as Meeting,'action-handoff');
+    case 'SK07:tracker':return planner(d as Plan,'tracker');
+    case 'SK10:clarify':return communication(d as Clarify,'clarify');
+    case 'SK09:handover':return dossier(d as Dossier,'handover');
+    case 'SK10:acknowledge':return communication(d as Acknowledge,'acknowledge');
+    case 'SK09:inventory':{
+      const v=d as Pick<Dossier,'dossier_id'|'scope'|'expected_manifest'|'received_manifest'|'source_packet'>;
+      return dossier({...v,declared_transfer_date:null,version_labels:[],page_index:[]},'inventory',true);
+    }
+    default:throw new ContractError('WORKFLOW_TASK_BLOCKED');
+  }
 }

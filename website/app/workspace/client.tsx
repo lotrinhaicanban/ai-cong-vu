@@ -11,6 +11,7 @@ import type { TaskId } from '../../lib/workspace/registry';
 import bridge from '../../lib/workspace/bridge.json';
 import fixtures from '../../lib/workspace/fixtures.json';
 import styles from './workspace.module.css';
+import WorkflowPanel from './workflow-panel';
 
 const descriptions: Record<TaskId,string> = {
   'SK08:effectiveness':'So ngày đối chiếu với khoảng được khai báo. Không kết luận văn bản có hiệu lực.',
@@ -369,8 +370,9 @@ export default function WorkspaceClient() {
   const next=active&&task?active.steps[active.steps.indexOf(task)+1]:undefined;
   return <div className={styles.workspace} data-bridge={bridge.schema}>
     <aside className={styles.notice}>Bản thử nghiệm nội bộ · {pilotCount} mẫu chạy trong trình duyệt. SK04 vẫn khóa. Không phải bản phát hành nghiệp vụ.</aside>
+    {valid&&!task&&<WorkflowPanel/>}
     {(active?[active]:workflows).map(w=><section key={w.id} className={styles.panel} aria-label={'Lộ trình '+w.label.toLowerCase()}>
-      <h2>{w.label}</h2><p>Mỗi bước dùng mẫu ghim riêng, cần xác nhận lại quyền. Chưa chuyển dữ liệu tự động giữa các bước.</p>
+      <h2>{w.label}</h2><p>Mỗi bước dùng mẫu ghim riêng, cần xác nhận lại quyền. Danh sách dưới đây mở từng mẫu riêng. Để chuyển dữ kiện có rà soát, dùng mục Thực hành theo luồng.</p>
       <ol className={styles.sequence}>{w.steps.filter(isTask).map(id=><li key={id}><Link href={href(id)} aria-current={valid&&task===id?'step':undefined}>{tasks[id].title}</Link></li>)}</ol>
     </section>)}
     <nav className={valid&&task?styles.compactTasks:styles.tasks} aria-label="Chọn tác vụ">{(Object.keys(tasks) as TaskId[]).map(id=><Link key={id} href={href(id)} className={styles.task} aria-current={valid&&id===task?'page':undefined}><span>{id.slice(0,4)}</span><strong>{tasks[id].title}</strong>{(!valid||!task)&&<small>{descriptions[id]}</small>}</Link>)}</nav>
