@@ -27,7 +27,7 @@ const recipes=[['meeting',4,'Chủ trì của NV-C'],['dossier',3,'Số lượng
     await result.getByRole('heading',{name:'Bước đã chạy (bản nháp)'}).waitFor();
     assert.equal(await result.getByRole('button',{name:'Tải Word (.docx)',exact:true}).count(),0);
     await p.reload();
-    const restore=panel.getByRole('button',{name:'Khôi phục phiên trong tab'});
+    const restore=panel.getByRole('button',{name:/^Tiếp tục:/});
     await restore.waitFor();assert(await restore.isDisabled());
     await permission.check();await restore.click();
     await result.getByRole('heading',{name:'Bước đã chạy (bản nháp)'}).waitFor();
@@ -42,6 +42,25 @@ const recipes=[['meeting',4,'Chủ trì của NV-C'],['dossier',3,'Số lượng
      for(let i=0;i<4;i++)await checks.nth(i).check();
      await next.click();
      await result.locator('ol li').nth(step+1).waitFor();
+     if(width===390&&id==='dossier'&&step===0){
+      const checkpoint=await p.evaluate(()=>sessionStorage.getItem('aicv-workflow-016e'));
+      await p.reload();
+      const resume=panel.getByRole('button',{name:'Tiếp tục: Nhận hồ sơ → đối chiếu → xác nhận'});
+      await resume.waitFor();assert(await resume.isDisabled());
+      assert.equal(await start.count(),0);
+      assert.equal(await panel.locator('button.btn:not(.secondary)').textContent(),'Tiếp tục: Nhận hồ sơ → đối chiếu → xác nhận');
+      await permission.check();
+      await panel.getByRole('button',{name:'Bắt đầu mẫu khác'}).click();
+      const picker=panel.getByLabel('Chọn luồng');
+      assert.equal(await picker.evaluate(el=>el===document.activeElement),true);
+      await picker.selectOption('meeting');
+      await panel.getByRole('button',{name:'Giữ phiên đang lưu'}).click();
+      assert.equal(await resume.evaluate(el=>el===document.activeElement),true);
+      assert.equal(await p.evaluate(()=>sessionStorage.getItem('aicv-workflow-016e')),checkpoint);
+      await resume.press('Enter');
+      await result.locator('ol li').nth(1).waitFor();
+      assert.equal(await result.locator('ol li').count(),2);
+     }
     }
     if(width===390&&id==='meeting'){
      await result.getByRole('heading',{name:'Đủ bước · Dự thảo chưa duyệt'}).waitFor();
@@ -65,6 +84,15 @@ const recipes=[['meeting',4,'Chủ trì của NV-C'],['dossier',3,'Số lượng
      await result.getByText(digest,{exact:true}).waitFor();files++;
     }
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+    if(width===390&&id==='dossier'){
+     await p.reload();await permission.check();
+     await panel.getByRole('button',{name:'Bắt đầu mẫu khác'}).click();
+     await panel.getByLabel('Chọn luồng').selectOption('meeting');
+     await panel.getByRole('button',{name:'Thay phiên và bắt đầu'}).click();
+     await result.locator('ol li').first().waitFor();
+     const saved=await p.evaluate(()=>JSON.parse(sessionStorage.getItem('aicv-workflow-016e')));
+     assert.equal(saved.recipe,'meeting');assert.equal(saved.reviews.length,0);
+    }
     await permission.uncheck();
     assert.equal(await result.count(),0);assert(await start.isDisabled());
     assert.equal(await p.evaluate(()=>sessionStorage.getItem('aicv-workflow-016e')),null);cases++;
@@ -104,5 +132,5 @@ const recipes=[['meeting',4,'Chủ trì của NV-C'],['dossier',3,'Số lượng
   }
  }finally{await b.close();}
  assert.equal(cases,9);assert.equal(files,18);
- console.log('Workflow Chromium:',cases,'jobs,',files,'verified downloads; restores, revokes, corrupt capsule, PDF off; no external requests');
+ console.log('Workflow Chromium:',cases,'jobs,',files,'verified downloads; named checkpoint continuation, cancel/replacement, revokes, corrupt capsule, PDF off; no external requests');
 })().catch(e=>{console.error(e);process.exitCode=1;});

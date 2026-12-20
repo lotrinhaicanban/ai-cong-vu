@@ -24,8 +24,17 @@ export default function WorkflowPanel(){
  const [recipe,setRecipe]=useState<RecipeId>('meeting');
  const [allowed,setAllowed]=useState(false),[busy,setBusy]=useState(false);
  const [job,setJob]=useState<Job|null>(null),[saved,setSaved]=useState<Capsule|null>(null);
+ const [choosingNew,setChoosingNew]=useState(false);
  const [checks,setChecks]=useState<Checks>(blank),[error,setError]=useState(''),[notice,setNotice]=useState('');
  const [proof,setProof]=useState<{file_sha256:string;workflow_sha256:string;format:Format;rows:number}|null>(null);
+ const picker=useRef<HTMLSelectElement>(null),continueRun=useRef<HTMLButtonElement>(null);
+ const moveFocus=useRef(false);
+ useEffect(()=>{
+  if(!moveFocus.current)return;
+  moveFocus.current=false;
+  if(choosingNew)picker.current?.focus();
+  else continueRun.current?.focus();
+ },[choosingNew]);
  const live=useRef<{token:number;worker:Worker|null;timer:ReturnType<typeof setTimeout>|null}>({token:0,worker:null,timer:null});
  function stop(){
    const s=live.current;s.token++;s.worker?.terminate();s.worker=null;
@@ -38,15 +47,17 @@ export default function WorkflowPanel(){
   }catch{ /* Unavailable storage does not affect a new run. */ }
   return stop;
  },[]);
+ const savedTitle=saved && Object.hasOwn(recipes,saved.recipe) ? recipes[saved.recipe].title : null;
+ const showPicker=!job&&(!saved||choosingNew);
  function forget(){
    try{sessionStorage.removeItem(storageKey);}catch{ /* The in-memory state is cleared regardless. */ }
-   setSaved(null);
+   setSaved(null);setChoosingNew(false);
  }
  function reset(){
   stop();setJob(null);setError('');setNotice('');setProof(null);setChecks(blank);setBusy(false);forget();
  }
  function command(op:'start'|'next'|'restore'){
-  if(!allowed||busy)return;
+  if(!allowed||busy||(op==='start'&&(job||saved&&!choosingNew)))return;
   const s=live.current;stop();const token=s.token;setBusy(true);setError('');setNotice('');setProof(null);
   const capsule=op==='restore'?saved:job?.capsule;
   function fail(){
@@ -63,7 +74,7 @@ export default function WorkflowPanel(){
     if(s.token!==token)return;
     if(data?.ok!==true||data.job?.release_authorized!==false||data.job?.review_required!==true){fail();return;}
     const result=data.job as Job;
-    stop();setBusy(false);setJob(result);setRecipe(result.capsule.recipe);setChecks(blank);setSaved(result.capsule);
+    stop();setBusy(false);setJob(result);setRecipe(result.capsule.recipe);setChoosingNew(false);setChecks(blank);setSaved(result.capsule);
     try{sessionStorage.setItem(storageKey,JSON.stringify(result.capsule));}catch{setNotice('Không thể lưu phiên trên trình duyệt này; bạn vẫn có thể làm tiếp trong trang hiện tại.');}
    };
    if(op==='start')worker.postMessage({op,permission:allowed,recipe});
@@ -97,16 +108,28 @@ export default function WorkflowPanel(){
    if(!on)reset();
    setAllowed(on);
   }}/><span>Tôi chỉ chạy luồng với mẫu giả lập, không có hồ sơ thật.</span></label>
-  <div className={styles.fields}><label>Chọn luồng
-   <select value={recipe} disabled={!allowed||busy||job!==null} onChange={e=>setRecipe(e.target.value as RecipeId)}>
-    {Object.entries(recipes).map(([key,v])=><option key={key} value={key}>{v.title}</option>)}
-   </select>
-  </label></div>
-  <p>{hints[recipe]}</p>
+  {!job&&saved&&!choosingNew&&<p>Phiên mẫu đang lưu trong tab này. Bạn có thể tiếp tục từ bước gần nhất đã chạy.</p>}
+  {showPicker&&<>
+   {choosingNew&&<p>Chỉ khi bắt đầu mẫu mới thành công, phiên đang lưu mới bị thay thế.</p>}
+   <div className={styles.fields}><label>Chọn luồng
+    <select ref={picker} value={recipe} disabled={!allowed||busy} onChange={e=>setRecipe(e.target.value as RecipeId)}>
+     {Object.entries(recipes).map(([key,v])=><option key={key} value={key}>{v.title}</option>)}
+    </select>
+   </label></div>
+   <p>{hints[recipe]}</p>
+  </>}
   <div className={styles.buttons}>
-   {!job&&<button className="btn" disabled={!allowed||busy} onClick={()=>command('start')}>Bắt đầu luồng</button>}
-   {!job&&saved&&<button className="btn secondary" disabled={!allowed||busy} onClick={()=>command('restore')}>Khôi phục phiên trong tab</button>}
-   {(job||saved)&&<button className="btn secondary" onClick={reset}>Xóa phiên luồng</button>}
+   {showPicker&&<button className="btn" disabled={!allowed||busy} onClick={()=>command('start')}>
+    {choosingNew?'Thay phiên và bắt đầu':'Bắt đầu luồng'}
+   </button>}
+   {!job&&saved&&!choosingNew&&<>
+    <button ref={continueRun} className="btn" disabled={!allowed||busy} onClick={()=>command('restore')}>
+     {savedTitle?'Tiếp tục: '+savedTitle:'Khôi phục phiên trong tab'}
+    </button>
+    <button className="btn secondary" disabled={!allowed||busy} onClick={()=>{moveFocus.current=true;setChoosingNew(true);}}>Bắt đầu mẫu khác</button>
+   </>}
+   {choosingNew&&<button className="btn secondary" disabled={busy} onClick={()=>{moveFocus.current=true;setError('');setChoosingNew(false);}}>Giữ phiên đang lưu</button>}
+   {(job||saved)&&!choosingNew&&<button className="btn secondary" onClick={reset}>Xóa phiên luồng</button>}
   </div>
   {notice&&<p role="status">{notice}</p>}
   {busy&&<p role="status">Đang đối chiếu bản nháp…</p>}

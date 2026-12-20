@@ -375,3 +375,18 @@ select,.studio-mode button,.studio-steps button,.theme { border-color:var(--cont
   .platform-picker [role=group] { width:100%; }
   .platform-picker button { padding:0 .25rem; font-size:.85rem; }
 }
+
+/* WEB-017: the output and practice entry come before secondary lesson controls. */
+.lesson-start { margin-block:.75rem 1rem; }
+.lesson-start .lesson-meta { gap:.35rem .65rem; font-size:.81rem; }
+.lesson-start-heading { display:flex; align-items:center; gap:.8rem; }
+.lesson-start-heading h1 { font-size:clamp(1.65rem,5.4vw,3.1rem); }
+.lesson-start-heading img { flex:none; width:clamp(3.25rem,13vw,5.75rem); height:auto; border-radius:.65rem; }
+.lesson-start p { margin:.45rem 0 .75rem; max-width:58ch; }
+.lesson-data-note { display:flex; align-items:flex-start; gap:.55rem; color:var(--teal); }
+.lesson-data-note svg { margin-top:.16rem; }
+.lesson-start + .micro-layout .reading-aside .progress { margin:0; }
+.studio-reading .micro-copy details { margin-top:.65rem; }
+@media(max-width:480px) {
+  .lesson-start + .micro-layout .studio-steps button { padding-inline:.5rem; }
+}

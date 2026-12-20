@@ -36,3 +36,23 @@ export const guides: Record<string, [string, string, string]> = {
     'Tìm các phép tính và nhận xét phụ thuộc dữ kiện đó, đối chiếu lại từng phần rồi mới lưu bản nháp.'
   ]
 };
+
+ 
+// Presentation only: index and lesson landing share one approved-course signpost.
+const topics = ['ai', 'learning', 'document', 'digitization', 'data', 'safety', 'ai', 'verification'];
+
+const goals = [
+  'Viết bản nháp nhắc họp và kiểm tra từng chi tiết với dữ liệu giả lập.',
+  'Viết yêu cầu có đủ năm thành phần và kiểm tra kết quả tổng hợp tiến độ.',
+  'Soạn bản nháp văn bản hành chính và đối chiếu với thông tin nguồn.',
+  'Trích dữ liệu từ bản chép giả lập, giữ vị trí nguồn và đánh dấu chỗ mờ.',
+  'Tính và kiểm tra số liệu trước khi viết báo cáo ngắn.',
+  'Đối chiếu căn cứ với nguồn chính thức, ghi phạm vi và phần chưa xác minh.',
+  'Dùng lại hướng dẫn AI Skill trong hai cuộc trò chuyện và kiểm tra kết quả.',
+  'Tạo ba đầu ra, đối chiếu nguồn và sửa lỗi trong bài tập tổng hợp.',
+];
+
+export function lessonOverview(code: string) {
+  const index = Number(code.slice(1)) - 1;
+  return { goal: goals[index], topic: topics[index] };
+}

@@ -5,23 +5,12 @@ import lessons from '../../content/lessons.json';
 import { LearningAction, LessonStatus, ProgressBar, ResetProgress } from '../../components/progress';
 import { Icon } from '../../components/icon';
 
-const topics = ['ai', 'learning', 'document', 'digitization', 'data', 'safety', 'ai', 'verification'];
-
-const goals = [
-  'Viết bản nháp nhắc họp và kiểm tra từng chi tiết với dữ liệu giả lập.',
-  'Viết yêu cầu có đủ năm thành phần và kiểm tra kết quả tổng hợp tiến độ.',
-  'Soạn bản nháp văn bản hành chính và đối chiếu với thông tin nguồn.',
-  'Trích dữ liệu từ bản chép giả lập, giữ vị trí nguồn và đánh dấu chỗ mờ.',
-  'Tính và kiểm tra số liệu trước khi viết báo cáo ngắn.',
-  'Đối chiếu căn cứ với nguồn chính thức, ghi phạm vi và phần chưa xác minh.',
-  'Dùng lại hướng dẫn AI Skill trong hai cuộc trò chuyện và kiểm tra kết quả.',
-  'Tạo ba đầu ra, đối chiếu nguồn và sửa lỗi trong bài tập tổng hợp.',
-];
+import { lessonOverview } from '../../components/lesson-guides';
 
 export default function Learn() {
-  const course = lessons.map((lesson, index) => {
+  const course = lessons.map(lesson => {
     const [code, title] = lesson.title.split(' — ');
-    return { code, title, href: '/learn/' + lesson.slug, goal: goals[index], topic: topics[index] };
+    return { code, title, href: '/learn/' + lesson.slug, ...lessonOverview(code) };
   });
 
   return <>
