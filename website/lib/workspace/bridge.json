@@ -1,5 +1,5 @@
 {
-  "schema": "AICV-016D4-SKILL-BRIDGE-1",
+  "schema": "AICV-016D5-SKILL-BRIDGE-1",
   "release_authorized": false,
   "skills": [
     {
@@ -77,12 +77,12 @@
     {
       "id": "SK06:agenda",
       "title": "Lập chương trình họp",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK06:questions",
       "title": "Chuẩn bị câu hỏi giao ban",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK06:minutes",
@@ -92,7 +92,7 @@
     {
       "id": "SK06:decision-log",
       "title": "Theo dõi kết luận và đề xuất",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK06:action-handoff",
@@ -102,7 +102,7 @@
     {
       "id": "SK06:follow-up",
       "title": "Nhắc việc sau họp",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK07:week-plan",

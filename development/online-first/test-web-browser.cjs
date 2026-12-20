@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
 const base=new URL(process.argv[2]||'http://127.0.0.1:4173');
 assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname),'local-only');
 const mode=process.argv[3]||'pilot';
-const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','SK10:clarify','SK09:compare','SK09:handover','SK10:acknowledge','SK08:source-list','SK08:scope-check','SK08:claim-check','SK09:inventory','SK07:week-plan','SK07:deadline-check','SK07:overlap','SK07:dependency','SK07:handoff-report'];
+const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','SK10:clarify','SK09:compare','SK09:handover','SK10:acknowledge','SK08:source-list','SK08:scope-check','SK08:claim-check','SK09:inventory','SK07:week-plan','SK07:deadline-check','SK07:overlap','SK07:dependency','SK07:handoff-report','SK06:agenda','SK06:questions','SK06:decision-log','SK06:follow-up'];
 (async()=>{
  const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
  let count=0;
@@ -34,8 +34,8 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','
     assert.equal(await page.getByRole('button',{name:'Tạo bản nháp'}).count(),0);
     await page.getByText('Trạng thái kết nối 10 Skill',{exact:true}).click();
     await page.getByText('Đang khóa (T13 0/3, T11 0/3 khóa).',{exact:true}).waitFor();
-    assert.equal(await page.locator('details[aria-label="Trạng thái kết nối Skill"] a').count(),17);
-    for(const blocked of ['SK01:letter','SK08:effectiveness','SK06:decision-log','SK09:versions']){
+    assert.equal(await page.locator('details[aria-label="Trạng thái kết nối Skill"] a').count(),21);
+    for(const blocked of ['SK01:letter','SK08:effectiveness','SK06:dispatch','SK09:versions']){
      await page.goto(new URL('/workspace/?task='+encodeURIComponent(blocked),base).href);
      await page.getByRole('alert').filter({hasText:'Tác vụ hoặc tham số không hợp lệ'}).waitFor();
      assert.equal(await page.getByRole('button',{name:'Tạo bản nháp'}).count(),0);
@@ -136,6 +136,34 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','
       await planner.getByText('Hoàn thành theo nguồn: 1',{exact:true}).waitFor();
       await planner.getByText('NV-B · Hoàn thành theo nguồn',{exact:true}).waitFor();
      }
+     if(task==='SK06:agenda'){
+      const end=page.getByLabel('Kết thúc',{exact:true});
+      await planner.getByText('Vừa đủ khung giờ.',{exact:true}).waitFor();
+      await end.fill('08:20');assert.equal(await planner.count(),0);await run.click();
+      await planner.getByText('Vượt khung 10 phút.',{exact:true}).waitFor();
+      assert.equal(await planner.getByText('Cập nhật · 10 phút',{exact:true}).count(),1);
+      await end.fill('08:40');await run.click();
+      await planner.getByText('Còn trống 10 phút.',{exact:true}).waitFor();
+      await end.fill('08:00');await run.click();
+      await page.getByRole('alert').filter({hasText:'Giờ kết thúc phải sau giờ bắt đầu'}).waitFor();
+      assert.equal(await planner.count(),0);
+      await end.fill('08:30');await run.click();await planner.getByText('Vừa đủ khung giờ.',{exact:true}).waitFor();
+     }
+     if(task==='SK06:questions'){
+      await planner.getByRole('heading',{name:'Câu hỏi cần làm rõ',exact:true}).waitFor();
+      await planner.getByText('S01-D002',{exact:false}).first().waitFor();
+     }
+     if(task==='SK06:decision-log'){
+      const decision=planner.locator('section').filter({has:page.getByRole('heading',{name:'Đã xác nhận trong mẫu',exact:true})});
+      await decision.getByText('M03',{exact:true}).waitFor();
+      assert.equal(await decision.getByText('M02',{exact:true}).count(),0);
+      await planner.locator('section').filter({has:page.getByRole('heading',{name:'Đề xuất chưa phải kết luận',exact:true})}).getByText('M02',{exact:true}).waitFor();
+     }
+     if(task==='SK06:follow-up'){
+      await planner.getByRole('heading',{name:'Việc giữ lại, chưa chuyển giao',exact:true}).waitFor();
+      await planner.getByText('M05 · Chưa xác nhận · Chưa cho phép bàn giao · Thiếu chủ trì · Thiếu hạn',{exact:true}).waitFor();
+      assert.equal(await planner.getByRole('button',{name:/Gửi/}).count(),0);
+     }
      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
      assert(!overflow,'page overflow '+width+' '+task);
      await gate.uncheck();assert.equal(await page.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).count(),0);
@@ -175,7 +203,7 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','
      await page.goto(new URL('/learn/'+slug+'/#muc-3',base).href);await page.locator('a[href="/workspace/?task='+encodeURIComponent(task)+'"]').waitFor();
     }
     await page.goto(new URL('/ung-dung/',base).href);
-    for(const task of tasks.filter(t=>(!t.startsWith('SK07:')||t==='SK07:tracker')&&!['SK06:action-handoff','SK09:handover','SK08:source-list','SK09:inventory'].includes(t)))assert.equal(await page.locator('a[href="/workspace/?task='+encodeURIComponent(task)+'"]').count(),1);
+    for(const task of tasks.filter(t=>(!t.startsWith('SK07:')||t==='SK07:tracker')&&!['SK06:action-handoff','SK09:handover','SK08:source-list','SK09:inventory','SK06:agenda','SK06:questions','SK06:decision-log','SK06:follow-up'].includes(t)))assert.equal(await page.locator('a[href="/workspace/?task='+encodeURIComponent(task)+'"]').count(),1);
    }
    for(const path of ['/toolkit/sk04.zip','/toolkit/sk04-prompt.txt'])assert.equal((await context.request.get(new URL(path,base).href)).status(),404);
    assert.deepEqual(external,[]);assert.deepEqual(errors,[]);

@@ -25,6 +25,19 @@ def main():
     cases += [("SK07:"+task, {"data/as_of": day})
               for task in ("week-plan","deadline-check","overlap","dependency","handoff-report")
               for day in ("2026-12-14","2026-12-19","2026-12-20","2026-12-21","2026-12-23","2000-02-29","0001-01-01","9999-12-31")]
+    cases += [("SK06:agenda", {
+        "data/time_window/date": day, "data/time_window/start": start, "data/time_window/end": end,
+        **{f"data/agenda_items/{i}/minutes": n for i,n in enumerate(durations)}
+    }) for day,start,end,durations in [
+        ("2026-12-18","08:00","08:30",(10,15,5)),
+        ("2026-12-18","08:00","08:35",(10,15,5)),
+        ("2026-12-18","08:00","08:20",(10,15,5)),
+        ("2028-02-29","23:56","23:59",(1,1,1)),
+        ("2027-01-01","00:00","09:00",(180,180,180)),
+        ("9999-12-31","00:00","00:01",(1,1,1)),
+        ("0001-01-01","12:00","12:03",(1,1,1)),
+    ]]
+    cases += [(task,{}) for task in ("SK06:questions","SK06:decision-log","SK06:follow-up")]
     out = []
     for i,(tid,fields) in enumerate(cases):
         q = runner.make_request(tid,reg,f"{i:032x}",fields)

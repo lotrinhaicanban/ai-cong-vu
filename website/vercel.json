@@ -56,7 +56,8 @@
       "codex/web-016d-meeting-skill-bridge": false,
       "codex/web-016d2-dossier-skill-bridge": false,
       "codex/web-016d3-source-skill-bridge": false,
-      "codex/web-016d4-work-planner-bridge": false
+      "codex/web-016d4-work-planner-bridge": false,
+      "codex/web-016d5-meeting-completion-bridge": false
     }
   },
   "headers": [

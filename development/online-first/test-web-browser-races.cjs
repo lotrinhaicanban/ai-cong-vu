@@ -8,7 +8,7 @@ assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname),'local-only');
  const b=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
  let count=0;
  try {
- for(const mode of ['timeout','revoke','switch','dossier-switch','source-switch']){
+ for(const mode of ['timeout','revoke','switch','dossier-switch','source-switch','agenda-switch']){
   const p=await b.newPage();
   await p.addInitScript(({mode})=>{
    // Suppress the first worker request, never fabricate a successful output.
@@ -28,7 +28,7 @@ assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname),'local-only');
     window.setTimeout=(fn,ms,...args)=>set(fn,ms===20000?500:ms,...args);
    }
   },{mode});
-  await p.goto(new URL(mode==='source-switch'?'/workspace/?task=SK08%3Aclaim-check':mode==='dossier-switch'?'/workspace/?task=SK09%3Ahandover':'/workspace/?task=SK06%3Aminutes',base).href);
+  await p.goto(new URL(mode==='agenda-switch'?'/workspace/?task=SK06%3Aagenda':mode==='source-switch'?'/workspace/?task=SK08%3Aclaim-check':mode==='dossier-switch'?'/workspace/?task=SK09%3Ahandover':'/workspace/?task=SK06%3Aminutes',base).href);
   const gate=p.getByRole('checkbox');
   await gate.check();
   await p.getByRole('button',{name:'Tạo bản nháp'}).click();
@@ -46,17 +46,17 @@ assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname),'local-only');
    await gate.check();await p.getByRole('button',{name:'Tạo bản nháp'}).click();
    await p.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).waitFor();
   }else{
-   await p.getByRole('navigation',{name:'Chọn tác vụ'}).locator(mode==='source-switch'?'a[href="/workspace/?task=SK09%3Ainventory"]':mode==='dossier-switch'?'a[href="/workspace/?task=SK10%3Aacknowledge"]':'a[href="/workspace/?task=SK07%3Atracker"]').click();
+   await p.getByRole('navigation',{name:'Chọn tác vụ'}) .locator(mode==='agenda-switch'?'a[href="/workspace/?task=SK06%3Aquestions"]':mode==='source-switch'?'a[href="/workspace/?task=SK09%3Ainventory"]':mode==='dossier-switch'?'a[href="/workspace/?task=SK10%3Aacknowledge"]':'a[href="/workspace/?task=SK07%3Atracker"]').click();
    await p.waitForTimeout(800);
    assert.equal(await p.getByRole('checkbox').isChecked(),false);
    assert.equal(await p.getByRole('alert').filter({hasText:'Engine đã dừng'}).count(),0);
    assert.equal(await p.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).count(),0);
    await p.getByRole('checkbox').check(); await p.getByRole('button',{name:'Tạo bản nháp'}).click();
    await p.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).waitFor();
-   await p.getByRole('heading',{name:mode==='source-switch'?'Danh mục hồ sơ khai báo':mode==='dossier-switch'?'Xác nhận tiếp nhận — dự thảo':'Bảng theo dõi'}).waitFor();
+   await p.getByRole('heading',{name:mode==='agenda-switch'?'Câu hỏi cần làm rõ':mode==='source-switch'?'Danh mục hồ sơ khai báo':mode==='dossier-switch'?'Xác nhận tiếp nhận — dự thảo':'Bảng theo dõi'}).waitFor();
   }
   count++;await p.close();
  }
  }finally{await b.close();}
- console.log('Real-browser fault injection:',count,'timeout/revoke/switch/dossier-switch/source-switch and retry; initial messages deliberately suppressed');
+ console.log('Real-browser fault injection:',count,'timeout/revoke/switch/dossier-switch/source-switch/agenda-switch and retry; initial messages deliberately suppressed');
 })().catch(e=>{console.error(e);process.exitCode=1;});
