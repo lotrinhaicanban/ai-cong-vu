@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
 const base=new URL(process.argv[2]||'http://127.0.0.1:4173');
 assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname),'local-only');
 const mode=process.argv[3]||'pilot';
-const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','SK10:clarify','SK09:compare','SK09:handover','SK10:acknowledge','SK08:source-list','SK08:scope-check','SK08:claim-check','SK09:inventory'];
+const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','SK10:clarify','SK09:compare','SK09:handover','SK10:acknowledge','SK08:source-list','SK08:scope-check','SK08:claim-check','SK09:inventory','SK07:week-plan','SK07:deadline-check','SK07:overlap','SK07:dependency','SK07:handoff-report'];
 (async()=>{
  const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
  let count=0;
@@ -34,7 +34,7 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','
     assert.equal(await page.getByRole('button',{name:'Tạo bản nháp'}).count(),0);
     await page.getByText('Trạng thái kết nối 10 Skill',{exact:true}).click();
     await page.getByText('Đang khóa (T13 0/3, T11 0/3 khóa).',{exact:true}).waitFor();
-    assert.equal(await page.locator('details[aria-label="Trạng thái kết nối Skill"] a').count(),12);
+    assert.equal(await page.locator('details[aria-label="Trạng thái kết nối Skill"] a').count(),17);
     for(const blocked of ['SK01:letter','SK08:effectiveness','SK06:decision-log','SK09:versions']){
      await page.goto(new URL('/workspace/?task='+encodeURIComponent(blocked),base).href);
      await page.getByRole('alert').filter({hasText:'Tác vụ hoặc tham số không hợp lệ'}).waitFor();
@@ -51,6 +51,7 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','
      const preview=page.getByText('Xem nguồn mẫu trước khi tạo bản nháp',{exact:true});await preview.click();
      assert.equal(await preview.count(),1);
      if(task==='SK07:tracker')await page.getByLabel('Ngày đối chiếu').fill('2026-12-23');
+     if(task==='SK07:deadline-check')await page.getByLabel('Ngày đối chiếu',{exact:true}).fill('2026-12-20');
      if(task==='SK10:invite'){await page.getByLabel('Ngày',{exact:true}).fill('2028-02-29');await page.getByLabel('Giờ',{exact:true}).fill('23:59');await page.getByLabel('Phòng giả lập').selectOption('P4');}
      if(task.startsWith('SK08:'))await page.getByLabel('Ngày đối chiếu mô phỏng').fill('2026-12-16');
      if(task.startsWith('SK09:'))await page.getByLabel('Ngày bàn giao khai báo').fill('2028-02-29');
@@ -112,6 +113,29 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','
       await page.getByLabel('Số lượng nhận khai báo',{exact:true}).fill('2');
       assert.equal(await page.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).count(),0);
      }
+     const planner=page.getByRole('region',{name:'Kết quả xử lý'});
+     if(task==='SK07:week-plan'){
+      await planner.getByRole('heading',{name:'Kế hoạch tuần',exact:true}).waitFor();
+      await planner.getByText('4 việc có hạn trong kỳ; không phải số việc đã hoàn thành.',{exact:true}).waitFor();
+      await planner.getByText('Điều kiện: nếu đủ nhãn',{exact:true}).waitFor();
+     }
+     if(task==='SK07:deadline-check'){
+      const cutoff=page.getByLabel('Ngày đối chiếu',{exact:true});
+      await planner.getByText('NV-H · Đến hạn hôm nay',{exact:true}).waitFor();
+      for(const [day,text] of [['2026-12-19','Chưa đến hạn'],['2026-12-21','Quá hạn · cần rà soát']]){
+       await cutoff.fill(day);assert.equal(await planner.count(),0);await run.click();
+       await planner.getByText('NV-H · '+text,{exact:true}).waitFor();
+       await planner.getByText('Điều kiện: nếu đủ nhãn',{exact:true}).waitFor();
+      }
+      await planner.getByText(/Giờ ghi trong nguồn: 16:00/).first().waitFor();
+     }
+     if(task==='SK07:overlap')await planner.getByText('L1 và L2 · P1 · Trùng 15 phút',{exact:true}).waitFor();
+     if(task==='SK07:dependency')await planner.getByText('NV-D: việc đi trước NV-F chưa xác nhận hoặc chưa rõ.',{exact:true}).waitFor();
+     if(task==='SK07:handoff-report'){
+      await planner.getByText('Đã hoàn thành theo nguồn',{exact:true}).waitFor();
+      await planner.getByText('Hoàn thành theo nguồn: 1',{exact:true}).waitFor();
+      await planner.getByText('NV-B · Hoàn thành theo nguồn',{exact:true}).waitFor();
+     }
      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
      assert(!overflow,'page overflow '+width+' '+task);
      await gate.uncheck();assert.equal(await page.getByText('DỰ THẢO — CHƯA DUYỆT',{exact:true}).count(),0);
@@ -151,7 +175,7 @@ const tasks=['SK06:minutes','SK07:tracker','SK10:invite','SK06:action-handoff','
      await page.goto(new URL('/learn/'+slug+'/#muc-3',base).href);await page.locator('a[href="/workspace/?task='+encodeURIComponent(task)+'"]').waitFor();
     }
     await page.goto(new URL('/ung-dung/',base).href);
-    for(const task of tasks.filter(t=>!['SK06:action-handoff','SK09:handover','SK08:source-list','SK09:inventory'].includes(t)))assert.equal(await page.locator('a[href="/workspace/?task='+encodeURIComponent(task)+'"]').count(),1);
+    for(const task of tasks.filter(t=>(!t.startsWith('SK07:')||t==='SK07:tracker')&&!['SK06:action-handoff','SK09:handover','SK08:source-list','SK09:inventory'].includes(t)))assert.equal(await page.locator('a[href="/workspace/?task='+encodeURIComponent(task)+'"]').count(),1);
    }
    for(const path of ['/toolkit/sk04.zip','/toolkit/sk04-prompt.txt'])assert.equal((await context.request.get(new URL(path,base).href)).status(),404);
    assert.deepEqual(external,[]);assert.deepEqual(errors,[]);

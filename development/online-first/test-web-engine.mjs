@@ -127,4 +127,37 @@ for(const id of ['SK08:source-list','SK08:scope-check','SK08:claim-check','SK09:
 await reject(()=>run(source,fixtures[inv.task_id]),'FIXTURE_PIN');
 await reject(()=>run(inv,fixtures[source.task_id]),'FIXTURE_PIN');
 await reject(()=>makeRequest('SK08:source-list',source.fields,false),'PERMISSION_OR_SCOPE');
+// The same pinned input powers independent views; exact Python parity alone
+// does not explain the user-facing distinctions expected below.
+const plannerCases=['week-plan','deadline-check','overlap','dependency','handoff-report'];
+const plannerResults={};
+for(const t of plannerCases){
+ const id='SK07:'+t, fields={'data/as_of':'2026-12-20'};
+ const q=await makeRequest(id,fields,true);
+ plannerResults[t]=(await run(q,fixtures[id])).core;
+ assert.equal(plannerResults[t].dispatch,false);
+ assert.equal(plannerResults[t].human_review_required,true);
+ await reject(()=>makeRequest(id,fields,false),'PERMISSION_OR_SCOPE');
+ await reject(()=>makeRequest(id,{'data/as_of':'2026-02-30'},true),'FIELD_VALUE');
+ await reject(()=>makeRequest(id,{...fields,'data/reporting_period/start':'2026-12-15'},true),'FIELD_SET');
+ await reject(()=>run(q,fixtures[id]+' '),'FIXTURE_PIN');
+}
+assert.deepEqual(plannerResults['week-plan'].view.plan.map(t=>t.id),['NV-A','NV-B','NV-E','NV-H']);
+assert.equal(plannerResults['week-plan'].view.capacity_verified,false);
+assert.deepEqual(plannerResults['handoff-report'].view.handoff_counts.held_ids,['NV-F','NV-G']);
+assert.deepEqual(plannerResults['handoff-report'].view.handoff_counts.excluded_outside,['NV-D']);
+assert.deepEqual(plannerResults['handoff-report'].view.handoff_counts.excluded_unknown_due,['NV-C']);
+assert.equal(plannerResults['handoff-report'].view.handoff_counts.by_status.done,1);
+assert.equal(plannerResults['handoff-report'].view.handoff_counts.total,4);
+assert.equal(plannerResults['handoff-report'].view.handoff_counts.not_dispatched,true);
+assert.deepEqual(plannerResults.overlap.view.schedule_conflicts.map(({a,b,overlap_minutes})=>[a,b,overlap_minutes]),[['L1','L2',15]]);
+assert.deepEqual(plannerResults.dependency.view.dependency.blocked_order,['NV-D']);
+assert.equal(plannerResults.dependency.view.dependency.not_authorized_schedule,true);
+assert.equal(plannerResults['deadline-check'].view.precision,'date-only');
+for(const [day,flag] of [['2026-12-19','UPCOMING'],['2026-12-20','DUE_TODAY'],['2026-12-21','PAST_DUE_REVIEW']]){
+ const id='SK07:deadline-check', q=await makeRequest(id,{'data/as_of':day},true);
+ const {core}=await run(q,fixtures[id]);const h=core.view.deadline_flags.find(f=>f.id==='NV-H');
+ assert.equal(h.flag,flag);assert.equal(h.due_time,'16:00');
+ assert.equal(core.plan.find(t=>t.id==='NV-H').condition_text,'nếu đủ nhãn');
+}
 console.log('Contract negative:',negatives,'; handoff/clarify/dossier/acknowledge/source claims and inventory explicit invariants checked');

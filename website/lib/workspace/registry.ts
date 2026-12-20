@@ -26,6 +26,71 @@ export const tasks = {
       }
     ]
   },
+  "SK07:week-plan": {
+    "title": "Kế hoạch tuần",
+    "reference": "d8eddfed530e84305e1e4f6420a99b584b57701ce6f4c84c6075954458fa01e9",
+    "fixture": "f59c9c918659223d7badc09ea2c49077954b171e744edb134c4ba2d577c3ae69",
+    "fields": [
+      {
+        "path": "data/as_of",
+        "label": "Ngày đối chiếu",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
+  },
+  "SK07:deadline-check": {
+    "title": "Rà hạn công việc",
+    "reference": "d8eddfed530e84305e1e4f6420a99b584b57701ce6f4c84c6075954458fa01e9",
+    "fixture": "f59c9c918659223d7badc09ea2c49077954b171e744edb134c4ba2d577c3ae69",
+    "fields": [
+      {
+        "path": "data/as_of",
+        "label": "Ngày đối chiếu",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
+  },
+  "SK07:overlap": {
+    "title": "Phát hiện lịch trùng",
+    "reference": "d8eddfed530e84305e1e4f6420a99b584b57701ce6f4c84c6075954458fa01e9",
+    "fixture": "f59c9c918659223d7badc09ea2c49077954b171e744edb134c4ba2d577c3ae69",
+    "fields": [
+      {
+        "path": "data/as_of",
+        "label": "Ngày đối chiếu",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
+  },
+  "SK07:dependency": {
+    "title": "Kiểm tra phụ thuộc",
+    "reference": "d8eddfed530e84305e1e4f6420a99b584b57701ce6f4c84c6075954458fa01e9",
+    "fixture": "f59c9c918659223d7badc09ea2c49077954b171e744edb134c4ba2d577c3ae69",
+    "fields": [
+      {
+        "path": "data/as_of",
+        "label": "Ngày đối chiếu",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
+  },
+  "SK07:handoff-report": {
+    "title": "Tổng hợp tiến độ bàn giao",
+    "reference": "d8eddfed530e84305e1e4f6420a99b584b57701ce6f4c84c6075954458fa01e9",
+    "fixture": "f59c9c918659223d7badc09ea2c49077954b171e744edb134c4ba2d577c3ae69",
+    "fields": [
+      {
+        "path": "data/as_of",
+        "label": "Ngày đối chiếu",
+        "kind": "date",
+        "default": "2026-12-16"
+      }
+    ]
+  },
   "SK10:clarify": {
     "title": "Yêu cầu bổ sung thông tin",
     "reference": "8c30bf3ee5c1aaea1d6f69aae43a51c5a18eddc9bc6e793dff568c3cf8ccefd1",

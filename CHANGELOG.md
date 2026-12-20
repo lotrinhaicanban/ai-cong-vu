@@ -268,3 +268,6 @@ Online Skill Bridge draft: thêm SK09 compare/handover và SK10 acknowledge vớ
 ## 19/12/2026 — TASK-WEB-016D3
 
 Online Skill Bridge internal draft: mở 4 task SK08 source-list/scope-check/claim-check, SK09 inventory; danh mục nguồn, phạm vi literal, claim/quote/span, khác biệt chưa giải quyết, danh mục khai báo. 12 task pilot, chuỗi nghiên cứu độc lập, UD24/UD25. Giữ registry/engine Python/fixture gốc, snapshot, dependency và SK04. [Thiết kế](research/TASK-WEB-016D3-design.md) · [QA](research/TASK-WEB-016D3-qa.md).
+
+## 20/12/2026 — TASK-WEB-016D4
+Bổ sung năm mẫu SK07 Online First trong Workspace nội bộ, dùng cùng hợp đồng Python và Worker xác định. Giữ khác biệt giữa việc có hạn trong kỳ và việc hoàn thành; so ngày mô phỏng, giữ giờ/điều kiện trong nguồn; tách lịch trùng và phụ thuộc chưa xác nhận. Bỏ số mẫu lỗi thời ở Lab. Không sửa core, fixture gốc, snapshot, dependency, khóa SK04 hay production. Không merge/deploy. [QA](research/TASK-WEB-016D4-qa.md).

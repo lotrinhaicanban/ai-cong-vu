@@ -1,5 +1,5 @@
 # AI Công Vụ — Trạng thái hiện hành
-Cập nhật 19/12/2026 (+07) · WEB-016D3 · **Internal draft, không phát hành**.
+Cập nhật 20/12/2026 (+07) · WEB-016D4 · **Internal draft, không phát hành**.
 
 ## Mục tiêu duy nhất
 Website đào tạo trực tuyến cho cán bộ/công chức, dễ học, dễ thực hành, sát nghiệp vụ. Học viên vào website bằng trình duyệt; không cài Workspace/Python/Office để học, không API key hoặc phí AI API bắt buộc. Hybrid = xử lý xác định tại trình duyệt, AI Free chỉ tùy chọn khi phù hợp, con người kiểm chứng. Không xử lý hồ sơ thật trong pilot.
@@ -13,7 +13,8 @@ Website đào tạo trực tuyến cho cán bộ/công chức, dễ học, dễ 
 | WEB-016C | PR #49 draft: 3 route browser | FIX01: TECHNICAL_OK_SCOPE; chủ dự án duyệt chuyển D (không phải nghiệm thu nghiệp vụ) |
 | WEB-016D | Lát giao ban: 5/30 task pilot (thêm action-handoff, clarify), 25 chưa nối, 6 legacy alias chặn; TECHNICAL_OK_SCOPE (20 parity, 45 negative, 36 browser, 3 fault, 252 render) | Đã duyệt lát hồ sơ D2; không tự nối dữ liệu |
 | WEB-016D2 | Lát quản lý hồ sơ: 8/30 task pilot (thêm compare/handover/acknowledge), 22 chưa nối, 6 alias chặn; TECHNICAL_OK_SCOPE (33 parity, 62 negative, 54 browser, 4 fault, 252 render) | Đã duyệt D3; mẫu độc lập, chưa liên Skill |
-| WEB-016D3 | Lát nghiên cứu nguồn: 12/30 candidate pilot (SK08 source-list/scope-check/claim-check + SK09 inventory), 18 chưa nối, 6 alias chặn; TECHNICAL_OK_SCOPE (58 parity, 83 negative, 78 browser, 5 fault, 252 render) | Chờ duyệt lát tiếp; không kết luận pháp lý |
+| WEB-016D3 | Lát nghiên cứu nguồn: 12/30 candidate pilot (SK08 source-list/scope-check/claim-check + SK09 inventory), 18 chưa nối, 6 alias chặn; TECHNICAL_OK_SCOPE (58 parity, 83 negative, 78 browser, 5 fault, 252 render) | Đã duyệt D4; không kết luận pháp lý |
+| WEB-016D4 | SK07: 6/6 mẫu, thêm kế hoạch tuần/rà hạn/lịch trùng/phụ thuộc/báo cáo bàn giao; 17/30 tác vụ ứng viên tích hợp, 13 chưa nối, 6 alias chặn | Chờ duyệt bản nháp, không chuyển dữ liệu tự động; [QA](research/TASK-WEB-016D4-qa.md) |
 | WEB-016E | Workflow + Office trên browser | Chưa xây, chỉ tiếp tục khi D/gate liên quan đủ; chuỗi D chỉ điều hướng giữa mẫu |
 | WEB-017 | UI/UX khóa học | Ưu tiên ngắn, trực quan, học thật; không đổi snapshot tùy tiện |
 | WEB-018 | Pilot học viên online | NOT RUN; chọn ít tình huống có giá trị, không buộc 384 ca |
