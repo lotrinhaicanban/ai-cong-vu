@@ -58,7 +58,6 @@ export function CourseLesson({ lesson, code, checks, previousHref, nextHref }: {
       <ProgressBar showStorageNotice />
     </aside>
     <div className="reading-main studio-reading">
-      <PlatformPicker />
       <LessonFlow>
       <LessonStep index={0}>
       <section className="reading-card" id="muc-1">
@@ -103,8 +102,10 @@ export function CourseLesson({ lesson, code, checks, previousHref, nextHref }: {
       </section>
       </LessonStep>
       <LessonStep index={3}>
-      <section className="reading-card practice" id="muc-3">
-        <h2><span className="step">4</span>Tự làm</h2>
+      <section className="reading-card practice" id="muc-3" tabIndex={-1} aria-labelledby="lesson-practice-title">
+        <h2 id="lesson-practice-title"><span className="step">4</span>Tự làm</h2>
+        <p className="lesson-data-note"><Icon name="shield" size={20} />Chỉ dùng dữ liệu giả lập đã được phép. Chưa rõ quyền thì dừng.</p>
+        <PlatformPicker />
         {workspaceHref(code) && <p><Link className="btn secondary" href={workspaceHref(code)!}>Thử tác vụ liên quan trong Workspace (mẫu riêng)</Link></p>}
         {first && <ol className="micro-steps">
           <li><strong>Mở chat mới.</strong> Kiểm tra đúng tên miền của nền tảng đã chọn; chỉ đăng nhập hoặc đăng ký nếu được phép. Không chia sẻ mật khẩu hoặc mã xác thực. Nếu chưa có tài khoản, học theo cặp với người được phép hoặc dùng bản in và ghi chưa đánh giá thao tác độc lập.</li>
@@ -113,12 +114,12 @@ export function CourseLesson({ lesson, code, checks, previousHref, nextHref }: {
           <li><strong>Sửa rồi kiểm lại.</strong> Đối chiếu từng dòng với nguồn, nêu lỗi cụ thể và yêu cầu sửa trong cùng chat. Lưu bản đã kiểm trong trình soạn thảo cục bộ được phép và ghi thời gian gồm kiểm duyệt.</li>
         </ol>}
         <div id="muc-5"><h3>{practice.title}</h3><Paragraphs value={practice.body} /></div>
-        <p>Chỉ gửi dữ liệu giả lập đã được phép. Nếu chưa rõ quyền, dừng lại. Dán prompt trước rồi mới sao chép dữ liệu. Kiểm tra cả hai trước khi tự gửi.</p>
+        <p>Dán prompt trước, rồi đến dữ liệu. Kiểm tra cả hai trước khi tự gửi.</p>
         <section className="micro-copy" id="prompt">
           <h3>Prompt mẫu</h3>
           <OpenPlatform />
           <Copy value={lesson.prompt} label="Sao chép prompt mẫu" />
-          <pre>{lesson.prompt}</pre>
+          <Accordion title="Xem prompt nguyên văn"><pre>{lesson.prompt}</pre></Accordion>
         </section>
         <section className="micro-copy" id="data">
           <h3>Dữ liệu {code} giả lập</h3>

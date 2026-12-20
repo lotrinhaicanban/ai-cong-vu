@@ -283,3 +283,6 @@ Nối ba mẫu SK10 cuối trong Workspace thử nghiệm: so giờ cũ/mới, g
 
 ## 20/12/2026 — TASK-WEB-016E
 Thêm luồng thực hành opt-in cho giao ban, hồ sơ và danh mục nguồn. Soát trước 6 điểm chuyển, khóa 4 điểm ngoài phạm vi. Khôi phục phiên trong tab từ mẫu ghim, không lưu hồ sơ/tệp hoặc đồng bộ. Tải Word/Excel thực từ bản nháp đã qua replay; PDF vẫn tắt. Không đổi Python, dependency, khóa SK04/main/production hoặc phát hành. [QA](research/TASK-WEB-016E-qa.md).
+
+## 21/12/2026 — TASK-WEB-017
+Nêu đầu ra của 8 bài ngay đầu trang; thêm lối tắt tới Tự làm và tiêu điểm bàn phím. Đặt chọn AI và prompt thu gọn cạnh phần thực hành. Giữ nội dung, URL, các bước, tiến độ và dữ liệu gốc. Workspace opt-in ưu tiên tiếp tục theo tên phiên; thay phiên có bước chọn riêng. Không đổi core, dependency, khóa SK04 hoặc production. [QA](research/TASK-WEB-017-qa.md).

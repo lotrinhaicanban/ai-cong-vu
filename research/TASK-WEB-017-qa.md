@@ -1,0 +1,11 @@
+# WEB-017 — QA kỹ thuật
+21/12/2026 (+07) · kiểm tại bản dựng tĩnh local, không phải nghiệm thu học viên.
+
+- Node 22.24.0. `npm ci`, `npm run lint`, `npm run typecheck` và `npm run content:verify-sources` qua: 29 nguồn ghim, 8 bài, 8 bài tập, 8 bộ dữ liệu giả lập, 5 quickstart nguyên văn. Snapshot và nguồn giáo trình không đổi.
+- Dựng cả mặc định và opt-in bằng `npm run build` (opt-in với `NEXT_PUBLIC_AICV_WORKSPACE_PILOT=1`). Sau export: 83/87 tệp được quét, giữ 13 toolkit; bản mặc định 0 marker engine, opt-in 3. Không có dấu hiệu lộ quickstart SK04.
+- Chromium 158 trên opt-in: 9 lượt hoàn tất luồng (390 tối, 768 sáng, 1440 sáng); 18 tệp Word/Excel tải xuống khớp mã kiểm và đọc lại bằng parser độc lập. Ca 390 px: sau một lần chuyển Hồ sơ, tải lại vẫn mở đúng phiên và 2 bước đã chạy; mở lựa chọn mẫu khác rồi hủy không ghi đè; thay rõ ràng bắt đầu Giao ban từ 0 lần rà. Ca khóa quyền, phiên lưu hỏng, phản hồi đến trễ và PDF tắt đều giữ. Không request ra ngoài origin.
+- Lượt giao diện đầu gặp đua giữa tiêu điểm và React hiện bước khi vào thẳng `#muc-3`. Tách cập nhật hash khỏi cuộn/lấy tiêu điểm sau khi bước được render; không đổi yêu cầu kiểm. Kiểm trực quan B01 ở 390 px: nút vào Tự làm thấy ngay và chữ tiếng Việt hiển thị đúng trong ảnh Chromium.
+- `node website/scripts/learning-ux-qa.mjs <URL-local>`: **64/64** (8 bài × 320/390/768/1440 px × 2 giao diện sáng/tối), nút chính nằm trên màn hình đầu, Enter và Tab vào đúng Tự làm, mở prompt/dữ liệu khớp nguyên văn, giữ toàn bài và không tràn ngang. Một smoke B01 tại zoom CSS 200% và URL sâu; không đánh đồng với kiểm đủ thiết bị trợ năng.
+- Hồi quy `course-qa.mjs`: 8 bài/40 bước, nội dung nguồn, toàn bài, kiểm chứng, tiến độ và đặt lại/hủy, phòng thực hành, thư viện và trường hợp trình duyệt chặn lưu. `multi-ai-qa.mjs`: 30 ứng dụng, 29 × 3 thao tác sao chép, lưu/mất lưu lựa chọn; kiểm bộ chọn nền tảng tại vị trí mới trong B01.
+- Hồi quy `beta-qa.mjs`, `lab-qa.mjs`, `library-qa.mjs`, `toolkit-qa.mjs`: 252 lượt render/166 liên kết và trình chiếu Premium, 40 cặp thực hành, 30 thẻ thư viện, 13 tệp tải bằng bàn phím khớp mã kiểm và 2 URL SK04 vẫn 404.
+- Giới hạn: không kiểm iPhone thật/VoiceOver, lớp thử, nghiệp vụ, Microsoft Office desktop hoặc pháp lý. Dữ liệu giả lập; không phí AI API, không merge hoặc deploy. Không thay tài liệu, khóa SK04/D03/G01 và các bằng chứng lịch sử.

@@ -212,3 +212,6 @@ Chủ dự án duyệt D6. Thêm đổi lịch, đối chiếu câu gốc trư�
 
 ## TASK-WEB-016E · 20/12/2026 — Luồng và tệp dự thảo trên trình duyệt
 Chủ dự án duyệt D7. Nối 3 luồng giao ban, hồ sơ, danh mục nguồn: 6 điểm chuyển sau phiếu rà; 4 cạnh ngoài phạm vi vẫn chặn. Workspace opt-in khôi phục và dựng lại phiên trong tab, xuất Word/Excel từ nháp đủ bước. PDF chưa mở do chưa có renderer qua gate. [Thiết kế](research/TASK-WEB-016E-design.md) · [QA](research/TASK-WEB-016E-qa.md) · [Bàn giao](research/TASK-WEB-016E-handover.md). Không đổi production; WEB-017 cần duyệt riêng.
+
+## TASK-WEB-017 · 21/12/2026 — Trải nghiệm học và thực hành trên điện thoại
+Chủ dự án đã duyệt E. B01–B08 có đầu ra riêng, minh họa chủ đề và lối tắt Tự làm; giữ 40 bước và nguồn ghim. Workspace opt-in tiếp tục đúng phiên đã rà khi tải lại trong tab, không ghi đè qua nút chính. [Thiết kế](research/TASK-WEB-017-design.md) · [QA](research/TASK-WEB-017-qa.md) · [Bàn giao](research/TASK-WEB-017-handover.md). WEB-018 cần duyệt riêng; không merge/deploy.
