@@ -286,3 +286,6 @@ Thêm luồng thực hành opt-in cho giao ban, hồ sơ và danh mục nguồn.
 
 ## 21/12/2026 — TASK-WEB-017
 Nêu đầu ra của 8 bài ngay đầu trang; thêm lối tắt tới Tự làm và tiêu điểm bàn phím. Đặt chọn AI và prompt thu gọn cạnh phần thực hành. Giữ nội dung, URL, các bước, tiến độ và dữ liệu gốc. Workspace opt-in ưu tiên tiếp tục theo tên phiên; thay phiên có bước chọn riêng. Không đổi core, dependency, khóa SK04 hoặc production. [QA](research/TASK-WEB-017-qa.md).
+
+## 21/12/2026 — TASK-WEB-018 (chuẩn bị)
+Thêm hồ sơ cho một lượt thử giao ban giả lập: thẻ người học, hướng dẫn người quan sát, đáp án riêng và phiếu trống. Không đổi mã chạy, dữ liệu mẫu, khóa hoặc trạng thái nghiệm thu; chưa có học viên thực hiện. [Hồ sơ thử](pilot/web-018/facilitator-guide.md).

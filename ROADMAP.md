@@ -215,3 +215,6 @@ Chủ dự án duyệt D7. Nối 3 luồng giao ban, hồ sơ, danh mục nguồ
 
 ## TASK-WEB-017 · 21/12/2026 — Trải nghiệm học và thực hành trên điện thoại
 Chủ dự án đã duyệt E. B01–B08 có đầu ra riêng, minh họa chủ đề và lối tắt Tự làm; giữ 40 bước và nguồn ghim. Workspace opt-in tiếp tục đúng phiên đã rà khi tải lại trong tab, không ghi đè qua nút chính. [Thiết kế](research/TASK-WEB-017-design.md) · [QA](research/TASK-WEB-017-qa.md) · [Bàn giao](research/TASK-WEB-017-handover.md). WEB-018 cần duyệt riêng; không merge/deploy.
+
+## TASK-WEB-018 · 21/12/2026 — Chuẩn bị lượt học thử
+Chỉ một tình huống Giao ban → theo dõi việc, một người tự nguyện; quan sát tìm đường, rà nguồn trước khi chuyển, khôi phục cùng tab và mở Word/Excel. [Hướng dẫn quan sát](pilot/web-018/facilitator-guide.md) · [Phiếu người học](pilot/web-018/learner-card.md) · [Phiếu ghi nhận trống](pilot/web-018/observation-form.md). PREPARED / UAT NOT RUN; chưa mời ai, không mở Preview/production, không AI API; WEB-019 chưa duyệt.

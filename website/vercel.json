@@ -61,7 +61,8 @@
       "codex/web-016d6-source-dossier-completion": false,
       "codex/web-016d7-communication-completion-bridge": false,
       "codex/web-016e-online-workflows-office": false,
-      "codex/web-017-learning-ux": false
+      "codex/web-017-learning-ux": false,
+      "codex/web-018-meeting-pilot": false
     }
   },
   "headers": [
