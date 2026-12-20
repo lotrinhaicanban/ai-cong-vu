@@ -28,7 +28,7 @@ async function reject(f,code){await assert.rejects(f,code?new RegExp(code):undef
 await reject(()=>makeRequest('SK06:minutes',{},false),'PERMISSION');
 for(const [key,value,code] of [
  ['permission',false,'PERMISSION'],['permission','true','PERMISSION'],['scope','real','PERMISSION'],['suspected_sensitive',true,'PERMISSION'],
- ['task_id','SK04:ocr','TASK_BLOCKED'],['task_id','SK08:effectiveness','TASK_BLOCKED'],['task_id','__proto__','TASK_BLOCKED'],
+ ['task_id','SK04:ocr','TASK_BLOCKED'],['task_id','SK08:declare-law','TASK_BLOCKED'],['task_id','__proto__','TASK_BLOCKED'],
  ['task_id','sk06:minutes','TASK_BLOCKED'],['schema','AICV-015B-REQUEST-1','REQUEST_SCHEMA'],['run_id','1','RUN_ID'],
  ['registry_sha256','0','REQUEST_PIN'],['reference_engine_sha256','0','REQUEST_PIN'],['fixture_raw_sha256','0','REQUEST_PIN'],
  ['fields_sha256','0','FIELD_HASH'],['secret','data','REQUEST_SCHEMA'],['fields',{},'FIELD_SET']]){
@@ -94,7 +94,7 @@ for(const req of [dc.request,dh,ack])await reject(()=>run(req,fixtures[req.task_
 await reject(()=>run(ack,fixtures[compare.task_id]),'FIXTURE_PIN');
 await reject(()=>run(compare,fixtures[ack.task_id]),'FIXTURE_PIN');
 await reject(()=>makeRequest('SK09:inventory',{},true),'FIELD_SET');
-await reject(()=>makeRequest('SK09:duplicate',{},true));
+await reject(()=>makeRequest('SK09:delete',{},true));
 const source=await makeRequest('SK08:claim-check',{'data/as_of':'2026-12-16'},true);
 const sr=await run(source,fixtures[source.task_id]);
 const sc=sr.core;
@@ -119,7 +119,7 @@ for(const value of ['0000-01-01','2026-02-30','2026-12-16\n',20261216,null]){
 for(const fields of [{...source.fields,'data/declared_scope':'Tổ B'},{...source.fields,'data/source_packet/0/text':'Tự ban hành'},{...source.fields,'data/source_metadata/0/review_confirmed':true},{...inv.fields,'data/received_manifest/0/name':'../private'}]){
  const req=Object.hasOwn(fields,'data/as_of')?source:inv;await reject(()=>validateRequest({...req,fields}),'FIELD_SET');
 }
-for(const id of ['SK08:effectiveness','SK08:conflict','SK08:questions','SK09:versions','SK09:toc'])await reject(()=>validateRequest({...source,task_id:id}),'TASK_BLOCKED');
+for(const id of ['SK08:choose-priority','SK08:publish','SK08:search-live','SK09:rename','SK09:merge'])await reject(()=>validateRequest({...source,task_id:id}),'TASK_BLOCKED');
 for(const id of ['SK08:source-list','SK08:scope-check','SK08:claim-check','SK09:inventory']){
  const req=await makeRequest(id,id.startsWith('SK08:')?source.fields:compare.fields,true);
  await reject(()=>run(req,fixtures[id]+' '),'FIXTURE_PIN');
@@ -200,4 +200,42 @@ assert(meetingCores['SK06:follow-up'].unclassified_refs.includes('S02-D004'));
 const sibling=await makeRequest('SK06:questions',{},true);
 const siblingResult=await run(sibling,fixtures[sibling.task_id]);
 await reject(()=>verifyResult(siblingResult,agendaReq),'STALE_RESULT');
+const d6ids=['SK08:effectiveness','SK08:conflict','SK08:questions','SK09:versions','SK09:toc','SK09:duplicate'];
+const d6={};
+for(const task of d6ids){
+ const source=task.startsWith('SK08:'), param=source?'data/as_of':'data/declared_transfer_date', fields={[param]:'2026-12-16'};
+ const request=await makeRequest(task,fields,true);
+ d6[task]=(await run(request,fixtures[task])).core;
+ await reject(()=>makeRequest(task,fields,false),'PERMISSION_OR_SCOPE');
+ await reject(()=>makeRequest(task,{[param]:'2026-02-29'},true),'FIELD_VALUE');
+ await reject(()=>makeRequest(task,{...fields,[source?'data/verified_citations/0/effective_through':'data/received_manifest/0/sha256']:'tamper'},true),'FIELD_SET');
+ await reject(()=>run(request,fixtures[task]+' '),'FIXTURE_PIN');
+ await reject(()=>run(request,fixtures[source?'SK09:inventory':'SK08:source-list']),'FIXTURE_PIN');
+ assert.equal(d6[task].dispatch,false);
+ if(source){assert.equal(d6[task].legal_validity,'UNKNOWN_NOT_VERIFIED');assert.equal(d6[task].legal_conclusion,false);}
+ else {assert.equal(d6[task].actual_files_opened,0);assert.equal(d6[task].actual_file_integrity_verified,false);assert.equal(d6[task].dossier_accepted,false);}
+}
+for(const [day,expected] of [['2026-11-30','BEFORE_DECLARED_WINDOW'],['2026-12-01','IN_DECLARED_WINDOW'],['2026-12-31','IN_DECLARED_WINDOW'],['2027-01-01','AFTER_DECLARED_WINDOW']]){
+ const task='SK08:effectiveness', request=await makeRequest(task,{'data/as_of':day},true);
+ const {core}=await run(request,fixtures[task]);
+ assert.equal(core.view.effectiveness.find(c=>c.citation_id==='C03').window_literal,expected);
+ assert.equal(core.view.effectiveness.find(c=>c.citation_id==='C05').window_literal,'UNKNOWN');
+ assert(core.view.effectiveness.every(c=>c.legal_validity==='UNKNOWN_NOT_VERIFIED'&&c.applicability==='UNKNOWN_NOT_VERIFIED'));
+}
+const conflicts=d6['SK08:conflict'].view.conflicts;
+assert.deepEqual(conflicts.map(g=>g.entries.map(e=>e.value)),[['2','3'],['2',null]]);
+assert(conflicts.every(g=>g.preferred_citation===null&&!g.legal_conflict_verified));
+assert.equal(d6['SK08:questions'].view.questions.length,14);
+assert(d6['SK08:questions'].view.questions.some(q=>q.code==='SOURCE_REVIEW'&&q.target==='S03'));
+const groups=d6['SK09:versions'].view.version_questions.groups;
+assert(groups.every(g=>g.preferred_receipt===null&&!g.official_version_verified));
+assert(groups.find(g=>g.series_id==='SERIES-C').flags.includes('SAME_LABEL_DIFFERENT_DECLARED_HASH_REVIEW'));
+const toc=d6['SK09:toc'].view.toc;
+assert.equal(toc.entries.find(p=>p.id==='P003').end_page,null);
+assert.deepEqual(toc.declared_overlaps.map(x=>[x.a,x.b,x.declared_overlap_pages]),[['P001','P002',1]]);
+assert.equal(toc.pages_verified,false);
+assert.deepEqual(d6['SK09:duplicate'].view.duplicate_signals.map(x=>x.receipt_ids),[['D002','D003'],['D001','D006'],['D001','D007']]);
+const compareRequest=await makeRequest('SK09:compare',{'data/declared_transfer_date':'2026-12-16'},true);
+const different=await makeRequest('SK09:toc',compareRequest.fields,true);
+await reject(()=>run(different,fixtures[different.task_id]).then(res=>verifyResult(res,compareRequest)),'STALE_RESULT');
 console.log('Contract negative:',negatives,'; handoff/clarify/dossier/acknowledge/source claims and inventory explicit invariants checked');

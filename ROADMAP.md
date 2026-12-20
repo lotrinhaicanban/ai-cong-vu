@@ -203,3 +203,6 @@ Chủ dự án duyệt D3; hoàn thiện 6/6 tác vụ SK07 trên trình duyệt
 
 ## TASK-WEB-016D5 · 20/12/2026 — Online Skill Bridge (hoàn thiện SK06)
 Chủ dự án duyệt D4. Đủ 6/6 mẫu SK06 với chương trình họp, câu hỏi giao ban, kết luận/đề xuất và nhắc việc sau họp; giữ hành vi draft, không tạo lịch hay gửi. 21/30 tác vụ ứng viên; còn 3 SK08, 3 SK09 và 3 SK10. [Thiết kế](research/TASK-WEB-016D5-design.md) · [QA](research/TASK-WEB-016D5-qa.md) · [Bàn giao](research/TASK-WEB-016D5-handover.md). Lát kế tiếp cần duyệt riêng, không mở WEB-016E trước cổng. Không phí AI API, giữ khóa SK04/main/production, không merge/deploy.
+
+## TASK-WEB-016D6 · 20/12/2026 — Online Skill Bridge (hoàn thiện SK08/SK09)
+Chủ dự án duyệt D5. Thêm SK08 khoảng ngày, nhóm khác biệt và câu hỏi xác minh; SK09 đối chiếu phiên bản, mục lục và dấu hiệu trùng. 27/30 tác vụ ứng viên, còn 3 SK10 và 6 alias chặn riêng. [Thiết kế](research/TASK-WEB-016D6-design.md) · [QA](research/TASK-WEB-016D6-qa.md) · [Bàn giao](research/TASK-WEB-016D6-handover.md). Chờ duyệt phạm vi SK10. Không phát hành, không merge/deploy, không phí AI API, giữ khóa SK04.
