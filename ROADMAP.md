@@ -197,3 +197,6 @@ Chủ dự án duyệt D, bổ sung SK09 compare, handover và SK10 acknowledge.
 ## TASK-WEB-016D3 · 19/12/2026 — Online Skill Bridge (nghiên cứu nguồn và hồ sơ)
 
 Chủ dự án duyệt D2, bổ sung SK08 source-list/scope-check/claim-check, SK09 inventory, 12/30 browser candidate pilot, 18 chưa nối, 6 alias chặn, SK04 riêng. Không kết luận hiệu lực/phạm vi pháp lý; không mở file thực; 4 bước độc lập chưa chuyển dữ liệu. [Thiết kế](research/TASK-WEB-016D3-design.md) · [QA](research/TASK-WEB-016D3-qa.md). Chờ duyệt lát tiếp, không tự mở WEB-016E, không API, merge/deploy.
+
+## TASK-WEB-016D4 · 20/12/2026 — Online Skill Bridge (SK07)
+Chủ dự án duyệt D3; hoàn thiện 6/6 tác vụ SK07 trên trình duyệt cục bộ: tracker và năm mẫu kế hoạch tuần, rà hạn, lịch trùng, phụ thuộc, báo cáo bàn giao. Tổng 17/30 tác vụ ứng viên, 13 chưa nối và 6 alias chặn riêng. [Thiết kế](research/TASK-WEB-016D4-design.md) · [QA](research/TASK-WEB-016D4-qa.md) · [Bàn giao](research/TASK-WEB-016D4-handover.md). Chờ duyệt D4; WEB-016E cần phê duyệt riêng. Không phí AI API, giữ khóa SK04, không merge/deploy.

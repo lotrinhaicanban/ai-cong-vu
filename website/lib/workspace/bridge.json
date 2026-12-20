@@ -1,5 +1,5 @@
 {
-  "schema": "AICV-016D3-SKILL-BRIDGE-1",
+  "schema": "AICV-016D4-SKILL-BRIDGE-1",
   "release_authorized": false,
   "skills": [
     {
@@ -107,7 +107,7 @@
     {
       "id": "SK07:week-plan",
       "title": "Kế hoạch tuần",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK07:tracker",
@@ -117,22 +117,22 @@
     {
       "id": "SK07:deadline-check",
       "title": "Rà hạn công việc",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK07:overlap",
       "title": "Phát hiện lịch trùng",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK07:dependency",
       "title": "Kiểm tra phụ thuộc",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK07:handoff-report",
       "title": "Tổng hợp tiến độ bàn giao",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK08:source-list",

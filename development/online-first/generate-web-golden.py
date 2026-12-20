@@ -22,6 +22,9 @@ def main():
     cases += [("SK10:acknowledge", {"data/confirmed_fields/received": count, "data/confirmed_fields/date": day}) for count,day in [(2,"2026-12-16"),(0,"2028-02-29"),(1,"0001-01-01"),(1000,"9999-12-31"),(7,"2026-12-19")]]
     cases += [(task, {"data/as_of": day}) for task in ("SK08:source-list", "SK08:scope-check", "SK08:claim-check") for day in ("2026-11-30","2026-12-01","2026-12-16","2026-12-31","2027-01-01","0001-01-01","9999-12-31")]
     cases += [("SK09:inventory", {"data/declared_transfer_date": day}) for day in ("2026-12-16","2028-02-29","0001-01-01","9999-12-31")]
+    cases += [("SK07:"+task, {"data/as_of": day})
+              for task in ("week-plan","deadline-check","overlap","dependency","handoff-report")
+              for day in ("2026-12-14","2026-12-19","2026-12-20","2026-12-21","2026-12-23","2000-02-29","0001-01-01","9999-12-31")]
     out = []
     for i,(tid,fields) in enumerate(cases):
         q = runner.make_request(tid,reg,f"{i:032x}",fields)

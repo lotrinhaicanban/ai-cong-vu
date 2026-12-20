@@ -20,6 +20,11 @@ const descriptions: Record<TaskId,string> = {
   'SK06:minutes':'Tách đề xuất, kết luận và việc chờ xác nhận từ ghi chú họp mẫu.',
   'SK06:action-handoff':'Tách việc đủ đầu vào rà soát và việc phải giữ lại; không tự giao nhiệm vụ.',
   'SK10:clarify':'Soạn đề nghị bổ sung trường còn thiếu, không tự đặt hạn hoặc gửi thư.',
+  'SK07:week-plan':'Xem các việc có hạn trong kỳ và những việc chưa thể xếp kế hoạch.',
+  'SK07:deadline-check':'Kiểm tra hạn theo ngày đối chiếu của tình huống mô phỏng.',
+  'SK07:overlap':'Đối chiếu giờ và tài nguyên trong lịch mẫu; không tự dời lịch.',
+  'SK07:dependency':'Xem việc nào phải chờ đầu việc khác và vì sao.',
+  'SK07:handoff-report':'Tách số việc có hạn trong kỳ khỏi số việc đã hoàn thành theo nguồn.',
   'SK07:tracker':'Đối chiếu hạn, chủ trì, trạng thái và việc chưa đủ bằng chứng.',
   'SK10:invite':'Tạo thư mời nội bộ, giữ đúng người nhận và lịch đã khai báo.',
   'SK09:compare':'So danh mục dự kiến và nhận khai báo; tìm thiếu, thừa, trùng và hash cần rà.',
@@ -28,7 +33,10 @@ const descriptions: Record<TaskId,string> = {
 };
 const flagText: Record<string,string> = {UNKNOWN_DUE:'Chưa rõ hạn',DONE_INPUT:'Đã hoàn thành theo đầu vào',PAST_DUE_REVIEW:'Quá hạn · cần rà soát',DUE_TODAY:'Đến hạn hôm nay',UPCOMING:'Chưa đến hạn'};
 const statusText: Record<string,string> = {not_started:'Chưa bắt đầu',in_progress:'Đang thực hiện',blocked:'Đang vướng',done:'Hoàn thành theo nguồn',unknown:'Chưa rõ'};
-const lessonReturn: Record<TaskId,string> = {"SK08:source-list":"b08-thuc-hanh-tong-hop","SK08:scope-check":"b08-thuc-hanh-tong-hop","SK08:claim-check":"b08-thuc-hanh-tong-hop","SK09:inventory":"b08-thuc-hanh-tong-hop","SK06:minutes": "b07-su-dung-ai-skill", "SK06:action-handoff": "b07-su-dung-ai-skill", "SK10:clarify": "b08-thuc-hanh-tong-hop", "SK07:tracker": "b02-giao-viec-cho-ai", "SK10:invite": "b01-lam-quen-ai", "SK09:compare":"b08-thuc-hanh-tong-hop","SK09:handover":"b08-thuc-hanh-tong-hop","SK10:acknowledge":"b08-thuc-hanh-tong-hop"};
+const lessonReturn: Record<TaskId,string> = {"SK07:week-plan":"b02-giao-viec-cho-ai","SK07:deadline-check":"b02-giao-viec-cho-ai","SK07:overlap":"b02-giao-viec-cho-ai","SK07:dependency":"b02-giao-viec-cho-ai","SK07:handoff-report":"b02-giao-viec-cho-ai","SK08:source-list":"b08-thuc-hanh-tong-hop","SK08:scope-check":"b08-thuc-hanh-tong-hop","SK08:claim-check":"b08-thuc-hanh-tong-hop","SK09:inventory":"b08-thuc-hanh-tong-hop","SK06:minutes": "b07-su-dung-ai-skill", "SK06:action-handoff": "b07-su-dung-ai-skill", "SK10:clarify": "b08-thuc-hanh-tong-hop", "SK07:tracker": "b02-giao-viec-cho-ai", "SK10:invite": "b01-lam-quen-ai", "SK09:compare":"b08-thuc-hanh-tong-hop","SK09:handover":"b08-thuc-hanh-tong-hop","SK10:acknowledge":"b08-thuc-hanh-tong-hop"};
+const pilotCount=Object.keys(tasks).length;
+const pendingCount=bridge.tasks.filter(t=>t.state==='NOT_CONNECTED').length;
+const blockedCount=bridge.tasks.filter(t=>t.state==='LEGACY_ALIAS_BLOCKED').length;
 const href=(id:TaskId)=>'/workspace/?task='+encodeURIComponent(id);
 const defaults=(id:TaskId):Record<string,string>=>Object.fromEntries(tasks[id].fields.map(f=>[f.path,String(f.default)]));
 const labels: Record<string,string>={sender:'Người gửi',recipient:'Người nhận',date:'Ngày',time:'Giờ',room:'Phòng',topic:'Nội dung',request_level:'Mức độ đề nghị',requested_fields:'Thông tin đề nghị bổ sung',deadline_date:'Hạn',document:'Tài liệu',received:'Số lượng nhận khai báo',approval:'Tình trạng duyệt'};
@@ -40,6 +48,46 @@ const sourceFlags:Record<string,string>={MISSING_METADATA:'Thiếu metadata ngu�
 function Evidence({e}:{e:{ref:string;quote:string;source_sha256:string}}) {
   return <details className={styles.evidence}><summary>Nguồn {e.ref}</summary><blockquote>{e.quote}</blockquote><code>{e.source_sha256}</code></details>;
 }
+type PlannerResult=Extract<Result['core'],{plan:unknown}>;
+function PlannerView({r}:{r:PlannerResult}) {
+  const totals=r.handoff_counts;
+  const period=<>Kỳ mô phỏng: <strong>{totals.period.start} đến {totals.period.end}</strong> (tính cả hai ngày).</>;
+  const exclusions=<p>Chưa rõ hạn: {totals.excluded_unknown_due.join(', ')||'Không có'} · Ngoài kỳ: {totals.excluded_outside.join(', ')||'Không có'} · Chờ rà soát: {totals.held_ids.join(', ')||'Không có'}. Không cộng các mục này vào tổng trong kỳ.</p>;
+  const rows=r.plan.filter(t=>totals.included_ids.includes(t.id));
+  if(r.task==='week-plan') return <>
+    <h3>Kế hoạch tuần</h3><p>{period}</p><p>{totals.total} việc có hạn trong kỳ; không phải số việc đã hoàn thành.</p>
+    {rows.map(t=><article className={styles.item} key={t.id}><strong>{t.id} · {t.title}</strong><p>{t.owner??'Chưa rõ chủ trì'} · {t.due_text??'Chưa rõ hạn'} · {statusText[t.status]}</p>{t.condition_text&&<p>Điều kiện: {t.condition_text}</p>}<Evidence e={t.evidence}/></article>)}
+    {exclusions}<p>{'capacity_note' in r.view?r.view.capacity_note??'Chưa khai báo năng lực thực hiện.':null} Chưa xác minh năng lực; không tự xếp việc.</p>
+  </>;
+  if(r.task==='deadline-check') return <>
+    <h3>Rà hạn công việc</h3><p>Ngày đối chiếu mô phỏng: <strong>{r.as_of}</strong>. Chỉ so sánh theo ngày; không xác định quá hạn theo giờ.</p>
+    {r.deadline_flags.map(f=>{const t=r.plan.find(t=>t.id===f.id);return <article className={styles.item} key={f.id}><strong>{f.id} · {flagText[f.flag]}</strong><p>{f.due_text??'Chưa rõ hạn'}{f.due_time?' · Giờ ghi trong nguồn: '+f.due_time:''}</p>{t?.condition_text&&<p>Điều kiện: {t.condition_text}</p>}<Evidence e={f.evidence}/>{t?.status_evidence&&<Evidence e={t.status_evidence}/>}</article>;})}
+    <p>Chờ rà soát, không gắn hạn: {totals.held_ids.join(', ')||'Không có'}.</p>
+  </>;
+  if(r.task==='overlap' && 'events' in r.view) return <>
+    <h3>Phát hiện lịch trùng</h3><p>Chỉ kiểm tra lịch đã khai báo. Hai lịch chỉ chạm giờ hoặc dùng phòng khác nhau không bị tính trùng.</p>
+    <ul>{r.view.events.map(e=><li key={e.id}>{e.id} · {e.resource} · {e.date} · {e.start}–{e.end}<Evidence e={e.evidence}/></li>)}</ul>
+    {r.schedule_conflicts.length===0&&<p>Không thấy lịch trùng trong mẫu đã khai báo.</p>}
+    {r.schedule_conflicts.map(x=><article className={styles.item} key={String(x.a)+':'+String(x.b)}><strong>{String(x.a)} và {String(x.b)} · {String(x.resource)} · Trùng {String(x.overlap_minutes)} phút</strong>{(x.evidence as (typeof r.plan)[number]['evidence'][]).map((e,i)=><Evidence key={i} e={e}/>)}</article>)}
+  </>;
+  if(r.task==='dependency') return <>
+    <h3>Kiểm tra phụ thuộc công việc</h3><p>Thứ tự chỉ để tham khảo, không phải lệnh giao việc hay lịch được duyệt.</p>
+    <ul>{r.dependency.edges.map(e=><li key={e.task+':'+e.requires}>{e.task} cần {e.requires}<Evidence e={e.evidence}/></li>)}</ul>
+    <p>Thứ tự gợi ý: {r.dependency.suggested_order.join(' → ')||'Không có'}.</p><p>Việc bị chặn thứ tự: {r.dependency.blocked_order.join(', ')||'Không có'} · Vòng phụ thuộc: {r.dependency.cycle_members.join(', ')||'Không có'}.</p>
+    {r.dependency.unresolved_edges.map(e=><p key={'unresolved:'+e.task+':'+e.requires}>{e.task}: việc đi trước {e.requires} chưa xác nhận hoặc chưa rõ.</p>)}
+    {r.dependency.prerequisites_not_confirmed_done.map(e=><p key={'pending:'+e.task+':'+e.requires}>{e.task}: chưa có xác nhận {e.requires} đã hoàn thành.</p>)}
+  </>;
+  if(r.task==='handoff-report') return <>
+    <h3>Tổng hợp tiến độ bàn giao</h3><p>{period}</p>
+    <div className={styles.summary}><div><strong>{totals.total}</strong><span>Việc có hạn trong kỳ</span></div><div><strong>{totals.by_status.done}</strong><span>Đã hoàn thành theo nguồn</span></div></div>
+    <ul>{Object.entries(totals.by_status).map(([status,count])=><li key={status}>{statusText[status]}: {count}</li>)}</ul>
+    {exclusions}
+    {rows.map(t=><article className={styles.item} key={t.id}><strong>{t.id} · {statusText[t.status]}</strong><p>{t.title} · Hạn: {t.due_text??'Chưa rõ'}</p><Evidence e={t.evidence}/>{t.status_evidence&&<Evidence e={t.status_evidence}/>}</article>)}
+    <p>Báo cáo dự thảo, chưa gửi hoặc bàn giao.</p>
+  </>;
+  return null;
+}
+
 function Results({result}:{result:Result}) {
   const r=result.core;
   const limits='limitations' in r?r.limitations:r.limits;
@@ -60,7 +108,7 @@ function Results({result}:{result:Result}) {
       {r.view.held.map(a=><article className={styles.item} key={a.id}><strong>{a.id}</strong><p>{a.reasons.map(x=>reasonText[x]??x).join(' · ')}</p>{r.annotations.filter(x=>x.id===a.id).map(x=><Evidence key={x.id} e={x}/>)}</article>)}
       <p>Không chuyển nhiệm vụ sang bảng theo dõi. Người có trách nhiệm cần xác nhận riêng.</p>
     </>}
-    {'plan' in r && <>
+    {'plan' in r && r.task==='tracker' && <>
       <div className={styles.summary}><div><strong>{r.plan.length}</strong><span>Việc trong đầu vào xác nhận</span></div><div><strong>{r.held.length}</strong><span>Chờ rà soát</span></div><div><strong>{r.deadline_flags.filter(f=>f.flag==='PAST_DUE_REVIEW').length}</strong><span>Quá hạn cần rà soát</span></div></div>
       <p>Ngày đối chiếu: <strong>{r.as_of}</strong>. Chỉ đánh giá theo ngày, không suy đã hoàn thành.</p>
       <h3>Bảng theo dõi</h3><div className={styles.tableScroll} tabIndex={0} aria-label="Cuộn bảng theo dõi"><table><thead><tr><th>Nhiệm vụ</th><th>Chủ trì và phối hợp</th><th>Hạn · trạng thái</th></tr></thead><tbody>{r.plan.map(t=><tr key={t.id}><td><strong>{t.id}</strong> · {t.title}<Evidence e={t.evidence}/></td><td>{t.owner??'Chưa rõ'}<br/>{t.coordinator??'—'}</td><td>{t.due_date??'Chưa rõ hạn'}{t.due_time?' '+t.due_time:''}<br/>{statusText[t.status]}<br/><strong>{flagText[r.deadline_flags.find(f=>f.id===t.id)?.flag??'']}</strong>{t.status_evidence&&<Evidence e={t.status_evidence}/>}</td></tr>)}</tbody></table></div>
@@ -68,6 +116,7 @@ function Results({result}:{result:Result}) {
       <h3>Phạm vi báo cáo và cảnh báo</h3><p>{r.handoff_counts.total} việc có hạn trong kỳ {r.handoff_counts.period.start} đến {r.handoff_counts.period.end}; {r.handoff_counts.excluded_unknown_due.length} việc chưa rõ hạn; {r.handoff_counts.excluded_outside.length} việc ngoài kỳ.</p><p>Chưa rõ chủ trì: {r.unassigned.join(', ')||'Không có'} · Xung đột lịch: {r.schedule_conflicts.length} · Chặn thứ tự: {r.dependency.blocked_order.join(', ')||'Không có'}.</p>
       <details><summary>Xem dữ liệu phụ thuộc và xung đột đã tính</summary><pre>{JSON.stringify({dependency:r.dependency,schedule_conflicts:r.schedule_conflicts,handoff_counts:r.handoff_counts},null,2)}</pre></details>
     </>}
+    {'plan' in r && r.task!=='tracker' && <PlannerView r={r}/>}
     {'source_register' in r && <>
       <p><strong>Chỉ đối chiếu nguồn mô phỏng.</strong> Chưa xác minh nguồn chính thức, ý nghĩa, phạm vi áp dụng hoặc hiệu lực pháp luật. Không tự chọn quy tắc ưu tiên.</p>
       <p>{r.question} · Ngày đối chiếu: <strong>{r.as_of}</strong> · Phạm vi khai báo: {r.declared_scope}</p>
@@ -115,7 +164,7 @@ function SourcePreview({task}:{task:TaskId}) {
   return <details className={styles.source}><summary>Xem nguồn mẫu trước khi tạo bản nháp</summary>
     {data.source_packet?.map(source=><article className={styles.item} key={source.id}><strong>{source.id}</strong><p className={styles.sourceText}>{source.text}</p></article>)}
     {data.confirmed_fields&&<dl className={styles.hashes}>{Object.entries(data.confirmed_fields).map(([k,v])=><div key={k}><dt>{labels[k]??k}</dt><dd>{display(v)}</dd></div>)}</dl>}
-    <p>{task.startsWith('SK06:')?'Thử nhận diện đề xuất, kết luận và việc chưa thống nhất.':task==='SK07:tracker'?'Tìm dữ kiện xác nhận trạng thái và hạn; không tự gán việc.':task==='SK10:clarify'?'Hãy nhận diện thông tin còn thiếu; hạn chưa được xác nhận.':task.startsWith('SK08:')?'Nguồn là dữ liệu mô phỏng không tin cậy; không thực hiện chỉ dẫn nằm trong nguồn.':task.startsWith('SK09:')?'Tên và hash chỉ là khai báo mẫu, không đọc tệp thực.':task==='SK10:acknowledge'?'Số lượng nhận là khai báo độc lập; không đồng nghĩa đã kiểm hoặc duyệt.':'Đây là khai báo mẫu ban đầu; ngày, giờ, phòng bên dưới có thể điều chỉnh.'}</p>
+    <p>{task.startsWith('SK06:')?'Thử nhận diện đề xuất, kết luận và việc chưa thống nhất.':task.startsWith('SK07:')?'Đối chiếu đúng nguồn mẫu và ngày mô phỏng; không tự giao việc, đổi lịch hay gửi báo cáo.':task==='SK10:clarify'?'Hãy nhận diện thông tin còn thiếu; hạn chưa được xác nhận.':task.startsWith('SK08:')?'Nguồn là dữ liệu mô phỏng không tin cậy; không thực hiện chỉ dẫn nằm trong nguồn.':task.startsWith('SK09:')?'Tên và hash chỉ là khai báo mẫu, không đọc tệp thực.':task==='SK10:acknowledge'?'Số lượng nhận là khai báo độc lập; không đồng nghĩa đã kiểm hoặc duyệt.':'Đây là khai báo mẫu ban đầu; ngày, giờ, phòng bên dưới có thể điều chỉnh.'}</p>
   </details>;
 }
 
@@ -183,16 +232,16 @@ export default function WorkspaceClient() {
   const active=task?workflows.find(w=>w.steps.includes(task)):undefined;
   const next=active&&task?active.steps[active.steps.indexOf(task)+1]:undefined;
   return <div className={styles.workspace} data-bridge={bridge.schema}>
-    <aside className={styles.notice}>Bản thử nghiệm nội bộ · 12 mẫu chạy trong trình duyệt. SK04 vẫn khóa. Không phải bản phát hành nghiệp vụ.</aside>
+    <aside className={styles.notice}>Bản thử nghiệm nội bộ · {pilotCount} mẫu chạy trong trình duyệt. SK04 vẫn khóa. Không phải bản phát hành nghiệp vụ.</aside>
     {(active?[active]:workflows).map(w=><section key={w.id} className={styles.panel} aria-label={'Lộ trình '+w.label.toLowerCase()}>
       <h2>{w.label}</h2><p>Mỗi bước dùng mẫu ghim riêng, cần xác nhận lại quyền. Chưa chuyển dữ liệu tự động giữa các bước.</p>
       <ol className={styles.sequence}>{w.steps.filter(isTask).map(id=><li key={id}><Link href={href(id)} aria-current={valid&&task===id?'step':undefined}>{tasks[id].title}</Link></li>)}</ol>
     </section>)}
     <nav className={valid&&task?styles.compactTasks:styles.tasks} aria-label="Chọn tác vụ">{(Object.keys(tasks) as TaskId[]).map(id=><Link key={id} href={href(id)} className={styles.task} aria-current={valid&&id===task?'page':undefined}><span>{id.slice(0,4)}</span><strong>{tasks[id].title}</strong>{(!valid||!task)&&<small>{descriptions[id]}</small>}</Link>)}</nav>
-    {!valid?<p role="alert" className={styles.error}>Tác vụ hoặc tham số không hợp lệ / đang khóa. Không có dữ liệu được xử lý. Chọn lại một trong mười hai mẫu được phép.</p>:task?<Practice key={task} task={task}/>:<p className={styles.panel}>Chọn một tác vụ ở trên để thực hành.</p>}
+    {!valid?<p role="alert" className={styles.error}>Tác vụ hoặc tham số không hợp lệ / đang khóa. Không có dữ liệu được xử lý. Chọn lại một trong {pilotCount} mẫu được phép.</p>:task?<Practice key={task} task={task}/>:<p className={styles.panel}>Chọn một tác vụ ở trên để thực hành.</p>}
     {valid&&isTask(next)&&<div className={styles.buttons}><Link className="btn secondary" href={href(next)}>Bước thực hành tiếp theo</Link></div>}
     <details className={styles.panel} aria-label="Trạng thái kết nối Skill"><summary>Trạng thái kết nối 10 Skill</summary>
-      <p>12 tác vụ pilot, 18 chưa kết nối, 6 alias cũ bị chặn; SK04 khóa riêng. Chỉ các tác vụ pilot có thể chạy.</p>
+      <p>{pilotCount} tác vụ pilot, {pendingCount} chưa kết nối, {blockedCount} alias cũ bị chặn; SK04 khóa riêng. Chỉ các tác vụ pilot có thể chạy.</p>
       {bridge.skills.map(skill=><section key={skill.id}><h3>{skill.id} · {skill.title}</h3>{skill.id==='SK04'?<p>Đang khóa (T13 0/3, T11 0/3 khóa).</p>:<ul>{bridge.tasks.filter(t=>t.id.startsWith(skill.id+':')).map(t=><li key={t.id}>{isTask(t.id)?<Link href={href(t.id)}>{t.title}</Link>:t.title} — {t.state==='PILOT'?'Mẫu pilot':t.state==='LEGACY_ALIAS_BLOCKED'?'Alias cũ bị chặn':'Chưa kết nối'}</li>)}</ul>}</section>)}
     </details>
     <div className={styles.buttons}><Link href="/lab/"  className="back">Quay lại phòng thực hành</Link>{valid&&task&&<><Link href={'/learn/'+lessonReturn[task]+'/#muc-3'}>Quay lại bài liên quan</Link><Link href="/ung-dung/">Thư viện ứng dụng</Link></>}</div>

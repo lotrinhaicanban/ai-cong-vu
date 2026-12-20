@@ -55,7 +55,8 @@
       "codex/web-016c-fix01-audit-qa": false,
       "codex/web-016d-meeting-skill-bridge": false,
       "codex/web-016d2-dossier-skill-bridge": false,
-      "codex/web-016d3-source-skill-bridge": false
+      "codex/web-016d3-source-skill-bridge": false,
+      "codex/web-016d4-work-planner-bridge": false
     }
   },
   "headers": [

@@ -20,7 +20,8 @@ type Meeting = {meeting_id: string; context: string; purpose: string; participan
 type TaskRow = {id: string; confirmed: boolean; origin: string; origin_id: string; evidence: Evidence; title?: string; owner?: string; coordinator?: string; condition_text?: string; due_date?: string; due_time?: string; due_text?: string; status?: string; status_evidence?: Evidence};
 type Event = {id: string; resource: string; date: string; start: string; end: string; evidence: Evidence};
 type Edge = {task: string; requires: string; evidence: Evidence};
-type Plan = {plan_id: string; as_of: string; scope: string; source_packet: Source[]; confirmed_tasks: TaskRow[]; events: Event[]; dependencies: Edge[]; reporting_period: {start: string; end: string}};
+type PlannerTask = 'tracker'|'week-plan'|'deadline-check'|'overlap'|'dependency'|'handoff-report';
+type Plan = {capacity?: string | null; plan_id: string; as_of: string; scope: string; source_packet: Source[]; confirmed_tasks: TaskRow[]; events: Event[]; dependencies: Edge[]; reporting_period: {start: string; end: string}};
 type Invite = {audience: string; purpose: string; confirmed_fields: Record<string,string>};
 type Clarify = {task_type:'clarify'; audience:string; purpose:string; confirmed_fields:{sender:string;recipient:string;requested_fields:string[];request_level:'request'}};
 type Acknowledge={task_type:'acknowledge';audience:string;purpose:string;confirmed_fields:{sender:string;recipient:string;document:string;received:number;approval:'not_reviewed';date:string}};
@@ -133,7 +134,7 @@ async function meeting(d: Meeting, task: 'minutes'|'action-handoff') {
   if(unclassified_refs.length)limitations.push('Có đoạn chưa gắn nhãn; chưa phân loại nội dung.');
   return {...base('SK06',task,limitations.length||held.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),meeting_id:d.meeting_id,context:d.context,purpose:d.purpose,participant_labels:d.participant_labels,packet,annotations,unclassified_refs,view:task==='minutes'?{agenda,statements,proposals,confirmed_decisions,unresolved,action_inputs}:{review_ready,held},limitations,review_checklist:['Đối chiếu nguyên bản, mã đoạn và hash.','Kiểm lại người, nội dung, mốc thời gian và phần chưa rõ.','Xác nhận riêng kết luận/nhiệm vụ với người có thẩm quyền.','Không ký, gửi, ban hành tự động.']};
 }
-async function tracker(d: Plan) {
+async function planner(d: Plan, task: PlannerTask) {
   const packet=await index(d.source_packet);
   const held=d.confirmed_tasks.filter(r=>!r.confirmed||r.origin==='SK03').map(r=>{quote(packet,r.evidence);return {id:r.id,origin:r.origin,origin_id:r.origin_id,evidence:r.evidence,reason:r.origin==='SK03'?'SK03_DEBT_WAIT_REVIEW':'WAIT_REVIEW'};});
   const plan=d.confirmed_tasks.filter(r=>r.confirmed&&r.origin!=='SK03').map(r=>{
@@ -169,7 +170,15 @@ async function tracker(d: Plan) {
   if(!d.events.length)limitations.push('Chưa có dữ liệu lịch; không kết luận không trùng.');
   if(!d.dependencies.length)limitations.push('Chưa khai báo phụ thuộc; không chứng minh độc lập.');
   if(schedule_conflicts.length||dependency.blocked_order.length)limitations.push('Có xung đột hoặc phụ thuộc chưa giải quyết.');
-  return {...base('SK07','tracker',limitations.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),dispatch:false,plan_id:d.plan_id,as_of:d.as_of,scope:d.scope,packet,plan,held,schedule_conflicts,deadline_flags,unassigned,dependency,handoff_counts,view:{plan,held,unassigned},limitations,review_checklist:['Đối chiếu nguyên bản, chủ trì, điều kiện và hạn.','Xác nhận tình trạng và phạm vi; không suy đã hoàn thành.','Người có thẩm quyền duyệt cảnh báo, phụ thuộc và số liệu trước sử dụng.','Không tự giao việc, dời hạn, đặt lịch hay gửi báo cáo.']};
+  const views = {
+    'week-plan': {plan:scoped,excluded_outside:handoff_counts.excluded_outside,excluded_unknown_due:handoff_counts.excluded_unknown_due,capacity_note:d.capacity??null,capacity_verified:false},
+    tracker:{plan,held,unassigned},
+    'deadline-check':{deadline_flags,held_ids:handoff_counts.held_ids,as_of:d.as_of,precision:'date-only'},
+    overlap:{events:d.events,schedule_conflicts,coverage:'declared_events_only'},
+    dependency:{dependency},
+    'handoff-report':{handoff_counts},
+  };
+  return {...base('SK07',task,limitations.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),dispatch:false,plan_id:d.plan_id,as_of:d.as_of,scope:d.scope,packet,plan,held,schedule_conflicts,deadline_flags,unassigned,dependency,handoff_counts,view:views[task],limitations,review_checklist:['Đối chiếu nguyên bản, chủ trì, điều kiện và hạn.','Xác nhận tình trạng và phạm vi; không suy đã hoàn thành.','Người có thẩm quyền duyệt cảnh báo, phụ thuộc và số liệu trước sử dụng.','Không tự giao việc, dời hạn, đặt lịch hay gửi báo cáo.']};
 }
 // SK09 fixture-scoped metadata reconciliation, never treats names as file paths.
 type ExpectedInput={name:string;sha256?:string|null;evidence?:Evidence};
@@ -355,7 +364,7 @@ async function communication(d: Invite|Clarify|Acknowledge, task:'invite'|'clari
   const draft_message=lines.join('\n');
   return {...base('SK10',task,missing_fields.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),dispatch:false,approved:false,semantic_verified:false,audience:d.audience,purpose:d.purpose,tone:'neutral',input_sha256:await sha(canonical(d)),draft_message,protected_fields:f,changes:Object.entries(f).map(([field,v])=>({field,input_value:v,draft_value:v,state:'UNCHANGED',basis:'DECLARED_ONLY',input_ref:'/data/confirmed_fields/'+field})),missing_fields,evidence:{},packet:null,review_checklist:['Đối chiếu đúng đối tượng, lịch cũ/mới, số lượng, nguồn và thông tin còn thiếu.','Kiểm mức độ đề nghị, không biến thông báo thành mệnh lệnh; nhận không đồng nghĩa duyệt.','Kiểm ý nghĩa, giọng điệu, phạm vi nội bộ và thẩm quyền. Không dùng bản nháp làm quy định.','Người có trách nhiệm duyệt và tự quyết định kênh gửi; không tự gửi/ký/hứa.'],limits:['Cổng quyền là khai báo, không phát hiện dữ liệu nhạy cảm tự động.','Đối chiếu literal không chứng minh ý nghĩa, thẩm quyền hoặc giọng điệu.','Không gửi/ký/hứa, không xác nhận duyệt, không tạo quy định.']};
 }
-export type Core = Awaited<ReturnType<typeof meeting>> | Awaited<ReturnType<typeof tracker>> | Awaited<ReturnType<typeof communication>> | Awaited<ReturnType<typeof dossier>> | Awaited<ReturnType<typeof sourceReview>>;
+export type Core = Awaited<ReturnType<typeof meeting>> | Awaited<ReturnType<typeof planner>> | Awaited<ReturnType<typeof communication>> | Awaited<ReturnType<typeof dossier>> | Awaited<ReturnType<typeof sourceReview>>;
 export type Result = {schema:'AICV-016C-WEB-RUN-1'; method:'BROWSER_DETERMINISTIC'; engine_port_version:'0.1'; request:Request; request_sha256:string; input_sha256:string; core:Core; review_required:true; release_authorized:false; result_sha256:string};
 export async function run(v: unknown, fixtureRaw: string): Promise<Result> {
   const q=await validateRequest(v);
@@ -364,7 +373,11 @@ export async function run(v: unknown, fixtureRaw: string): Promise<Result> {
   need(doc.permitted===true&&doc.scope==='synthetic-only'&&doc.suspected_sensitive===false&&doc.schema==='AICV-'+q.task_id.slice(0,4)+'-1','FIXTURE_GATE');
   let core:Core;
   if(q.task_id==='SK06:minutes'||q.task_id==='SK06:action-handoff')core=await meeting(doc.data as Meeting,q.task_id==='SK06:minutes'?'minutes':'action-handoff');
-  else if(q.task_id==='SK07:tracker'){(doc.data as Plan).as_of=q.fields['data/as_of'] as string;core=await tracker(doc.data as Plan);}
+  else if(q.task_id.startsWith('SK07:')){
+    const d=doc.data as Plan;
+    d.as_of=q.fields['data/as_of'] as string;
+    core=await planner(d,q.task_id.slice(5) as PlannerTask);
+  }
   else if(q.task_id==='SK09:inventory'||q.task_id==='SK09:compare'||q.task_id==='SK09:handover'){const d=doc.data as Dossier;d.declared_transfer_date=q.fields['data/declared_transfer_date'] as string;core=await dossier(d,q.task_id==='SK09:inventory'?'inventory':q.task_id==='SK09:compare'?'compare':'handover');}
   else if(q.task_id==='SK08:source-list'||q.task_id==='SK08:scope-check'||q.task_id==='SK08:claim-check'){const d=doc.data as SourceReview;d.as_of=q.fields['data/as_of'] as string;core=await sourceReview(d,q.task_id.split(':')[1] as SourceTask);}
   else if(q.task_id==='SK10:acknowledge'){const f=(doc.data as Acknowledge).confirmed_fields;f.received=q.fields['data/confirmed_fields/received'] as number;f.date=q.fields['data/confirmed_fields/date'] as string;core=await communication(JSON.parse(canonical(doc.data)) as Acknowledge,'acknowledge');}

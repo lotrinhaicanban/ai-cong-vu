@@ -9,7 +9,7 @@ export default function Lab() {
     <header className="page-heading"><h1>Phòng thực hành</h1>
       <p>Chọn nhiệm vụ, kiểm tra dữ liệu, thực hành rồi tự đối chiếu. Trang không tự gửi dữ liệu đến nền tảng AI.</p>
     </header>
-    {workspacePilot && <p><Link className="btn secondary" href="/workspace/">Thực hành trực tiếp trên website · 3 mẫu thử nghiệm</Link></p>}
+    {workspacePilot && <p><Link className="btn secondary" href="/workspace/">Thực hành trực tiếp trên website với dữ liệu mẫu</Link></p>}
     <Suspense fallback={<p>Đang mở nhiệm vụ…</p>}><Workspace practice={practice} drills={drills} unavailable={unavailable.slug} /></Suspense>
   </>;
 }
