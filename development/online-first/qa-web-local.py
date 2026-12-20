@@ -57,6 +57,9 @@ def main():
                 run("browser-"+mode,["node",str(DEV/"test-web-browser.cjs"),url,mode])
                 if mode=="pilot":
                     run("browser-races",["node",str(DEV/"test-web-browser-races.cjs"),url])
+                    downloads=dest/"browser-office";downloads.mkdir()
+                    run("browser-workflow",["node",str(DEV/"test-web-workflow-browser.cjs"),url,str(downloads)])
+                    run("browser-office-read",["python",str(DEV/"check-browser-office.py"),str(downloads)])
                 if legacy:
                     for f in ("course","lab","library","toolkit","multi-ai","beta"):
                         run("legacy-"+f,["node","scripts/"+f+"-qa.mjs",url],WEB)
@@ -72,6 +75,11 @@ def main():
             run("reference",["python",str(DEV/"generate-web-golden.py"),g])
             run("parity",["node","--experimental-strip-types",str(DEV/"test-web-engine.mjs"),g])
             run("worker",["node","--experimental-strip-types",str(DEV/"test-worker.mjs")])
+            golden=str(Path(td)/"workflow-gold.json")
+            office=Path(td)/"office";office.mkdir()
+            run("workflow-reference",["python",str(DEV/"generate-workflow-golden.py"),golden])
+            run("workflow-parity",["node","--experimental-strip-types",str(DEV/"test-web-workflow.mjs"),golden,str(office)])
+            run("office-read",["python",str(DEV/"check-web-office.py"),str(office)])
         run("source-invariants",["python",str(DEV/"test-web-source.py")])
         run("unittest",["python","-m","unittest","discover","-s","development/professional-workspace/mvp/tests","-p","test_*.py","-q"])
         run("lint",["npm","run","lint"],WEB)

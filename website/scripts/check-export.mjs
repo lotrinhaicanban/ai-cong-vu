@@ -51,6 +51,7 @@ for (const name of assets) {
   const data=readFileSync(new URL(name.replaceAll('\\','/'),out),'utf8');
   if(data.includes(pilotMarker))pilotCount++;
   if(data.includes('AICV-016D7-SKILL-BRIDGE-1')||data.includes('AICV-016D6-SKILL-BRIDGE-1')||data.includes('AICV-016D5-SKILL-BRIDGE-1')||data.includes('AICV-016D4-SKILL-BRIDGE-1')||data.includes('AICV-016D3-SKILL-BRIDGE-1')||data.includes('AICV-016D2-SKILL-BRIDGE-1')||data.includes('AICV-016D-SKILL-BRIDGE-1'))bridgeCount++;
+  if(!pilot)assert(!data.includes('AICV-016E-CAPSULE-1')&&!data.includes('aicv-workflow-016e'),'Disabled workflow found in '+name);
   if(!pilot)for(const pin of fixturePins)assert(!data.includes(pin),'Disabled pilot payload in '+name);
 }
 if(pilot){

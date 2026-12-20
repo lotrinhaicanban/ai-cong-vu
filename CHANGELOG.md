@@ -280,3 +280,6 @@ Sáu view mới cho SK08/SK09 trong Workspace pilot, dựa metadata và trích d
 
 ## 20/12/2026 — TASK-WEB-016D7
 Nối ba mẫu SK10 cuối trong Workspace thử nghiệm: so giờ cũ/mới, giữ nguyên câu gốc trước khi biên tập, FAQ có trích dẫn. Mở bài tập liên quan từ UD11/UD13 chỉ trong opt-in. Không tự viết lại, gửi, đặt lịch hay kết luận nguồn là quy định. Giữ khóa SK04, engine tham chiếu, fixture gốc và production. [QA](research/TASK-WEB-016D7-qa.md).
+
+## 20/12/2026 — TASK-WEB-016E
+Thêm luồng thực hành opt-in cho giao ban, hồ sơ và danh mục nguồn. Soát trước 6 điểm chuyển, khóa 4 điểm ngoài phạm vi. Khôi phục phiên trong tab từ mẫu ghim, không lưu hồ sơ/tệp hoặc đồng bộ. Tải Word/Excel thực từ bản nháp đã qua replay; PDF vẫn tắt. Không đổi Python, dependency, khóa SK04/main/production hoặc phát hành. [QA](research/TASK-WEB-016E-qa.md).
