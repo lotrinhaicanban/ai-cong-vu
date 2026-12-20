@@ -22,9 +22,15 @@ type Event = {id: string; resource: string; date: string; start: string; end: st
 type Edge = {task: string; requires: string; evidence: Evidence};
 type PlannerTask = 'tracker'|'week-plan'|'deadline-check'|'overlap'|'dependency'|'handoff-report';
 type Plan = {capacity?: string | null; plan_id: string; as_of: string; scope: string; source_packet: Source[]; confirmed_tasks: TaskRow[]; events: Event[]; dependencies: Edge[]; reporting_period: {start: string; end: string}};
-type Invite = {audience: string; purpose: string; confirmed_fields: Record<string,string>};
+type Invite = {task_type:'invite'; audience: string; purpose: string; confirmed_fields: Record<string,string>};
 type Clarify = {task_type:'clarify'; audience:string; purpose:string; confirmed_fields:{sender:string;recipient:string;requested_fields:string[];request_level:'request'}};
 type Acknowledge={task_type:'acknowledge';audience:string;purpose:string;confirmed_fields:{sender:string;recipient:string;document:string;received:number;approval:'not_reviewed';date:string}};
+type MessageFields = {sender:string;recipient:string};
+type Reschedule = {task_type:'reschedule';audience:string;purpose:string;confirmed_fields:MessageFields&{date:string;old_time:string;new_time:string;room:string;approval:'not_reviewed';request_level:'reminder'}};
+type Rewrite = {task_type:'rewrite';audience:string;purpose:string;tone:'polite';confirmed_fields:MessageFields&{original_text:string;request_level:'request'};source_packet:Source[];field_evidence:{original_text:Evidence}};
+type FaqItem = {question:string;answer:string;evidence:Evidence};
+type Faq = {task_type:'faq';audience:string;purpose:string;confirmed_fields:MessageFields&{source_status:'draft'|'training_reference';items:FaqItem[]};source_packet:Source[]};
+type CommunicationTask = 'invite'|'acknowledge'|'clarify'|'reschedule'|'rewrite'|'faq';
 type Doc = {schema: string; permitted: true; scope: 'synthetic-only'; suspected_sensitive: false; data: unknown};
 export class ContractError extends Error {}
 function need(condition: unknown, code: string): asserts condition { if (!condition) throw new ContractError(code); }
@@ -363,9 +369,12 @@ async function sourceReview(d:SourceReview,task:SourceTask){
     review_checklist:['Mở văn bản gốc trên nguồn chính thức do cơ quan cho phép; kiểm số hiệu, phiên bản, cơ quan, điều/khoản.','Kiểm lịch sử sửa đổi, thay thế, đình chỉ, điều khoản chuyển tiếp, phạm vi và ngày tra cứu.','Đọc toàn văn và bối cảnh; kiểm ý nghĩa nhận định, xung đột giả định và thẩm quyền.','Người có trách nhiệm duyệt riêng; không ký, gửi, tư vấn quyết định hay tự kết luận hiệu lực.']};
 }
 
-async function communication(d: Invite|Clarify|Acknowledge, task:'invite'|'clarify'|'acknowledge') {
+async function communication(d: Invite|Clarify|Acknowledge|Reschedule|Rewrite|Faq, task:CommunicationTask) {
+  need('task_type' in d && d.task_type===task,'COMMUNICATION_TASK');
+  const evidence:Record<string,Evidence>={};
+  let packet:Packet|null=null;
   const f=d.confirmed_fields;
-  need(d.audience===f.recipient&&(task==='acknowledge'||'request_level' in f&&f.request_level==='request'),'COMMUNICATION_FIELDS');
+  need(d.audience===f.recipient,'COMMUNICATION_FIELDS');
   const lines=['DỰ THẢO — ĐÀO TẠO — CHƯA GỬI','Người gửi (khai báo): '+f.sender,'Người nhận: '+f.recipient,'Mục đích (khai báo): '+d.purpose];
   const missing_fields:string[]=[];
   if(task==='invite'){
@@ -376,16 +385,45 @@ async function communication(d: Invite|Clarify|Acknowledge, task:'invite'|'clari
     const x=(d as Acknowledge).confirmed_fields;
     need((d as Acknowledge).task_type==='acknowledge'&&x.approval==='not_reviewed'&&Number.isSafeInteger(x.received)&&x.received>=0&&x.received<=1000&&date(x.date),'ACK_FIELDS');
     lines.push('Tài liệu: '+x.document,'Số lượng nhận khai báo: '+x.received,'Chưa xác nhận duyệt nội dung; không đồng nghĩa đã kiểm hoặc chấp nhận.','Ngày nhận khai báo: '+x.date);
+  }else if(task==='reschedule'){
+    const x=(d as Reschedule).confirmed_fields;
+    need(date(x.date)&&time(x.old_time)&&time(x.new_time)&&x.approval==='not_reviewed','RESCHEDULE_FIELDS');
+    // This fixture has one common day and room. Changing either is not a difference between its two sides.
+    need(x.old_time!==x.new_time,'UNCHANGED_SCHEDULE');
+    lines.push('Lịch cũ: '+x.date+' '+x.old_time+' | Phòng: '+x.room,
+      'Lịch mới: '+x.date+' '+x.new_time+' | Phòng: '+x.room,'Trạng thái: Chưa xác nhận duyệt.');
+  }else if(task==='rewrite'){
+    const x=d as Rewrite;
+    packet=await index(x.source_packet);
+    quote(packet,x.field_evidence.original_text,x.confirmed_fields.original_text);
+    evidence.original_text=x.field_evidence.original_text;
+    lines.push('Nội dung gốc (giữ nguyên, chưa biên tập):',x.confirmed_fields.original_text);
+  }else if(task==='faq'){
+    const x=d as Faq;
+    packet=await index(x.source_packet);
+    const {items,source_status}=x.confirmed_fields;
+    need(source_status==='draft'||source_status==='training_reference','NO_POLICY_CLAIM');
+    need(items.length>=1&&items.length<=20&&new Set(items.map(i=>i.question)).size===items.length,'FAQ_ITEMS');
+    lines.push('Trạng thái nguồn: '+(source_status==='draft'?'DỰ THẢO — không phải quy định':'Tham khảo đào tạo — không phải quy định'));
+    for(const [i,item] of items.entries()){
+      quote(packet,item.evidence,item.answer);
+      evidence['items/'+i+'/answer']=item.evidence;
+      lines.push('Hỏi: '+item.question,'Trích nguồn: '+item.answer,'Nguồn: '+item.evidence.ref);
+    }
   }else{
     const x=(d as Clarify).confirmed_fields;
     need((d as Clarify).task_type==='clarify'&&Array.isArray(x.requested_fields)&&x.requested_fields.length>0,'CLARIFY_FIELDS');
     lines.push('Thông tin đề nghị bổ sung:',...x.requested_fields.map(v=>'- '+v));
     missing_fields.push('deadline_date');
   }
-  if(task!=='acknowledge')lines.push('Mức độ khai báo: Đề nghị');
+  if('request_level' in f){
+    const levels={inform:'Thông tin',request:'Đề nghị',reminder:'Nhắc'};
+    need(Object.hasOwn(levels,f.request_level),'REQUEST_LEVEL');
+    lines.push('Mức độ khai báo: '+levels[f.request_level as keyof typeof levels]);
+  }
   if(missing_fields.length)lines.push('Chưa xác nhận: '+missing_fields.join(', '));
   const draft_message=lines.join('\n');
-  return {...base('SK10',task,missing_fields.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),dispatch:false,approved:false,semantic_verified:false,audience:d.audience,purpose:d.purpose,tone:'neutral',input_sha256:await sha(canonical(d)),draft_message,protected_fields:f,changes:Object.entries(f).map(([field,v])=>({field,input_value:v,draft_value:v,state:'UNCHANGED',basis:'DECLARED_ONLY',input_ref:'/data/confirmed_fields/'+field})),missing_fields,evidence:{},packet:null,review_checklist:['Đối chiếu đúng đối tượng, lịch cũ/mới, số lượng, nguồn và thông tin còn thiếu.','Kiểm mức độ đề nghị, không biến thông báo thành mệnh lệnh; nhận không đồng nghĩa duyệt.','Kiểm ý nghĩa, giọng điệu, phạm vi nội bộ và thẩm quyền. Không dùng bản nháp làm quy định.','Người có trách nhiệm duyệt và tự quyết định kênh gửi; không tự gửi/ký/hứa.'],limits:['Cổng quyền là khai báo, không phát hiện dữ liệu nhạy cảm tự động.','Đối chiếu literal không chứng minh ý nghĩa, thẩm quyền hoặc giọng điệu.','Không gửi/ký/hứa, không xác nhận duyệt, không tạo quy định.']};
+  return {...base('SK10',task,missing_fields.length?'DRAFT_LIMITED':'DRAFT_REVIEW'),dispatch:false,approved:false,semantic_verified:false,audience:d.audience,purpose:d.purpose,tone:'tone' in d?d.tone:'neutral',input_sha256:await sha(canonical(d)),draft_message,protected_fields:f,changes:Object.entries(f).map(([field,v])=>({field,input_value:v,draft_value:v,state:'UNCHANGED',basis:Object.hasOwn(evidence,field)?'QUOTE_MATCH_REVIEW':'DECLARED_ONLY',input_ref:'/data/confirmed_fields/'+field})),missing_fields,evidence,packet,review_checklist:['Đối chiếu đúng đối tượng, lịch cũ/mới, số lượng, nguồn và thông tin còn thiếu.','Kiểm mức độ đề nghị, không biến thông báo thành mệnh lệnh; nhận không đồng nghĩa duyệt.','Kiểm ý nghĩa, giọng điệu, phạm vi nội bộ và thẩm quyền. Không dùng bản nháp làm quy định.','Người có trách nhiệm duyệt và tự quyết định kênh gửi; không tự gửi/ký/hứa.'],limits:['Cổng quyền là khai báo, không phát hiện dữ liệu nhạy cảm tự động.','Đối chiếu literal không chứng minh ý nghĩa, thẩm quyền hoặc giọng điệu.','Không gửi/ký/hứa, không xác nhận duyệt, không tạo quy định.']};
 }
 export type Core = Awaited<ReturnType<typeof meeting>> | Awaited<ReturnType<typeof planner>> | Awaited<ReturnType<typeof communication>> | Awaited<ReturnType<typeof dossier>> | Awaited<ReturnType<typeof sourceReview>>;
 export type Result = {schema:'AICV-016C-WEB-RUN-1'; method:'BROWSER_DETERMINISTIC'; engine_port_version:'0.1'; request:Request; request_sha256:string; input_sha256:string; core:Core; review_required:true; release_authorized:false; result_sha256:string};
@@ -411,6 +449,15 @@ export async function run(v: unknown, fixtureRaw: string): Promise<Result> {
   else if(q.task_id.startsWith('SK09:')){const d=doc.data as Dossier;d.declared_transfer_date=q.fields['data/declared_transfer_date'] as string;core=await dossier(d,q.task_id.slice(5) as DossierTask);}
   else if(q.task_id.startsWith('SK08:')){const d=doc.data as SourceReview;d.as_of=q.fields['data/as_of'] as string;core=await sourceReview(d,q.task_id.split(':')[1] as SourceTask);}
   else if(q.task_id==='SK10:acknowledge'){const f=(doc.data as Acknowledge).confirmed_fields;f.received=q.fields['data/confirmed_fields/received'] as number;f.date=q.fields['data/confirmed_fields/date'] as string;core=await communication(JSON.parse(canonical(doc.data)) as Acknowledge,'acknowledge');}
+  else if(q.task_id==='SK10:reschedule'){
+    const d=doc.data as Reschedule, f=d.confirmed_fields;
+    f.date=q.fields['data/confirmed_fields/date'] as string;
+    f.old_time=q.fields['data/confirmed_fields/old_time'] as string;
+    f.new_time=q.fields['data/confirmed_fields/new_time'] as string;
+    f.room=q.fields['data/confirmed_fields/room'] as string;
+    core=await communication(JSON.parse(canonical(d)) as Reschedule,'reschedule');
+  }
+  else if(q.task_id==='SK10:rewrite'||q.task_id==='SK10:faq')core=await communication(JSON.parse(canonical(doc.data)) as Rewrite|Faq,q.task_id==='SK10:rewrite'?'rewrite':'faq');
   else if(q.task_id==='SK10:clarify')core=await communication(JSON.parse(canonical(doc.data)) as Clarify,'clarify');
   else {const f=(doc.data as Invite).confirmed_fields;f.date=q.fields['data/confirmed_fields/date'] as string;f.time=q.fields['data/confirmed_fields/time'] as string;f.room=q.fields['data/confirmed_fields/room'] as string;core=await communication(JSON.parse(canonical(doc.data)) as Invite,'invite');}
   const payload={schema:'AICV-016C-WEB-RUN-1',method:'BROWSER_DETERMINISTIC',engine_port_version:'0.1',request:q,request_sha256:await sha(canonical(q)),input_sha256:await sha(canonical(doc)),core,review_required:true,release_authorized:false} as const;

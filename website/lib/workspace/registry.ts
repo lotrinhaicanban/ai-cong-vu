@@ -1,6 +1,55 @@
 // Exact scoped subset of the pinned WEB-015B registry; only synthetic inputs.
 export const registrySha = "69ea30b11345b9eae9786e8182dfbbb9d21589d7ff9cd29b357723609c6be20f";
 export const tasks = {
+  "SK10:reschedule": {
+    "title": "Thông báo đổi lịch",
+    "reference": "8c30bf3ee5c1aaea1d6f69aae43a51c5a18eddc9bc6e793dff568c3cf8ccefd1",
+    "fixture": "5858a2ef584e314a2dd13ff851b531e20903e62e83632e43bc81a0e8b8eacb5f",
+    "fields": [
+      {
+        "path": "data/confirmed_fields/date",
+        "label": "Ngày",
+        "kind": "date",
+        "default": "2026-12-18"
+      },
+      {
+        "path": "data/confirmed_fields/old_time",
+        "label": "Giờ cũ",
+        "kind": "time",
+        "default": "08:00"
+      },
+      {
+        "path": "data/confirmed_fields/new_time",
+        "label": "Giờ mới",
+        "kind": "time",
+        "default": "10:00"
+      },
+      {
+        "path": "data/confirmed_fields/room",
+        "label": "Phòng giả lập",
+        "kind": "enum",
+        "choices": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "default": "P3"
+      }
+    ]
+  },
+  "SK10:rewrite": {
+    "title": "Biên tập nội bộ",
+    "reference": "8c30bf3ee5c1aaea1d6f69aae43a51c5a18eddc9bc6e793dff568c3cf8ccefd1",
+    "fixture": "b4030aa98dbe69f2dbd7379d4e55b9380fd9579afa07ca0859a164eb952837a0",
+    "fields": []
+  },
+  "SK10:faq": {
+    "title": "FAQ hướng dẫn từ nguồn",
+    "reference": "8c30bf3ee5c1aaea1d6f69aae43a51c5a18eddc9bc6e793dff568c3cf8ccefd1",
+    "fixture": "4ca163d59e2f9c770952a009e1bb5178c2e53e92a86d3a3cf70c2e88290be014",
+    "fields": []
+  },
   "SK08:effectiveness": {
     "title": "Kiểm khoảng ngày mô phỏng",
     "reference": "0b6575d60c4c9856a30e67f902e1a3c1c0a60f630754b688d8539d9a50e6d862",

@@ -84,3 +84,14 @@ Kết quả cuối cùng và giới hạn: [QA FIX01](research/TASK-WEB-016C-FIX
 - Port sáu view từ engine ghim không sửa dữ liệu, thuật toán tham chiếu hoặc route ứng dụng cũ. Chỉ chỉnh ngày mô phỏng theo allowlist. Kiểm 144 ca khớp core/SHA/replay, 156 ca từ chối, lint/typecheck và 29 snapshot. Thêm tùy chọn chia test theo độ rộng, bảo toàn mặc định kiểm cả ba độ rộng và hai theme.
 
 - 20:32 ICT: TECHNICAL_OK_SCOPE: unit 77/77; build default/pilot, 168/168 lượt Chromium (6 default, 162 pilot), 7 lỗi Worker giả lập; 252 render/166 liên kết hồi quy, 29 snapshot, 13 toolkit và SK04 ZIP/TXT 404. 16 tệp sửa + 3 tài liệu mới. Chốt 27/30 ứng viên, còn 3 SK10 và 6 alias chặn riêng. Chưa nghiệm thu; giữ T13 0/3, T11 khóa, D03/G01 và toàn bộ lịch sử. Chỉ Draft PR; 0 AI API, không merge/deploy.
+
+### 2026-12-20 20:35 +07 · WEB-016D7 — Bắt đầu
+- Chủ dự án duyệt D6 và ba tác vụ SK10: đổi lịch, biên tập nội bộ, FAQ có nguồn. Base: `codex/web-016d6-source-dossier-completion`, Draft PR #56, `cdb91aca46656b317b274dc813c27f62d1a35f7a`.
+- Chỉ Workspace thử nghiệm với dữ liệu giả lập, Online First, QA tự động, không gọi AI API. Không gửi thông báo, không phát hành, không merge/deploy. Giữ main, production, SK04 (T13 0/3, T11 0/3) và toàn bộ nợ/bằng chứng lịch sử.
+
+- Checkpoint kỹ thuật: giữ nguyên ba fixture ghim, chỉ lịch đổi được chỉnh bốn trường; hai mẫu có nguồn không nhận văn bản nhập tay. Typecheck đầu phát hiện kiểu Invite chưa khai báo task_type dù fixture đã có; bổ sung kiểu, không nới xác thực.
+- Kiểm nền: 458 tệp làm việc khớp Git blob trong tree D6; chưa có ref D7, main `f64fff29`, production `a8b2b54d` và Vercel READY đúng bản đó. Không sửa registry/Python/fixture gốc. Cổng Vercel nhánh D7 là false, không có workflow Actions trong tree gốc.
+- QA nguồn và tham chiếu đạt: 154 đối chiếu full-core, SHA và replay; 184 ca từ chối, 5 kiểm Worker + termination, 77 unittest, lint/typecheck và 29 snapshot. Hai build được chạy tách riêng để giữ rõ default/pilot. Lệnh dựng bản sao đầu thiếu rsync, thay bằng tar; không đổi mã hay cấu hình dự án.
+- Cả hai static export qua; default 0 marker engine, pilot 2, giữ 13 toolkit. Smoke riêng 6/6 ở 390 dark và 1440 light: từ chối giờ không đổi, phân biệt hai dòng lịch, khớp đoạn nguồn, bỏ quyền xóa nháp; không tràn ngang hoặc request ngoài. Đang kiểm đủ ma trận và hồi quy mặc định.
+
+- 20:43 ICT: TECHNICAL_OK_SCOPE. Chromium 186/186 và 8 lỗi Worker giả lập; hồi quy sáu bộ qua, 252 render/166 liên kết; hai URL SK04 vẫn 404. Chốt 30/30 ứng viên, 6 alias chặn riêng, 17 tệp sửa và 3 tài liệu mới. Giữ khóa SK04, main, production và bằng chứng cũ. Bàn giao nhánh draft, không merge/deploy/AI API, chưa nghiệm thu; WEB-016E cần phép riêng.

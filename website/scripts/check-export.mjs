@@ -35,6 +35,10 @@ const assets=readdirSync(out,{recursive:true}).filter(f=>/\.(?:html|js|json|txt|
 const pilotMarker='AICV-016C-WEB-RUN-1';
 let pilotCount=0, bridgeCount=0;
 const fixturePins=[
+  '5858a2ef584e314a2dd13ff851b531e20903e62e83632e43bc81a0e8b8eacb5f',
+  'b4030aa98dbe69f2dbd7379d4e55b9380fd9579afa07ca0859a164eb952837a0',
+  '4ca163d59e2f9c770952a009e1bb5178c2e53e92a86d3a3cf70c2e88290be014',
+
   'd3aa519a7aeaa90d439648e1b1358ea6e55f4eb2168fb8aadafe5107645a3a6f',
   'f59c9c918659223d7badc09ea2c49077954b171e744edb134c4ba2d577c3ae69',
   'bfd8d1ea2be7d2a9c284ccbfb2cd89ec4522d1050800cede0286ac28e249bce1',
@@ -46,7 +50,7 @@ const fixturePins=[
 for (const name of assets) {
   const data=readFileSync(new URL(name.replaceAll('\\','/'),out),'utf8');
   if(data.includes(pilotMarker))pilotCount++;
-  if(data.includes('AICV-016D6-SKILL-BRIDGE-1')||data.includes('AICV-016D5-SKILL-BRIDGE-1')||data.includes('AICV-016D4-SKILL-BRIDGE-1')||data.includes('AICV-016D3-SKILL-BRIDGE-1')||data.includes('AICV-016D2-SKILL-BRIDGE-1')||data.includes('AICV-016D-SKILL-BRIDGE-1'))bridgeCount++;
+  if(data.includes('AICV-016D7-SKILL-BRIDGE-1')||data.includes('AICV-016D6-SKILL-BRIDGE-1')||data.includes('AICV-016D5-SKILL-BRIDGE-1')||data.includes('AICV-016D4-SKILL-BRIDGE-1')||data.includes('AICV-016D3-SKILL-BRIDGE-1')||data.includes('AICV-016D2-SKILL-BRIDGE-1')||data.includes('AICV-016D-SKILL-BRIDGE-1'))bridgeCount++;
   if(!pilot)for(const pin of fixturePins)assert(!data.includes(pin),'Disabled pilot payload in '+name);
 }
 if(pilot){
