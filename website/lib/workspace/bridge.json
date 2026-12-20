@@ -1,5 +1,5 @@
 {
-  "schema": "AICV-016D6-SKILL-BRIDGE-1",
+  "schema": "AICV-016D7-SKILL-BRIDGE-1",
   "release_authorized": false,
   "skills": [
     {
@@ -202,7 +202,7 @@
     {
       "id": "SK10:reschedule",
       "title": "Thông báo đổi lịch",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK10:acknowledge",
@@ -217,12 +217,12 @@
     {
       "id": "SK10:rewrite",
       "title": "Biên tập nội bộ",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     },
     {
       "id": "SK10:faq",
       "title": "FAQ hướng dẫn từ nguồn",
-      "state": "NOT_CONNECTED"
+      "state": "PILOT"
     }
   ],
   "sequence": [

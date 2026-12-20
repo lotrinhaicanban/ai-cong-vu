@@ -62,7 +62,7 @@ for(const [req,fields] of [[handoff,{handoff_approved:'true'}],[clarify,{'data/c
 }
 await reject(()=>run(clarify,fixtures[q.task_id]),'FIXTURE_PIN');
 await reject(()=>run(handoff,fixtures['SK07:tracker']),'FIXTURE_PIN');
-for(const id of ['SK01:letter','SK03:tasks','SK05:inspect','SK06:dispatch','SK10:reschedule'])await reject(()=>makeRequest(id,{},true));
+for(const id of ['SK01:letter','SK03:tasks','SK05:inspect','SK06:dispatch','SK10:publish'])await reject(()=>makeRequest(id,{},true));
 const compare=await makeRequest('SK09:compare',{'data/declared_transfer_date':'2026-12-16'},true);
 const dc=await run(compare,fixtures[compare.task_id]);
 assert.deepEqual([dc.core.reconciliation.expected_count,dc.core.reconciliation.received_count,dc.core.reconciliation.matched_unique_names],[5,7,4]);
@@ -238,4 +238,47 @@ assert.deepEqual(d6['SK09:duplicate'].view.duplicate_signals.map(x=>x.receipt_id
 const compareRequest=await makeRequest('SK09:compare',{'data/declared_transfer_date':'2026-12-16'},true);
 const different=await makeRequest('SK09:toc',compareRequest.fields,true);
 await reject(()=>run(different,fixtures[different.task_id]).then(res=>verifyResult(res,compareRequest)),'STALE_RESULT');
+const d7={};
+for(const id of ['SK10:reschedule','SK10:rewrite','SK10:faq']){
+ const f=Object.fromEntries(tasks[id].fields.map(x=>[x.path,x.default]));
+ const request=await makeRequest(id,f,true);
+ const output=await run(request,fixtures[id]);
+ d7[id]=output;
+ assert.equal(output.core.dispatch,false);
+ assert.equal(output.core.approved,false);
+ assert.equal(output.core.semantic_verified,false);
+ assert.equal(output.release_authorized,false);
+ await reject(()=>makeRequest(id,f,false),'PERMISSION_OR_SCOPE');
+ await reject(()=>validateRequest({...request,suspected_sensitive:true}),'PERMISSION_OR_SCOPE');
+ await reject(()=>makeRequest(id,{...f,'data/confirmed_fields/recipient':'Tổ khác'},true),'FIELD_SET');
+ await reject(()=>makeRequest(id,{...f,'data/official_document':1},true),'FIELD_SET');
+ await reject(()=>run(request,fixtures[id]+' '),'FIXTURE_PIN');
+ await reject(()=>run(request,fixtures['SK10:invite']),'FIXTURE_PIN');
+}
+const schedule=d7['SK10:reschedule'], old='data/confirmed_fields/old_time', next='data/confirmed_fields/new_time';
+assert.match(schedule.core.draft_message,/Lịch cũ: 2026-12-18 08:00 [|] Phòng: P3/);
+assert.match(schedule.core.draft_message,/Lịch mới: 2026-12-18 10:00 [|] Phòng: P3/);
+assert.match(schedule.core.draft_message,/Trạng thái: Chưa xác nhận duyệt/);
+const unchanged=await makeRequest('SK10:reschedule',{...schedule.request.fields,[next]:schedule.request.fields[old]},true);
+await reject(()=>run(unchanged,fixtures[unchanged.task_id]),'UNCHANGED_SCHEDULE');
+for(const [path,value] of [[next,'24:00'],[old,'08:00\n'],['data/confirmed_fields/room','P9'],['data/confirmed_fields/date','2027-02-29']]){
+ await reject(()=>makeRequest('SK10:reschedule',{...schedule.request.fields,[path]:value},true),'FIELD_VALUE');
+}
+const rewrite=d7['SK10:rewrite'];
+assert.equal(rewrite.core.tone,'polite');
+assert.equal(rewrite.core.protected_fields.original_text,rewrite.core.evidence.original_text.quote);
+assert.equal(rewrite.core.changes.find(c=>c.field==='original_text').basis,'QUOTE_MATCH_REVIEW');
+assert.equal(rewrite.core.packet.segments['S01-D001'].trust,'UNTRUSTED_DATA');
+assert.match(rewrite.core.draft_message,/giữ nguyên, chưa biên tập/);
+assert(rewrite.core.draft_message.includes(rewrite.core.protected_fields.original_text));
+const faq=d7['SK10:faq'];
+assert.equal(faq.core.packet.segments['S01-D001'].end_char_exclusive,[...faq.core.evidence['items/0/answer'].quote].length);
+assert.deepEqual(faq.core.evidence['items/0/answer'],faq.core.protected_fields.items[0].evidence);
+assert.match(faq.core.draft_message,/DỰ THẢO — không phải quy định/);
+assert.equal(faq.core.protected_fields.items[0].answer,faq.core.evidence['items/0/answer'].quote);
+for(const [result,edit] of [[rewrite,d=>delete d.data.field_evidence],[faq,d=>{d.data.confirmed_fields.items[0].answer='Câu ngoài nguồn';}],[faq,d=>{d.data.confirmed_fields.source_status='official';}],[faq,d=>{d.data.source_packet[0].text+=' Sai lệch';}]]){
+ const doc=JSON.parse(fixtures[result.request.task_id]);edit(doc);
+ await reject(()=>run(result.request,JSON.stringify(doc)),'FIXTURE_PIN');
+}
+await reject(()=>verifyResult(rewrite,faq.request),'STALE_RESULT');
 console.log('Contract negative:',negatives,'; handoff/clarify/dossier/acknowledge/source claims and inventory explicit invariants checked');

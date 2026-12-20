@@ -44,6 +44,20 @@ def main():
     cases += [(task, {"data/declared_transfer_date": day})
               for task in ("SK09:versions","SK09:toc","SK09:duplicate")
               for day in ("2026-12-16","2028-02-29","0001-01-01","9999-12-31")]
+    cases += [("SK10:reschedule", {
+        "data/confirmed_fields/date": day, "data/confirmed_fields/old_time": old,
+        "data/confirmed_fields/new_time": new, "data/confirmed_fields/room": room,
+    }) for day,old,new,room in [
+        ("2026-12-18","08:00","10:00","P3"),
+        ("2028-02-29","23:59","00:00","P4"),
+        ("1900-02-28","09:00","08:30","P1"),
+        ("2000-02-29","00:00","00:01","P2"),
+        ("0001-01-01","08:00","23:59","P3"),
+        ("9999-12-31","23:59","23:58","P4"),
+        ("2026-12-18","09:00","12:30","P2"),
+        ("2027-01-01","12:00","12:01","P1"),
+    ]]
+    cases += [(task,{}) for task in ("SK10:rewrite","SK10:faq")]
     out = []
     for i,(tid,fields) in enumerate(cases):
         q = runner.make_request(tid,reg,f"{i:032x}",fields)

@@ -277,3 +277,6 @@ Bổ sung bốn bài SK06 trong Workspace thử nghiệm: đối chiếu thời 
 
 ## 20/12/2026 — TASK-WEB-016D6
 Sáu view mới cho SK08/SK09 trong Workspace pilot, dựa metadata và trích dẫn mô phỏng: không kết luận hiệu lực, không chọn nguồn/phiên bản, không đo byte hay suy trang thật. Tách shard theo viewport cho QA dev, giữ mặc định chạy đủ ba viewport. Không đổi fixture/core Python, dependency, khóa SK04 hoặc production. [QA](research/TASK-WEB-016D6-qa.md).
+
+## 20/12/2026 — TASK-WEB-016D7
+Nối ba mẫu SK10 cuối trong Workspace thử nghiệm: so giờ cũ/mới, giữ nguyên câu gốc trước khi biên tập, FAQ có trích dẫn. Mở bài tập liên quan từ UD11/UD13 chỉ trong opt-in. Không tự viết lại, gửi, đặt lịch hay kết luận nguồn là quy định. Giữ khóa SK04, engine tham chiếu, fixture gốc và production. [QA](research/TASK-WEB-016D7-qa.md).
