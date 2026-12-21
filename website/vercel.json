@@ -24,7 +24,8 @@
       "codex/web-010-beta": false,
       "codex/web-009d-sk04-fix03-regression": false,
       "codex/web-009g-fix01-integration": false,
-      "codex/web-011-multi-ai": false
+      "codex/web-011-multi-ai": false,
+      "codex/web-019a-course-beta-candidate": false
     }
   },
   "headers": [

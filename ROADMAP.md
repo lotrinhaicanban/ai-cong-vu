@@ -82,3 +82,6 @@ Từ 14/12/2026 ưu tiên WEB-009 và TASK-006. Giữ mốc production SK01 7/44
 - TASK-MEDIA-001-DEPLOY · [Course Showcase Premium V1.0](media/course-showcase/README.md) đã được duyệt công khai bản HTML 16 slide. Tách biệt với WEB-006, chưa nghiệm thu Skill.
 
 - 14/12/2026 · [TASK-WEB-009D · Khóa hồi quy SK04 FIX03 và kiểm tra tĩnh](research/TASK-WEB-009D-qa.md) — phát triển trước, hoãn Free, Excel thủ công và UAT. Chưa nghiệm thu.
+
+## TASK-WEB-019A · 21/12/2026 — Bản đề xuất tinh giản giáo trình
+Đưa các cải tiến lớp học nhìn thấy vào một ứng viên riêng từ production: đầu ra của tám bài, năm bước gọn, ví dụ ngắn, nội dung chi tiết theo nhu cầu và kiểm chứng. Không kéo Workspace thử nghiệm vào Beta. [Thiết kế](research/TASK-WEB-019A-design.md) · [QA](research/TASK-WEB-019A-qa.md) · [Phương án phát hành](research/TASK-WEB-019A-release-proposal.md). Cần duyệt chính xác commit trước merge/deploy.

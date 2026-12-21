@@ -18,10 +18,14 @@ const core = locked.prompt.split('## Hướng dẫn tự chứa')[1].split('## P
 const forbidden = ['sk04.zip','sk04-prompt.txt', locked.prompt.split('\n')[0],
   ...core.split('\n').filter(line => line.length > 90).map(line => line.slice(0,90))];
 assert(forbidden.length >= 4);
+assert(!readdirSync(out).includes('workspace'), 'Unexpected Workspace route in lesson-only export');
+const excludedPilot = ['AICV-016C-WEB-RUN-1', 'AICV-016E-CAPSULE-1', 'aicv-workflow-016e'];
 let count = 0;
 for (const file of readdirSync(out,{ recursive: true })) {
   if (!/\.(?:html|js|json|txt|md|map|rsc)$/i.test(file)) continue;
   const content = readFileSync(new URL(file.replaceAll('\\','/'),out),'utf8');
+  for (const needle of excludedPilot) assert(!content.includes(needle), 'Pilot payload in '+file);
+  assert(!/AICV-016D[2-7]?-SKILL-BRIDGE-1/.test(content), 'Pilot task bundle in '+file);
   for (const needle of forbidden) assert(!content.includes(needle), 'SK04 disclosure in '+file);
   count++;
 }

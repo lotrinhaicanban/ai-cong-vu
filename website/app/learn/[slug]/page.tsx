@@ -1,6 +1,8 @@
 import { CourseLesson } from '../../../components/course-lesson';
 import { practice } from '../../lab/tasks';
 import Link from 'next/link';
+import Image from 'next/image';
+import { lessonOverview } from '../../../components/lesson-guides';
 import { notFound } from 'next/navigation';
 import lessons from '../../../content/lessons.json';
 import { Icon } from '../../../components/icon';
@@ -24,12 +26,18 @@ export default async function Lesson({ params }: { params: Promise<{ slug: strin
   const previous = lessons[index - 1];
   const next = lessons[index + 1];
 
+  const { goal, topic } = lessonOverview(code);
+
   return <>
     <Link className="back" href="/learn">← Giáo trình</Link>
-    <header className="page-heading">
+    <header className="page-heading lesson-start">
       <div className="lesson-meta"><span className="pill">{code} · Bài {index + 1}/{lessons.length}</span><span><Icon name="clock" size={17} />{duration}</span><span>Bản nháp v{lesson.version}</span></div>
-      <h1>{name ?? lesson.title}</h1>
-      <p>27 phút lý thuyết · 63 phút thực hành với dữ liệu giả lập</p>
+      <div className="lesson-start-heading">
+        <h1>{name ?? lesson.title}</h1>
+        <Image src={`/illustrations/topic-${topic}.svg`} width={92} height={72} alt="" unoptimized />
+      </div>
+      <p>{goal}</p>
+      <a className="btn" href="#muc-3">Bắt đầu thực hành <Icon name="arrow" size={18} /></a>
     </header>
     <CourseLesson key={code} lesson={lesson} code={code}
       checks={practice.find(task => task.lesson.slug === slug)!.checks}

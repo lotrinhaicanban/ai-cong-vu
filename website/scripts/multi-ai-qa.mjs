@@ -106,6 +106,7 @@ try {
   assert.deepEqual(await page.evaluate(()=>Object.values(localStorage)),['gemini']);
   for(const path of ['/learn/','/learn/b01-lam-quen-ai/','/skills/',...skills.map(s=>'/skills/'+s.slug+'/'),'/lab/?skill=SK01&lesson=B03','/lab/?skill=SK04&lesson=B04']){
     await page.goto(base+path);
+    if(path.startsWith('/learn/b01-')) await page.getByRole('link',{name:'Bắt đầu thực hành'}).click();
     if(path.includes('sk04-')) {assert.equal(await page.locator('.copy-control').count(),0);continue;}
     await page.locator('.platform-picker [aria-pressed=true]').filter({hasText:'Gemini'}).first().waitFor();
     if(path.startsWith('/lab')) await page.locator('#permission').check();

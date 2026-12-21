@@ -1,10 +1,10 @@
 import { OpenPlatform, PlatformPicker } from './platform';
-import { guides } from './lesson-guides';
+import { cues, guides, quickExamples } from './lesson-guides';
 import Image from 'next/image';
 import Link from 'next/link';
 import Copy from './copy';
 import { KnowledgeCheck } from './knowledge-check';
-import { LessonFlow, LessonStep } from './lesson-flow';
+import { LessonFlow, LessonReference, LessonStep } from './lesson-flow';
 import Content from './markdown';
 import { Accordion, splitSections } from './reading';
 import { Icon } from './icon';
@@ -41,6 +41,7 @@ export function CourseLesson({ lesson, code, checks, previousHref, nextHref }: {
   const [goals, knowledge, instructions, demo, practice, homework, learnerNotes] = sections;
   const first = code === 'B01';
   const guide = guides[code];
+  const cue = cues[code];
   const criteria = first ? selfChecks : [
     selfChecks[0], ...checks, 'Tôi đã thử biến thể trong bài tập, sửa sai và đối chiếu lại với nguồn.',
     'Tôi đã lưu bản dự thảo và ghi thời gian gồm cả bước kiểm tra. Tôi không ký hay phát hành.'
@@ -57,22 +58,24 @@ export function CourseLesson({ lesson, code, checks, previousHref, nextHref }: {
       <ProgressBar showStorageNotice />
     </aside>
     <div className="reading-main studio-reading">
-      <PlatformPicker />
       <LessonFlow>
       <LessonStep index={0}>
-      <section className="reading-card" id="muc-1">
+      <section className="reading-card" id="muc-1" tabIndex={-1}>
         <h2><span className="step">1</span>Tình huống</h2>
-        <p>{first ? 'Đơn vị A hư cấu cần một lời nhắc họp ngắn. Bạn sẽ dùng dữ liệu B01 để giao việc cho AI rồi kiểm xem bản nháp có giữ đúng thông tin cuộc họp hay không.' : guide[0]}</p>
-        <p className="muted">{intro}</p>
-        <h3>Sau phần này, bạn có thể</h3>
-        <div className="prose"><Content value={goals.body} /></div>
+        <p>{first ? 'Đơn vị A hư cấu cần một lời nhắc họp. Hãy viết nháp bằng mẫu B01 rồi đối chiếu lại với nguồn.' : guide[0]}</p>
+        <LessonReference title="Mục tiêu và thời lượng">
+          <p className="muted">{intro}</p>
+          <div className="prose"><Content value={goals.body} /></div>
+        </LessonReference>
       </section>
       </LessonStep>
       <LessonStep index={1}>
-      <section className="reading-card" id="muc-2">
+      <section className="reading-card" id="muc-2" tabIndex={-1}>
         <h2><span className="step">2</span>Hiểu nhanh</h2>
+        <p>{cue.understand}</p>
+        {first && <figure className="lesson-figure"><Image src="/illustrations/roles.svg" width={480} height={190} alt="" unoptimized /><figcaption>AI gợi ý và viết nháp. Bạn chọn nguồn, đối chiếu và quyết định có dùng hay không.</figcaption></figure>}
+        <LessonReference title="Kiến thức và lưu ý">
         {first ? <>
-        <figure className="lesson-figure"><Image src="/illustrations/roles.svg" width={480} height={190} alt="" unoptimized /><figcaption>AI gợi ý và viết nháp. Bạn chọn nguồn, đối chiếu và quyết định có dùng hay không.</figcaption></figure>
         <div className="micro-topics">
           <div><h3>AI tạo sinh giúp gì?</h3><p>AI tạo câu trả lời từ yêu cầu và thông tin bạn cung cấp. Có thể dùng để tóm tắt, viết nháp hoặc sắp xếp ý. AI không có thẩm quyền quyết định.</p></div>
           <div><h3>Kiểm tra trước khi dùng</h3><p>AI có thể trả lời rất tự tin nhưng vẫn sai. Đối chiếu với dữ liệu nguồn và không dùng câu trả lời làm căn cứ pháp lý.</p></div>
@@ -90,50 +93,57 @@ export function CourseLesson({ lesson, code, checks, previousHref, nextHref }: {
           </div>
         </aside>
         </> : <Paragraphs value={knowledge.body} />}
+        </LessonReference>
       </section>
       </LessonStep>
       <LessonStep index={2}>
-      <section className="reading-card example" id="muc-4">
+      <section className="reading-card example" id="muc-4" tabIndex={-1}>
         <h2><span className="step">3</span>Xem mẫu{first && ' · Nhắc họp'}</h2>
-        <h3>Thao tác minh họa · 20 phút</h3>
-        <Paragraphs value={instructions.body} />
-        <p>Đọc yêu cầu, tìm dữ kiện nguồn rồi so với ví dụ do người soạn chuẩn bị.</p>
-        <div className="prose"><Content value={demo.body.replace(/\n(?=Bối cảnh:|Dữ liệu:|Đầu ra:|Kiểm soát:|Dán dữ liệu|Đầu ra minh họa|Đối chiếu)/g, '\n\n')} /></div>
+        <p className="lesson-mini-example">{quickExamples[code]}</p>
+        <p>{cue.example}</p>
+        <LessonReference title="Mở ví dụ đầy đủ">
+          <Paragraphs value={instructions.body} />
+          <div className="prose"><Content value={demo.body.replace(/\n(?=Bối cảnh:|Dữ liệu:|Đầu ra:|Kiểm soát:|Dán dữ liệu|Đầu ra minh họa|Đối chiếu)/g, '\n\n')} /></div></LessonReference>
       </section>
       </LessonStep>
       <LessonStep index={3}>
-      <section className="reading-card practice" id="muc-3">
+      <section className="reading-card practice" id="muc-3" tabIndex={-1}>
         <h2><span className="step">4</span>Tự làm</h2>
-        {first && <ol className="micro-steps">
-          <li><strong>Mở chat mới.</strong> Kiểm tra đúng tên miền của nền tảng đã chọn; chỉ đăng nhập hoặc đăng ký nếu được phép. Không chia sẻ mật khẩu hoặc mã xác thực. Nếu chưa có tài khoản, học theo cặp với người được phép hoặc dùng bản in và ghi chưa đánh giá thao tác độc lập.</li>
-          <li><strong>Thử một yêu cầu ngắn.</strong> Gõ “Giải thích AI tạo sinh bằng 3 câu dễ hiểu cho người mới”. Đọc phản hồi rồi hỏi “Cho một ví dụ giả lập về công việc văn phòng”. Vị trí nút gửi có thể khác theo thiết bị.</li>
-          <li><strong>Tạo bản nháp nhắc họp.</strong> Mở chat mới khi chuyển sang nhiệm vụ này. Dán <a href="#prompt">prompt mẫu</a> và <a href="#data">dữ liệu B01</a>. Kiểm tra toàn bộ nội dung và quyền sử dụng trước khi gửi.</li>
-          <li><strong>Sửa rồi kiểm lại.</strong> Đối chiếu từng dòng với nguồn, nêu lỗi cụ thể và yêu cầu sửa trong cùng chat. Lưu bản đã kiểm trong trình soạn thảo cục bộ được phép và ghi thời gian gồm kiểm duyệt.</li>
-        </ol>}
-        <div id="muc-5"><h3>{practice.title}</h3><Paragraphs value={practice.body} /></div>
-        <p>Chỉ gửi dữ liệu giả lập đã được phép. Nếu chưa rõ quyền, dừng lại. Dán prompt trước rồi mới sao chép dữ liệu. Kiểm tra cả hai trước khi tự gửi.</p>
+        <p>{cue.act}</p>
+        <p className="lesson-data-note"><Icon name="shield" size={20} />Chỉ dùng dữ liệu giả lập đã được phép. Chưa rõ quyền thì dừng.</p>
+        <PlatformPicker />
+        <p>Dán prompt trước, rồi đến dữ liệu. Kiểm tra cả hai trước khi tự gửi.</p>
         <section className="micro-copy" id="prompt">
           <h3>Prompt mẫu</h3>
           <OpenPlatform />
           <Copy value={lesson.prompt} label="Sao chép prompt mẫu" />
-          <pre>{lesson.prompt}</pre>
+          <LessonReference title="Xem prompt nguyên văn"><pre>{lesson.prompt}</pre></LessonReference>
         </section>
         <section className="micro-copy" id="data">
           <h3>Dữ liệu {code} giả lập</h3>
           <Copy value={lesson.data} label="Sao chép dữ liệu" />
           <Accordion title="Xem dữ liệu giả lập"><pre>{lesson.data}</pre></Accordion>
         </section>
+        {first && <LessonReference title="Lần đầu mở chat?"><ol className="micro-steps">
+          <li><strong>Mở chat mới.</strong> Kiểm tra đúng tên miền của nền tảng đã chọn; chỉ đăng nhập hoặc đăng ký nếu được phép. Không chia sẻ mật khẩu hoặc mã xác thực. Nếu chưa có tài khoản, học theo cặp với người được phép hoặc dùng bản in và ghi chưa đánh giá thao tác độc lập.</li>
+          <li><strong>Thử một yêu cầu ngắn.</strong> Gõ “Giải thích AI tạo sinh bằng 3 câu dễ hiểu cho người mới”. Đọc phản hồi rồi hỏi “Cho một ví dụ giả lập về công việc văn phòng”. Vị trí nút gửi có thể khác theo thiết bị.</li>
+          <li><strong>Tạo bản nháp nhắc họp.</strong> Mở chat mới khi chuyển sang nhiệm vụ này. Dán <a href="#prompt">prompt mẫu</a> và <a href="#data">dữ liệu B01</a>. Kiểm tra toàn bộ nội dung và quyền sử dụng trước khi gửi.</li>
+          <li><strong>Sửa rồi kiểm lại.</strong> Đối chiếu từng dòng với nguồn, nêu lỗi cụ thể và yêu cầu sửa trong cùng chat. Lưu bản đã kiểm trong trình soạn thảo cục bộ được phép và ghi thời gian gồm kiểm duyệt.</li>
+        </ol></LessonReference>}
+        <div id="muc-5"><LessonReference title="Hướng dẫn thực hành"><h3>{practice.title}</h3><Paragraphs value={practice.body} /></LessonReference></div>
       </section>
       <section className="reading-card" id="exercise">
         <h2>Bài tập dành cho học viên</h2>
-        <div className="prose"><Content value={exercise.body} /></div>
-        <Accordion title={hints.title}><div className="prose"><Content value={hints.body} /></div></Accordion>
+        <LessonReference title="Đề bài và gợi ý">
+          <div className="prose"><Content value={exercise.body} /></div>
+          <Accordion title={hints.title}><div className="prose"><Content value={hints.body} /></div></Accordion>
+        </LessonReference>
       </section>
       </LessonStep>
       <LessonStep index={4}>
-      <section className="reading-card" id="review">
+      <section className="reading-card" id="review" tabIndex={-1}>
         <h2><span className="step">5</span>Kiểm chứng</h2>
-        <p>Phút 70–85 · Tự đối chiếu với nguồn trước khi xem gợi ý.</p>
+        <p>{cue.verify}</p>
         {first ? <KnowledgeCheck /> : <>
           <h3>{guide[1]}</h3>
           <Accordion title="Gợi ý tự kiểm"><p>{guide[2]}</p></Accordion>
@@ -162,7 +172,7 @@ export function CourseLesson({ lesson, code, checks, previousHref, nextHref }: {
         <Link className="btn secondary" href={previousHref ?? '/learn'}>← {previousHref ? 'Bài trước' : 'Tổng quan học tập'}</Link>
         <Link href={'/lab/?lesson=' + code}>Phòng thực hành</Link>
         <Link href={'/ung-dung/#' + code}>Thư viện ứng dụng</Link>
-        <Link className="btn" href={nextHref ?? '/learn'}>{nextHref ? 'Bài tiếp theo' : 'Xem tiến độ'} <Icon name="arrow" size={18} /></Link>
+        <Link className="btn secondary" href={nextHref ?? '/learn'}>{nextHref ? 'Bài tiếp theo' : 'Xem tiến độ'} <Icon name="arrow" size={18} /></Link>
       </nav>
     </div>
   </div>;
