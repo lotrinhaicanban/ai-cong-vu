@@ -289,3 +289,8 @@ Nêu đầu ra của 8 bài ngay đầu trang; thêm lối tắt tới Tự làm
 
 ## 21/12/2026 — TASK-WEB-018 (chuẩn bị)
 Thêm hồ sơ cho một lượt thử giao ban giả lập: thẻ người học, hướng dẫn người quan sát, đáp án riêng và phiếu trống. Không đổi mã chạy, dữ liệu mẫu, khóa hoặc trạng thái nghiệm thu; chưa có học viên thực hiện. [Hồ sơ thử](pilot/web-018/facilitator-guide.md).
+
+## Bổ sung ngày 02/01/2027 · Không tăng phiên bản
+
+- 21/12/2026 · [WEB-019A #61](https://github.com/lotrinhaicanban/ai-cong-vu/pull/61) phát hành riêng giáo trình V1.1 Beta tại eec29436d118983730d12b0cd897947ffd06fc49. [Bằng chứng lịch sử](https://github.com/lotrinhaicanban/ai-cong-vu/blob/e90c34f04767eda64fc7643c0f0c41e4a51ddf68/PROJECT-LOG.md). Workspace chưa phát hành.
+- TASK-WEB-019A-AUDIT đối soát trạng thái, cổng và nợ, chuẩn bị UAT01 bằng thử khô cục bộ. Chỉ thêm guard nhánh, không thay đổi chức năng. [QA](research/TASK-WEB-019A-AUDIT-qa.md).

@@ -218,3 +218,13 @@ Chủ dự án đã duyệt E. B01–B08 có đầu ra riêng, minh họa chủ 
 
 ## TASK-WEB-018 · 21/12/2026 — Chuẩn bị lượt học thử
 Chỉ một tình huống Giao ban → theo dõi việc, một người tự nguyện; quan sát tìm đường, rà nguồn trước khi chuyển, khôi phục cùng tab và mở Word/Excel. [Hướng dẫn quan sát](pilot/web-018/facilitator-guide.md) · [Phiếu người học](pilot/web-018/learner-card.md) · [Phiếu ghi nhận trống](pilot/web-018/observation-form.md). PREPARED / UAT NOT RUN; chưa mời ai, không mở Preview/production, không AI API; WEB-019 chưa duyệt.
+
+## Đính chính 02/01/2027 · TASK-WEB-019A-AUDIT
+
+“WEB-019 chưa duyệt” ở thời điểm chuẩn bị WEB-018 là mốc lịch sử. Ngày 21/12/2026 chủ dự án đã duyệt riêng giáo trình WEB-019A. [#61](https://github.com/lotrinhaicanban/ai-cong-vu/pull/61) đưa production đến eec29436d118983730d12b0cd897947ffd06fc49. Workspace, Office và các Skill thử nghiệm chưa được phát hành.
+
+1. WEB-019A-AUDIT được duyệt đối soát và chuẩn bị kỹ thuật. [Bàn giao](research/TASK-WEB-019A-AUDIT-handover.md).
+2. WEB-018-UAT01 chờ kiểm toán độc lập, phép riêng, máy thử và đồng ý tự nguyện.
+3. WEB-018-REVIEW chờ duyệt và bằng chứng quan sát thật.
+4. WEB-019B chờ duyệt readiness và ứng viên chọn lọc giao ban nếu đủ cổng.
+5. Nợ SK03, SK04 và SK05 chờ từng nhiệm vụ được phê duyệt riêng.
